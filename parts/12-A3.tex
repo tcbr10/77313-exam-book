@@ -1,0 +1,594 @@
+% ============================================================
+%  Part 12-A3 — recipes 12, 13, 14  (cluster א׳, not opened here)
+% ============================================================
+\recipe{12}{לפלס בכדור, בקליפה כדורית ובחצי־כדור; קפיצת מטען משטחי (לז׳נדר ומולטיפולים)}
+
+\begin{rtrigger}
+רואים $\lap u=0$ \textbf{בתוך כדור} $r<R$, \textbf{מחוץ לכדור} $r>R$ (״הפוטנציאל סופי/דועך באינסוף״), \textbf{בין שתי ספרות} $R_1<r<R_2$ או בחצי־כדור, והנתון על $r=R$ תלוי \hl{רק ב־$\theta$} (או רק ב־$z=r\cos\theta$): $\pm V$ על חצאים/רצועות, $\cos\theta$, $\sin^2\theta$, $5\cos^3\theta-3\cos\theta$. מילות מפתח: ״האיבר המוביל עבור $r\gg R$״, ״משמעות פיזיקלית״, ״מערכת מטענים״, ״טמפרטורה סטציונרית מחוץ לכדור״, ״צפיפות מטען משטחית״.
+
+\textbf{אם במקום זה:} הנתון תלוי גם ב־$\varphi$ או כתוב כ־$x+y$, $xy$ — \rref{13}. עיגול/טבעת בדו־ממד ($\cos n\theta$, $r^{\pm n}$) — \rref{1}, \rref{2}. חום \emph{תלוי זמן} בכדור — \rref{23}. מקור רדיאלי $\rho(r)$ (פואסון) — \rref{14}.
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{לפלסיאן כדורי} ($\theta$ זווית קוטבית מציר $z$, $\varphi$ אזימוט; המלא ב־\tref{lap}):
+\[ \lap u=\frac{1}{r^2}\pd{}{r}\Big(r^2\pd{u}{r}\Big)+\frac{1}{r^2\sin\theta}\pd{}{\theta}\Big(\sin\theta\,\pd{u}{\theta}\Big)+\frac{1}{r^2\sin^2\theta}\pdd{u}{\varphi}. \]
+\begin{keyformula}
+\textbf{פתרון כללי בסימטריה אזימוטלית} (אין תלות ב־$\varphi$), ופריסת הנתון $g(\theta)$ על $r=R$:
+\[ u(r,\theta)=\sum_{\ell=0}^{\infty}\Big(A_\ell r^{\ell}+\frac{B_\ell}{r^{\ell+1}}\Big)P_\ell(\cos\theta),\qquad
+g(\theta)=\sum_{\ell=0}^\infty g_\ell P_\ell(\cos\theta), \]
+\[ g_\ell=\frac{2\ell+1}{2}\int_0^{\pi}g(\theta)P_\ell(\cos\theta)\sin\theta\dd\theta=\frac{2\ell+1}{2}\int_{-1}^{1}g(x)P_\ell(x)\dd x\qquad(x=\cos\theta,\ \ \sin\theta\dd\theta=-\dd x). \]
+\end{keyformula}
+
+\textbf{איזה איברים נשארים} (זה התחליף כאן לבחירה בין $\sinh/\cosh$, \tref{forms}):
+\begin{center}\small
+\begin{tabular}{|p{0.2\linewidth}|p{0.2\linewidth}|p{0.5\linewidth}|}\hline
+\thead{תחום} & \thead{נשאר} & \thead{הנימוק שכותבים}\\\hline
+פנים $r\le R$ & $A_\ell r^\ell$ & $r^{-(\ell+1)}$ מתבדר ב־$r=0$ $\Rightarrow B_\ell=0$\\\hline
+חוץ $r\ge R$ & $B_\ell r^{-(\ell+1)}$ & $r^\ell$ מתבדר באינסוף ל־$\ell\ge1$; ו־$A_0=0$ כי $u\to0$ באינסוף\\\hline
+קליפה $R_1\le r\le R_2$ & שניהם & אין $0$ ואין $\infty$ בתחום; שני תנאי שפה $\Rightarrow$ מערכת $2\times2$ לכל $\ell$\\\hline
+חצי־כדור, $u=0$ בבסיס $\theta=\frac\pi2$ & רק $\ell$ אי־זוגי & $P_\ell(0)=0$ רק ל־$\ell$ אי־זוגי\\\hline
+חצי־כדור, בסיס מבודד $\partial_\theta u=0$ & רק $\ell$ זוגי & $P_\ell'(0)=0$ רק ל־$\ell$ זוגי\\\hline
+\end{tabular}
+\end{center}
+
+\textbf{טבלת לז׳נדר} (המלאה ב־\tref{legendre}):
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+\thead{$\ell$} & \thead{$P_\ell(x)$} & \thead{$P_\ell(0)$} & \thead{$P_\ell(\frac12)$} & \thead{$\int_0^1P_\ell\dd x$} & \thead{$\int_{1/2}^1P_\ell\dd x$}\\\hline
+$0$ & $1$ & $1$ & $1$ & $1$ & $\frac12$\\\hline
+$1$ & $x$ & $0$ & $\frac12$ & $\frac12$ & $\frac38$\\\hline
+$2$ & $\frac12(3x^2-1)$ & $-\frac12$ & $-\frac18$ & $0$ & $\frac{3}{16}$\\\hline
+$3$ & $\frac12(5x^3-3x)$ & $0$ & $-\frac{7}{16}$ & $-\frac18$ & $\frac{3}{128}$\\\hline
+$4$ & $\frac18(35x^4-30x^2+3)$ & $\frac38$ & $-\frac{37}{128}$ & $0$ & $-\frac{15}{256}$\\\hline
+$5$ & $\frac18(63x^5-70x^3+15x)$ & $0$ & $\frac{23}{256}$ & $\frac{1}{16}$ & $-\frac{57}{1024}$\\\hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item \textbf{ערכי קצה וזוגיות:} $P_\ell(1)=1$, $P_\ell(-1)=(-1)^\ell$, $P_\ell(-x)=(-1)^\ell P_\ell(x)$, $P_{2n+1}(0)=0$, $P_{2n}(0)=\dfrac{(-1)^n(2n)!}{4^n(n!)^2}$.
+\item \textbf{זוויות $\leftrightarrow$ $x=\cos\theta$:} $\theta=0\to x=1$; $\frac\pi3\to\frac12$; $\frac\pi2\to0$; $\frac{2\pi}3\to-\frac12$; $\pi\to-1$. (״למעלה״ $=$ $x$ גדול.)
+\item \textbf{אורתוגונליות} (משקל $\sin\theta$): $\displaystyle\int_{-1}^{1}P_\ell P_m\dd x=\int_0^\pi P_\ell(\cos\theta)P_m(\cos\theta)\sin\theta\dd\theta=\frac{2}{2\ell+1}\delta_{\ell m}$.
+\item \textbf{על חצי קטע} (חצי־כדור), כאשר $\ell,m$ \emph{בעלי אותה זוגיות}: $\displaystyle\int_0^1P_\ell P_m\dd x=\frac{1}{2\ell+1}\delta_{\ell m}$.
+\end{itemize}
+\begin{keyformula}
+\textbf{אינטגרל של $P_\ell$ בלי לחשב אינטגרל} (נובע מ־$P_{\ell+1}'-P_{\ell-1}'=(2\ell+1)P_\ell$), לכל $\ell\ge1$:
+\[ \int_a^bP_\ell(x)\dd x=\frac{P_{\ell+1}(x)-P_{\ell-1}(x)}{2\ell+1}\bigg|_a^b,\qquad
+\int_x^1P_\ell=\frac{P_{\ell-1}(x)-P_{\ell+1}(x)}{2\ell+1},\qquad \int_0^1P_\ell=\frac{P_{\ell-1}(0)-P_{\ell+1}(0)}{2\ell+1}. \]
+\end{keyformula}
+\textbf{פיתוחים מוכנים} ($x=\cos\theta$) — נתון פולינומי לא דורש אינטגרלים:
+\[ \begin{aligned}
+\cos\theta&=P_1, & \cos^2\theta&=\tfrac13P_0+\tfrac23P_2, & \cos^3\theta&=\tfrac35P_1+\tfrac25P_3, & \cos^4\theta&=\tfrac15P_0+\tfrac47P_2+\tfrac{8}{35}P_4,\\
+\sin^2\theta&=\tfrac23P_0-\tfrac23P_2, & \cos2\theta&=-\tfrac13P_0+\tfrac43P_2, & \sin^2\theta\cos\theta&=\tfrac25P_1-\tfrac25P_3, & 5\cos^3\theta-3\cos\theta&=2P_3.
+\end{aligned} \]
+
+\textbf{השוואת מקדמים לכל $\ell$} (נתון $g=\sum g_\ell P_\ell$ או שטף $h=\sum h_\ell P_\ell$ על $r=R$):
+\begin{center}\small
+\begin{tabular}{|p{0.27\linewidth}|p{0.31\linewidth}|p{0.32\linewidth}|}\hline
+\thead{תנאי על $r=R$} & \thead{פנים} & \thead{חוץ}\\\hline
+דיריכלה $u=g$ & $A_\ell=g_\ell R^{-\ell}$, $\ u=\sum g_\ell\big(\frac rR\big)^{\ell}P_\ell$ & $B_\ell=g_\ell R^{\ell+1}$, $\ u=\sum g_\ell\big(\frac Rr\big)^{\ell+1}P_\ell$\\\hline
+נוימן $\partial_ru=h$ & $\ell A_\ell R^{\ell-1}=h_\ell$; חובה $h_0=0$, ו־$A_0$ חופשי & $-(\ell+1)B_\ell R^{-(\ell+2)}=h_\ell$; אין תנאי תאימות\\\hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item \textbf{קליפה:} $A_\ell R_1^{\ell}+B_\ell R_1^{-(\ell+1)}=g^{(1)}_\ell$, $\ A_\ell R_2^{\ell}+B_\ell R_2^{-(\ell+1)}=g^{(2)}_\ell$. צורה ״מוזזת״ שמתאפסת לבד ב־$R_2$: $\ r^\ell-R_2^{2\ell+1}r^{-(\ell+1)}$. קבל כדורי ($\ell=0$, $u(R_1)=V$, $u(R_2)=0$): $u=\dfrac{VR_1(R_2-r)}{r(R_2-R_1)}$.
+\item \textbf{מטען משטחי $\sigma(\theta)=\sum\sigma_\ell P_\ell$ על $r=R$} (לפלס משני הצדדים): $u_{\mathrm{in}}=\sum A_\ell r^\ell P_\ell$, $u_{\mathrm{out}}=\sum B_\ell r^{-(\ell+1)}P_\ell$,
+\[ u\ \mheb{רציף:}\ B_\ell=A_\ell R^{2\ell+1};\qquad \pd{u}{r}\Big|_{R^-}-\pd{u}{r}\Big|_{R^+}=\frac{\sigma}{\varepsilon_0}\ \Longrightarrow\ (2\ell+1)A_\ell R^{\ell-1}=\frac{\sigma_\ell}{\varepsilon_0}. \]
+\end{itemize}
+
+\textbf{טבלת המולטיפולים} (חוץ, $r\gg R$: שולט ה־$\ell$ \emph{הקטן ביותר} שמקדמו אינו אפס):
+\begin{center}\small
+\begin{tabular}{|c|c|c|p{0.2\linewidth}|p{0.36\linewidth}|}\hline
+\thead{$\ell$} & \thead{שם} & \thead{האיבר} & \thead{מתי הוא המוביל} & \thead{מערכת מטענים לדוגמה}\\\hline
+$0$ & מונופול & $\dfrac{B_0}{r}$ & מטען כולל $\ne0$ & מטען נקודתי $q$ בראשית\\\hline
+$1$ & דיפול & $\dfrac{B_1\cos\theta}{r^2}$ & מטען כולל $0$, מומנט דיפול $\neq0$ & $+q$ ב־$z=\frac d2$ ו־$-q$ ב־$z=-\frac d2$ ($p=qd$)\\\hline
+$2$ & קוודרופול & $\dfrac{B_2P_2(\cos\theta)}{r^3}$ & מטען כולל $0$ וגם דיפול $0$ & $+q$ ב־$z=\pm d$ ו־$-2q$ בראשית $\Rightarrow\ \dfrac{2qd^2}{r^3}P_2$\\\hline
+$3$ & אוקטופול & $\dfrac{B_3P_3(\cos\theta)}{r^4}$ & שלושת הקודמים $0$ & שני קוודרופולים הפוכים ומוזזים\\\hline
+\end{tabular}
+\end{center}
+ביחידות \en{SI}: $\Phi=\frac{1}{4\pi\varepsilon_0}\big[\frac Qr+\frac{p\cos\theta}{r^2}+\dots\big]$, כלומר $Q=4\pi\varepsilon_0B_0$, $p=4\pi\varepsilon_0B_1$. \textbf{הפונקציה היוצרת} (לפיתוח מטען נקודתי על ציר $z$ בגובה $d$, עבור $r>d$):
+\[ \frac{1}{|\vb r-d\hat z|}=\frac{1}{\sqrt{r^2-2rd\cos\theta+d^2}}=\sum_{\ell=0}^{\infty}\frac{d^{\ell}}{r^{\ell+1}}P_\ell(\cos\theta). \]
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{זיהוי סימטריה ותחום.} הנתון לא תלוי ב־$\varphi$ $\Rightarrow$ גם הפתרון לא תלוי ב־$\varphi$, ו־$u=u(r,\theta)$. \assaf ״תנאי השפה והתחום סימטריים לסיבוב סביב ציר $z$, והפתרון יחיד (\rrefs{14}), ולכן $\partial_\varphi u=0$״. רושמים מהו התחום (פנים/חוץ/קליפה/חצי־כדור) ומה נדרש ב־$r=0$ או ב־$r\to\infty$.
+\item \textbf{הפרדת משתנים} (אם מבקשים ״גזרו״; אחרת מצטטים את הפתרון הכללי). מציבים $u=\mathcal R(r)\Theta(\theta)$ ב־$\lap u=0$ וכופלים ב־$r^2/(\mathcal R\Theta)$:
+\[ \frac{(r^2\mathcal R')'}{\mathcal R}=-\frac{(\sin\theta\,\Theta')'}{\sin\theta\;\Theta}=\Lambda . \]
+\why אגף שמאל תלוי רק ב־$r$ ואגף ימין רק ב־$\theta$; שני משתנים בלתי תלויים $\Rightarrow$ שני האגפים שווים לאותו קבוע $\Lambda$.
+\item \textbf{המשוואה הקוטבית וקביעת $\Lambda$.} עם $x=\cos\theta$ מקבלים את משוואת לז׳נדר $\big((1-x^2)\Theta_x\big)_x+\Lambda\Theta=0$ על $-1\le x\le1$. כאן \emph{אין} תנאי שפה ב־$\theta$; את מקומם תופסת \hl{דרישת סופיות בקטבים} $x=\pm1$ ($\theta=0,\pi$ — נקודות רגילות של התחום). \assaf רק עבור $\Lambda=\ell(\ell+1)$, $\ell=0,1,2,\dots$ יש פתרון סופי בשני הקטבים — הפולינום $P_\ell(x)$. לכל $\Lambda$ אחר (כולל $\Lambda<0$) הפתרון מתבדר לוגריתמית באחד הקטבים, וגם הפתרון השני $Q_\ell$ (למשל $Q_0=\frac12\ln\frac{1+x}{1-x}$) מתבדר — נזרק. $\ell=0$ ($\Lambda=0$, $\Theta=1$) \textbf{שורד}, כמו מוד $n=0$ בבעיית נוימן–נוימן.
+\item \textbf{המשוואה הרדיאלית.} $r^2\mathcal R''+2r\mathcal R'-\ell(\ell+1)\mathcal R=0$ — משוואת אוילר (\tref{euler}). מציבים $\mathcal R=r^\alpha$: $\ \alpha(\alpha-1)+2\alpha-\ell(\ell+1)=0\Rightarrow\alpha(\alpha+1)=\ell(\ell+1)\Rightarrow\alpha=\ell$ או $\alpha=-(\ell+1)$. מכאן הפתרון הכללי שבתיבה. \warn החזקות הן $r^{\ell}$ ו־$r^{-(\ell+1)}$ — לא $r^{\pm n}$ כמו בעיגול.
+\item \textbf{סינון לפי התחום} (טבלת ״איזה איברים נשארים״). בחוץ, אם כתוב רק ״סופי באינסוף״: גם קבוע $A_0$ סופי, אך אז $A_0+B_0/R=g_0$ לא קובע את שניהם $\Rightarrow$ כותבים במפורש: ״נדרוש $u\to0$ באינסוף, ולכן $A_0=0$״.
+\item \textbf{פריסת הנתון בלז׳נדר — שלוש דרכים, מהקלה לקשה:}
+  \begin{itemize}
+  \item \emph{טריק המוד היחיד:} אם הנתון הוא כבר $P_\ell$ (למשל $\cos\theta=P_1$, $5\cos^3\theta-3\cos\theta=2P_3$) או פולינום ב־$\cos\theta$ / $\sin^2\theta$ — כותבים אותו כצירוף סופי של $P_\ell$ (״פיתוחים מוכנים״) ו\textbf{משווים מקדמים}; אין אינטגרלים. איך בונים פיתוח לבד: מתחילים מהחזקה הגבוהה (מקדם $x^N$ ב־$P_N$: $\frac32$ ל־$N=2$, $\frac52$ ל־$N=3$, $\frac{35}{8}$ ל־$N=4$), מחסירים ויורדים. בדיקה: ב־$x=1$ סכום המקדמים $=g(1)$.
+  \item \emph{נתון קבוע למקוטעין} ($\pm V$ על רצועות): עוברים ל־$x=\cos\theta$, $g_\ell=\frac{2\ell+1}{2}\sum_jc_j\int_{x_{j-1}}^{x_j}P_\ell\dd x$, ומשתמשים בנוסחת האינטגרל שבתיבה. $g_0=\frac12\int_{-1}^1g\dd x$ הוא ממוצע הנתון על הספרה.
+  \item \emph{זוגיות — לפני כל חישוב:} $g(\pi-\theta)=g(\theta)$ (סימטרי למישור $z=0$, זוגי ב־$x$) $\Rightarrow$ רק $\ell$ זוגי ו־$g_\ell=(2\ell+1)\int_0^1gP_\ell\dd x$. $g$ אי־זוגי ב־$x$ ($+V$ למעלה, $-V$ למטה) $\Rightarrow$ רק $\ell$ אי־זוגי, אותה נוסחה.
+  \end{itemize}
+\item \textbf{השוואת מקדמים לכל $\ell$} לפי טבלת ״השוואת מקדמים״ (דיריכלה/נוימן/קליפה/קפיצה). \why $\{P_\ell\}$ אורתוגונליים, ולכן שני טורי לז׳נדר שווים רק אם כל המקדמים שווים. בנוימן גוזרים קודם איבר־איבר: $\partial_r\big(r^\ell\big)=\ell r^{\ell-1}$, $\ \partial_r\big(r^{-(\ell+1)}\big)=-(\ell+1)r^{-(\ell+2)}$.
+\item \textbf{חצי־כדור.} בסיס מוארק ($u=0$ ב־$\theta=\frac\pi2$) $\Rightarrow$ רק $\ell$ אי־זוגי; בסיס מבודד $\Rightarrow$ רק $\ell$ זוגי. המקדמים: $g_\ell=(2\ell+1)\int_0^1g(x)P_\ell(x)\dd x$ (הנרמול על חצי קטע). \why זו הרחבה אי־זוגית/זוגית של הנתון לכל הספרה — בדיוק כמו טור סינוסים/קוסינוסים. אם בבסיס $u=u_0\ne0$: קודם מחסירים את הקבוע, $v=u-u_0$.
+\item \textbf{השדה הרחוק ופירוש פיזיקלי} (אם נשאל). בודקים $\ell=0,1,2,\dots$ לפי הסדר עד המקדם הראשון שאינו אפס — הוא ״האיבר המוביל״ $\propto r^{-(\ell+1)}$; ״האיבר הבא״ הוא ה־$\ell$ הבא שאינו מתאפס (\warn זוגיות מדלגת על $\ell$־ים!). השם והדוגמה — מטבלת המולטיפולים.
+\item \textbf{בדיקה.} מציבים $r=R$ וחוזרים לנתון (ב־$\theta=0$: $P_\ell(1)=1$, ולכן הטור הוא פשוט $\sum g_\ell$); בודקים ממדים ($B_\ell\sim[u]\cdot R^{\ell+1}$), סימטריה, ו־$u\to0$ באינסוף.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{שכחת $\sin\theta$} באינטגרל ההטלה, או שכחת היפוך הגבולות ב־$\dd x=-\sin\theta\dd\theta$: $\int_0^\pi F(\cos\theta)\sin\theta\dd\theta=\int_{-1}^{1}F(x)\dd x$.
+\item \warn $P_2(\cos\theta)\ne\cos2\theta$. הנתון $\cos2\theta$ הוא $-\frac13P_0+\frac43P_2$ — יש לו גם חלק $\ell=0$.
+\item \warn \textbf{דילוג על מקדם שמתאפס.} ב־\en{2023A-Q1} גם $\ell=0$ (ממוצע אפס) וגם $\ell=1$ (זוגיות) מתאפסים; המוביל הוא $\ell=2$. תמיד בודקים את $\ell=0$ בחישוב מפורש.
+\item \warn בטופס \en{2023A-Q1} כתוב ״$R\gg r$״ — שגיאת דפוס. הבעיה מוגדרת ב־$r>R$, והכוונה ל־$r\gg R$ (שדה רחוק). כותבים זאת במפורש בתשובה.
+\item \warn \textbf{נוימן:} בפנים חייב $h_0=0$ (שטף כולל אפס — \rref{14}) והתשובה כוללת קבוע חופשי. בחוץ בתלת־ממד \emph{אין} תנאי כזה: האיבר $\frac{B_0}{r}$ דועך ונושא את השטף לאינסוף (בדו־ממד התפקיד הזה שייך ל־$\ln r$, שאינו חסום).
+\item \warn \textbf{כיוון הקפיצה במטען משטחי:} $\partial_ru|_{R^-}-\partial_ru|_{R^+}=\sigma/\varepsilon_0$ (השדה $E_r=-\partial_ru$ קופץ ב־$+\sigma/\varepsilon_0$ ביציאה החוצה). ביחידות גאוס: $4\pi\sigma$ במקום $\sigma/\varepsilon_0$.
+\item \tip \textbf{טמפרטורה:} ״הטמפרטורה הסטציונרית״ $\Rightarrow$ $\lap T_s=0$ עם תנאי השפה בלבד; תנאי ההתחלה רק קובע את הערך באינסוף. $\frac{B_0}{r}$ הוא מקור חום נקודתי שקול: השטף דרך כל ספרה הוא $\oint\partial_rT\dd a=-4\pi B_0$.
+\item \tip \textbf{משפטים מוכנים ל״הסבירו במילים״:} (1) ״$u\propto P_2(\cos\theta)/r^3$ הוא פוטנציאל של קוודרופול: המטען הכולל אפס (אין איבר $1/r$) ומומנט הדיפול אפס (אין איבר $\cos\theta/r^2$).״ (2) ״הנתון סימטרי לשיקוף $z\to-z$, לכן מופיעים רק $\ell$ זוגיים והאיבר הבא דועך כ־$r^{-5}$.״ (3) ״רחוק מהכדור רואים רק את המולטיפול הנמוך ביותר, כי כל איבר נוסף קטן פי $R/r$.״
+\item \tip נתון ב־$z$ בלבד: על $r=R$ מציבים $z=R\cos\theta$ (למשל $u=z^2$ על הספרה $\Rightarrow R^2\cos^2\theta=\frac{R^2}{3}P_0+\frac{2R^2}{3}P_2$).
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2023 מועד א׳, שאלה 1 (אסף) — \en{2023A-Q1}: מחוץ לכדור, רצועות $\pm V$}
+\question פתרו $\lap u=0$ בגיאומטריה כדורית מחוץ לכדור ברדיוס $R=1$, כאשר הפוטנציאל סופי ב־$r\to\infty$. תנאי השפה על המעטפת:
+\[ \phi(r=R,\theta,\varphi)=\begin{cases}\ \ V, & \theta<\pi/3\\ -V, & \pi/3<\theta<2\pi/3\\ \ \ V, & \theta>2\pi/3\end{cases} \]
+(א) כתבו את הפתרון הכללי והשאירו את המקדמים בצורת אינטגרל. (ב) מצאו את האיבר המוביל בפיתוח בגבול $r\gg R$ (בטופס נדפס בטעות ״$R\gg r$״). נתונים $P_0,\dots,P_3$. (ג) מהי המשמעות הפיזיקלית של האיבר המוביל? תנו דוגמה לצפיפות מטען או למערכת מטענים שמייצרת פוטנציאל כזה רחוק מהמטענים. (ד) מה תהיה החזקה של $r$ באיבר הבא בטור? (אין צורך לחשב מקדמים.)
+\solution (נשאיר את $R$ כאות כדי לבדוק ממדים; בסוף מציבים $R=1$.)
+\step{1 — זיהוי.} הנתון לא תלוי ב־$\varphi$ $\Rightarrow$ סימטריה אזימוטלית. התחום הוא \emph{חוץ} הכדור $\Rightarrow$ $A_\ell=0$ לכל $\ell\ge1$ ($r^\ell$ מתבדר). ״סופי באינסוף״: נדרוש $u\to0$ באינסוף, ולכן גם $A_0=0$ (קבוע נוסף היה הופך את הבעיה ללא יחידה). לכן
+\[ u(r,\theta)=\sum_{\ell=0}^\infty\frac{B_\ell}{r^{\ell+1}}P_\ell(\cos\theta). \]
+\step{2 — (א) הטלה.} ב־$r=R$: $\sum_\ell\frac{B_\ell}{R^{\ell+1}}P_\ell(\cos\theta)=\phi(R,\theta)$. כופלים ב־$P_m(\cos\theta)\sin\theta$, מבצעים $\int_0^\pi\dd\theta$ ומשתמשים באורתוגונליות ($\int_0^\pi P_\ell P_m\sin\theta\dd\theta=\frac{2}{2\ell+1}\delta_{\ell m}$):
+\[ \frac{B_\ell}{R^{\ell+1}}\cdot\frac{2}{2\ell+1}=\int_0^\pi\phi(R,\theta)P_\ell(\cos\theta)\sin\theta\dd\theta
+\ \Longrightarrow\ B_\ell=\frac{2\ell+1}{2}R^{\ell+1}\int_0^\pi\phi(R,\theta)P_\ell(\cos\theta)\sin\theta\dd\theta . \]
+\step{3 — מעבר ל־$x=\cos\theta$.} $\theta<\frac\pi3\leftrightarrow x>\frac12$ (שם $+V$); $\frac\pi3<\theta<\frac{2\pi}{3}\leftrightarrow-\frac12<x<\frac12$ (שם $-V$); $\theta>\frac{2\pi}3\leftrightarrow x<-\frac12$ (שם $+V$):
+\[ B_\ell=\frac{(2\ell+1)VR^{\ell+1}}{2}\left[\int_{1/2}^{1}P_\ell\dd x-\int_{-1/2}^{1/2}P_\ell\dd x+\int_{-1}^{-1/2}P_\ell\dd x\right]. \]
+\step{4 — זוגיות.} הנתון זוגי ב־$x$ (סימטרי לשיקוף $\theta\to\pi-\theta$). ל־$\ell$ אי־זוגי $P_\ell$ אי־זוגי, המכפלה אי־זוגית והאינטגרל על $[-1,1]$ מתאפס: $B_\ell=0$. ל־$\ell$ זוגי: $\int_{-1}^{-1/2}P_\ell=\int_{1/2}^{1}P_\ell$ ו־$\int_{-1/2}^{1/2}P_\ell=2\int_0^{1/2}P_\ell$, ולכן
+\begin{answerbox}
+\[ \boxed{u(r,\theta)=\sum_{\ell=0,2,4,\dots}\frac{B_\ell}{r^{\ell+1}}P_\ell(\cos\theta),\qquad B_\ell=(2\ell+1)VR^{\ell+1}\left[\int_{1/2}^{1}P_\ell(x)\dd x-\int_0^{1/2}P_\ell(x)\dd x\right]} \]
+\end{answerbox}
+(זו התשובה לסעיף א׳. צורה סגורה, לא נדרשת: לפי נוסחת האינטגרל, ומפני ש־$P_{\ell\pm1}(0)=0$ ל־$\ell$ זוגי, $\int_{1/2}^1P_\ell=\frac{P_{\ell-1}(\frac12)-P_{\ell+1}(\frac12)}{2\ell+1}$ ו־$\int_0^{1/2}P_\ell=-\int_{1/2}^1P_\ell$, ולכן $B_\ell=2VR^{\ell+1}\big[P_{\ell-1}(\tfrac12)-P_{\ell+1}(\tfrac12)\big]$ ל־$\ell=2,4,\dots$)
+\step{5 — (ב) האיבר המוביל.} בודקים לפי הסדר. $\ell=0$ ($P_0=1$):
+\[ \int_{1/2}^1\dd x-\int_0^{1/2}\dd x=\tfrac12-\tfrac12=0\ \Longrightarrow\ B_0=0\quad(\mheb{אין מונופול}). \]
+$\ell=1$: אפס מזוגיות. $\ell=2$ ($P_2=\frac12(3x^2-1)$, פונקציה קדומה $\frac12(x^3-x)$, שערכיה: ב־$x=1$: $0$; ב־$x=\frac12$: $\frac12(\frac18-\frac12)=-\frac{3}{16}$; ב־$x=0$: $0$):
+\[ \int_{1/2}^1P_2\dd x=0-\big(-\tfrac{3}{16}\big)=\tfrac{3}{16},\qquad \int_0^{1/2}P_2\dd x=-\tfrac{3}{16}-0=-\tfrac{3}{16},\qquad B_2=5VR^3\Big[\tfrac{3}{16}+\tfrac{3}{16}\Big]=\tfrac{15}{8}VR^3 . \]
+\begin{answerbox}
+\[ \boxed{u(r,\theta)\approx\frac{15V}{8}\Big(\frac Rr\Big)^3P_2(\cos\theta)=\frac{15V}{16}\Big(\frac Rr\Big)^3\big(3\cos^2\theta-1\big)\ \overset{R=1}{=}\ \frac{15V}{16\,r^3}\big(3\cos^2\theta-1\big),\qquad r\gg R} \]
+\end{answerbox}
+\step{6 — (ג) משמעות פיזיקלית.} פוטנציאל $\propto P_2(\cos\theta)/r^3$ הוא פוטנציאל של \textbf{קוודרופול חשמלי}: המטען הכולל אפס ($B_0=0$, אין איבר $1/r$) וגם מומנט הדיפול אפס ($B_1=0$, בגלל הסימטריה למעלה–למטה). דוגמה: שלושה מטענים על ציר $z$ — $+q$ ב־$z=d$, $-2q$ בראשית, $+q$ ב־$z=-d$ (מתאים לאזורים החיוביים בקטבים ולשלילי בקו המשווה). אימות בעזרת הפונקציה היוצרת, $\frac{1}{|\vb r\mp d\hat z|}=\sum_\ell\frac{(\pm d)^\ell}{r^{\ell+1}}P_\ell(\cos\theta)$:
+\[ \Phi=q\left[\frac{1}{|\vb r-d\hat z|}+\frac{1}{|\vb r+d\hat z|}-\frac2r\right]=q\sum_{\ell}\frac{d^\ell\big(1+(-1)^\ell\big)}{r^{\ell+1}}P_\ell-\frac{2q}{r}=\frac{2qd^2}{r^3}P_2(\cos\theta)+O\big(r^{-5}\big). \]
+איבר $\ell=0$ ($\frac{2q}{r}$) מתבטל מול $-\frac{2q}{r}$, האי־זוגיים מתבטלים זה מול זה, ו־$\ell=2$ מוכפל ב־$2$. (ב־\en{SI} מכפילים ב־$\frac{1}{4\pi\varepsilon_0}$; ההתאמה לבעיה: $2qd^2\leftrightarrow\frac{15}{8}VR^3$.)
+\step{7 — (ד) האיבר הבא.} ה־$\ell$ האי־זוגיים מתאפסים, ולכן אחרי $\ell=2$ בא $\ell=4$:
+\begin{answerbox}
+\[ \boxed{\mheb{האיבר הבא}\ \propto\ \frac{P_4(\cos\theta)}{r^{5}},\ \ \mheb{כלומר החזקה היא}\ r^{-5}} \]
+\end{answerbox}
+(לא נדרש, לביטחון שהוא לא מתאפס: $B_4=2VR^5\big[P_3(\frac12)-P_5(\frac12)\big]=2VR^5\big[-\frac{7}{16}-\frac{23}{256}\big]=-\frac{135}{128}VR^5\ne0$.)
+\selfcheck \textbf{ממדים:} $B_\ell\sim V\cdot R^{\ell+1}$ ולכן $u\sim V$ $\checkmark$. \textbf{תנאי שפה בקוטב} $\theta=0$ ($P_\ell(1)=1$): $u(R,0)=\sum_{\ell=2,4,\dots}2V\big[P_{\ell-1}(\frac12)-P_{\ell+1}(\frac12)\big]$ — סכום טלסקופי $=2VP_1(\frac12)=V$ $\checkmark$. \textbf{סימטריה:} רק $\ell$ זוגי $\checkmark$. \textbf{אינסוף:} $u\to0$ $\checkmark$. בדיקת $B_2$ בצורה הסגורה: $2V[\frac12+\frac{7}{16}]=\frac{15}{8}V$ $\checkmark$.
+\end{rexample}
+
+\begin{rexample}{מבחן 2013 מועד ב׳, שאלה 3 — \en{2013B-Q3}: טמפרטורה סטציונרית מחוץ לכדור, נוימן}
+\question דיפוזיית חום מחוץ לכדור ברדיוס $R$: $T_t=\kappa\lap T$. תנאי השפה: $\pd{T}{r}(R,\theta,\varphi,t)=a\sin^2\theta$. הטמפרטורה ההתחלתית $T(r>R,\theta,\varphi,0)=0$. מצאו את הטמפרטורה הסטציונרית $T_s(r>R,\theta,\varphi)$ כאשר $t\to\infty$.
+\solution
+\step{1 — זיהוי.} סטציונרי $\Rightarrow\partial_tT_s=0\Rightarrow\lap T_s=0$. תנאי ההתחלה אינו משתתף בחישוב; הוא רק אומר שרחוק מהכדור הטמפרטורה נשארת $0$, כלומר $T_s\to0$ באינסוף. אין תלות ב־$\varphi$, חוץ $\Rightarrow$
+\[ T_s=\sum_{\ell=0}^\infty\frac{B_\ell}{r^{\ell+1}}P_\ell(\cos\theta),\qquad \pd{T_s}{r}=-\sum_{\ell=0}^\infty\frac{(\ell+1)B_\ell}{r^{\ell+2}}P_\ell(\cos\theta). \]
+\step{2 — פריסת הנתון (מוד יחיד × 2, בלי אינטגרלים).} $P_2=\frac12(3x^2-1)\Rightarrow x^2=\frac13+\frac23P_2$, ולכן $\sin^2\theta=1-x^2=\frac23-\frac23P_2$:
+\[ a\sin^2\theta=\tfrac{2a}{3}P_0(\cos\theta)-\tfrac{2a}{3}P_2(\cos\theta)\qquad\Big(h_0=\tfrac{2a}{3},\ h_2=-\tfrac{2a}{3},\ \mheb{וכל השאר} 0\Big). \]
+\step{3 — השוואת מקדמים ב־$r=R$:} $-(\ell+1)B_\ell R^{-(\ell+2)}=h_\ell$.
+\[ \ell=0:\ -\frac{B_0}{R^2}=\frac{2a}{3}\Rightarrow B_0=-\frac{2aR^2}{3};\qquad \ell=2:\ -\frac{3B_2}{R^4}=-\frac{2a}{3}\Rightarrow B_2=\frac{2aR^4}{9};\qquad B_\ell=0\ \ (\ell\ne0,2). \]
+\begin{answerbox}
+\[ \boxed{T_s(r,\theta)=-\frac{2aR^2}{3r}+\frac{2aR^4}{9r^3}P_2(\cos\theta)=-\frac{2aR^2}{3r}+\frac{aR^4}{9r^3}\big(3\cos^2\theta-1\big)} \]
+\end{answerbox}
+\selfcheck \textbf{תנאי שפה:} $\partial_rT_s=\frac{2aR^2}{3r^2}-\frac{2aR^4}{3r^4}P_2$, וב־$r=R$: $\frac{2a}{3}(1-P_2)=\frac{2a}{3}\cdot\frac32(1-\cos^2\theta)=a\sin^2\theta$ $\checkmark$. \textbf{ממדים:} $[a]=[T]/[r]$, ולכן $aR^2/r\sim[T]$ $\checkmark$. \textbf{אינסוף:} $T_s\to0$ $\checkmark$. \textbf{שטף:} $\oint\partial_rT_s\dd a=4\pi R^2\cdot\frac{2a}{3}=-4\pi B_0$ $\checkmark$. \textbf{הערה:} בתלת־ממד מחוץ לכדור קיים מצב סטציונרי גם כשהשטף הכולל אינו אפס (האיבר $1/r$ דועך) — בניגוד לבעיית נוימן פנימית, ובניגוד לדו־ממד ($\ln r$). אותה שאלה מופיעה בחוברת המבחנים (\en{Booklet-p14-Q3}).
+\end{rexample}
+
+\begin{rexample}{תרגול 12, דוגמה 3: כדור מחולק לשני חצאים $\pm V$ (וגרסת חצי־הכדור המוארק)}
+\question כדור ברדיוס $R$ מחולק לשני חצאי כדור מוליכים עם בידוד דק ביניהם. החצי העליון ($0<\theta<\frac\pi2$) מוחזק בפוטנציאל $+V$ והתחתון ($\frac\pi2<\theta<\pi$) ב־$-V$. מצאו את הפוטנציאל מחוץ לכדור, כאשר הוא מתאפס באינסוף.
+\solution
+\step{1 — זיהוי.} אזימוטלי, חוץ, דועך $\Rightarrow u=\sum_\ell B_\ell r^{-(\ell+1)}P_\ell(\cos\theta)$, עם $B_\ell=g_\ell R^{\ell+1}$ ו־$g_\ell=\frac{2\ell+1}{2}\int_{-1}^1g(x)P_\ell(x)\dd x$.
+\step{2 — זוגיות.} ב־$x=\cos\theta$ הנתון הוא $g(x)=V\sgn x$ — אי־זוגי. ל־$\ell$ זוגי המכפלה $gP_\ell$ אי־זוגית $\Rightarrow g_\ell=0$ (בפרט $g_0=0$: ממוצע אפס). ל־$\ell$ אי־זוגי המכפלה זוגית:
+\[ g_\ell=(2\ell+1)V\int_0^1P_\ell(x)\dd x . \]
+\step{3 — האינטגרל, בנוסחת התיבה:} $\int_0^1P_\ell\dd x=\frac{P_{\ell-1}(0)-P_{\ell+1}(0)}{2\ell+1}$, ולכן $g_\ell=V\big[P_{\ell-1}(0)-P_{\ell+1}(0)\big]$:
+\[ g_1=V\big[1-(-\tfrac12)\big]=\tfrac32V,\qquad g_3=V\big[-\tfrac12-\tfrac38\big]=-\tfrac78V,\qquad g_5=V\big[\tfrac38-(-\tfrac{5}{16})\big]=\tfrac{11}{16}V . \]
+(בדיקה ישירה ל־$\ell=1$: $3V\int_0^1x\dd x=\frac32V$ $\checkmark$. צורה סגורה, $\ell=2k+1$: $g_{2k+1}=V\dfrac{(-1)^k(2k)!\,(4k+3)}{2^{2k+1}\,k!\,(k+1)!}$.)
+\begin{answerbox}
+\[ \boxed{u(r,\theta)=V\!\!\sum_{\ell=1,3,5,\dots}\!\!\big[P_{\ell-1}(0)-P_{\ell+1}(0)\big]\Big(\frac Rr\Big)^{\ell+1}\!P_\ell(\cos\theta)=\frac{3V}{2}\Big(\frac Rr\Big)^{2}\cos\theta-\frac{7V}{8}\Big(\frac Rr\Big)^{4}P_3(\cos\theta)+\dots} \]
+\end{answerbox}
+\step{4 — פירוש.} האיבר המוביל הוא \textbf{דיפול} ($\propto\cos\theta/r^2$): מטען כולל אפס, מומנט דיפול לאורך $z$. אין קוודרופול ($\ell=2$ זוגי); האיבר הבא הוא $r^{-4}$.
+\step{5 — שתי גרסאות שנפתרות באותם מקדמים.} (i) \emph{בתוך} אותו כדור: $u=\sum_{\ell\ \mathrm{odd}}g_\ell\big(\frac rR\big)^{\ell}P_\ell(\cos\theta)$. (ii) \emph{חצי־כדור עליון} $0\le r\le R$, $0\le\theta\le\frac\pi2$, עם $u=V_0$ על הכיפה $r=R$ ו־$u=0$ על הבסיס $\theta=\frac\pi2$: הבסיס מוארק $\Rightarrow$ רק $\ell$ אי־זוגי ($P_\ell(0)=0$), והנרמול על $[0,1]$ נותן שוב $g_\ell=(2\ell+1)V_0\int_0^1P_\ell\dd x$. לכן
+\[ u(r,\theta)=V_0\sum_{k=0}^\infty\frac{(-1)^k(2k)!\,(4k+3)}{2^{2k+1}\,k!\,(k+1)!}\Big(\frac rR\Big)^{2k+1}P_{2k+1}(\cos\theta)=V_0\Big[\tfrac32\tfrac rR\cos\theta-\tfrac78\big(\tfrac rR\big)^3P_3(\cos\theta)+\dots\Big]. \]
+\selfcheck \textbf{קוטב} $\theta=0$, $r=R$: $\sum_{\ell\ \mathrm{odd}}V[P_{\ell-1}(0)-P_{\ell+1}(0)]$ טלסקופי $=VP_0(0)=V$ $\checkmark$. \textbf{קו המשווה:} כל $P_{\mathrm{odd}}(0)=0\Rightarrow u=0$, הממוצע של $\pm V$ $\checkmark$. \textbf{ממדים} $\checkmark$. \textbf{אינסוף} $\checkmark$.
+\end{rexample}
+
+\begin{rexample}{מבחן 2016 מועד ב׳, שאלה 3 — \en{2016B-Q3}: $u=z$ על ספרת היחידה, חוץ}
+\question מצאו פונקציה הרמונית באזור $x^2+y^2+z^2>1$ המקיימת $u(x,y,z)=z$ על הספרה $x^2+y^2+z^2=1$.
+\solution
+\step{1 — זיהוי.} $z=r\cos\theta$, ועל $r=1$ הנתון הוא $\cos\theta=P_1(\cos\theta)$ — \textbf{מוד יחיד}, $\ell=1$, בלי תלות ב־$\varphi$. חוץ: נדרוש $u\to0$ באינסוף (בלי זה אין יחידות, ראו בסוף).
+\step{2 — הפתרון.} מהפתרון הכללי בחוץ נשאר רק $\ell=1$: $u=\dfrac{B_1}{r^2}\cos\theta$. ב־$r=1$: $B_1\cos\theta=\cos\theta\Rightarrow B_1=1$.
+
+(הדרך של הפתרון הרשמי, בלי לצטט את הפתרון הכללי: מנחשים $u=f(r)\cos\theta$. הצבה ב־$\lap u=0$: $\frac{1}{r^2}(r^2f')'\cos\theta+\frac{f}{r^2\sin\theta}\big(\sin\theta\cdot(-\sin\theta)\big)'=\frac{\cos\theta}{r^2}\big[(r^2f')'-2f\big]=0$, כלומר $r^2f''+2rf'-2f=0$. אוילר: $\alpha(\alpha+1)=2\Rightarrow f=r$ או $f=r^{-2}$; בחוץ נשאר $r^{-2}$.)
+\begin{answerbox}
+\[ \boxed{u=\frac{\cos\theta}{r^2}=\frac{z}{(x^2+y^2+z^2)^{3/2}}} \]
+\end{answerbox}
+\step{3 — פירוש.} זהו פוטנציאל של \textbf{דיפול} בראשית המכוון לאורך $z$. בלי דרישת הדעיכה אפשר להוסיף $c\,\big(r-\frac{1}{r^2}\big)\cos\theta$ (הרמוני ומתאפס על $r=1$) לכל $c$ — לכן חובה לכתוב את התנאי באינסוף.
+\selfcheck על $r=1$: $u=\cos\theta=z$ $\checkmark$. $u\to0$ באינסוף $\checkmark$. הרמוניות: $\lap\big(z\,r^{-3}\big)=0$ (בדיקה ישירה עם $\lap(zf)=z\lap f+2\partial_zf$ ו־$f=r^{-3}$: $\lap f=6r^{-5}$, $\ \partial_zf=-3zr^{-5}$, ולכן $6zr^{-5}-6zr^{-5}=0$ $\checkmark$).
+\end{rexample}
+
+\begin{rexample}{קליפה כדורית וקפיצת מטען משטחי (תרגילי המדריך המאוחד, בסגנון תרגול 12; אינם שאלות מבחן)}
+\question \textbf{(א) קליפה.} פתרו $\lap u=0$ ב־$R_1<r<R_2$ עם $u(R_1,\theta)=V_0\cos\theta$ ו־$u(R_2,\theta)=0$.
+\textbf{(ב) מטען משטחי.} על הספרה $r=R$ צפיפות מטען משטחית $\sigma(\theta)=\sigma_0\cos\theta$, כלומר $\lap u=0$ ל־$r\ne R$, $u$ רציף ב־$r=R$, ו־$\partial_ru|_{R^-}-\partial_ru|_{R^+}=\frac{\sigma_0}{\varepsilon_0}\cos\theta$. מצאו את $u$ בכל המרחב ($u\to0$ באינסוף).
+\solution
+\step{1 — (א) אילו איברים.} בקליפה אין $r=0$ ואין $r=\infty$ $\Rightarrow$ שומרים את שני האיברים. שני הנתונים הם צירופים של $P_1=\cos\theta$ בלבד (מוד יחיד) $\Rightarrow$ לכל $\ell\ne1$ המערכת הומוגנית ופתרונה $A_\ell=B_\ell=0$. נשאר $u=\big(A_1r+\frac{B_1}{r^2}\big)\cos\theta$.
+\step{2 — (א) מערכת $2\times2$.}
+\[ r=R_2:\ A_1R_2+\frac{B_1}{R_2^2}=0\Rightarrow B_1=-A_1R_2^3;\qquad r=R_1:\ A_1R_1-\frac{A_1R_2^3}{R_1^2}=V_0\Rightarrow A_1=\frac{V_0R_1^2}{R_1^3-R_2^3}=-\frac{V_0R_1^2}{R_2^3-R_1^3}. \]
+\begin{answerbox}
+\[ \boxed{u(r,\theta)=\frac{V_0R_1^2}{R_2^3-R_1^3}\Big(\frac{R_2^3}{r^2}-r\Big)\cos\theta} \]
+\end{answerbox}
+(קיצור: הצורה המוזזת $\frac{R_2^3}{r^2}-r$ מתאפסת לבד ב־$r=R_2$, ונשאר קבוע אחד לקבוע מ־$r=R_1$.)
+\step{3 — (ב) שני תחומים.} בפנים ($r<R$, סופי ב־$0$): $u_{\mathrm{in}}=\sum A_\ell r^\ell P_\ell$; בחוץ (דועך): $u_{\mathrm{out}}=\sum B_\ell r^{-(\ell+1)}P_\ell$.
+\step{4 — (ב) רציפות ב־$r=R$:} $A_\ell R^\ell=B_\ell R^{-(\ell+1)}\Rightarrow B_\ell=A_\ell R^{2\ell+1}$.
+\step{5 — (ב) תנאי הקפיצה.} $\partial_ru_{\mathrm{in}}|_R=\sum\ell A_\ell R^{\ell-1}P_\ell$ ו־$\partial_ru_{\mathrm{out}}|_R=-\sum(\ell+1)B_\ell R^{-(\ell+2)}P_\ell=-\sum(\ell+1)A_\ell R^{\ell-1}P_\ell$. ההפרש:
+\[ \sum_{\ell}\big[\ell+(\ell+1)\big]A_\ell R^{\ell-1}P_\ell(\cos\theta)=\sum_\ell(2\ell+1)A_\ell R^{\ell-1}P_\ell(\cos\theta)=\frac{\sigma_0}{\varepsilon_0}P_1(\cos\theta). \]
+רק $\ell=1$ שורד: $3A_1=\frac{\sigma_0}{\varepsilon_0}\Rightarrow A_1=\frac{\sigma_0}{3\varepsilon_0}$, $\ B_1=A_1R^3=\frac{\sigma_0R^3}{3\varepsilon_0}$.
+\begin{answerbox}
+\[ \boxed{u_{\mathrm{in}}=\frac{\sigma_0}{3\varepsilon_0}\,r\cos\theta=\frac{\sigma_0}{3\varepsilon_0}\,z\quad(r\le R),\qquad u_{\mathrm{out}}=\frac{\sigma_0R^3}{3\varepsilon_0}\,\frac{\cos\theta}{r^2}\quad(r\ge R)} \]
+\end{answerbox}
+בפנים — שדה אחיד $E_z=-\frac{\sigma_0}{3\varepsilon_0}$; בחוץ — דיפול טהור עם $p=4\pi\varepsilon_0B_1=\frac{4\pi R^3}{3}\sigma_0$.
+\selfcheck (א) $r=R_1$: $\frac{V_0R_1^2}{R_2^3-R_1^3}\cdot\frac{R_2^3-R_1^3}{R_1^2}\cos\theta=V_0\cos\theta$ $\checkmark$; $r=R_2$: $\frac{R_2^3}{R_2^2}-R_2=0$ $\checkmark$. (ב) רציפות: $\frac{\sigma_0R}{3\varepsilon_0}\cos\theta$ משני הצדדים $\checkmark$; קפיצה: $\frac{\sigma_0}{3\varepsilon_0}\cos\theta+\frac{2\sigma_0}{3\varepsilon_0}\cos\theta=\frac{\sigma_0}{\varepsilon_0}\cos\theta$ $\checkmark$; מטען כולל $\oint\sigma\dd a=0$ ולכן אין איבר $1/r$ $\checkmark$.
+\end{rexample}
+
+\textbf{מבחנים ותרגילים נוספים מאותו סוג:}
+\begin{center}\small
+\begin{tabular}{|p{0.2\linewidth}|p{0.36\linewidth}|p{0.36\linewidth}|}\hline
+\thead{מקור} & \thead{מה שונה} & \thead{תשובה סופית}\\\hline
+\en{Booklet-p14-Q3} & זהה ל־\en{2013B-Q3} (\eref{12.2}) & $T_s=-\frac{2aR^2}{3r}+\frac{2aR^4}{9r^3}P_2(\cos\theta)$\\\hline
+תרגול 12, דוגמה 1 & פנים, $u(R,\theta)=5\cos^3\theta-3\cos\theta=2P_3$ — מוד יחיד & $u=\frac{r^3}{R^3}\big(5\cos^3\theta-3\cos\theta\big)$\\\hline
+\en{2022B-Q4} & חוץ, $u=x+y$ על $r=R$ — תלוי ב־$\varphi$ & \eref{13.1}: $u=\frac{R^3(x+y)}{r^3}$\\\hline
+\en{2016A-Q4}, \en{2019B-Q4}, \en{2022A-Q4}, \en{2020B-Q1} & חום \emph{תלוי זמן} בכדור / קליפה: הצבת $w=rT$ & \rref{23}; המצב העמיד של \en{2016A-Q4}: \eref{14.5}\\\hline
+\end{tabular}
+\end{center}
+
+% ============================================================
+\recipe{13}{לפלס בכדוריות ללא סימטריה אזימוטלית ($\partial_\varphi u\ne0$): הרמוניות כדוריות $Y_\ell^m$ ופולינומים הרמוניים}
+
+\begin{rtrigger}
+$\lap u=0$ בתוך/מחוץ לכדור, כאשר הנתון על $r=R$ \hl{תלוי גם באזימוט $\varphi$}: מכיל $\cos\varphi$, $\sin\varphi$, $\sin2\varphi$ — או נתון בקרטזיות: $u=x+y$, $u=xy$, $u=x^2$ על הספרה $x^2+y^2+z^2=R^2$. ב־77313 הנתון תמיד צירוף סופי קצר; לכן כמעט תמיד מסיימים בשלוש שורות עם \textbf{פולינום הרמוני}.
+
+\textbf{אם במקום זה:} הנתון תלוי רק ב־$\theta$ או רק ב־$z$ — \rref{12}. ״פולינום ב־$x,y$ על \emph{מעגל}״ (דו־ממד) — \rref{1}, \rref{2}. חצי־מרחב/דמויות — \rref{41}.
+\end{rtrigger}
+
+\begin{ringredients}
+\begin{keyformula}
+\textbf{פתרון כללי בכדוריות} (פנים: $B_{\ell m}=0$; חוץ עם $u\to0$: $A_{\ell m}=0$):
+\[ u(r,\theta,\varphi)=\sum_{\ell=0}^{\infty}\sum_{m=-\ell}^{\ell}\Big(A_{\ell m}r^{\ell}+\frac{B_{\ell m}}{r^{\ell+1}}\Big)Y_\ell^m(\theta,\varphi)
+. \]
+בצורה ממשית (נוחה כשהנתון כתוב עם $\cos m\varphi,\sin m\varphi$): כל איבר הוא $\ \big\{r^{\ell},\ r^{-(\ell+1)}\big\}\times P_\ell^m(\cos\theta)\times\big\{\cos m\varphi,\ \sin m\varphi\big\}$, $\ 0\le m\le\ell$.
+\end{keyformula}
+\textbf{ההגדרה והנרמול בספר זה} (כמו בתרגול 12 ובמדריך המאוחד): ל־$m\ge0$
+\[ Y_\ell^m(\theta,\varphi)=(-1)^m\sqrt{\frac{2\ell+1}{4\pi}\,\frac{(\ell-m)!}{(\ell+m)!}}\;P_\ell^m(\cos\theta)\,e^{im\varphi},\qquad
+P_\ell^m(x)=(1-x^2)^{m/2}\frac{\dd^{\,m}P_\ell}{\dd x^m},\qquad Y_\ell^{-m}=(-1)^m\,\overline{Y_\ell^{m}} . \]
+(הפאזה $(-1)^m$ יושבת ב־$Y$ ולא ב־$P_\ell^m$.) $\ P_1^1=\sin\theta$, $\ P_2^1=3\sin\theta\cos\theta$, $\ P_2^2=3\sin^2\theta$. \textbf{אורתונורמליות על הספרה:}
+\[ \int_0^{2\pi}\!\!\dd\varphi\int_0^{\pi}\!\sin\theta\dd\theta\;\overline{Y_\ell^m}\,Y_{\ell'}^{m'}=\delta_{\ell\ell'}\delta_{mm'},\qquad
+g(\theta,\varphi)=\sum g_{\ell m}Y_\ell^m,\quad g_{\ell m}=\int_0^{2\pi}\!\!\dd\varphi\int_0^\pi\!\sin\theta\dd\theta\;\overline{Y_\ell^m}\;g . \]
+\textbf{הטבלה עד $\ell=2$} (העמודה השמאלית: אותה פונקציה כפול $r^\ell$, בקרטזיות — תמיד פולינום הרמוני):
+\begin{center}\small
+\begin{tabular}{|c|c|c|}\hline
+\thead{$(\ell,m)$} & \thead{$Y_\ell^m(\theta,\varphi)$} & \thead{$r^\ell\,Y_\ell^m$ בקרטזיות}\\\hline
+$(0,0)$ & $\sqrt{\frac{1}{4\pi}}$ & $\sqrt{\frac{1}{4\pi}}$\\\hline
+$(1,0)$ & $\sqrt{\frac{3}{4\pi}}\cos\theta$ & $\sqrt{\frac{3}{4\pi}}\;z$\\\hline
+$(1,\pm1)$ & $\mp\sqrt{\frac{3}{8\pi}}\sin\theta\,e^{\pm i\varphi}$ & $\mp\sqrt{\frac{3}{8\pi}}\,(x\pm iy)$\\\hline
+$(2,0)$ & $\sqrt{\frac{5}{16\pi}}\,(3\cos^2\theta-1)$ & $\sqrt{\frac{5}{16\pi}}\,(2z^2-x^2-y^2)$\\\hline
+$(2,\pm1)$ & $\mp\sqrt{\frac{15}{8\pi}}\sin\theta\cos\theta\,e^{\pm i\varphi}$ & $\mp\sqrt{\frac{15}{8\pi}}\,(x\pm iy)\,z$\\\hline
+$(2,\pm2)$ & $\sqrt{\frac{15}{32\pi}}\sin^2\theta\,e^{\pm2i\varphi}$ & $\sqrt{\frac{15}{32\pi}}\,(x\pm iy)^2$\\\hline
+\end{tabular}
+\end{center}
+\textbf{מילון הפוך — נתון ממשי $\to$ $Y_\ell^m$} (מ־$\cos m\varphi=\frac{e^{im\varphi}+e^{-im\varphi}}{2}$, $\sin m\varphi=\frac{e^{im\varphi}-e^{-im\varphi}}{2i}$):
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|}\hline
+\thead{נתון על הספרה} & \thead{$=$ קרטזי$/r^\ell$} & \thead{$\ell$} & \thead{בהרמוניות כדוריות}\\\hline
+$\cos\theta$ & $z/r$ & $1$ & $\sqrt{\frac{4\pi}{3}}\,Y_1^0$\\\hline
+$\sin\theta\cos\varphi$ & $x/r$ & $1$ & $\sqrt{\frac{2\pi}{3}}\,\big(Y_1^{-1}-Y_1^{1}\big)$\\\hline
+$\sin\theta\sin\varphi$ & $y/r$ & $1$ & $i\sqrt{\frac{2\pi}{3}}\,\big(Y_1^{-1}+Y_1^{1}\big)$\\\hline
+$3\cos^2\theta-1$ & $(2z^2-x^2-y^2)/r^2$ & $2$ & $\sqrt{\frac{16\pi}{5}}\,Y_2^0$\\\hline
+$\sin\theta\cos\theta\cos\varphi$ & $xz/r^2$ & $2$ & $\sqrt{\frac{2\pi}{15}}\,\big(Y_2^{-1}-Y_2^{1}\big)$\\\hline
+$\sin\theta\cos\theta\sin\varphi$ & $yz/r^2$ & $2$ & $i\sqrt{\frac{2\pi}{15}}\,\big(Y_2^{-1}+Y_2^{1}\big)$\\\hline
+$\sin^2\theta\cos2\varphi$ & $(x^2-y^2)/r^2$ & $2$ & $\sqrt{\frac{8\pi}{15}}\,\big(Y_2^{2}+Y_2^{-2}\big)$\\\hline
+$\sin^2\theta\sin2\varphi$ & $2xy/r^2$ & $2$ & $-i\sqrt{\frac{8\pi}{15}}\,\big(Y_2^{2}-Y_2^{-2}\big)$\\\hline
+\end{tabular}
+\end{center}
+\begin{keyformula}
+\textbf{הקיצור — פולינום הרמוני.} אם הנתון על $r=R$ שווה לערכו של פולינום \emph{הומוגני} ממעלה $\ell$ ו\emph{הרמוני} $h_\ell(x,y,z)$ ($\lap h_\ell=0$):
+\[ \mheb{פנים:}\ \ u=h_\ell(x,y,z)\qquad\qquad \mheb{חוץ (דועך):}\ \ u=\Big(\frac{R}{r}\Big)^{2\ell+1}h_\ell(x,y,z). \]
+מעלה 1: $x,\ y,\ z$. מעלה 2: $xy,\ yz,\ xz,\ x^2-y^2,\ 2z^2-x^2-y^2$ (וצירופיהם, למשל $2x^2-y^2-z^2$).
+\end{keyformula}
+\textbf{נתון ריבועי שאינו הרמוני} — מפרקים ל״קבוע $\cdot r^2$״ ועוד הרמוני; על $r=R$ החלק $r^2=R^2$ הוא קבוע ($\ell=0$):
+\[ x^2=\tfrac13r^2+\tfrac13(2x^2-y^2-z^2),\qquad y^2=\tfrac13r^2+\tfrac13(2y^2-x^2-z^2),\qquad z^2=\tfrac13r^2+\tfrac13(2z^2-x^2-y^2). \]
+\textbf{המרה:} $x=r\sin\theta\cos\varphi$, $\ y=r\sin\theta\sin\varphi$, $\ z=r\cos\theta$, $\ r^2=x^2+y^2+z^2$.
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{זיהוי.} הנתון תלוי ב־$\varphi$ (או נתון ב־$x,y$) $\Rightarrow$ צריך $m\ne0$. רושמים תחום (פנים/חוץ) ומה נדרש ב־$0$ / ב־$\infty$. בחוץ כותבים במפורש: ״נדרוש $u\to0$ באינסוף״ (בלי זה אין יחידות).
+\item \textbf{הפרדת משתנים (אם מבקשים לגזור).} $u=\mathcal R(r)\Theta(\theta)\Phi(\varphi)$. כופלים את $\lap u=0$ ב־$r^2\sin^2\theta/u$:
+\[ \underbrace{\frac{\sin^2\theta\,(r^2\mathcal R')'}{\mathcal R}+\frac{\sin\theta\,(\sin\theta\,\Theta')'}{\Theta}}_{\mheb{תלוי רק ב־}r,\theta}=-\frac{\Phi''}{\Phi}=m^2 . \]
+\why אגף אחד תלוי ב־$(r,\theta)$ והשני רק ב־$\varphi$ $\Rightarrow$ שניהם קבוע. \assaf \textbf{סימן הקבוע נקבע ממחזוריות} $\Phi(\varphi+2\pi)=\Phi(\varphi)$: קבוע שלילי נותן $e^{\pm\mu\varphi}$ — לא מחזורי, נפסל; קבוע אפס נותן $a+b\varphi$ — רק הקבוע $a$ מחזורי (זה $m=0$, שורד); קבוע חיובי $m^2$ נותן $\cos m\varphi,\sin m\varphi$ (או $e^{\pm im\varphi}$), ומחזוריות מחייבת $m$ שלם. אחר כך מפרידים שוב בין $r$ ל־$\theta$, בדיוק כמו ב־\rref{12}:
+\[ \frac{(r^2\mathcal R')'}{\mathcal R}=\Lambda,\qquad \frac{1}{\sin\theta}\big(\sin\theta\,\Theta'\big)'+\Big(\Lambda-\frac{m^2}{\sin^2\theta}\Big)\Theta=0 . \]
+סופיות בקטבים $\theta=0,\pi$ מחייבת $\Lambda=\ell(\ell+1)$ עם $\ell\ge|m|$ שלם, והפתרון הוא $\Theta=P_\ell^m(\cos\theta)$. החלק הרדיאלי זהה ל־\rrefs{12}: $r^\ell$ או $r^{-(\ell+1)}$ — \hl{החזקה נקבעת מ־$\ell$ בלבד, לא מ־$m$}.
+\item \textbf{סינון רדיאלי.} פנים: $r^\ell$ (סופיות ב־$0$). חוץ: $r^{-(\ell+1)}$ (דעיכה). קליפה: שניהם.
+\item \textbf{דרך א׳ (המהירה) — פולינום הרמוני.} (i) כותבים את הנתון על $r=R$ בקרטזיות: $R\sin\theta\cos\varphi=x$, $R\sin\theta\sin\varphi=y$, $R\cos\theta=z$ (או שהוא כבר נתון כך). (ii) בודקים שהפולינום $h$ הומוגני ממעלה $\ell$ ו־$\lap h=0$ (גוזרים פעמיים — שורה אחת). (iii) פנים: $u=h$. חוץ: $u=(R/r)^{2\ell+1}h$. \assaf ״$u$ הרמונית בתחום, שווה לנתון על $r=R$, וסופית ב־$0$ / דועכת באינסוף; לפי משפט היחידות לבעיית דיריכלה (\rrefs{14}) זהו הפתרון.״ \why $h_\ell=r^\ell\times$(פונקציה זוויתית מסדר $\ell$), ובחוץ מחליפים $r^\ell\to R^{2\ell+1}r^{-(\ell+1)}$, כלומר כופלים ב־$(R/r)^{2\ell+1}$; שני הביטויים שווים על $r=R$.
+\item \textbf{דרך ב׳ — טריק המוד היחיד עם $Y_\ell^m$.} כותבים $\cos m\varphi$, $\sin m\varphi$ באקספוננטים, מזהים את $m$ (התדירות ב־$\varphi$) ואת $\ell$ (המעלה הכוללת ב־$\sin\theta,\cos\theta$), ומוצאים בטבלה/במילון את הצירוף. \textbf{משווים מקדמים} — אין אינטגרלים: פנים $A_{\ell m}=g_{\ell m}R^{-\ell}$, חוץ $B_{\ell m}=g_{\ell m}R^{\ell+1}$. בפועל: כל רכיב עם $\ell$ נתון מוכפל ב־$(r/R)^\ell$ בפנים או ב־$(R/r)^{\ell+1}$ בחוץ, והקבועים של $Y$ מצטמצמים חזרה.
+\item \textbf{דרך ג׳ (כללית, נדירה).} $g_{\ell m}=\int_0^{2\pi}\!\dd\varphi\int_0^\pi\sin\theta\dd\theta\;\overline{Y_\ell^m}\,g$. קודם מבצעים את אינטגרל ה־$\varphi$ — הוא מאפס את כל ה־$m$ שאינם בנתון.
+\item \textbf{נתון לא הרמוני / מעורב.} מפרקים לרכיבים בעלי $\ell$ שונה (למשל $x^2=\frac13r^2+\frac13(2x^2-y^2-z^2)$: $\ell=0$ ועוד $\ell=2$) ומטפלים בכל רכיב עם החזקה שלו. \warn אי אפשר לכפול את כל הנתון באותה חזקה של $R/r$.
+\item \textbf{בדיקה.} מציבים $r=R$; בודקים $\lap u=0$ בקרטזיות; בחוץ $u\to0$.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{סימן קונדון–שורטלי:} $Y_1^{+1}$ מוגדר עם מינוס ו־$Y_1^{-1}$ עם פלוס, ולכן $\sin\theta\cos\varphi\propto Y_1^{-1}-Y_1^{1}$ (ולא סכום). בספרים אחרים הפאזה שונה — אם משתמשים ב־$Y$, כותבים את ההגדרה. התשובה הסופית הממשית אינה תלויה במוסכמה.
+\item \warn \textbf{בחוץ, בכתיב קרטזי, הגורם הוא $(R/r)^{2\ell+1}$} ולא $(R/r)^{\ell+1}$ — כי $h_\ell$ עצמו גדל כמו $r^\ell$. בכתיב זוויתי ($\sin\theta\cos\varphi$ וכו׳) הגורם הוא $(R/r)^{\ell+1}$. שתי הצורות זהות.
+\item \warn \textbf{$\ell$ לא נקבע מ־$m$ לבדו.} $\sin^2\theta\cos2\varphi$ הוא $\ell=2$ טהור, אבל $\sin^2\theta\cos^2\varphi=x^2/r^2$ מכיל גם $\ell=0$; ו־$\sin^2\theta$ לבדו הוא $\frac23P_0-\frac23P_2$. תמיד בודקים $\lap h=0$.
+\item \warn הנתון $u=x+y$ על ספרה ברדיוס $R$ הוא $R\sin\theta(\cos\varphi+\sin\varphi)$ — לא לשכוח את ה־$R$.
+\item \warn באינטגרל על הספרה: אלמנט השטח $\sin\theta\dd\theta\dd\varphi$, והצמוד המרוכב על $Y_\ell^m$.
+\item \warn \textbf{סימון:} בספר זה $\theta$ קוטבית ו־$\varphi$ אזימוט. בטפסים מסוימים האזימוט נכתב $\phi$ (למשל \en{2013B-Q3}), ו־$\phi$ משמש גם לפוטנציאל (\en{2023A-Q1}) — קוראים את ההגדרה בשאלה.
+\item \tip \textbf{טריק הסיבוב (הפתרון הרשמי של \en{2022B-Q4}):} פותרים קודם לנתון $u=z$ — אזימוטלי, $\frac{R^3z}{r^3}$ — ואז, מאחר שהתחום והלפלסיאן סימטריים להחלפת צירים, מחליפים $z\to x$ ו־$z\to y$ ומחברים (לינאריות).
+\item \tip \textbf{יחידות בחוץ:} בלי דרישת דעיכה אפשר להוסיף לכל $\ell\ge1$ את $c\,\big(r^\ell-R^{2\ell+1}r^{-(\ell+1)}\big)\times$(זוויתי), שמתאפס על $r=R$. משפט מוכן: ״נדרוש $u\to0$ כאשר $r\to\infty$; אחרת הפתרון אינו יחיד״.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2022 מועד ב׳, שאלה 4 (מירסון) — \en{2022B-Q4}: $u=x+y$ על הספרה, חוץ}
+\question מצאו פונקציה הרמונית $u(x,y,z)$ באזור $x^2+y^2+z^2>R^2$, כאשר על הספרה $x^2+y^2+z^2=R^2$ נתון $u=x+y$.
+\solution
+\step{1 — זיהוי.} חוץ של כדור; הנתון תלוי ב־$\varphi$: על $r=R$, $\ x+y=R\sin\theta(\cos\varphi+\sin\varphi)$. השאלה לא נותנת תנאי באינסוף — נדרוש $u\to0$ כאשר $r\to\infty$ (וכותבים זאת).
+\step{2 — דרך א׳: פולינום הרמוני.} $h=x+y$ הומוגני ממעלה $\ell=1$, ו־$\lap h=0$ (כל הנגזרות השניות אפס). בחוץ כופלים ב־$(R/r)^{2\ell+1}=(R/r)^3$:
+\[ u=\Big(\frac Rr\Big)^3(x+y)=\frac{R^3(x+y)}{(x^2+y^2+z^2)^{3/2}} . \]
+$u$ הרמונית ב־$r>R$ (ראו בדיקה), שווה ל־$x+y$ על $r=R$ ודועכת — לפי היחידות זהו הפתרון.
+\step{3 — דרך ב׳: $Y_1^{\pm1}$ (כפי שנלמד בתרגול 12).} $\cos\varphi+\sin\varphi=\frac{e^{i\varphi}+e^{-i\varphi}}{2}+\frac{e^{i\varphi}-e^{-i\varphi}}{2i}=\frac{1-i}{2}e^{i\varphi}+\frac{1+i}{2}e^{-i\varphi}$. מהטבלה: $\sin\theta\,e^{i\varphi}=-\sqrt{\frac{8\pi}{3}}\,Y_1^{1}$, $\ \sin\theta\,e^{-i\varphi}=+\sqrt{\frac{8\pi}{3}}\,Y_1^{-1}$. לכן הנתון הוא
+\[ g(\theta,\varphi)=R\sqrt{\tfrac{8\pi}{3}}\Big[-\tfrac{1-i}{2}\,Y_1^{1}+\tfrac{1+i}{2}\,Y_1^{-1}\Big]\qquad(\mheb{רק} \ell=1,\ m=\pm1). \]
+בחוץ $u=\sum\frac{B_{\ell m}}{r^{\ell+1}}Y_\ell^m$, ו־$B_{\ell m}=g_{\ell m}R^{\ell+1}$: $\ B_{1,1}=-\frac{1-i}{2}\sqrt{\frac{8\pi}{3}}R^3$, $\ B_{1,-1}=\frac{1+i}{2}\sqrt{\frac{8\pi}{3}}R^3$, וכל השאר אפס. הרכבה חזרה:
+\[ u=\frac{R^2}{r^2}\,g(\theta,\varphi)=\frac{R^3}{r^2}\sin\theta\,(\cos\varphi+\sin\varphi). \]
+\step{4 — דרך ג׳: הפתרון הרשמי.} עבור הנתון $u=z=R\cos\theta$ (אזימוטלי, $\ell=1$, \rref{12}): $u=\frac{B_1}{r^2}\cos\theta$ עם $\frac{B_1}{R^2}=R$, כלומר $u=\frac{R^3}{r^2}\cos\theta=\frac{R^3z}{r^3}$. הבעיה סימטרית להחלפת הצירים, לכן לנתון $x$ הפתרון $\frac{R^3x}{r^3}$ ולנתון $y$ — $\frac{R^3y}{r^3}$; מלינאריות מחברים.
+\begin{answerbox}
+\[ \boxed{u=\frac{R^3(x+y)}{(x^2+y^2+z^2)^{3/2}}=\frac{R^3}{r^2}\sin\theta\,(\cos\varphi+\sin\varphi)} \]
+\end{answerbox}
+\selfcheck \textbf{שפה:} ב־$r=R$: $\frac{R^3(x+y)}{R^3}=x+y$ $\checkmark$. \textbf{הרמוניות:} $\lap\big(x\,r^{-3}\big)=x\lap r^{-3}+2\partial_x r^{-3}=6xr^{-5}-6xr^{-5}=0$ $\checkmark$ (וכך ל־$y$). \textbf{אינסוף:} $u\sim r^{-2}\to0$ $\checkmark$ (דיפול במישור $xy$, בכיוון $\hat x+\hat y$). \textbf{ממדים:} $R^3\cdot[x]/r^3\sim[x]$ $\checkmark$. \textbf{הערה:} בלי דרישת הדעיכה אפשר להוסיף $c\big(r-\frac{R^3}{r^2}\big)\sin\theta(\cos\varphi+\sin\varphi)$ — אין יחידות.
+\end{rexample}
+
+\begin{rexample}{תרגול 12, דוגמה 2: $u(R,\theta,\varphi)=\sin^2\theta\sin2\varphi$ — פנים (וגרסת החוץ מהמדריך המאוחד)}
+\question (א) מצאו פונקציה הרמונית בתוך כדור ברדיוס $R$ המקיימת $u(R,\theta,\varphi)=\sin^2\theta\sin2\varphi$. (ב) אותו נתון כפול $V_0$, אך \emph{מחוץ} לכדור, עם $u\to0$ באינסוף.
+\solution
+\step{1 — זיהוי $\ell$ ו־$m$.} התלות ב־$\varphi$ היא $\sin2\varphi=\frac{e^{2i\varphi}-e^{-2i\varphi}}{2i}$ $\Rightarrow m=\pm2$. התלות ב־$\theta$ היא $\sin^2\theta$ — מעלה 2, ו־$\ell\ge|m|=2$ $\Rightarrow\ell=2$. בטבלה: $Y_2^{\pm2}=\sqrt{\frac{15}{32\pi}}\sin^2\theta\,e^{\pm2i\varphi}$.
+\step{2 — פריסה (השוואה, בלי אינטגרלים).}
+\[ \sin^2\theta\sin2\varphi=\sin^2\theta\,\frac{e^{2i\varphi}-e^{-2i\varphi}}{2i}=\frac{1}{2i}\sqrt{\frac{32\pi}{15}}\,\Big(Y_2^{2}-Y_2^{-2}\Big). \]
+\step{3 — (א) פנים.} $u=\sum A_{\ell m}r^\ell Y_\ell^m$; ב־$r=R$: $A_{2,2}R^2=\frac{1}{2i}\sqrt{\frac{32\pi}{15}}$, $\ A_{2,-2}R^2=-\frac{1}{2i}\sqrt{\frac{32\pi}{15}}$, והשאר אפס. לכן
+\[ u=r^2\big(A_{2,2}Y_2^2+A_{2,-2}Y_2^{-2}\big)=\Big(\frac rR\Big)^2\sin^2\theta\sin2\varphi . \]
+\step{4 — בקרטזיות (וזו גם הדרך המהירה).} $r^2\sin^2\theta\sin2\varphi=2(r\sin\theta\cos\varphi)(r\sin\theta\sin\varphi)=2xy$. כלומר הנתון על $r=R$ הוא $\frac{2xy}{R^2}$, ו־$h=\frac{2xy}{R^2}$ הומוגני ממעלה 2 והרמוני ($\lap(xy)=0$) $\Rightarrow$ בפנים $u=h$.
+\step{5 — (ב) חוץ.} אותם רכיבים, $\ell=2$, אך עם $r^{-3}$: $B_{2,\pm2}=V_0\,g_{2,\pm2}R^3$, כלומר כופלים את הנתון ב־$(R/r)^{\ell+1}=(R/r)^3$; בקרטזיות: $(R/r)^{5}\cdot\frac{2V_0xy}{R^2}$.
+\begin{answerbox}
+\[ \boxed{\mheb{(א)}\ \ u=\Big(\frac rR\Big)^2\sin^2\theta\sin2\varphi=\frac{2xy}{R^2}\qquad\qquad \mheb{(ב)}\ \ u=V_0\Big(\frac Rr\Big)^3\sin^2\theta\sin2\varphi=\frac{2V_0R^3\,xy}{r^5}} \]
+\end{answerbox}
+\selfcheck (א) $r=R$ $\checkmark$; $\lap(2xy)=0$ $\checkmark$; סופי בראשית $\checkmark$. (ב) $r=R$: $V_0\sin^2\theta\sin2\varphi$ $\checkmark$; $\lap\big(xy\,r^{-5}\big)=xy\cdot20r^{-7}+2\big(y\,\partial_x+x\,\partial_y\big)r^{-5}=20xyr^{-7}-20xyr^{-7}=0$ $\checkmark$; דעיכה $r^{-3}$ — קוודרופול $\checkmark$.
+\end{rexample}
+
+\begin{rexample}{נתון מעורב ונתון לא הרמוני (המדריך המאוחד + תרגיל בסגנון המבחן; אינם שאלות מבחן)}
+\question (א) בתוך כדור ברדיוס $R$: $\lap u=0$, $u(R,\theta,\varphi)=V_0\sin\theta\cos\varphi+U_0\cos\theta$. (ב) מצאו פונקציה הרמונית בתוך הכדור $r<R$ וגם מחוץ לו ($u\to0$ באינסוף), כאשר על הספרה $r=R$ נתון $u=x^2$.
+\solution
+\step{1 — (א).} שני הרכיבים הם $\ell=1$: $\sin\theta\cos\varphi=\sqrt{\frac{2\pi}{3}}(Y_1^{-1}-Y_1^{1})$ ו־$\cos\theta=\sqrt{\frac{4\pi}{3}}Y_1^0$. בפנים כל רכיב $\ell=1$ מוכפל ב־$(r/R)^1$:
+\[ u=\frac rR\big(V_0\sin\theta\cos\varphi+U_0\cos\theta\big)=\frac{V_0x+U_0z}{R}. \]
+(דרך הפולינום: הנתון הוא ערכו על $r=R$ של $h=\frac{V_0x+U_0z}{R}$, לינארי ולכן הרמוני.)
+\step{2 — (ב) בדיקת הרמוניות.} $\lap(x^2)=2\neq0$ — \textbf{לא} הרמוני, אסור לקחת $u=x^2$. מפרקים:
+\[ x^2=\underbrace{\tfrac13r^2}_{\ell=0\ \mheb{על הספרה}}+\underbrace{\tfrac13\big(2x^2-y^2-z^2\big)}_{h_2:\ \ell=2},\qquad \lap h_2=\tfrac13(4-2-2)=0 . \]
+על $r=R$: $\ x^2=\frac{R^2}{3}+h_2$ — קבוע ($\ell=0$) ועוד פולינום הרמוני ממעלה 2.
+\step{3 — (ב) פנים.} $\ell=0$: הקבוע נשאר קבוע. $\ell=2$: $h_2$ כפי שהוא: $u_{\mathrm{in}}=\frac{R^2}{3}+\frac13(2x^2-y^2-z^2)$.
+\step{4 — (ב) חוץ.} $\ell=0$: קבוע$\ \to\ $קבוע$\,\cdot\frac Rr$. $\ell=2$: $h_2\to(R/r)^5h_2$. כל רכיב עם החזקה שלו:
+\begin{answerbox}
+\[ \boxed{\begin{aligned}
+\mheb{(א)}\quad&u=\frac{V_0x+U_0z}{R}\\
+\mheb{(ב)}\quad&u_{\mathrm{in}}=\frac{R^2}{3}+\frac{2x^2-y^2-z^2}{3}=x^2+\frac{R^2-r^2}{3},\qquad u_{\mathrm{out}}=\frac{R^3}{3r}+\frac{R^5\,(2x^2-y^2-z^2)}{3r^5}
+\end{aligned}} \]
+\end{answerbox}
+\selfcheck (א) $r=R$ $\checkmark$, לינארי $\Rightarrow$ הרמוני $\checkmark$. (ב) על $r=R$: $y^2+z^2=R^2-x^2$, ולכן $u_{\mathrm{in}}=\frac{R^2}{3}+\frac{3x^2-R^2}{3}=x^2$ $\checkmark$ ו־$u_{\mathrm{out}}=\frac{R^2}{3}+\frac{3x^2-R^2}{3}=x^2$ $\checkmark$. $u_{\mathrm{in}}(0)=\frac{R^2}{3}$ — ממוצע $x^2$ על הספרה (תכונת הממוצע) $\checkmark$. בחוץ האיבר המוביל $\frac{R^3}{3r}$ — מונופול $\checkmark$.
+\end{rexample}
+
+\textbf{מבחנים ותרגילים נוספים מאותו סוג:}
+\begin{center}\small
+\begin{tabular}{|p{0.2\linewidth}|p{0.4\linewidth}|p{0.32\linewidth}|}\hline
+\thead{מקור} & \thead{מה שונה} & \thead{תשובה סופית}\\\hline
+\en{2016B-Q3} & חוץ ספרת היחידה, $u=z$ — $\ell=1$, $m=0$ (אזימוטלי) & \eref{12.4}: $u=\frac{z}{r^3}$\\\hline
+\en{2015A} (דף הנוסחאות) & לטופס צורפה טבלת $Y_\ell^m$ עד $\ell=2$ — אותה טבלה שכאן & —\\\hline
+\en{2009A-Q4} & אותו רעיון בדו־ממד: $u=ax^2$ על מעגל, $x^2=\frac{r^2}{2}+\frac{x^2-y^2}{2}$ & $u=\frac a2(R^2+x^2-y^2)$ (וריאציות דו־ממד, \rref{36})\\\hline
+\end{tabular}
+\end{center}
+
+% ============================================================
+\recipe{14}{יחידות ללפלס/פואסון (דיריכלה, נוימן), תנאי התאימות לנוימן $\oint\partial_nu\dd a=\int f$, ופואסון רדיאלי עם תפירה רציפה}
+
+\begin{rtrigger}
+אחת מארבע שאלות ״יסוד״ שמתחבאות בתוך שאלת לפלס/פואסון:
+\begin{itemize}
+\item ״\textbf{הוכיחו שהפתרון יחיד}״ / ״עד כדי איזה קבוע הפתרון נקבע?״ / ״מה הפתרון עבור $a=1$? (בלי חישוב)״.
+\item \textbf{בעיית נוימן} — $\partial_nu$ נתון על \emph{כל} השפה: ״האם קיים פתרון?״, ״לאילו ערכי $A$ יש פתרון?״, ״האם קיים מצב סטציונרי?״.
+\item ״למה בעיית קושי ($u$ וגם $\partial_nu$ על אותה שפה) למשוואת לפלס אינה תקינה?״.
+\item \textbf{פואסון רדיאלי} $\lap\Phi=f(r)$ כאשר המקור \hl{קופץ} ב־$r=R$ (גליל/כדור טעון: $\rho=\rho_0$ בפנים ו־$0$ בחוץ), או מקור קבוע בכדור/עיגול (מצב עמיד של חום).
+\end{itemize}
+\textbf{אם במקום זה:} פואסון עם מקור תלוי־זווית — \rref{4}, \rref{5}; פואסון במלבן — \rref{8}; מטען \emph{משטחי} על ספרה עם תלות ב־$\theta$ — \rref{12}; מקור $\delta$ ופונקציית גרין — \rref{41}; מקור קבוע עם שפות מבודדות בחום — \rref{17}.
+\end{rtrigger}
+
+\begin{ringredients}
+\begin{keyformula}
+\textbf{הזהות שמוכיחה יחידות} (זהות גרין הראשונה). ל־$\tilde u=u_1-u_2$ המקיימת $\lap\tilde u=0$ ב־$\Omega$:
+\[ \nabla\cdot\big(\tilde u\,\nabla\tilde u\big)=|\nabla\tilde u|^2+\tilde u\,\lap\tilde u
+\quad\Longrightarrow\quad \int_\Omega|\nabla\tilde u|^2\dd V=\oint_{\partial\Omega}\tilde u\,\pd{\tilde u}{n}\dd a . \]
+\end{keyformula}
+\begin{center}\small
+\begin{tabular}{|p{0.27\linewidth}|p{0.25\linewidth}|p{0.38\linewidth}|}\hline
+\thead{תנאי השפה של הבעיה} & \thead{אגף ימין של הזהות} & \thead{מסקנה}\\\hline
+דיריכלה: $u=g$ & $0$ (כי $\tilde u=0$ על השפה) & \textbf{פתרון יחיד}\\\hline
+נוימן: $\partial_nu=g$ על כל השפה & $0$ (כי $\partial_n\tilde u=0$) & יחיד \textbf{עד כדי קבוע חיבורי}, ורק אם מתקיים תנאי התאימות\\\hline
+מעורב (דיריכלה על חלק, נוימן על השאר) & $0$ & פתרון יחיד\\\hline
+רובין: $\partial_nu+hu=g$, $h>0$ & $-h\oint\tilde u^2\dd a\le0$ & פתרון יחיד\\\hline
+תחום לא חסום & תלוי באינסוף & חובה תנאי באינסוף (דעיכה/חסימות)\\\hline
+\end{tabular}
+\end{center}
+\begin{keyformula}
+\textbf{תנאי התאימות לבעיית נוימן} (משפט הדיברגנץ: $\int_\Omega\lap u\dd V=\oint_{\partial\Omega}\partial_nu\dd a$):
+\[ \lap u=f\ \ \mheb{ב־}\Omega,\qquad \pd{u}{n}=g\ \ \mheb{על}\ \partial\Omega\qquad\Longrightarrow\qquad \oint_{\partial\Omega}g\dd a=\int_\Omega f\dd V . \]
+ללפלס ($f=0$): $\oint g\dd a=0$ (שטף כולל אפס). בדו־ממד: $\oint g\dd s=\iint f\dd A$. לא מתקיים $\Rightarrow$ \textbf{אין פתרון}.
+\end{keyformula}
+\textbf{הנורמל החיצוני $\hat n$ (יוצא מהתחום) — מה זה $\partial_n$ על כל שפה:}
+\begin{center}\small
+\begin{tabular}{|p{0.42\linewidth}|p{0.48\linewidth}|}\hline
+\thead{שפה} & \thead{$\partial_nu$}\\\hline
+מלבן $0<x<a$, $0<y<b$ & $x=a$: $+u_x$; $\ x=0$: $-u_x$; $\ y=b$: $+u_y$; $\ y=0$: $-u_y$\\\hline
+פנים עיגול/כדור $r<R$ & $+u_r$ ב־$r=R$\\\hline
+חוץ עיגול/כדור $r>R$; שפה פנימית של טבעת & $-u_r$ ב־$r=R$ (הנורמל פונה אל המרכז)\\\hline
+\end{tabular}
+\end{center}
+\textbf{פתרונות רדיאליים} (\tref{radial}); $A,B$ קבועים, $d$ = ממד:
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|}\hline
+\thead{משוואה} & \thead{חד־ממד: $u''$} & \thead{גליל/עיגול: $\frac1r(ru')'$} & \thead{כדור: $\frac{1}{r^2}(r^2u')'$}\\\hline
+$=0$ & $A+Bx$ & $A+B\ln r$ & $A+\dfrac Br$\\\hline
+$=-q$ (קבוע) & $-\dfrac{qx^2}{2}+A+Bx$ & $-\dfrac{qr^2}{4}+A+B\ln r$ & $-\dfrac{qr^2}{6}+A+\dfrac Br$\\\hline
+$=c\,r^p$ & $\dfrac{c\,x^{p+2}}{(p+1)(p+2)}$ & $\dfrac{c\,r^{p+2}}{(p+2)^2}$ & $\dfrac{c\,r^{p+2}}{(p+2)(p+3)}$\\\hline
+חריגים (תהודה) & — & $p=-2$: $\frac c2\ln^2r$ & $p=-2$: $c\ln r$; $\ p=-3$: $-\frac{c\ln r}{r}$\\\hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item \textbf{תפירה ב־$r=R$ כשהמקור קופץ קפיצה סופית:} \hl{$\Phi$ רציף וגם $\Phi'$ רציף}; רק $\Phi''$ קופץ. אם על $r=R$ יש שכבת מטען משטחי ($\sigma\,\delta(r-R)$): $\Phi$ רציף ו־$\Phi'(R^+)-\Phi'(R^-)=-4\pi\sigma$ (גאוס; ב־\en{SI}: $-\sigma/\varepsilon_0$) — \rref{51}.
+\item \textbf{יחידות אלקטרוסטטיות:} גאוס $\lap\Phi=-4\pi\rho$; \en{SI} $\lap\Phi=-\rho/\varepsilon_0$. משתמשים במה שכתוב בשאלה.
+\item \textbf{מאזן שטף (חוק גאוס) — בדיקה:} $-r^{d-1}\Phi'(r)=4\pi\int_0^r\rho(s)s^{d-1}\dd s$. בחום $\kappa\lap T=-Q$: $-\kappa\cdot4\pi R^2T'(R)=Q\cdot\frac43\pi R^3$ (כדור), $-\kappa\cdot2\pi RT'(R)=Q\pi R^2$ (עיגול).
+\item \textbf{בעיית קושי ללפלס אינה תקינה (דוגמת אדמר):} $\lap u=0$ ב־$y>0$, $u(x,0)=0$, $u_y(x,0)=\frac{1}{n^k}\sin nx$ $\Rightarrow$ $u=\frac{1}{n^{k+1}}\sin(nx)\sinh(ny)$. כאשר $n\to\infty$ הנתונים שואפים לאפס אך הפתרון מתבדר לכל $y>0$ (כמו $e^{ny}/n^{k+1}$) — אין תלות רציפה בנתונים.
+\end{itemize}
+\end{ringredients}
+
+\begin{ralgo}
+\textbf{מסלול א׳ — הוכחת יחידות (נוסח מוכן להעתקה):}
+\begin{enumerate}
+\item \textbf{מניחים שני פתרונות} $u_1,u_2$ של אותה בעיה ומגדירים $\tilde u=u_1-u_2$. \why המשוואה ותנאי השפה לינאריים, ולכן המקור והנתונים מתבטלים: $\lap\tilde u=f-f=0$, ועל השפה $\tilde u=0$ (דיריכלה) או $\partial_n\tilde u=0$ (נוימן).
+\item \textbf{כותבים את הזהות} $\nabla\cdot(\tilde u\nabla\tilde u)=|\nabla\tilde u|^2+\tilde u\lap\tilde u=|\nabla\tilde u|^2$, מבצעים אינטגרל על $\Omega$ ומפעילים את משפט הדיברגנץ: $\int_\Omega|\nabla\tilde u|^2\dd V=\oint_{\partial\Omega}\tilde u\,\partial_n\tilde u\dd a$.
+\item \textbf{אגף ימין מתאפס} — בדיריכלה כי $\tilde u=0$ על השפה, בנוימן כי $\partial_n\tilde u=0$, במעורב כי בכל נקודת שפה אחד מהם אפס.
+\item \textbf{מסיקים:} \assaf ״האינטגרנד $|\nabla\tilde u|^2$ רציף ואי־שלילי, והאינטגרל שלו אפס, ולכן $\nabla\tilde u\equiv0$ בכל $\Omega$, כלומר $\tilde u=$ קבוע.״
+\item \textbf{סוגרים:} דיריכלה (או מעורב) — הקבוע הוא ערך $\tilde u$ על השפה, כלומר $0$ $\Rightarrow u_1\equiv u_2$. נוימן — הקבוע חופשי: $u_1=u_2+C$, ״יחיד עד כדי קבוע חיבורי״. רובין עם $h>0$: אגף שמאל $\ge0$ ואגף ימין $=-h\oint\tilde u^2\le0$ $\Rightarrow$ שניהם אפס $\Rightarrow\tilde u=0$.
+\item \textbf{תחום לא חסום:} מוסיפים ״שפה באינסוף״ (ספרה ברדיוס $\rho\to\infty$) ודורשים שהאינטגרל עליה יתאפס — מתקיים אם $u\to0$ (בתלת־ממד $\tilde u\sim\frac1\rho$, $\partial_n\tilde u\sim\frac{1}{\rho^2}$, שטח $\sim\rho^2$). בלי תנאי באינסוף אין יחידות: $\big(r-\frac{R^3}{r^2}\big)\cos\theta$ הרמונית ב־$r>R$ ומתאפסת על $r=R$.
+\item \textbf{שימוש ביחידות ככלי פתרון:} \hl{כל פונקציה שמקיימת את המד״ח ואת כל התנאים היא \emph{ה}פתרון}. לכן מותר לנחש ולבדוק ($u\equiv1$ ב־\en{2024B-Q1(c)}, \rref{7}; פולינום הרמוני, \rref{13}), ומותר להניח סימטריה של הפתרון כשהנתונים סימטריים.
+\end{enumerate}
+\smallskip
+\textbf{מסלול ב׳ — בעיית נוימן: קודם תאימות, אחר כך פתרון:}
+\begin{enumerate}
+\item \textbf{לפני שמפרידים משתנים} מחשבים $\oint_{\partial\Omega}\partial_nu\dd a$ — סכום על כל חלקי השפה, עם \emph{הנורמל החיצוני} (טבלה) — ואת $\int_\Omega f$.
+\item \textbf{משווים.} שווים $\Rightarrow$ יש פתרון, יחיד עד כדי קבוע. לא שווים $\Rightarrow$ \textbf{אין פתרון}, ומפסיקים. אם יש פרמטר ($A$) — הדרישה קובעת אותו. \why $\oint\partial_nu$ הוא השטף הכולל החוצה ו־$\int f$ הוא סך המקורות; במצב עמיד הם חייבים להתאזן. בחום: אם אינם מתאזנים אין מצב סטציונרי והטמפרטורה הממוצעת משתנה לינארית בזמן (\rref{17}).
+\item \textbf{פותרים} במתכון של הגיאומטריה (\rrefs{1}, \rrefs{2}, \rrefs{6}, \rrefs{12}). במשוואת המוד $n=0$ ($\ell=0$) מקבלים ״$0\cdot A_0=g_0$״: זהו בדיוק תנאי התאימות ($g_0=0$), ו־$A_0$ \textbf{נשאר חופשי} — כותבים $+C$ בתשובה.
+\item \textbf{בעיה חיצונית:} אין תנאי תאימות — $B\ln r$ (דו־ממד) או $\frac{B_0}{r}$ (תלת־ממד) נושאים את השטף לאינסוף, ומקדמם נקבע מ־$g_0$. \warn $\ln r$ מותר רק אם נדרש ש־$\nabla u$ חסום; אם נדרש ש־$u$ עצמו חסום — $\ln r$ נפסל.
+\end{enumerate}
+\smallskip
+\textbf{מסלול ג׳ — פואסון רדיאלי עם מקור למקוטעין (תפירה ב־$r=R$):}
+\begin{enumerate}
+\item \textbf{כותבים את המשוואה הרדיאלית בכל תחום בנפרד:} $\frac{1}{r^{d-1}}\big(r^{d-1}\Phi'\big)'=f(r)$, $d=2$ (גליל) או $d=3$ (כדור). \assaf ״המקור ותנאי השפה תלויים רק ב־$r$ והפתרון יחיד, לכן $\Phi=\Phi(r)$״.
+\item \textbf{אינטגרל כפול בכל תחום:} כופלים ב־$r^{d-1}$, מבצעים אינטגרל, מחלקים ב־$r^{d-1}$, ושוב אינטגרל (או קוראים מהטבלה). שני קבועים בכל תחום: $(A_{\mathrm{in}},B_{\mathrm{in}})$ ו־$(A_{\mathrm{out}},B_{\mathrm{out}})$. \why הפתרון הפרטי ״משקף״ את המקור: מקור קבוע $\to r^2$, מקור $r^p\to r^{p+2}$; בתהודה ($r^{p+2}$ כבר פתרון הומוגני: $p=-2$, ובכדור גם $p=-3$) כופלים ב־$\ln r$.
+\item \textbf{רגולריות בראשית:} $B_{\mathrm{in}}=0$ (מוחק $\ln r$ / $\frac1r$). \why אין מטען נקודתי/קווי בראשית, והפוטנציאל והשדה סופיים שם.
+\item \textbf{כיול הקבוע החיבורי:} בכדור $\Phi(\infty)=0\Rightarrow A_{\mathrm{out}}=0$. בגליל אי אפשר ($\ln r\to\infty$) — בוחרים $\Phi(0)=0$ או $\Phi(R)=0$, כפי שכתוב בשאלה.
+\item \textbf{תפירה ב־$r=R$:} $\Phi_{\mathrm{in}}(R)=\Phi_{\mathrm{out}}(R)$ \textbf{וגם} $\Phi_{\mathrm{in}}'(R)=\Phi_{\mathrm{out}}'(R)$. \why אינטגרל של המשוואה על $[R-\epsilon,R+\epsilon]$: $\big[r^{d-1}\Phi'\big]_{R-\epsilon}^{R+\epsilon}=\int f\,r^{d-1}\dd r\to0$ כאשר $f$ סופי — אין קפיצה בנגזרת (קפיצה בנגזרת $\Leftrightarrow$ מטען משטחי $\delta(r-R)$).
+\item \textbf{בדיקה:} מאזן שטף (חוק גאוס) ב־$r=R$; סימן ($\rho_0>0$ $\Rightarrow$ השדה $-\Phi'$ פונה החוצה); ממדים.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{כיוון הנורמל.} בצלע $x=0$ של מלבן $\partial_nu=-u_x$, ובשפה הפנימית של טבעת $\partial_nu=-u_r$. טעות סימן כאן הורסת את בדיקת התאימות.
+\item \warn \textbf{נוימן פנימי: לא לשכוח $+C$}, ולכתוב ״יחיד עד כדי קבוע חיבורי״. אם השאלה מוסיפה תנאי כמו $u(0)=0$ או ״ממוצע אפס״ — הוא קובע את $C$.
+\item \warn \textbf{האם $\Phi'$ רציף?} כן — כל עוד $\rho$ סופי (גם אם קופץ). לא — רק כשיש $\delta(r-R)$. לא לכפות קפיצה שאינה קיימת, ולא לשכוח אותה כשיש.
+\item \warn \textbf{״$u$ חסום״ מול ״$\partial_ru$ חסום״} בחוץ של עיגול: הראשון פוסל את $\ln r$ (\en{2012A-Q4}), השני מתיר אותו (\en{2011B-Q2}). קוראים את הניסוח.
+\item \warn \textbf{תאימות עם מקור:} $\oint g=\int f$, לא $\oint g=0$. למשל $\lap u=q$ בעיגול עם $u_r(R)=g_0$: $2\pi Rg_0=q\pi R^2\Rightarrow g_0=\frac{qR}{2}$.
+\item \warn \textbf{בעיה חיצונית בתלת־ממד עם נוימן:} אין תנאי תאימות (\eref{12.2}).
+\item \tip \textbf{משפטים מוכנים:} (1) ״הבעיה היא בעיית נוימן; תנאי הכרחי לקיום פתרון הוא $\oint\partial_nu\dd a=\int f\dd V$. כאן הוא אינו מתקיים ולכן אין פתרון סטציונרי.״ (2) ״אם אחת השפות מוחזקת בטמפרטורה קבועה (דיריכלה), חום יכול לצאת דרכה; הבעיה מעורבת, אין תנאי תאימות, וקיים מצב סטציונרי יחיד.״ (3) ״בעיית קושי ללפלס אינה תקינה: שינוי קטן כרצוננו בנתונים גורם לשינוי גדול כרצוננו בפתרון (דוגמת אדמר); לכן למשוואה אליפטית נותנים תנאי אחד על כל השפה.״
+\item \tip \textbf{עקרון המקסימום} (נימוק חלופי ליחידות בדיריכלה): פונקציה הרמונית מקבלת מקסימום ומינימום על השפה; $\tilde u=0$ על השפה $\Rightarrow\tilde u\equiv0$.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2007 מועד א׳, שאלה 3 — \en{2007A-Q3}: נוימן בתוך עיגול, $\partial_nu=A(x^4-y^4)$}
+\question פתרו את בעיית נוימן עבור $u(x,y)$ הרמונית בתוך עיגול ברדיוס $R$ סביב הראשית, כאשר על המעגל $\pd{u}{n}=A(x^4-y^4)$. (אותה שאלה: \en{Booklet-p24-Q3}.)
+\solution
+\step{1 — הנתון בקוטביות.} על $r=R$ הנורמל החיצוני הוא $\hat r$, כלומר $\partial_nu=u_r$. ועל המעגל $x^2+y^2=R^2$:
+\[ x^4-y^4=(x^2-y^2)(x^2+y^2)=R^2\cdot R^2(\cos^2\theta-\sin^2\theta)=R^4\cos2\theta\ \Longrightarrow\ u_r(R,\theta)=AR^4\cos2\theta . \]
+\step{2 — תאימות (לפני הכול).} $\oint\partial_nu\dd s=\int_0^{2\pi}AR^4\cos2\theta\;R\dd\theta=AR^5\Big[\frac{\sin2\theta}{2}\Big]_0^{2\pi}=0$ $\checkmark$ $=\iint0\dd A$. התנאי מתקיים $\Rightarrow$ קיים פתרון, יחיד עד כדי קבוע.
+\step{3 — פתרון כללי בפנים} (\rref{1}): $u=A_0+\sum_{n\ge1}r^n(A_n\cos n\theta+B_n\sin n\theta)$; $\ln r$ ו־$r^{-n}$ נזרקו כי $u$ סופי ב־$r=0$. גוזרים: $u_r(R,\theta)=\sum_{n\ge1}nR^{n-1}(A_n\cos n\theta+B_n\sin n\theta)$.
+\step{4 — השוואת מקדמים (מוד יחיד).} הנתון הוא $\cos2\theta$ בלבד: $\ n=2$: $2RA_2=AR^4\Rightarrow A_2=\frac{AR^3}{2}$; כל שאר $A_n,B_n$ ($n\ge1$) אפס. למוד $n=0$ אין משוואה ($A_0$ לא מופיע ב־$u_r$) $\Rightarrow A_0=C$ חופשי.
+\begin{answerbox}
+\[ \boxed{u(r,\theta)=C+\frac{AR^3}{2}\,r^2\cos2\theta=C+\frac{AR^3}{2}\,(x^2-y^2),\qquad C\ \mheb{קבוע שרירותי}} \]
+\end{answerbox}
+\selfcheck $u_r=AR^3r\cos2\theta$, וב־$r=R$: $AR^4\cos2\theta$ $\checkmark$. $\lap(x^2-y^2)=2-2=0$ $\checkmark$. \textbf{ממדים:} $[A]=[u]/L^5$, ולכן $AR^3r^2\sim[u]$ $\checkmark$. הקבוע $C$ הוא ערך $u$ במרכז.
+\end{rexample}
+
+\begin{rexample}{מבחן 2011 מועד ב׳, שאלה 2 (גם תרגול 13) — \en{2011B-Q2}: פואסון מחוץ לעיגול עם נוימן}
+\question פתרו $\lap u=\dfrac{\alpha}{r^3}$ מחוץ לעיגול ברדיוס $R$, כאשר $\pd{u}{r}$ חסום בכל התחום, ועל שפת העיגול $\pd{u}{r}=\sin^2\theta$.
+\solution
+\step{1 — זיהוי ותכנית.} פואסון בדו־ממד, תחום חיצוני, מקור רדיאלי, נוימן. כותבים $u=u_p(r)+u_H(r,\theta)$, עם $\lap u_p=\frac{\alpha}{r^3}$ ו־$\lap u_H=0$. תחום חיצוני $\Rightarrow$ אין תנאי תאימות; הפתרון ייקבע עד כדי קבוע.
+\step{2 — פתרון פרטי רדיאלי.} \why המקור תלוי רק ב־$r$, ולכן מחפשים $u_p(r)$ — זו מד״ר רגילה:
+\[ \frac1r\big(ru_p'\big)'=\frac{\alpha}{r^3}\ \Rightarrow\ \big(ru_p'\big)'=\frac{\alpha}{r^2}\ \Rightarrow\ ru_p'=-\frac\alpha r+C\ \Rightarrow\ u_p'=-\frac{\alpha}{r^2}+\frac Cr\ \Rightarrow\ u_p=\frac\alpha r+C\ln r . \]
+(התאמה לטבלה: $p=-3$, $\frac{c\,r^{p+2}}{(p+2)^2}=\frac{\alpha}{r}$.) בוחרים $C=\frac\alpha R$, כך ש־$u_p'(R)=-\frac{\alpha}{R^2}+\frac{\alpha}{R^2}=0$ — הפרטי לא משנה את תנאי השפה, ו־$u_H$ יקיים $\partial_ru_H(R,\theta)=\sin^2\theta$.
+\step{3 — הפתרון ההומוגני בחוץ} (\rref{2}): $u_H=A+B\ln r+\sum_{n\ge1}\big(C_nr^n+D_nr^{-n}\big)\cdot\{\cos n\theta,\sin n\theta\}$. הדרישה ש־$\partial_ru$ חסום: $r^n$ עם $n\ge2$ נפסל ($\partial_r\sim r^{n-1}\to\infty$). $\ln r$ \textbf{מותר} ($\partial_r\ln r=\frac1r$ חסום). את $n=1$ ($\partial_r(r\cos\theta)=\cos\theta$ חסום) פוסלים בדרישה המקובלת שהשדה $\nabla u\to0$ באינסוף — ראו הערה בסוף. נשאר:
+\[ u_H=A+B\ln r+\sum_{n\ge1}r^{-n}\big(A_n\cos n\theta+B_n\sin n\theta\big),\qquad \pd{u_H}{r}\Big|_{R}=\frac BR-\sum_{n\ge1}nR^{-n-1}\big(A_n\cos n\theta+B_n\sin n\theta\big). \]
+\step{4 — השוואת מקדמים.} $\sin^2\theta=\frac12-\frac12\cos2\theta$ (שני מודים: $n=0$ ו־$n=2$).
+\[ n=0:\ \frac BR=\frac12\Rightarrow B=\frac R2;\qquad n=2:\ -2R^{-3}A_2=-\frac12\Rightarrow A_2=\frac{R^3}{4};\qquad \mheb{כל השאר} 0;\quad A\ \mheb{חופשי}. \]
+\step{5 — הרכבה:} $u=u_p+u_H=\frac\alpha r+\frac\alpha R\ln r+\frac R2\ln r+\frac{R^3}{4r^2}\cos2\theta+A$.
+\begin{answerbox}
+\[ \boxed{u(r,\theta)=\frac{\alpha}{r}+\Big(\frac R2+\frac\alpha R\Big)\ln r+\frac{R^3}{4r^2}\cos2\theta+\mathrm{const}} \]
+\end{answerbox}
+\selfcheck \textbf{שפה:} $u_r(R)=-\frac{\alpha}{R^2}+\big(\frac R2+\frac\alpha R\big)\frac1R-\frac{2R^3}{4R^3}\cos2\theta=\frac12-\frac12\cos2\theta=\sin^2\theta$ $\checkmark$. \textbf{מד״ח:} $\lap\frac\alpha r=\frac{\alpha}{r^3}$ (בדו־ממד: $\frac1r(r\cdot(-\frac{\alpha}{r^2}))'=\frac1r\cdot\frac{\alpha}{r^2}$ $\checkmark$), והשאר הרמוני $\checkmark$. \textbf{מאזן שטף} על הטבעת $R<r<\rho$: $\oint_{\rho}u_r\dd s-\oint_Ru_r\dd s=\big[\pi R+\frac{2\pi\alpha}{R}-\frac{2\pi\alpha}{\rho}\big]-\pi R=\iint\frac{\alpha}{r^3}\dd A=2\pi\alpha\big(\frac1R-\frac1\rho\big)$ $\checkmark$ — האיבר $\ln r$ הוא שנושא את השטף לאינסוף. \textbf{הערה על יחידות:} אם דורשים רק ״$\partial_ru$ חסום״ אפשר להוסיף גם $a\big(r+\frac{R^2}{r}\big)\cos\theta+b\big(r+\frac{R^2}{r}\big)\sin\theta$ (נגזרתם לפי $r$ חסומה ומתאפסת על $r=R$); התשובה שבמסגרת היא זו שבה $\nabla u\to0$ באינסוף. מומלץ לכתוב הנחה זו במפורש.
+\end{rexample}
+
+\begin{rexample}{תנאי התאימות עם פרמטר (המדריך המאוחד, לפי הרצאה 23.1) ושתי וריאציות}
+\question (א) בעיגול $r<R$: $\lap u=0$, $\ \partial_ru(R,\theta)=\sin^2\theta+A$. לאילו ערכי $A$ יש פתרון, ומהו? (ב) $\lap u=q$ (קבוע) בעיגול $r<R$ עם $\partial_ru(R,\theta)=g_0$ (קבוע): מה התנאי על $g_0$, ומה הפתרון? (ג) במלבן $0<x<a$, $0<y<b$: $\lap u=0$, $u_x(0,y)=0$, $u_x(a,y)=\alpha$, $u_y(x,0)=0$, $u_y(x,b)=\beta$ ($\alpha,\beta$ קבועים). מתי יש פתרון, ומהו?
+\solution
+\step{1 — (א) תאימות.} $\oint\partial_nu\dd s=\int_0^{2\pi}\big(\sin^2\theta+A\big)R\dd\theta=R(\pi+2\pi A)$. דורשים $=0$:
+\[ R(\pi+2\pi A)=0\ \Longrightarrow\ A=-\tfrac12 . \]
+לכל $A\ne-\frac12$ \textbf{אין פתרון}. \step{2 — (א) הפתרון ל־$A=-\frac12$.} הנתון: $\sin^2\theta-\frac12=-\frac12\cos2\theta$ (מוד יחיד $n=2$). $u=A_0+\sum r^n(\dots)$, $u_r(R)=\sum nR^{n-1}(\dots)$: $\ 2RA_2=-\frac12\Rightarrow A_2=-\frac{1}{4R}$.
+\step{3 — (ב).} תאימות: $\oint g_0\dd s=2\pi Rg_0$ מול $\iint q\dd A=q\pi R^2$ $\Rightarrow g_0=\frac{qR}{2}$. פתרון: מהטבלה הרדיאלית ($\frac1r(ru')'=q$) $u=\frac{qr^2}{4}+C+B\ln r$, ו־$B=0$ מרגולריות. אכן $u_r(R)=\frac{qR}{2}$.
+\step{4 — (ג) תאימות עם נורמלים חיצוניים.} $x=a$: $\partial_n=+u_x=\alpha$, אורך $b$; $\ y=b$: $\partial_n=+u_y=\beta$, אורך $a$; $\ x=0$ ו־$y=0$: אפס.
+\[ \oint\partial_nu\dd s=\alpha b+\beta a=0\ \Longrightarrow\ \beta=-\frac{\alpha b}{a} . \]
+\step{5 — (ג) הפתרון.} מחפשים פולינום הרמוני עם $u_x\propto x$, $u_y\propto y$: $u=c\,(x^2-y^2)+C$. $u_x=2cx$: מתאפס ב־$x=0$ $\checkmark$, ו־$2ca=\alpha\Rightarrow c=\frac{\alpha}{2a}$. $u_y=-2cy$: מתאפס ב־$y=0$ $\checkmark$, וב־$y=b$: $-\frac{\alpha b}{a}=\beta$ $\checkmark$ (בדיוק תנאי התאימות). לפי היחידות (עד כדי קבוע) זה הפתרון.
+\begin{answerbox}
+\[ \boxed{\begin{aligned}&\mheb{(א)}\ A=-\tfrac12,\ \ u=C-\frac{r^2\cos2\theta}{4R}=C-\frac{x^2-y^2}{4R}\\ &\mheb{(ב)}\ g_0=\frac{qR}{2},\ \ u=\frac{qr^2}{4}+C\qquad \mheb{(ג)}\ \beta=-\frac{\alpha b}{a},\ \ u=\frac{\alpha}{2a}(x^2-y^2)+C\end{aligned}} \]
+\end{answerbox}
+\selfcheck (א) $u_r(R)=-\frac{2R\cos2\theta}{4R}=-\frac12\cos2\theta=\sin^2\theta-\frac12$ $\checkmark$. (ב) $\lap\frac{qr^2}{4}=\frac q4\cdot4=q$ $\checkmark$. (ג) $\lap(x^2-y^2)=0$ $\checkmark$ וארבעת התנאים נבדקו בצעד 5 $\checkmark$. בכל הסעיפים — קבוע חופשי $C$, כמצופה מנוימן.
+\end{rexample}
+
+\begin{rexample}{גליל טעון וכדור טעון — פואסון רדיאלי עם תפירה (המדריך המאוחד, לפי הרצאה 2.2; סעיף ב׳ תרגיל משלים)}
+\question (א) גליל מלא אינסופי ברדיוס $R$ טעון בצפיפות אחידה $\rho_0$ ($\rho=0$ ל־$r>R$). מצאו את הפוטנציאל $\Phi(r)$ בכל המרחב, עם הכיול $\Phi(0)=0$; $\ \lap\Phi=-4\pi\rho$. (ב) אותה שאלה לכדור מלא ברדיוס $R$, עם $\Phi(\infty)=0$.
+\solution
+\step{1 — (א) המשוואה.} סימטריה גלילית $\Rightarrow\Phi=\Phi(r)$: $\frac1r\big(r\Phi'\big)'=-4\pi\rho(r)$.
+\step{2 — (א) פנים, $r<R$:} $\big(r\Phi_{\mathrm{in}}'\big)'=-4\pi\rho_0r\Rightarrow r\Phi_{\mathrm{in}}'=-2\pi\rho_0r^2+C_1\Rightarrow\Phi_{\mathrm{in}}'=-2\pi\rho_0r+\frac{C_1}{r}$. סופיות השדה ב־$r=0$ $\Rightarrow C_1=0$. אינטגרל נוסף: $\Phi_{\mathrm{in}}=-\pi\rho_0r^2+C_2$, והכיול $\Phi(0)=0\Rightarrow C_2=0$:
+\[ \Phi_{\mathrm{in}}(r)=-\pi\rho_0r^2 . \]
+\step{3 — (א) חוץ, $r>R$:} $\big(r\Phi_{\mathrm{out}}'\big)'=0\Rightarrow r\Phi_{\mathrm{out}}'=D_1\Rightarrow\Phi_{\mathrm{out}}=D_1\ln r+D_2$.
+\step{4 — (א) תפירה ב־$r=R$} ($\rho$ סופי $\Rightarrow$ גם $\Phi$ וגם $\Phi'$ רציפים):
+\[ \Phi':\ -2\pi\rho_0R=\frac{D_1}{R}\Rightarrow D_1=-2\pi\rho_0R^2;\qquad \Phi:\ -\pi\rho_0R^2=-2\pi\rho_0R^2\ln R+D_2\Rightarrow D_2=\pi\rho_0R^2\big(2\ln R-1\big). \]
+לכן $\Phi_{\mathrm{out}}=-2\pi\rho_0R^2\ln r+2\pi\rho_0R^2\ln R-\pi\rho_0R^2=-\pi\rho_0R^2\big(1+2\ln\frac rR\big)$.
+\step{5 — (ב) כדור.} $\frac{1}{r^2}\big(r^2\Phi'\big)'=-4\pi\rho$. פנים: $r^2\Phi_{\mathrm{in}}'=-\frac{4\pi\rho_0}{3}r^3+C_1$, $C_1=0$ (רגולריות) $\Rightarrow\Phi_{\mathrm{in}}'=-\frac{4\pi\rho_0}{3}r\Rightarrow\Phi_{\mathrm{in}}=-\frac{2\pi\rho_0}{3}r^2+C_2$. חוץ: $\Phi_{\mathrm{out}}=D_2+\frac{D_1}{r}$, ו־$\Phi(\infty)=0\Rightarrow D_2=0$. תפירה:
+\[ \Phi':\ -\frac{4\pi\rho_0R}{3}=-\frac{D_1}{R^2}\Rightarrow D_1=\frac{4\pi\rho_0R^3}{3}\ (=Q);\qquad \Phi:\ -\frac{2\pi\rho_0R^2}{3}+C_2=\frac{4\pi\rho_0R^2}{3}\Rightarrow C_2=2\pi\rho_0R^2 . \]
+\begin{answerbox}
+\[ \boxed{\begin{aligned}
+\mheb{(א) גליל:}\quad&\Phi(r)=-\pi\rho_0r^2\ \ (r\le R),\qquad \Phi(r)=-\pi\rho_0R^2\Big(1+2\ln\frac rR\Big)\ \ (r\ge R)\\
+\mheb{(ב) כדור:}\quad&\Phi(r)=2\pi\rho_0\Big(R^2-\frac{r^2}{3}\Big)\ \ (r\le R),\qquad \Phi(r)=\frac{4\pi\rho_0R^3}{3r}=\frac Qr\ \ (r\ge R)
+\end{aligned}} \]
+\end{answerbox}
+\selfcheck (א) ב־$r=R$: $\Phi(R^-)=-\pi\rho_0R^2=\Phi(R^+)$ $\checkmark$; $\Phi'(R^-)=-2\pi\rho_0R=\Phi'(R^+)$ $\checkmark$. גאוס: $-R\Phi'(R)=2\pi\rho_0R^2=4\pi\int_0^R\rho_0s\dd s$ $\checkmark$. (ב) $\Phi(R^\pm)=\frac{4\pi\rho_0R^2}{3}$ $\checkmark$; $\Phi'(R^\pm)=-\frac{4\pi\rho_0R}{3}$ $\checkmark$; בחוץ — פוטנציאל של מטען נקודתי $Q=\frac43\pi R^3\rho_0$ $\checkmark$. סימן: $\rho_0>0\Rightarrow-\Phi'>0$, השדה פונה החוצה $\checkmark$.
+\end{rexample}
+
+\begin{rexample}{מבחן 2016 מועד א׳, שאלה 4 — \en{2016A-Q4}: הטמפרטורה העמידה בכדור עם מקור קבוע (החלק הסטציונרי)}
+\question כדור ברדיוס $R$: $T_t=\kappa\lap T+Q$, $Q$ קבוע במקום ובזמן; $T=0$ על השפה; $T(t=0)=0$. מצאו את הטמפרטורה העמידה $T_s$. (החלק התלוי בזמן, $w=r(T-T_s)$, נפתר ב־\rref{23}.)
+\solution
+\step{1 — המשוואה.} מצב עמיד: $0=\kappa\lap T_s+Q$. המקור והשפה סימטריים כדורית ולבעיית דיריכלה פתרון יחיד $\Rightarrow T_s=T_s(r)$: $\ \kappa\frac{1}{r^2}\big(r^2T_s'\big)'=-Q$. (שפת דיריכלה $\Rightarrow$ אין תנאי תאימות, מצב עמיד קיים.)
+\step{2 — אינטגרל כפול.} $\big(r^2T_s'\big)'=-\frac{Q}{\kappa}r^2\Rightarrow r^2T_s'=-\frac{Q}{3\kappa}r^3+B\Rightarrow T_s'=-\frac{Q}{3\kappa}r+\frac{B}{r^2}\Rightarrow T_s=-\frac{Q}{6\kappa}r^2-\frac Br+A$.
+\step{3 — תנאים.} סופיות ב־$r=0$ $\Rightarrow B=0$. $T_s(R)=0\Rightarrow A=\frac{QR^2}{6\kappa}$.
+\begin{answerbox}
+\[ \boxed{T_s(r)=\frac{Q}{6\kappa}\big(R^2-r^2\big)} \]
+\end{answerbox}
+\selfcheck \textbf{מאזן שטף:} $-\kappa\cdot4\pi R^2T_s'(R)=\kappa\cdot4\pi R^2\cdot\frac{QR}{3\kappa}=\frac43\pi R^3Q$ — כל החום שנוצר יוצא דרך השפה $\checkmark$. \textbf{ממדים:} $[Q/\kappa]=[T]/L^2$ $\checkmark$. \textbf{סימן:} $Q>0$ ושפה קרה $\Rightarrow$ מקסימום במרכז $\checkmark$. $T_s(R)=0$ $\checkmark$.
+\end{rexample}
+
+\textbf{מבחנים נוספים מאותו סוג:}
+\begin{center}\small
+\begin{tabular}{|p{0.15\linewidth}|p{0.42\linewidth}|p{0.35\linewidth}|}\hline
+\thead{מבחן} & \thead{מה שונה} & \thead{תשובה סופית}\\\hline
+\en{2012A-Q4} & כמו \en{2011B-Q2} אך דיריכלה $u(R,\theta)=a\cos2\theta$ ו־$u$ חסום $\Rightarrow$ $\ln r$ \emph{נפסל}, הקבוע נקבע & $u=\frac Ar-\frac AR+\frac{aR^2}{r^2}\cos2\theta$; ראו \rref{2}\\\hline
+\en{2018B-Q2} & $\lap u=1$ בעיגול היחידה, $u(1,\theta)=\cos3\theta$: פרטי רדיאלי $\frac{r^2}{4}$ & $u=\frac{r^2-1}{4}+r^3\cos3\theta$; ראו \rref{5}\\\hline
+\en{2019A-Q1} & פונקציונל $\Rightarrow\lap u=\frac1r$ בטבעת, $u=0$ בשתי השפות; יחידות מצדיקה $u=u(r)$ & $u=r-R_1+\frac{(R_1-R_2)\ln(r/R_1)}{\ln(R_2/R_1)}$; ראו \rref{36}\\\hline
+\en{2024B-Q1(c)} & ״מה הפתרון עבור $a=1$?״ — $u\equiv1$ מקיים הכול $\Rightarrow$ מיחידות & $u\equiv1$; ראו \rref{7}\\\hline
+\en{2025A-Q2} & $u_t=\lap u+q$ במלבן מבודד מכל צדדיו: למצב עמיד נדרש $\oint\partial_nu=0\ne-q\cdot$שטח $\Rightarrow$ אין; (ב) שפת דיריכלה אחת $\Rightarrow$ יש & $u=qt+e^{-8t}\cos2x\cos2y$; ראו \rref{17}\\\hline
+\en{2013B-Q3} & נוימן \emph{מחוץ} לכדור: אין תנאי תאימות, $\frac{B_0}{r}$ נושא את השטף & \eref{12.2}\\\hline
+\en{2010B-Q3} & טבעת, דיריכלה בשתי השפות: שומרים $\ln\rho$ ושני סימני החזקה & ראו \rref{2}\\\hline
+\end{tabular}
+\end{center}

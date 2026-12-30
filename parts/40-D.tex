@@ -1,0 +1,844 @@
+% ============================================================
+%  40-D : אשכול ד׳ — חשבון וריאציות (מתכונים 32–37)
+% ============================================================
+\providecommand{\Dthen}{\ensuremath{\;\Leftarrow\;}}   % "לכן" בתוך טקסט עברי (חץ בכיוון הקריאה)
+\providecommand{\Dok}{\ensuremath{\checkmark}}
+\cluster{ד׳}{חשבון וריאציות ואקסטרמלים}
+
+\textbf{מה יש באשכול.} מחפשים פונקציה $y(x)$ (או $u(x,y)$) שמביאה \emph{פונקציונל} $I[y]=\int_a^b F\dd x$ לערך קיצון. פונקציונל מקבל פונקציה ומחזיר מספר; \emph{אקסטרמל} הוא פונקציה שבה ״הנגזרת הראשונה״ של $I$ מתאפסת. אצל אסף זה כמעט תמיד סעיף א׳ של שאלה שסעיף ב׳ שלה הוא פונקציית גרין או משוואה אינטגרלית — אלה נקודות בטוחות אם עובדים מכנית לפי המתכון.
+
+\textbf{מאיפה הכול מגיע (שורה אחת שכדאי לזכור).} מציבים $y+\varepsilon\eta$ ודורשים $\frac{d}{d\varepsilon}I[y+\varepsilon\eta]\big|_{\varepsilon=0}=0$ לכל $\eta$. אחרי אינטגרציה בחלקים:
+\[ \delta I=\int_a^b\Big(F_y-\frac{d}{dx}F_{y'}\Big)\eta\dd x+\Big[F_{y'}\,\eta\Big]_a^b=0 . \]
+האינטגרל חייב להתאפס לכל $\eta$ \Dthen \textbf{משוואת אוילר–לגראנז׳} (\en{EL}). איבר השפה מתאפס או כי $\eta=0$ בקצה (ערך $y$ נתון שם), או — אם $y$ לא נתון בקצה — כי דורשים $F_{y'}=0$ שם (\textbf{תנאי שפה טבעי}, \rref{34}). כל שאר האשכול הוא הכללות של השורה הזאת.
+
+\begin{keyformula}
+\textbf{משוואות אוילר–לגראנז׳ — כל המקרים במקום אחד}
+\[ \begin{array}{lll}
+I=\int F(x,y,y')\dd x: & F_y-\dfrac{d}{dx}F_{y'}=0 & \mheb{(מתכון 32)}\\[6pt]
+I=\int F\dd x,\ \ \int G\dd x=c: & \text{EL}\mheb{עבור} K=F+\lambda G & \mheb{(מתכון 33)}\\[6pt]
+I=\int F(x,y,y',z,z')\dd x: & F_y-\dfrac{d}{dx}F_{y'}=0,\quad F_z-\dfrac{d}{dx}F_{z'}=0 & \mheb{(מתכון 34)}\\[6pt]
+I=\int F(x,y,y',y'')\dd x: & F_y-\dfrac{d}{dx}F_{y'}+\dfrac{d^2}{dx^2}F_{y''}=0 & \mheb{(מתכון 35)}\\[6pt]
+I=\iint F(x,y,u,u_x,u_y)\dd x\dd y: & F_u-\pd{}{x}F_{u_x}-\pd{}{y}F_{u_y}=0 & \mheb{(מתכון 36)}
+\end{array} \]
+\end{keyformula}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{|X|c|p{0.36\linewidth}|}\hline
+\thead{מה רואים בשאלה} & \thead{מתכון} & \thead{מבחנים}\\\hline
+$\int_a^bF(x,y,y')\dd x$, שני ערכי קצה נתונים; איבר ״מוזר״ כמו $y^2y'$, $yy'$; $F$ בלי $y$ או בלי $x$ & \rrefs{32} & \en{2025A-Q4b, 2024B-Q4, 2018B-Q3, 2017A-Q2, 2013B-Q4, 2011B-Q4}\\\hline
+״תחת האילוץ $J[y]=\int G\dd x=$ קבוע״ & \rrefs{33} & \en{2025B-Q5a, 2024A-Q4a, 2023B-Q4a, 2022A-Q2, 2021A-Q2, 2010A-Q2}\\\hline
+״$y(b)$ שרירותי״, קצה חופשי, קצה על עקומה; שתי פונקציות $y,z$ & \rrefs{34} & \en{2016B-Q2, 2016A-Q2}\\\hline
+$y''$ בתוך $F$ (קורה), ארבעה תנאי שפה & \rrefs{35} & \en{2019B-Q3, 2015A-Q4}\\\hline
+אינטגרל כפול $\iint F(u,u_x,u_y)$, ״קבלו את משוואת \en{EL} וסווגו״ & \rrefs{36} & \en{2023A-Q3, 2020A-Q2, 2020B-Q3a, 2019A-Q1, 2011A-Q4, 2009A-Q4}\\\hline
+״הערך העצמי הנמוך״, מנת ריילי, פונקציית ניסיון & \rrefs{37} & \en{2015B-Q4} + הרצאה 26.2\\\hline
+\end{tabularx}
+\end{center}
+
+\begin{warnbox}
+\warn \textbf{איך גוזרים (נכון לכל האשכול).} ב־$F_y$ וב־$F_{y'}$ מתייחסים ל־$x,\,y,\,y'$ כאל \textbf{שלושה משתנים בלתי תלויים} (גזירה חלקית). רק אחר כך מציבים $y=y(x)$ וגוזרים את $F_{y'}$ \textbf{נגזרת מלאה} לפי $x$:
+$\frac{d}{dx}g(x,y,y')=g_x+g_y\,y'+g_{y'}\,y''$. לא לשכוח כלל מכפלה (למשל $\frac{d}{dx}(2x^2y')=4xy'+2x^2y''$) ואת הסימן כש־$F$ מכילה $-y'^2$.
+\end{warnbox}
+
+% ============================================================ 32
+\recipe{32}{אוילר–לגראנז׳ חד־ממדי: זהות בלטרמי, קואורדינטה ציקלית, ברכיסטוכרונה והתקזזות נגזרות מלאות}
+
+\begin{rtrigger}
+״מצאו את האקסטרמל של $I[y]=\int_a^bF(x,y,y')\dd x$ עם $y(a)=A,\ y(b)=B$״ או ״רשמו את משוואת אוילר–לגראנז׳״: אינטגרל יחיד, פונקציה אחת, \textbf{שני ערכי קצה נתונים, בלי אילוץ}. גם: ניסוח גאומטרי/פיזיקלי (אורך מסלול, זמן נפילה — ברכיסטוכרונה).\\
+אם במקום זה רואים: ״תחת האילוץ״ \Dthen \rref{33}; ערך קצה חסר / ״שרירותי״ / שתי פונקציות \Dthen \rref{34}; $y''$ בתוך $F$ \Dthen \rref{35}; אינטגרל כפול \Dthen \rref{36}.
+\end{rtrigger}
+
+\begin{ringredients}
+\begin{keyformula}
+\[ \frac{\partial F}{\partial y}-\frac{d}{dx}\Big(\frac{\partial F}{\partial y'}\Big)=0 \qquad\qquad \frac{d}{dx}g(x,y,y')=g_x+g_y\,y'+g_{y'}\,y'' \]
+\end{keyformula}
+\textbf{קיצורי דרך (לסרוק לפני כל חישוב):}
+\begin{itemize}
+\item \textbf{$F$ לא תלויה ב־$y$} (״$y$ ציקלי״): $F_y=0$ \Dthen $\frac{d}{dx}F_{y'}=0$ \Dthen \hl{$F_{y'}=C$} — מד״ר מסדר ראשון.
+\item \textbf{$F$ לא תלויה ב־$x$ במפורש}: זהות בלטרמי \hl{$F-y'F_{y'}=C$}. הוכחה בשורה:
+$\frac{d}{dx}(F-y'F_{y'})=F_yy'+F_{y'}y''-y''F_{y'}-y'\frac{d}{dx}F_{y'}=y'\big(F_y-\frac{d}{dx}F_{y'}\big)=0$.
+כדאי רק כש־$F$ כוללת שורש; עבור $F=g(y)\sqrt{1+y'^2}$ מקבלים מיד $\dfrac{g(y)}{\sqrt{1+y'^2}}=C$.
+\item \textbf{איבר שהוא נגזרת מלאה} $\frac{d}{dx}\Phi(x,y)=\Phi_x+\Phi_y\,y'$ — \hl{לא תורם דבר ל־\en{EL}}. הרשימה שצריך לזהות בעין:
+\[ yy'=\Big(\tfrac{y^2}{2}\Big)',\qquad y^2y'=\Big(\tfrac{y^3}{3}\Big)',\qquad g(y)\,y'=\Big(\textstyle\int g\dd y\Big)',\qquad y+xy'=(xy)' . \]
+\item \textbf{״כמעט״ נגזרת מלאה}: $x\,yy'=\big(\frac{xy^2}{2}\big)'-\frac{y^2}{2}$ \Dthen מבחינת \en{EL} האיבר $xyy'$ שקול ל־$-\frac{y^2}{2}$.
+\item \textbf{איבר שלא תלוי ב־$y$ וב־$y'$} (כמו $2x^2$): משנה את ערך $I$ אבל לא את האקסטרמל. \textbf{קבוע כפלי} לפני האינטגרל (כמו $\frac{1}{8\pi}$): לא משנה את האקסטרמל.
+\end{itemize}
+\textbf{פתרון המד״ר שמתקבלת} (הטבלאות המלאות: מד״ר — \tref{ode}; ניחושים ורזוננס — \tref{guess}; אוילר — \tref{euler}):
+\begin{itemize}
+\item $y''+k^2y=0$ \Dthen $A\cos kx+B\sin kx$;\quad $y''-k^2y=0$ \Dthen $A\cosh kx+B\sinh kx$;\quad $(p(x)y')'=0$ \Dthen $y'=C/p$ ואינטגרציה.
+\item \textbf{משוואת אוילר} (נוצרת מ־$x^2y'^2$ יחד עם $y^2$): $ax^2y''+bxy'+cy=0$, מציבים $y=x^\alpha$ \Dthen $a\alpha(\alpha-1)+b\alpha+c=0$. שורש כפול: $x^\alpha,\ x^\alpha\ln x$; שורשים מרוכבים $\mu\pm i\nu$: $x^\mu\cos(\nu\ln x),\ x^\mu\sin(\nu\ln x)$.
+\item אגף ימין לא אפס: $y=y_h+y_p$, כאשר $y_p$ מחקה את צורת אגף ימין (פולינום \Dthen פולינום מאותה מעלה; $\cos\omega x$ \Dthen $a\cos\omega x+b\sin\omega x$). \textbf{רזוננס} (אגף ימין פותר את ההומוגנית) \Dthen מכפילים את הניחוש ב־$x$.
+\end{itemize}
+\textbf{מינימום או מקסימום?} \en{EL} היא תנאי \emph{הכרחי} בלבד (״אקסטרמל״ = מועמד).
+\begin{itemize}
+\item \textbf{תנאי לז׳נדר}: במינימום $F_{y'y'}\ge0$ לאורך האקסטרמל, במקסימום $F_{y'y'}\le0$ (הכרחי, לא מספיק). אם $F$ מכילה $-y'^2$ — האקסטרמל \emph{לא יכול} להיות מינימום.
+\item \textbf{פונקציונל ריבועי} $\int(py'^2+qy^2-2fy)\dd x$ עם $p>0,\ q\ge0$ וקצוות קבועים: האקסטרמל הוא \textbf{המינימום הגלובלי}, כי לכל $\eta$ שמתאפסת בקצוות $I[y+\eta]=I[y]+\int(p\eta'^2+q\eta^2)\dd x\ge I[y]$ (האיבר הלינארי ב־$\eta$ מתאפס בדיוק בגלל \en{EL}).
+\end{itemize}
+\textbf{בעיות קלאסיות עם שורש} (הרצאה 24, תרגול 4): אלמנט אורך $\dd s=\sqrt{1+y'^2}\dd x$, זמן $\dd t=\dd s/v$.
+\begin{center}\small
+\begin{tabular}{|p{0.24\linewidth}|c|p{0.25\linewidth}|p{0.27\linewidth}|}\hline
+\thead{בעיה} & \thead{$F$} & \thead{קיצור} & \thead{תוצאה}\\\hline
+מסלול קצר במישור & $\sqrt{1+y'^2}$ & $F_{y'}=C$ \Dthen $y'$ קבוע & קו ישר\\\hline
+עקרון פרמה, $n=n(x)$ & $n(x)\sqrt{1+y'^2}$ & $\frac{ny'}{\sqrt{1+y'^2}}=C$ & $n\sin\alpha$ קבוע (סנל)\\\hline
+ברכיסטוכרונה ($y$ כלפי מטה) & $\sqrt{\frac{1+y'^2}{2gy}}$ & בלטרמי: $y(1+y'^2)=2a$ & ציקלואידה $x=a(\theta-\sin\theta)$, $y=a(1-\cos\theta)$\\\hline
+בועת סבון בין שתי טבעות & $r\sqrt{1+r'^2}$ & בלטרמי: $\frac{r}{\sqrt{1+r'^2}}=C$ & קטנואיד $r=C\cosh\frac{z-z_0}{C}$\\\hline
+\end{tabular}
+\end{center}
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{רושמים את $F$} (האינטגרנד בלבד) ומשמיטים קבוע כפלי שלפני האינטגרל. בבעיה גאומטרית בונים קודם את הפונקציונל: אורך $\int\sqrt{1+y'^2}\dd x$, זמן $\int\frac{\dd s}{v}$.
+\item \textbf{מוחקים איברים שהם נגזרת מלאה} ($y^2y'$, $yy'$, $(xy)'$ …).
+\why $\int_a^b\frac{d\Phi}{dx}\dd x=\Phi(b,y(b))-\Phi(a,y(a))$ תלוי רק בערכי הקצה, והם \emph{קבועים} לכל הפונקציות המתחרות; איבר כזה מוסיף אותו מספר לכל $y$ ולכן לא משפיע על השאלה איזו $y$ היא האקסטרמל.
+\assaf לכתוב במפורש: ״$y^2y'=\frac{d}{dx}\big(\frac{y^3}{3}\big)$ הוא נגזרת מלאה; תרומתו ל־$I$ תלויה רק בערכי הקצה ולכן אינה משפיעה על משוואת אוילר–לגראנז׳״. מי שלא בטוח — לא מוחק, גוזר הכול, והאיברים מתקזזים לבד (ראו \eref{32.2}).
+\item \textbf{בודקים קיצורים}: אין $y$ ב־$F$ \Dthen $F_{y'}=C$. אין $x$ ב־$F$ \emph{ויש שורש} \Dthen בלטרמי $F-y'F_{y'}=C$.
+\why שניהם מורידים את הסדר: מד״ר מסדר ראשון במקום שני. אם \en{EL} הרגילה יוצאת לינארית (למשל $F=y'^2-y^2$) — עדיף \en{EL} רגילה; בלטרמי ייתן משוואה לא לינארית.
+\item \textbf{מחשבים $F_y$ ו־$F_{y'}$} כאילו $y,y'$ סימבולים בלתי תלויים. (למשל עבור $\frac34y^2$: $F_y=\frac32y$.)
+\item \textbf{גוזרים את $F_{y'}$ נגזרת מלאה לפי $x$} (כלל מכפלה!) ומציבים ב־$F_y-\frac{d}{dx}F_{y'}=0$. מסדרים לצורה $a(x)y''+b(x)y'+c(x)y=f(x)$ עם מקדם חיובי ל־$y''$.
+\item \textbf{פותרים את המד״ר} לפי הסוג (ראו חומרי הגלם): מקדמים קבועים / אוילר / $(py')'=0$ / פתרון פרטי.
+\why לניחוש $y=x^\alpha$ במשוואת אוילר: כל איבר $x^2y''$, $xy'$, $y$ מחזיר את אותה חזקה $x^\alpha$, ולכן נשארת משוואה אלגברית ל־$\alpha$.
+אם \en{EL} לא לינארית — מחפשים \emph{פירוק לגורמים}; כל גורם הוא ענף נפרד.
+\item \textbf{מציבים את שני תנאי השפה} \Dthen שתי משוואות לינאריות לשני הקבועים. פותרים במפורש.
+\item \textbf{אם נשאל — ערך $I$ וסוג הקיצון.} מציבים את האקסטרמל ב־$I$. לסוג הקיצון: שורה אחת עם תנאי לז׳נדר או עם טיעון הקמירות (חומרי הגלם). \assaf אם השאלה אומרת ״מינימלי״ אבל $F_{y'y'}<0$ — כותבים את האקסטרמל ומוסיפים: ״זהו מקסימום; לפונקציונל אין מינימום״.
+\item \textbf{בדיקה}: מציבים בחזרה במד״ר ובשני תנאי השפה.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{פקטור 2}: $\partial_y\big(\frac34y^2\big)=\frac32y$ ולא $\frac34y$ (\en{2025A-Q4b}).
+\item \warn \textbf{סימן}: $F=+\frac12y'^2+\dots$ נותן $-y''+F_y=0$; $F=-\frac12y'^2+\dots$ נותן $+y''+F_y=0$ (\en{2024B-Q4}).
+\item \warn \textbf{האיבר המוזר הוא מלכודת מכוונת של אסף}: $y^2y'$ ב־\en{2024B-Q4} נעלם לגמרי. אבל זה נכון רק כששני הקצוות קבועים — עם קצה חופשי נגזרת מלאה \emph{משנה} את התנאי הטבעי (\rref{34}).
+\item \warn \textbf{בלטרמי אסור כש־$x$ מופיע במפורש} — כולל $x$ שנכנס דרך אילוץ ($K=F+\lambda xy'$). בנוסף, בלטרמי התקבל מכפל ב־$y'$, ולכן הוא ״מרשה״ גם $y=$ קבוע; פתרון קבוע חייבים לבדוק ב־\en{EL} המקורית.
+\item \warn \textbf{$F$ בלי $y'$}: \en{EL} היא $F_y(x,y)=0$ — משוואה אלגברית, בלי קבועים חופשיים; בדרך כלל אי אפשר לקיים שני תנאי שפה.
+\item \warn \textbf{״מינימלי״ שהוא בעצם מקסימום}: ב־\en{2018B-Q3} יש $-\frac{y'^2}{4}$ \Dthen $F_{y'y'}=-\frac12<0$: האקסטרמל הוא מקסימום.
+\item \tip \textbf{\en{EL} לא לינארית}: לחפש פירוק לגורמים לפני שמנסים לפתור (\eref{32.4}); תנאי השפה בוחרים את הענף.
+\item \tip \textbf{ערך $I$ בלי אינטגרל} (פונקציונל ריבועי הומוגני $\int(py'^2+qy^2)$): אינטגרציה בחלקים ושימוש ב־\en{EL} נותנים $I=\big[p\,y\,y'\big]_a^b$ (ראו \eref{32.1}).
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2025 מועד א׳, שאלה 4ב (אסף) — \en{2025A-Q4b}}
+\question מצאו את האקסטרמל של הפונקציונל $I[y(x)]=\int_1^2\big(x^2y'^2+\tfrac34y^2\big)\dd x$ עם תנאי השפה $y(1)=1,\ y(2)=0$.
+\solution
+\step{1} \textbf{זיהוי.} פונקציה אחת, שני קצוות נתונים, אין אילוץ \Dthen מתכון 32. אין נגזרת מלאה למחוק; $F$ תלויה גם ב־$x$ וגם ב־$y$ \Dthen אין קיצור דרך. השילוב $x^2y'^2$ עם $y^2$ \Dthen צפויה משוואת אוילר.
+\step{2} \textbf{נגזרות חלקיות.} $F=x^2y'^2+\frac34y^2$:
+\[ F_y=\tfrac34\cdot2y=\tfrac32y,\qquad F_{y'}=2x^2y' . \]
+\step{3} \textbf{נגזרת מלאה והצבה.} לפי כלל המכפלה $\frac{d}{dx}\big(2x^2y'\big)=4xy'+2x^2y''$. משוואת \en{EL}:
+\[ \tfrac32y-4xy'-2x^2y''=0\quad\xrightarrow{\ \times(-2)\ }\quad 4x^2y''+8xy'-3y=0 . \]
+\step{4} \textbf{פתרון המד״ר — משוואת אוילר} ($a=4,\ b=8,\ c=-3$). מציבים $y=x^\alpha$ (כל איבר מחזיר $x^\alpha$):
+\[ 4\alpha(\alpha-1)+8\alpha-3=4\alpha^2+4\alpha-3=0\ \Rightarrow\ \alpha=\frac{-4\pm\sqrt{16+48}}{8}=\frac{-4\pm8}{8}\ \Rightarrow\ \alpha=\tfrac12\ \ \mheb{או}\ \ \alpha=-\tfrac32 . \]
+\[ y=A\,x^{1/2}+B\,x^{-3/2} . \]
+\step{5} \textbf{תנאי שפה.} $y(1)=A+B=1$. $y(2)=\sqrt2A+\frac{B}{2\sqrt2}=0$; כופלים ב־$2\sqrt2$: $4A+B=0$ \Dthen $B=-4A$. מציבים בראשונה: $-3A=1$ \Dthen $A=-\frac13$, $B=\frac43$.
+\begin{answerbox}\[ \boxed{y(x)=-\tfrac13\sqrt{x}+\tfrac43\,x^{-3/2}} \]\end{answerbox}
+\step{6} \textbf{סוג הקיצון וערך $I$ (לא נדרש; שורה אחת).} פונקציונל ריבועי עם $p=x^2>0$, $q=\frac34>0$ וקצוות קבועים \Dthen זהו \emph{המינימום}. הערך: $I=\big[x^2yy'\big]_1^2=0-y(1)y'(1)$, ו־$y'(1)=-\frac16-2=-\frac{13}{6}$ \Dthen $I_{\min}=\frac{13}{6}$.
+\begin{warnbox}
+\warn \textbf{טעות בפתרון הרשמי:} מופיע שם ״$4xy''$״ — טעות הקלדה. המשוואה הנכונה היא $4x^2y''+8xy'-3y=0$ (ומשם אותם $\alpha$ ואותה תשובה).
+\end{warnbox}
+\selfcheck $y(1)=-\frac13+\frac43=1$ \Dok{} · $y(2)=-\frac{\sqrt2}{3}+\frac43\cdot\frac{1}{2\sqrt2}=-\frac{\sqrt2}{3}+\frac{\sqrt2}{3}=0$ \Dok{} · הצבת $x^{1/2}$ במד״ר: $4\cdot\frac12\cdot(-\frac12)+8\cdot\frac12-3=-1+4-3=0$ \Dok{} · הצבת $x^{-3/2}$: $4\cdot(-\frac32)(-\frac52)+8\cdot(-\frac32)-3=15-12-3=0$ \Dok{}.
+\end{rexample}
+
+\begin{rexample}{מבחן 2024 מועד ב׳, שאלה 4 (אסף) — \en{2024B-Q4} — מלכודת $y^2y'$}
+\question (א) נתון $I[y]=\int_0^\ell\big(y^2y'+2y^2-xy-\frac12y'^2\big)\dd x$. רשמו את משוואת אוילר–לגראנז׳ לאקסטרמל. (ב) המשוואה מ־(א) היא $\hat Ly=f(x)$. מצאו את פונקציית גרין של $\hat L$ בקטע $[0,\ell]$ עם $y'(0)=y'(\ell)=0$. (ג) רשמו את הפתרון באמצעות פונקציית גרין (השאירו כאינטגרל).
+\solution
+\step{1} \textbf{זיהוי המלכודת.} $y^2y'=\frac{d}{dx}\big(\frac{y^3}{3}\big)$ — נגזרת מלאה. תרומתה ל־$I$ היא $\frac{y(\ell)^3-y(0)^3}{3}$, תלויה רק בערכי הקצה, ולכן אינה משפיעה על \en{EL}. נשאר $\tilde F=2y^2-xy-\frac12y'^2$.
+\step{2} \textbf{(א) נגזרות.} $\tilde F_y=4y-x$, $\tilde F_{y'}=-y'$, $\frac{d}{dx}\tilde F_{y'}=-y''$. \en{EL}: $4y-x-(-y'')=0$, כלומר
+\begin{answerbox}\[ \boxed{y''+4y=x}\qquad\qquad \hat L=\frac{d^2}{dx^2}+4,\quad f(x)=x . \]\end{answerbox}
+\step{3} \textbf{בדיקה בלי למחוק} (למי שלא בטוח — כך רואים את ההתקזזות): $F_y=2yy'+4y-x$, $F_{y'}=y^2-y'$, $\frac{d}{dx}F_{y'}=2yy'-y''$. לכן
+$F_y-\frac{d}{dx}F_{y'}=2yy'+4y-x-2yy'+y''=y''+4y-x$ — האיבר $2yy'$ מתקזז, אותה משוואה \Dok{}.
+\step{4} \textbf{(ב)+(ג) — פונקציית גרין} (האלגוריתם המלא: \rref{38}). $y_1=\cos2x$ מקיים $y_1'(0)=0$; $y_2=\cos2(x-\ell)$ מקיים $y_2'(\ell)=0$. הוורונסקיאן:
+$W=y_1y_2'-y_1'y_2=-2\cos2x\sin2(x-\ell)+2\sin2x\cos2(x-\ell)=2\sin\big(2x-2(x-\ell)\big)=2\sin2\ell$, ו־$a_2=1$:
+\begin{answerbox}\[ \boxed{G(x,\xi)=\frac{\cos(2x_<)\,\cos\!\big(2(x_>-\ell)\big)}{2\sin2\ell}},\qquad y(x)=\int_0^\ell G(x,\xi)\,\xi\dd\xi\qquad(\sin2\ell\neq0). \]\end{answerbox}
+אם מחשבים את האינטגרל: $y=\frac x4-\frac{\sin2x}{8}+\frac{\tan\ell}{8}\cos2x$.
+\begin{warnbox}
+\warn כש־$\sin2\ell=0$ (כלומר $\ell=\frac{n\pi}{2}$) המספר $4=(n\pi/\ell)^2$ הוא ערך עצמי של בעיית נוימן \Dthen רזוננס, $G$ לא קיימת. בנוסף: הסימן השלילי של $\frac12y'^2$ הוא שנותן $+y''$.
+\end{warnbox}
+\selfcheck $y=\frac x4-\frac{\sin2x}{8}+\frac{\tan\ell}{8}\cos2x$: $y''+4y=\frac{\sin 2x}{2}-\frac{\tan\ell}{2}\cos2x+x-\frac{\sin2x}{2}+\frac{\tan\ell}{2}\cos2x=x$ \Dok{} · $y'(0)=\frac14-\frac14=0$ \Dok{} · $y'(\ell)=\frac14-\frac{\cos2\ell}{4}-\frac{\tan\ell\sin2\ell}{4}=\frac{2\sin^2\ell}{4}-\frac{2\sin^2\ell}{4}=0$ \Dok{}.
+\end{rexample}
+
+\begin{rexample}{מבחן 2011 מועד ב׳, שאלה 4 — \en{2011B-Q4} — נגזרת מלאה + קואורדינטה ציקלית}
+\question מצאו את האקסטרמל של $I[y]=\int_1^e\big[x(y')^2+yy'\big]\dd x$, $y(1)=0,\ y(e)=1$.
+\solution
+\step{1} \textbf{מחיקה.} $yy'=\big(\frac{y^2}{2}\big)'$ — נגזרת מלאה; תרומתה $\frac{y(e)^2-y(1)^2}{2}=\frac12$ קבועה לכל הפונקציות המתחרות. נשאר $\tilde F=xy'^2$.
+\step{2} \textbf{קיצור.} $\tilde F$ לא תלויה ב־$y$ ($y$ ציקלי) \Dthen $\tilde F_{y'}=2xy'=C$.
+\step{3} \textbf{פתרון.} $y'=\frac{c}{x}$ (עם $c=C/2$) \Dthen $y=c\ln x+d$.
+\step{4} \textbf{תנאי שפה.} $y(1)=d=0$; $y(e)=c\cdot1=1$ \Dthen $c=1$.
+\begin{answerbox}\[ \boxed{y=\ln x},\qquad I=\int_1^e\Big(x\cdot\frac{1}{x^2}+\frac{\ln x}{x}\Big)\dd x=\Big[\ln x+\tfrac12\ln^2x\Big]_1^e=1+\frac12=\frac32 . \]\end{answerbox}
+\selfcheck $2xy'=2$ קבוע \Dok{} · $y(1)=0$, $y(e)=1$ \Dok{} · $p=x>0$ \Dthen מינימום.
+\end{rexample}
+
+\begin{rexample}{מבחן 2013 מועד ב׳, שאלה 4 — \en{2013B-Q4} — \en{EL} לא לינארית שמתפרקת}
+\question מצאו את האקסטרמל של $I[y]=\int_0^2\big[x(y')^3-3y(y')^2\big]\dd x$, $y(0)=4,\ y(2)=6$.
+\solution
+\step{1} \textbf{נגזרות חלקיות.} $F_y=-3y'^2$, $\ F_{y'}=3xy'^2-6yy'$.
+\step{2} \textbf{נגזרת מלאה} (כלל מכפלה בכל איבר): $\frac{d}{dx}F_{y'}=3y'^2+6xy'y''-6y'^2-6yy''=-3y'^2+6xy'y''-6yy''$. לכן
+\[ F_y-\tfrac{d}{dx}F_{y'}=-3y'^2+3y'^2-6xy'y''+6yy''=6y''\,(y-xy')=0 . \]
+\step{3} \textbf{מכפלה שווה אפס \Dthen שני ענפים.} (א) $y''=0$ \Dthen $y=c_1x+c_2$. (ב) $y=xy'$ \Dthen $\frac{\dd y}{y}=\frac{\dd x}{x}$ \Dthen $y=Cx$.
+\step{4} \textbf{תנאי שפה.} ענף (ב) נותן $y(0)=0\neq4$ — נפסל. בענף (א): $y(0)=c_2=4$; $y(2)=2c_1+4=6$ \Dthen $c_1=1$.
+\begin{answerbox}\[ \boxed{y=x+4} \]\end{answerbox}
+\selfcheck $y''=0$ \Dok{} · $y(0)=4$, $y(2)=6$ \Dok{}.
+\end{rexample}
+
+\begin{rexample}{הרצאה 24 / תרגול 4 (לא ממבחן) — ברכיסטוכרונה: בלטרמי בפעולה}
+\question חלקיק מחליק ללא חיכוך ממנוחה מהראשית אל הנקודה $(x_1,y_1)$, כאשר ציר $y$ מכוון \emph{כלפי מטה}. מצאו את המסלול $y(x)$ שלאורכו זמן הירידה מינימלי.
+\solution
+\step{1} \textbf{בניית הפונקציונל.} שימור אנרגיה: $\frac12mv^2=mgy$ \Dthen $v=\sqrt{2gy}$. זמן: $T[y]=\int\frac{\dd s}{v}=\int_0^{x_1}\sqrt{\frac{1+y'^2}{2gy}}\dd x$. הקבוע $\frac{1}{\sqrt{2g}}$ לא משנה את האקסטרמל: $F=\sqrt{\frac{1+y'^2}{y}}$.
+\step{2} \textbf{קיצור.} $F$ לא תלויה ב־$x$ ויש שורש \Dthen בלטרמי. $F_{y'}=\dfrac{y'}{\sqrt{y}\sqrt{1+y'^2}}$, ולכן
+\[ F-y'F_{y'}=\frac{1+y'^2}{\sqrt y\sqrt{1+y'^2}}-\frac{y'^2}{\sqrt y\sqrt{1+y'^2}}=\frac{1}{\sqrt{y\,(1+y'^2)}}=C\quad\Longrightarrow\quad y\,(1+y'^2)=\frac{1}{C^2}\equiv2a . \]
+\step{3} \textbf{הפרדת משתנים.} $y'=\sqrt{\frac{2a-y}{y}}$ \Dthen $\dd x=\sqrt{\frac{y}{2a-y}}\dd y$. הצבה שמפשטת את השורש: $y=a(1-\cos\theta)=2a\sin^2\frac\theta2$. אז $2a-y=2a\cos^2\frac\theta2$, $\sqrt{\frac{y}{2a-y}}=\tan\frac\theta2$, ו־$\dd y=a\sin\theta\dd\theta=2a\sin\frac\theta2\cos\frac\theta2\dd\theta$:
+\[ \dd x=\tan\tfrac\theta2\cdot2a\sin\tfrac\theta2\cos\tfrac\theta2\dd\theta=2a\sin^2\tfrac\theta2\dd\theta=a(1-\cos\theta)\dd\theta\ \Rightarrow\ x=a(\theta-\sin\theta)+x_0 . \]
+\step{4} \textbf{תנאי שפה.} המסלול יוצא מהראשית ($\theta=0$) \Dthen $x_0=0$. הקבוע $a$ והערך $\theta_1$ נקבעים משתי המשוואות $x_1=a(\theta_1-\sin\theta_1)$, $y_1=a(1-\cos\theta_1)$ (משוואה טרנסצנדנטית; למשל עבור $(x_1,y_1)=(\pi,2)$: $a=1,\ \theta_1=\pi$).
+\begin{answerbox}\[ \boxed{x=a(\theta-\sin\theta),\qquad y=a(1-\cos\theta)}\qquad\mheb{(ציקלואידה),}\qquad T=\theta_1\sqrt{a/g} . \]\end{answerbox}
+\textbf{זמן הירידה:} על הציקלואידה $\dd s=2a\sin\frac\theta2\dd\theta$ ו־$v=\sqrt{2gy}=2\sqrt{ga}\sin\frac\theta2$ \Dthen $T=\int_0^{\theta_1}\sqrt{a/g}\dd\theta=\theta_1\sqrt{a/g}$.
+\selfcheck הצבה בבלטרמי: $y'=\frac{\dd y/\dd\theta}{\dd x/\dd\theta}=\frac{\sin\theta}{1-\cos\theta}=\cot\frac\theta2$ \Dthen $y(1+y'^2)=2a\sin^2\frac\theta2\cdot\frac{1}{\sin^2\frac\theta2}=2a$ \Dok{} · ממדים: $\sqrt{a/g}$ הוא זמן \Dok{}.
+\end{rexample}
+
+\textbf{מבחנים נוספים מאותו סוג (מתכון 32):}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{|c|X|p{0.33\linewidth}|}\hline
+\thead{מבחן} & \thead{מה שונה / הדרך} & \thead{תשובה}\\\hline
+\en{2017A-Q2} & $\int_0^L[\frac12y'^2-\alpha y]\dd x$, $y(0)=y(L)=0$. \en{EL}: $-\alpha-y''=0$ \Dthen $y=-\frac\alpha2x^2+c_1x+c_2$; $c_2=0$, $c_1=\frac{\alpha L}{2}$ (מיתר תחת עומס אחיד; מינימום) & $y=\frac\alpha2x(L-x)$\\\hline
+\en{2018B-Q3} & $\int_0^1\big(-\frac{y'^2}{4}+\frac{xyy'}{2}\big)\dd x$, $y(0)=0,\ y(1)=2$. $xyy'\simeq-\frac{y^2}{2}$ \Dthen $F\simeq-\frac{y'^2}{4}-\frac{y^2}{4}$ \Dthen $y''=y$ \Dthen $y=A\sinh x$. נשאל ״מינימלי״ אבל $F_{y'y'}=-\frac12<0$: זה \textbf{מקסימום} & $y=\frac{2\sinh x}{\sinh1}$,\quad $I_{\max}=1-\coth1$\\\hline
+\end{tabularx}
+\end{center}
+
+% ============================================================ 33
+\recipe{33}{וריאציות עם אילוץ אינטגרלי (כופל לגראנז׳): $\lambda$ יחיד, משפחות שטורם–ליוביל, אילוץ אורך ואילוץ נקודתי}
+
+\begin{rtrigger}
+״מצאו את האקסטרמל של $I[y]=\int_a^bF\dd x$ \textbf{תחת האילוץ} $J[y]=\int_a^bG\dd x=c$״. מופיע כמעט בכל מבחן של אסף. שני תתי־טיפוסים שמזהים בעין:
+\textbf{טיפוס א׳} — האילוץ לינארי ב־$y$ ($\int y$, $\int xy'$) או שתנאי השפה אינם הומוגניים \Dthen \textbf{$\lambda$ יחיד} ואקסטרמל יחיד.
+\textbf{טיפוס ב׳} — $F$ ו־$G$ ריבועיים ($y^2$, $y'^2$) \emph{ותנאי השפה הומוגניים} \Dthen בעיית ערכים עצמיים, ״מצאו את \textbf{משפחת} הפונקציות״.\\
+אילוץ אורך $\int\sqrt{1+y'^2}\dd x=L$ \Dthen בעיה איזופרימטרית (\eref{33.5}). אילוץ שאינו אינטגרל אלא קשר $g(x,y,z)=0$ לכל $x$ \Dthen כופל $\lambda(x)$ (\eref{33.6}). בלי אילוץ \Dthen \rref{32}. ״העריכו את הערך העצמי בפונקציית ניסיון״ \Dthen \rref{37}.
+\end{rtrigger}
+
+\begin{ringredients}
+\begin{keyformula}
+\[ K=F+\lambda G,\qquad \frac{\partial K}{\partial y}-\frac{d}{dx}\frac{\partial K}{\partial y'}=0,\qquad \lambda=\mheb{מספר קבוע לא ידוע.} \]
+\end{keyformula}
+\textbf{מוסכמת הספר:} $K=F+\lambda G$. בפתרונות רשמיים מופיע לפעמים $F-\lambda G$ — זה שקול, רק $\lambda$ מחליף סימן; האקסטרמל $y(x)$ זהה.
+\begin{itemize}
+\item \textbf{טיפוס א׳ — ספירת נעלמים}: שלושה נעלמים ($c_1,c_2,\lambda$) ושלוש משוואות (שני תנאי שפה + האילוץ).
+\item \textbf{אילוץ עם $xy'$} — אינטגרציה בחלקים: $\int_a^bxy'\dd x=\big[xy\big]_a^b-\int_a^by\dd x$. אם $y$ מתאפס בקצוות, $\int xy'=c$ הוא בעצם $\int y=-c$.
+\item \textbf{טיפוס ב׳ — פונקציות עצמיות של $X''+k^2X=0$ על $[0,L]$} (הטבלה המלאה: \tref{sl}):
+\end{itemize}
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|c|}\hline
+\thead{תנאי שפה} & \thead{$X_n(x)$} & \thead{$k_n$} & \thead{$n$} & \thead{$\int_0^LX_n^2\dd x$}\\\hline
+$y(0)=y(L)=0$ & $\sin\frac{n\pi x}{L}$ & $\frac{n\pi}{L}$ & $1,2,\dots$ & $\frac L2$\\\hline
+$y'(0)=y'(L)=0$ & $\cos\frac{n\pi x}{L}$ & $\frac{n\pi}{L}$ & $0,1,2,\dots$ & $\frac L2$;\ \ עבור $n=0$: $L$\\\hline
+$y(0)=y'(L)=0$ & $\sin\frac{(n+\frac12)\pi x}{L}$ & $\frac{(n+\frac12)\pi}{L}$ & $0,1,2,\dots$ & $\frac L2$\\\hline
+$y'(0)=y(L)=0$ & $\cos\frac{(n+\frac12)\pi x}{L}$ & $\frac{(n+\frac12)\pi}{L}$ & $0,1,2,\dots$ & $\frac L2$\\\hline
+\end{tabular}
+\end{center}
+בכל ארבעת המקרים $\int_0^LX_n'^2\dd x=k_n^2\int_0^LX_n^2\dd x$ (זו ״זהות הערך״ שלמטה עם $p=1,\ q=0$).
+\begin{keyformula}
+\textbf{זהות הערך — מחליטה מי מינימום ומי מקסימום.} אם $y_n$ פותרת את בעיית שטורם–ליוביל $-(py')'+qy=\Lambda_nwy$ עם תנאי שפה הומוגניים (דיריכלה או נוימן בכל קצה), כופלים את המשוואה ב־$y_n$ ומבצעים אינטגרציה בחלקים; איבר השפה $[p\,y_ny_n']_a^b$ מתאפס, ונשאר
+\[ \int_a^b\big(py_n'^2+qy_n^2\big)\dd x=\Lambda_n\int_a^bw\,y_n^2\dd x\qquad\Longrightarrow\qquad I[y_n]=\Lambda_n\,c\ \ \mheb{או}\ \ I[y_n]=\frac{c}{\Lambda_n} \]
+(הראשון כשהאילוץ הוא $\int wy^2=c$ ו־$I$ הוא ״האנרגיה״; השני כשהתפקידים הפוכים).
+\end{keyformula}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{|p{0.29\linewidth}|p{0.23\linewidth}|X|}\hline
+\thead{הבעיה} & \thead{ערך $I$ על המשפחה} & \thead{מסקנה}\\\hline
+קיצון של $\int y'^2$ תחת $\int y^2=c$ & $I_n=\Lambda_n\,c$ — \textbf{עולה} עם $n$ & \textbf{מינימום} במוד הנמוך ביותר ($\Lambda_1$, או $n=0$ בנוימן–נוימן). אין מקסימום.\\\hline
+קיצון של $\int y^2$ תחת $\int y'^2=c$ & $I_n=c/\Lambda_n$ — \textbf{יורד} עם $n$ & המוד הנמוך הוא ה\textbf{מקסימום}; אין מינימום (האינפימום $0$ לא מושג).\\\hline
+איבר נוסף שלא תלוי ב־$y$ (כמו $2x^2$) & מוסיף אותו קבוע לכל $I_n$ & לא משנה את ההשוואה.\\\hline
+\end{tabularx}
+\end{center}
+\textbf{למה זה קיצון גלובלי (שורה למבחן):} פורשים כל $y$ שמקיים את תנאי השפה בפונקציות העצמיות, $y=\sum c_nX_n$. אז $\int(py'^2+qy^2)=\sum\Lambda_nc_n^2\|X_n\|^2\ge\Lambda_{\min}\sum c_n^2\|X_n\|^2=\Lambda_{\min}\int wy^2$. כלומר תחת $\int wy^2=c$: $I\ge\Lambda_{\min}c$; ותחת $\int y'^2=c$: $\int y^2\le c/\Lambda_{\min}$. שאר המודים הם נקודות סטציונריות בלבד (\textbf{נקודות אוכף}).\\
+\textbf{אילוץ אורך:} $K=F+\lambda\sqrt{1+y'^2}$; פתרון קיים רק אם $L>b-a$ (עקומה לא יכולה להיות קצרה מהמיתר).
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{בונים $K=F+\lambda G$}, כאשר $\lambda$ מספר קבוע לא ידוע.
+\why באקסטרמל מותנה הווריאציה של $I$ חייבת להתאפס רק עבור $\eta$ ששומרות על האילוץ ($\delta J=0$); זה שקול ל־$\delta I+\lambda\,\delta J=0$ לכל $\eta$, כלומר ל־\en{EL} של $K$ — בדיוק כמו כופל לגראנז׳ בפונקציה של כמה משתנים.
+\item \textbf{כותבים \en{EL} עבור $K$} (כולל הקיצורים של \rref{32}: מחיקת נגזרות מלאות, $K$ בלי $y$ \Dthen $K_{y'}=C$). \warn $G$ עלול להכניס $x$ מפורש (למשל $xy'$) — אז אין בלטרמי.
+\item \textbf{מזהים את הטיפוס.} אם $\lambda$ מופיע כאגף ימין של המד״ר, או שתנאי השפה אינם הומוגניים \Dthen טיפוס א׳ (צעד 4). אם המד״ר הומוגנית ב־$y$ \emph{וגם} תנאי השפה הומוגניים \Dthen טיפוס ב׳ (צעדים 5–7).
+\why בטיפוס ב׳ $y\equiv0$ פותרת את המד״ר ואת תנאי השפה אבל לא את האילוץ ($J[0]=0\neq c$); צריך פתרון \emph{לא טריוויאלי}, וזה קיים רק עבור ערכים מיוחדים של $\lambda$ — ערכים עצמיים.
+\item \textbf{טיפוס א׳.} פותרים את המד״ר: $y=y_h+y_p$ עם $c_1,c_2$ ועם $\lambda$ כפרמטר ($y_p$ מחקה את אגף ימין; אגף ימין קבוע \Dthen $y_p$ קבוע). מציבים את שני תנאי השפה \Dthen $c_1,c_2$ כביטויים ב־$\lambda$. מציבים את $y$ באינטגרל האילוץ \Dthen משוואה אחת ל־$\lambda$. מציבים חזרה.
+\item \textbf{טיפוס ב׳ — סימן הקבוע.} מביאים את \en{EL} לצורה $y''+\mu y=0$ ($\mu$ ביטוי ב־$\lambda$) ובודקים שלושה מקרים. \assaf לכתוב אותם במפורש:
+$\mu<0$: $y=A\cosh\kappa x+B\sinh\kappa x$ — תנאי השפה ההומוגניים נותנים $A=B=0$ בלבד, נפסל;
+$\mu=0$: $y=A+Bx$ — שורד רק בנוימן–נוימן ($y=A$ קבוע, זה המוד $n=0$);
+$\mu=k^2>0$: $y=A\cos kx+B\sin kx$ — תנאי השפה בוחרים $\cos$ או $\sin$ ואת $k_n$ (טבלה בחומרי הגלם).
+\item \textbf{האמפליטודה מהאילוץ.} $y_n=A_nX_n$; מציבים ב־$J[y_n]=c$ \Dthen $A_n^2\cdot(\dots)=c$ \Dthen $A_n=\pm\sqrt{\dots}$. \warn שני סימנים; ואת $n=0$ (אם קיים) מנרמלים בנפרד. התשובה היא \textbf{משפחה}: כל $n$, ושני הסימנים.
+\item \textbf{ערך $I$ על המשפחה וסוג הקיצון.} לפי זהות הערך: $I_n=\Lambda_nc$ או $c/\Lambda_n$. \assaf לסיים במשפט: ״$I_n$ עולה/יורד עם $n$, ולכן המוד … נותן את הערך המינימלי/המקסימלי״ (ראו הטבלה).
+\item \textbf{בדיקות}: (1) \en{EL} מתקיימת עם ה־$\lambda$ שנמצא; (2) תנאי השפה; (3) \textbf{האילוץ} — מחשבים את $J[y]$ בפועל.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{״ממזערות״ שהן בעצם סטציונריות} (\en{2025B-Q5a}): כשמזערים $\int y^2$ תחת $\int y'^2=c$, המוד הנמוך הוא ה\emph{מקסימום} ואין מינימום. כותבים את כל המשפחה (זה מה שנבדק) ומוסיפים שורת הסבר — נוסח מוכן ב־\eref{33.2}.
+\item \warn \textbf{$n=0$ בנוימן–נוימן} (\en{2024A-Q4a}): הקבוע הוא אקסטרמל לגיטימי, עם נרמול אחר: $\int_0^1A_0^2\dd x=A_0^2$ (לא $\frac{A_0^2}{2}$).
+\item \warn \textbf{באיזה אינטגרל מציבים}: האמפליטודה נקבעת מ־$J$ (האילוץ), לא מ־$I$. אם האילוץ הוא על $y'^2$ — גוזרים את $y_n$ לפני ההצבה.
+\item \warn \textbf{סימן $\pm$}: מאילוץ ריבועי מקבלים $A_n^2=\dots$ \Dthen חובה לכתוב $A_n=\pm\dots$.
+\item \warn \textbf{$\lambda$ אינו בהכרח הערך העצמי}: ב־\en{2025B-Q5a} $\lambda_n=-1/k_n^2$. מה שחשוב הוא $k_n$ מתנאי השפה.
+\item \warn \textbf{אילוץ נקודתי} $g(x,y,z)=0$ (לכל $x$): הכופל הוא \emph{פונקציה} $\lambda(x)$, $K=F+\lambda(x)\,g$; או פשוט מחלצים $z$ מ־$g$ ומציבים ב־$F$.
+\item \tip \textbf{ערך $I$ בטיפוס א׳ בלי אינטגרל}: כופלים את \en{EL} ב־$y$ ומבצעים אינטגרציה בחלקים (\eref{33.1}, צעד 6).
+\item \tip \textbf{אינטואיציה לטבלה}: מוד עם $n$ גבוה מתנודד מהר — $y'$ גדול לעומת $y$. אם $\int y'^2$ קבוע, המוד המהיר מסתפק באמפליטודה קטנה \Dthen $\int y^2$ קטן. אם $\int y^2$ קבוע, המוד האיטי ביותר ״זול״ ביותר ב־$\int y'^2$.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2023 מועד ב׳, שאלה 4א (אסף) — \en{2023B-Q4a} — טיפוס א׳, האקסטרמל הוא מקסימום}
+\question מצאו את האקסטרמל של $I[y]=\int_0^{\pi/2}\big[y^2-y'^2\big]\dd x$ תחת האילוץ $J[y]=\int_0^{\pi/2}xy'\dd x=1$, עם $y(0)=0,\ y(\pi/2)=0$.
+\solution
+\step{1} \textbf{זיהוי.} האילוץ לינארי ב־$y$ \Dthen טיפוס א׳. $K=y^2-y'^2+\lambda xy'$. ($x$ מופיע במפורש \Dthen בלי בלטרמי.)
+\step{2} \textbf{\en{EL} של $K$.} $K_y=2y$, $K_{y'}=-2y'+\lambda x$, $\frac{d}{dx}K_{y'}=-2y''+\lambda$. לכן $2y+2y''-\lambda=0$:
+\[ y''+y=\frac{\lambda}{2} . \]
+\step{3} \textbf{פתרון המד״ר.} אגף ימין קבוע \Dthen ניחוש קבוע $y_p=\frac\lambda2$ (הנגזרת השנייה של קבוע היא אפס, ו־$y$ מחזיר את הקבוע; אין רזוננס כי קבוע אינו פתרון של $y''+y=0$). לכן $y=\frac\lambda2+A\cos x+B\sin x$.
+\step{4} \textbf{תנאי שפה.} $y(0)=\frac\lambda2+A=0$ \Dthen $A=-\frac\lambda2$. $y(\frac\pi2)=\frac\lambda2+B=0$ \Dthen $B=-\frac\lambda2$. לכן
+$y=\frac\lambda2(1-\cos x-\sin x)$.
+\step{5} \textbf{האילוץ קובע את $\lambda$.} כיוון ש־$y(0)=y(\frac\pi2)=0$: $\int_0^{\pi/2}xy'\dd x=\big[xy\big]_0^{\pi/2}-\int_0^{\pi/2}y\dd x=-\int_0^{\pi/2}y\dd x$. מחשבים:
+\[ -\frac\lambda2\Big[x-\sin x+\cos x\Big]_0^{\pi/2}=-\frac\lambda2\Big(\frac\pi2-1-1\Big)=\frac\lambda2\cdot\frac{4-\pi}{2}=1\ \Rightarrow\ \frac\lambda2=\frac{2}{4-\pi} . \]
+(הפתרון הרשמי מחשב ישירות $\frac\lambda2\int_0^{\pi/2}x(\sin x-\cos x)\dd x=\frac\lambda2\big[1-(\frac\pi2-1)\big]=1$ — אותה תוצאה.)
+\begin{answerbox}\[ \boxed{y(x)=\frac{2}{4-\pi}\,\big(1-\sin x-\cos x\big)},\qquad I=\frac{2}{\pi-4}\approx-2.33 . \]\end{answerbox}
+\step{6} \textbf{ערך $I$ בלי אינטגרל.} אינטגרציה בחלקים עם $y=0$ בקצוות: $\int y'^2=-\int yy''$, לכן $I=\int y\,(y+y'')\dd x=\frac\lambda2\int_0^{\pi/2}y\dd x=\frac\lambda2\cdot(-1)=-\frac{2}{4-\pi}$.
+\step{7} \textbf{סוג הקיצון — מקסימום.} לכל הפרעה $\eta$ מותרת ($\eta=0$ בקצוות, ו־$\int x\eta'=0$, כלומר $\int\eta=0$): $I[y+\eta]=I[y]+2\int(y\eta-y'\eta')\dd x+\int(\eta^2-\eta'^2)\dd x$. האיבר הלינארי: $2\int(y+y'')\eta=\lambda\int\eta=0$. בקטע $[0,\frac\pi2]$ עם דיריכלה הערך העצמי הנמוך של $-\frac{d^2}{dx^2}$ הוא $\big(\frac{\pi}{\pi/2}\big)^2=4$, לכן $\int\eta'^2\ge4\int\eta^2$ ו־$I[y+\eta]-I[y]\le-3\int\eta^2\le0$ \Dthen \textbf{מקסימום}. (תואם לז׳נדר: $F_{y'y'}=-2<0$.)
+\selfcheck $y(0)=\frac{2}{4-\pi}(1-0-1)=0$ \Dok{} · $y(\frac\pi2)=\frac{2}{4-\pi}(1-1-0)=0$ \Dok{} · $y''+y=\frac{2}{4-\pi}=\frac\lambda2$ \Dok{} · האילוץ: $-\int_0^{\pi/2}y=-\frac{2}{4-\pi}\cdot\frac{\pi-4}{2}=1$ \Dok{} · אין רזוננס: ערכי העצמיים של דיריכלה על $[0,\frac\pi2]$ הם $4n^2\neq1$.
+\end{rexample}
+
+\begin{rexample}{מבחן 2025 מועד ב׳, שאלה 5א (אסף) — \en{2025B-Q5a} — טיפוס ב׳, ״ממזערות״ שאינן מינימום}
+\question מצאו את \emph{משפחת} הפונקציות שממזערות את הפונקציונל $I[y]=\int_0^\pi y^2\dd x$ תחת האילוץ $J[y]=\int_0^\pi y'^2\dd x=\frac\pi2$, עם תנאי השפה $y'(0)=y(\pi)=0$.
+\solution
+\step{1} \textbf{זיהוי.} $F,G$ ריבועיים ותנאי השפה הומוגניים \Dthen טיפוס ב׳. $K=y^2+\lambda y'^2$.
+\step{2} \textbf{\en{EL} של $K$.} $K_y=2y$, $K_{y'}=2\lambda y'$, $\frac{d}{dx}K_{y'}=2\lambda y''$ \Dthen $2y-2\lambda y''=0$, כלומר $y''-\frac1\lambda y=0$. מסמנים $\mu=-\frac1\lambda$: $\ y''+\mu y=0$.
+\step{3} \textbf{סימן הקבוע} (עם $y'(0)=0$, $y(\pi)=0$):
+\begin{itemize}
+\item $\mu=-\kappa^2<0$: $y=A\cosh\kappa x+B\sinh\kappa x$. $y'(0)=\kappa B=0$ \Dthen $B=0$; $y(\pi)=A\cosh\kappa\pi=0$ \Dthen $A=0$ (כי $\cosh>0$). רק הפתרון הטריוויאלי — נפסל (הוא לא מקיים את האילוץ).
+\item $\mu=0$: $y=A+Bx$. $y'(0)=B=0$, $y(\pi)=A=0$ — נפסל.
+\item $\mu=k^2>0$: $y=A\cos kx+B\sin kx$. $y'(0)=kB=0$ \Dthen $B=0$; $y(\pi)=A\cos k\pi=0$ \Dthen $k\pi=(n+\frac12)\pi$.
+\end{itemize}
+\[ y_n=A_n\cos\!\big((n+\tfrac12)x\big),\qquad k_n=n+\tfrac12,\qquad \lambda_n=-\frac{1}{(n+\frac12)^2},\qquad n=0,1,2,\dots \]
+(זו השורה ״נוימן ב־0, דיריכלה ב־$L$״ בטבלה, עם $L=\pi$.)
+\step{4} \textbf{האמפליטודה מהאילוץ} (האילוץ על $y'$ — גוזרים קודם): $y_n'=-A_n(n+\frac12)\sin\big((n+\frac12)x\big)$, ו־$\int_0^\pi\sin^2\big((n+\frac12)x\big)\dd x=\frac\pi2$:
+\[ J=A_n^2\,(n+\tfrac12)^2\cdot\frac\pi2=\frac\pi2\ \Rightarrow\ A_n^2=\frac{1}{(n+\frac12)^2}\ \Rightarrow\ A_n=\pm\frac{1}{n+\frac12} . \]
+\begin{answerbox}\[ \boxed{y_n(x)=\pm\frac{1}{n+\frac12}\cos\!\Big(\big(n+\tfrac12\big)x\Big),\quad n=0,1,2,\dots}\qquad I[y_n]=\frac{\pi/2}{(n+\frac12)^2}=\frac{2\pi}{(2n+1)^2} . \]\end{answerbox}
+\step{5} \textbf{ערך $I$ — זהות הערך.} כאן $\Lambda_n=k_n^2$ ו־$\int y_n'^2=k_n^2\int y_n^2$, לכן $I[y_n]=\frac{c}{\Lambda_n}=\frac{\pi/2}{(n+\frac12)^2}$. (ישירות: $A_n^2\cdot\frac\pi2$ — אותו דבר.)
+\step{6} \textbf{מי מינימום? — איך עונים במבחן.} $I_n$ \emph{יורד} עם $n$: $I_0=2\pi,\ I_1=\frac{2\pi}{9},\ I_2=\frac{2\pi}{25},\dots\to0$. לכן:
+\begin{itemize}
+\item $n=0$, $y_0=\pm2\cos\frac x2$, נותן את הערך \textbf{המקסימלי} $I_0=2\pi$. זה מקסימום גלובלי: לכל $y$ שמקיים את תנאי השפה $\int y'^2\ge k_0^2\int y^2=\frac14\int y^2$, ולכן $\int y^2\le4\cdot\frac\pi2=2\pi$.
+\item \textbf{מינימום לא מתקבל}: $I_n\to0$ אבל $I=0$ מחייב $y\equiv0$, שאינו מקיים את האילוץ. האינפימום הוא $0$ ואינו מושג.
+\item המודים $n\ge1$ הם נקודות סטציונריות (אוכף), לא מינימום ולא מקסימום.
+\end{itemize}
+\begin{tipbox}
+\tip \textbf{נוסח מוכן להעתקה:} ״משפחת האקסטרמלים (הנקודות הסטציונריות של $I$ תחת האילוץ) היא $y_n=\pm\frac{1}{n+1/2}\cos\big((n+\frac12)x\big)$, $n=0,1,2,\dots$, וערכי הפונקציונל עליה $I_n=\frac{2\pi}{(2n+1)^2}$. הערך הגדול ביותר, $2\pi$, מתקבל עבור $n=0$; ככל ש־$n$ גדל $I_n$ קטן ושואף ל־$0$, ולכן אין פונקציה שמשיגה מינימום.״ — בשאלה נדרשה המשפחה, וזו התשובה שנבדקת; השורה הנוספת מראה הבנה.
+\end{tipbox}
+\begin{warnbox}
+\warn \textbf{טעות בפתרון הרשמי:} בשורה האחרונה נכתב שם המקדם $\frac{1}{(n+1/2)^2}$ — טעות הקלדה; מהאילוץ (השורה שלפניה באותו פתרון) יוצא $A_n=\pm\frac{1}{n+1/2}$.
+\end{warnbox}
+\selfcheck $y_n'(0)=0$ כי $\sin0=0$ \Dok{} · $y_n(\pi)=\pm\frac{1}{n+1/2}\cos\big((n+\frac12)\pi\big)=0$ \Dok{} · האילוץ עבור $n=0$: $y_0'=\mp\sin\frac x2$, $\int_0^\pi\sin^2\frac x2\dd x=\frac\pi2$ \Dok{} · $I_0=4\int_0^\pi\cos^2\frac x2\dd x=4\cdot\frac\pi2=2\pi$ \Dok{}.
+\end{rexample}
+
+\begin{rexample}{מבחן 2024 מועד א׳, שאלה 4א (אסף) — \en{2024A-Q4a} — טיפוס ב׳ עם נוימן–נוימן ומוד $n=0$}
+\question נתון $I[y]=\int_0^1(y'^2+2x^2)\dd x$. מצאו את משפחת הפונקציות שעבורן $I$ מקבל ערך קיצון תחת האילוץ $\int_0^1y^2\dd x=\frac12$, עם $y'(0)=y'(1)=0$.
+\solution
+\step{1} \textbf{זיהוי.} $2x^2$ לא תלוי ב־$y$ — לא משפיע על \en{EL} (רק מוסיף $\int_0^12x^2\dd x=\frac23$ לערך). $K=y'^2+2x^2+\lambda y^2$.
+\step{2} \textbf{\en{EL}.} $K_y=2\lambda y$, $K_{y'}=2y'$ \Dthen $2\lambda y-2y''=0$ \Dthen $y''-\lambda y=0$. מסמנים $\mu=-\lambda$: $y''+\mu y=0$. (בפתרון הרשמי $K=F-\lambda G$ ואז $y''+\lambda y=0$ — אותה משפחה.)
+\step{3} \textbf{סימן הקבוע} (עם $y'(0)=y'(1)=0$):
+\begin{itemize}
+\item $\mu=-\kappa^2<0$: $y=A\cosh\kappa x+B\sinh\kappa x$. $y'(0)=\kappa B=0$ \Dthen $B=0$; $y'(1)=\kappa A\sinh\kappa=0$ \Dthen $A=0$. נפסל.
+\item $\mu=0$: $y=A+Bx$, $y'=B=0$ \Dthen $y=A$ \textbf{קבוע — שורד!} זה המוד $n=0$.
+\item $\mu=k^2>0$: $y=A\cos kx+B\sin kx$. $y'(0)=kB=0$ \Dthen $B=0$; $y'(1)=-kA\sin k=0$ \Dthen $k=n\pi$, $n\ge1$.
+\end{itemize}
+\step{4} \textbf{האמפליטודה מהאילוץ.} $n\ge1$: $A_n^2\int_0^1\cos^2n\pi x\dd x=\frac{A_n^2}{2}=\frac12$ \Dthen $A_n=\pm1$. $n=0$: $A_0^2\cdot1=\frac12$ \Dthen $A_0=\pm\frac{1}{\sqrt2}$.
+\begin{answerbox}\[ \boxed{y_0=\pm\tfrac{1}{\sqrt2},\qquad y_n=\pm\cos(n\pi x),\ \ n=1,2,\dots}\qquad I_n=\frac{n^2\pi^2}{2}+\frac23 . \]\end{answerbox}
+\step{5} \textbf{ערך וסוג הקיצון.} זהות הערך: $\int y_n'^2=\Lambda_n\int y_n^2=n^2\pi^2\cdot\frac12$, ועוד הקבוע $\frac23$. $I_n$ \emph{עולה} עם $n$ \Dthen $n=0$ ($y=\pm\frac{1}{\sqrt2}$, $I=\frac23$) הוא \textbf{המינימום}; אין מקסימום.
+\selfcheck $y_n'=\mp n\pi\sin n\pi x$ מתאפס ב־$x=0,1$ \Dok{} · $\int_0^1\cos^2n\pi x\dd x=\frac12$ \Dok{} · $\int_0^1\frac12\dd x=\frac12$ \Dok{}.
+\end{rexample}
+
+\begin{rexample}{מבחן 2022 מועד א׳, שאלה 2 — \en{2022A-Q2} — טיפוס א׳ + קואורדינטה ציקלית}
+\question מצאו את האקסטרמל ואת הערך הסטציונרי של $I[y]=\int_0^1(y')^2\dd x$ כאשר $J[y]=\int_0^1xy'\dd x=1$, $y(0)=0,\ y(1)=1$.
+\solution
+\step{1} \textbf{$K$ וקיצור.} $K=y'^2+\lambda xy'$ לא תלוי ב־$y$ \Dthen $K_{y'}=2y'+\lambda x=C$.
+\step{2} \textbf{פתרון.} $y'=\frac C2-\frac\lambda2x$ \Dthen $y=\alpha x^2+\beta x+\gamma$, עם $\alpha=-\frac\lambda4$, $\beta=\frac C2$.
+\step{3} \textbf{שלוש משוואות לשלושה נעלמים.} $y(0)=0$ \Dthen $\gamma=0$. $y(1)=1$ \Dthen $\alpha+\beta=1$. האילוץ: $\int_0^1x(2\alpha x+\beta)\dd x=\frac{2\alpha}{3}+\frac\beta2=1$. מציבים $\beta=1-\alpha$: $\frac{2\alpha}{3}+\frac12-\frac\alpha2=1$ \Dthen $\frac\alpha6=\frac12$ \Dthen $\alpha=3,\ \beta=-2$ (ו־$\lambda=-12$).
+\begin{answerbox}\[ \boxed{y=3x^2-2x},\qquad I=\int_0^1(6x-2)^2\dd x=\Big[\frac{(6x-2)^3}{18}\Big]_0^1=\frac{64+8}{18}=\boxed{4} \]\end{answerbox}
+\textbf{סוג הקיצון:} $I=\int y'^2$ קמור והאילוץ לינארי \Dthen לכל $\eta$ מותרת $I[y+\eta]=I[y]+\int\eta'^2\ge I[y]$ \Dthen מינימום.
+\selfcheck $y(0)=0$, $y(1)=1$ \Dok{} · האילוץ: $\int_0^1x(6x-2)\dd x=2-1=1$ \Dok{} · $2y'+\lambda x=12x-4-12x=-4$ קבוע \Dok{}.
+\end{rexample}
+
+\begin{rexample}{הרצאה 26.1 / תרגול 4 (לא ממבחן) — אילוץ אורך: בעיית דידו והחבל התלוי}
+\question (א) מבין כל העקומות $y(x)\ge0$ באורך נתון $L$ שמחברות את $(-a,0)$ ל־$(a,0)$, מצאו את זו שכולאת שטח מקסימלי מעל ציר $x$. (ב) רשמו את צורתו של חבל אחיד באורך $L_0$ התלוי בין $(\pm a,0)$.
+\solution
+\step{1} \textbf{(א) בנייה.} $I=\int_{-a}^ay\dd x$, $J=\int_{-a}^a\sqrt{1+y'^2}\dd x=L$ \Dthen $K=y+\lambda\sqrt{1+y'^2}$.
+\step{2} \textbf{\en{EL}.} $K_y=1$, $K_{y'}=\frac{\lambda y'}{\sqrt{1+y'^2}}$ \Dthen $\frac{d}{dx}\Big(\frac{\lambda y'}{\sqrt{1+y'^2}}\Big)=1$ \Dthen $\frac{\lambda y'}{\sqrt{1+y'^2}}=x-x_0$.
+\step{3} \textbf{פתרון.} מעלים בריבוע ומבודדים: $y'^2=\frac{(x-x_0)^2}{\lambda^2-(x-x_0)^2}$ \Dthen $y=y_0\mp\sqrt{\lambda^2-(x-x_0)^2}$, כלומר
+\[ (x-x_0)^2+(y-y_0)^2=\lambda^2\qquad\mheb{— קשת מעגל ברדיוס}\ R=|\lambda| . \]
+\step{4} \textbf{קבועים.} סימטריה של תנאי השפה \Dthen $x_0=0$. $y(\pm a)=0$ \Dthen $y_0^2=R^2-a^2$. אורך הקשת: אם $2\alpha$ הזווית המרכזית אז $a=R\sin\alpha$ ו־$L=2R\alpha$, כלומר $R$ נקבע מ־$\sin\frac{L}{2R}=\frac aR$.
+\begin{answerbox}\[ \boxed{x^2+(y-y_0)^2=R^2,\qquad y_0=-\sqrt{R^2-a^2},\qquad \sin\frac{L}{2R}=\frac aR} \]\end{answerbox}
+\textbf{תחום תקפות:} $L<2a$ — אין פתרון (העקומה קצרה מהמיתר). $2a<L\le\pi a$ — קשת שהיא גרף של פונקציה ($L=\pi a$: חצי מעגל, $y_0=0$). $L>\pi a$ — הקשת גדולה מחצי מעגל, אינה פונקציה חד־ערכית של $x$, ועוברים לתיאור פרמטרי.
+\step{5} \textbf{(ב) החבל התלוי.} אנרגיה פוטנציאלית $U=\mu g\int_{-a}^ay\sqrt{1+y'^2}\dd x$ עם אילוץ האורך \Dthen $K=(y+\lambda)\sqrt{1+y'^2}$. אין $x$ מפורש ויש שורש \Dthen בלטרמי עם $g(y)=y+\lambda$: $\frac{y+\lambda}{\sqrt{1+y'^2}}=C$ \Dthen
+\[ y=C\cosh\frac{x-x_0}{C}-\lambda . \]
+סימטריה \Dthen $x_0=0$; $y(\pm a)=0$ \Dthen $\lambda=C\cosh\frac aC$; האילוץ: $\int_{-a}^a\cosh\frac xC\dd x=2C\sinh\frac aC=L_0$ — משוואה טרנסצנדנטית ל־$C$ (פתרון קיים רק אם $L_0>2a$).
+\selfcheck (א) בחצי מעגל $R=a$: $L=2a\cdot\frac\pi2=\pi a$ \Dok{}. (ב) הצבה בבלטרמי: $y+\lambda=C\cosh\frac xC$, $\sqrt{1+y'^2}=\sqrt{1+\sinh^2\frac xC}=\cosh\frac xC$ \Dthen המנה $=C$ \Dok{}.
+\end{rexample}
+
+\begin{rexample}{דוגמת תרגול (לא ממבחן) — אילוץ נקודתי (הולונומי) עם כופל $\lambda(x)$}
+\question מזערו $\int_0^1(y'^2+z'^2)\dd x$ תחת $y-z=x^2$ (לכל $x$), עם $y(0)=z(0)=0$, $y(1)=1$, $z(1)=0$.
+\solution
+\step{1} \textbf{דרך א׳ — הצבה (הפשוטה).} $z=y-x^2$ \Dthen $F=y'^2+(y'-2x)^2$, לא תלוי ב־$y$ \Dthen $F_{y'}=2y'+2(y'-2x)=4y'-4x=C$ \Dthen $y''=1$ \Dthen $y=\frac{x^2}{2}+c_1x+c_2$. $y(0)=0$ \Dthen $c_2=0$; $y(1)=1$ \Dthen $c_1=\frac12$.
+\step{2} \textbf{דרך ב׳ — כופל שהוא פונקציה.} $K=y'^2+z'^2+\lambda(x)\,(y-z-x^2)$. \en{EL} לכל פונקציה: $\lambda-2y''=0$, $-\lambda-2z''=0$. מחברים: $y''+z''=0$ \Dthen $y+z=ax+b$. יחד עם $y-z=x^2$: $y=\frac{x^2+ax+b}{2}$, $z=\frac{ax+b-x^2}{2}$. $y(0)=0$ \Dthen $b=0$; $y(1)=1$ \Dthen $a=1$. ($\lambda=2y''=2$.)
+\begin{answerbox}\[ \boxed{y=\frac{x^2+x}{2},\qquad z=\frac{x-x^2}{2}} \]\end{answerbox}
+\selfcheck $y-z=x^2$ \Dok{} · $z(0)=0$, $z(1)=0$ \Dok{} · שתי הדרכים נותנות אותה תשובה \Dok{}.
+\end{rexample}
+
+\textbf{מבחנים נוספים מאותו סוג (מתכון 33):}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{|c|X|p{0.3\linewidth}|}\hline
+\thead{מבחן} & \thead{מה שונה / הדרך} & \thead{תשובה}\\\hline
+\en{2010A-Q2} & מינימום של $\int_0^1y'^2$ עם $\int_0^1y\dd x=3$, $y(0)=1,\ y(1)=6$ (טיפוס א׳). $K=y'^2+\lambda y$ \Dthen $2y''=\lambda$ \Dthen $y=\mu x^2+bx+c$; $c=1$, $\mu+b=5$, $\frac\mu3+\frac b2+1=3$ \Dthen $\mu=3,\ b=2$ & $y=3x^2+2x+1$,\ \ $I_{\min}=28$\\\hline
+\en{2021A-Q2} & מינימום של $\int_0^Ly'^2$ עם $\int_0^Ly\dd x=A$, $y(0)=y(L)=0$ (טיפוס א׳). $y''$ קבוע + תנאי שפה \Dthen פרבולה סימטרית $y=Cx(L-x)$; האילוץ: $C\frac{L^3}{6}=A$ & $y=\frac{6A}{L^3}x(L-x)$,\ \ $I_{\min}=\frac{12A^2}{L^3}$\\\hline
+\en{2015B-Q4} & טיפוס ב׳ דיריכלה–דיריכלה, נשאל ״הערך המינימלי״ — פתור במלואו ב־\eref{37.1} & $y=\pm2\sin\pi x$,\ \ $I_{\min}=\pi^2$\\\hline
+\end{tabularx}
+\end{center}
+
+% ============================================================ 34
+\recipe{34}{קצה חופשי (תנאי שפה טבעי), טרנסברסליות על עקומה $y=\phi(x)$ ומערכת $(y,z)$}
+
+\begin{rtrigger}
+(א) \textbf{קצה חופשי}: נתון רק תנאי שפה אחד, ונאמר ״$y(b)$ יכול להיות שרירותי״ / ״הקצה חופשי״ / ״הראו שתנאי השפה המתאים הוא…״ / ״$y$ רגולרי ב־$x=0$״ במקום ערך.
+(ב) \textbf{קצה נע על עקומה}: הקצה הימני חייב לשבת על $y=\phi(x)$, וגם $b$ עצמו לא נתון.
+(ג) \textbf{שתי פונקציות}: ״מצאו את האקסטרמלים $y(x)$ ו־$z(x)$״ של $\int F(x,y,y',z,z')\dd x$.\\
+שני הקצוות נתונים ופונקציה אחת \Dthen \rref{32}. $y''$ בתוך $F$ עם קצה חופשי \Dthen \rref{35}.
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{מאיפה התנאי הטבעי:} $\delta I=\int_a^b\big(F_y-\frac{d}{dx}F_{y'}\big)\eta\dd x+\big[F_{y'}\eta\big]_a^b$. בקצה שבו $y$ לא נתון, $\eta(b)$ שרירותי, ולכן המקדם שלו חייב להתאפס:
+\begin{keyformula}
+\[ \mheb{קצה חופשי ב־}x=b:\quad \left.\frac{\partial F}{\partial y'}\right|_{x=b}=0\qquad\qquad \mheb{עם אילוץ:}\quad \left.\frac{\partial K}{\partial y'}\right|_{x=b}=0,\ \ K=F+\lambda G . \]
+\[ \mheb{קצה על העקומה}\ y=\phi(x)\ (b\ \mheb{לא נתון}):\qquad \Big[F+(\phi'-y')\,F_{y'}\Big]_{x=b}=0\quad\mheb{וגם}\quad y(b)=\phi(b) . \]
+\end{keyformula}
+\begin{itemize}
+\item מקרים פרטיים של טרנסברסליות: $y(b)$ נתון ו־$b$ חופשי ($\phi'=0$) \Dthen $\big[F-y'F_{y'}\big]_{x=b}=0$. עבור $F=f(x,y)\sqrt{1+y'^2}$ התנאי מצטמצם ל־$1+y'\phi'=0$ — האקסטרמל \textbf{ניצב} לעקומה.
+\item \textbf{מערכת}: משוואת \en{EL} לכל פונקציה בנפרד:
+$\ F_y-\frac{d}{dx}F_{y'}=0,\quad F_z-\frac{d}{dx}F_{z'}=0$. סך הכול ארבעה קבועים \Dthen ארבעה תנאי שפה (שניים לכל פונקציה; כל ערך קצה חסר מוחלף בתנאי טבעי $F_{y'}=0$ או $F_{z'}=0$ שם).
+\item רזוננס בפתרון הפרטי (\tref{guess}): אם אגף ימין $\cos x$ פותר את ההומוגנית $y''+y=0$ \Dthen מנחשים $x(a\cos x+b\sin x)$.
+\end{itemize}
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{כותבים \en{EL} ופותרים} כמו ב־\rref{32}: פתרון כללי עם שני קבועים. \warn \emph{לא} מוחקים נגזרות מלאות מ־$F$ כשיש קצה חופשי (הן משנות את התנאי הטבעי) — משתמשים ב־$F$ המלאה.
+\item \textbf{בקצה שבו $y$ נתון}: מציבים את הערך.
+\item \textbf{בקצה חופשי}: מחשבים $F_{y'}$, מציבים $x=b$ ודורשים $F_{y'}\big|_{x=b}=0$.
+\why ב־$\delta I$ נשאר איבר השפה $F_{y'}(b)\,\eta(b)$; כש־$y(b)$ חופשי $\eta(b)$ שרירותי, ולכן המקדם חייב להתאפס.
+\assaf לכתוב את המשפט הזה — ״כיוון ש־$y(b)$ שרירותי, $\delta y(b)\neq0$, ולכן נדרש $\frac{\partial F}{\partial y'}\big|_{x=b}=0$ (תנאי שפה טבעי)״. אם שני הקצוות חופשיים — דורשים זאת בשניהם.
+\item \textbf{קצה על עקומה $y=\phi(x)$}: שלושה נעלמים ($c_1,c_2,b$) ושלוש משוואות — התנאי בקצה הקבוע, תנאי המפגש $y(b)=\phi(b)$, ותנאי הטרנסברסליות $\big[F+(\phi'-y')F_{y'}\big]_{x=b}=0$.
+\why כשהקצה זז לאורך העקומה משתנים גם $b$ וגם $y(b)$; הדרישה ש־$\delta I=0$ להזזה כזו נותנת את הצירוף הזה.
+\item \textbf{מערכת $(y,z)$}: כותבים \en{EL} לכל פונקציה. אם $F$ היא סכום של חלק עם $y$ וחלק עם $z$ — שתי בעיות נפרדות, כל אחת לפי \rref{32}. אם יש צימוד (איבר כמו $yz$): מבודדים פונקציה אחת ממשוואה אחת (למשל $z=y''$), מציבים בשנייה \Dthen מד״ר מסדר 4 בפונקציה אחת; פותרים, משחזרים את השנייה, ומציבים ארבעה תנאי שפה.
+\item \textbf{בדיקה}: מספר התנאים = מספר הקבועים; בקצה החופשי בודקים שהתשובה מאפסת את $F_{y'}$ (ולא את $y$!).
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{התנאי הטבעי אינו תמיד $y'(b)=0$.} הוא $F_{y'}(b)=0$. דוגמה: $F=y'^2+2yy'$. האיבר $2yy'=(y^2)'$ לא משנה את \en{EL} ($y''=0$), אבל $F_{y'}=2y'+2y$, ולכן התנאי הטבעי הוא $y'(b)+y(b)=0$ ולא $y'(b)=0$.
+\item \warn \textbf{עם אילוץ} התנאי הטבעי נגזר מ־$K=F+\lambda G$, לא מ־$F$.
+\item \warn \textbf{תנאי טבעי שמתקיים מעצמו}: ב־\en{2015A-Q4} $F_{u'}=2x^4u'$ מתאפס ב־$x=0$ לכל $u$ רגולרי; אז הקבוע נקבע מדרישת הרגולריות (\eref{35.2}).
+\item \warn \textbf{סימן במערכת}: איבר $-z'^2$ נותן $F_{z'}=-2z'$ \Dthen $-\frac{d}{dx}F_{z'}=+2z''$ (\en{2016A-Q2}: $z''=-1$ ולא $+1$).
+\item \warn \textbf{רזוננס} (\en{2016B-Q2}): $y''+y=2\cos x$ — הניחוש $a\cos x$ נכשל; צריך $x(a\cos x+b\sin x)$.
+\item \tip בטרנסברסליות עם $F=y'^2$ (או כל $F$ בלי שורש) המשוואה $\big[F+(\phi'-y')F_{y'}\big]=0$ היא אלגברית פשוטה בשיפוע בנקודת המפגש — ראו \eref{34.4}.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2016 מועד ב׳, שאלה 2 — \en{2016B-Q2} — קצה חופשי + רזוננס}
+\question מצאו את האקסטרמל של $I[y]=\int_0^{\pi/4}\big[(y')^2-y^2+4y\cos x\big]\dd x$, כאשר $y(0)=0$ ו־$y(\pi/4)$ יכול להיות שרירותי.
+\solution
+\step{1} \textbf{\en{EL}.} $F_y=-2y+4\cos x$, $F_{y'}=2y'$, $\frac{d}{dx}F_{y'}=2y''$ \Dthen $-2y+4\cos x-2y''=0$:
+\[ y''+y=2\cos x . \]
+\step{2} \textbf{פתרון הומוגני}: $y_h=C\sin x+D\cos x$.
+\step{3} \textbf{פתרון פרטי — רזוננס.} אגף ימין $\cos x$ פותר את ההומוגנית, לכן הניחוש הרגיל $a\cos x+b\sin x$ נותן אפס באגף שמאל. מכפילים ב־$x$: $y_p=x(a\cos x+b\sin x)$. עבור $bx\sin x$: $(bx\sin x)''=2b\cos x-bx\sin x$ \Dthen $(bx\sin x)''+bx\sin x=2b\cos x$. עבור $ax\cos x$: $(ax\cos x)''+ax\cos x=-2a\sin x$. השוואה ל־$2\cos x$: $b=1,\ a=0$ \Dthen $y_p=x\sin x$.
+\[ y=x\sin x+C\sin x+D\cos x . \]
+\step{4} \textbf{הקצה הנתון}: $y(0)=D=0$.
+\step{5} \textbf{הקצה החופשי — תנאי טבעי.} $y(\frac\pi4)$ שרירותי \Dthen $\delta y(\frac\pi4)\neq0$ \Dthen נדרש $F_{y'}\big|_{x=\pi/4}=2y'(\frac\pi4)=0$. גוזרים: $y'=\sin x+x\cos x+C\cos x$; ב־$x=\frac\pi4$ ($\sin\frac\pi4=\cos\frac\pi4=\frac{\sqrt2}{2}$):
+\[ y'\big(\tfrac\pi4\big)=\frac{\sqrt2}{2}\Big(1+\frac\pi4+C\Big)=0\ \Rightarrow\ C=-1-\frac\pi4 . \]
+\begin{answerbox}\[ \boxed{y(x)=x\sin x-\Big(1+\frac\pi4\Big)\sin x=\Big(x-1-\frac\pi4\Big)\sin x} \]\end{answerbox}
+\selfcheck $y(0)=0$ \Dok{} · $y''+y$: $(x\sin x)''+x\sin x=2\cos x$, ו־$\sin x$ הומוגני \Dok{} · $y'(\frac\pi4)=\frac{\sqrt2}{2}\big(1+\frac\pi4-1-\frac\pi4\big)=0$ \Dok{} · שימו לב: $y(\frac\pi4)=-\frac{\sqrt2}{2}\neq0$ — הערך בקצה החופשי יוצא מהפתרון, לא נכפה.
+\end{rexample}
+
+\begin{rexample}{מבחן 2016 מועד א׳, שאלה 2 — \en{2016A-Q2} — שתי פונקציות לא מצומדות}
+\question מצאו את האקסטרמלים $y(x),z(x)$ של $I[y,z]=\int_0^{\pi/4}\big[2z-4y^2+(y')^2-(z')^2\big]\dd x$, עם $y(0)=0,\ y(\pi/4)=1,\ z(0)=0,\ z(\pi/4)=1$.
+\solution
+\step{1} \textbf{זיהוי.} $F=\big[(y')^2-4y^2\big]+\big[2z-(z')^2\big]$ — סכום של חלק שתלוי רק ב־$y$ וחלק שתלוי רק ב־$z$ \Dthen שתי בעיות נפרדות.
+\step{2} \textbf{המשוואה ל־$y$.} $F_y=-8y$, $F_{y'}=2y'$ \Dthen $-8y-2y''=0$ \Dthen $y''+4y=0$ \Dthen $y=A\cos2x+B\sin2x$. $y(0)=A=0$; $y(\frac\pi4)=B\sin\frac\pi2=B=1$.
+\step{3} \textbf{המשוואה ל־$z$.} $F_z=2$, $F_{z'}=-2z'$, $\frac{d}{dx}F_{z'}=-2z''$ \Dthen $2+2z''=0$ \Dthen $z''=-1$ (הסימן — בגלל $-z'^2$). לכן $z=-\frac{x^2}{2}+Cx+E$. $z(0)=E=0$; $z(\frac\pi4)=-\frac{\pi^2}{32}+\frac{\pi}{4}C=1$ \Dthen $C=\frac4\pi\Big(1+\frac{\pi^2}{32}\Big)=\frac4\pi+\frac\pi8$.
+\begin{answerbox}\[ \boxed{y=\sin2x,\qquad z=-\frac{x^2}{2}+\Big(\frac4\pi+\frac\pi8\Big)x} \]\end{answerbox}
+\selfcheck $y(\frac\pi4)=\sin\frac\pi2=1$ \Dok{} · $z(\frac\pi4)=-\frac{\pi^2}{32}+1+\frac{\pi^2}{32}=1$ \Dok{} · $z''=-1$ \Dok{}.
+\end{rexample}
+
+\begin{rexample}{דוגמת תרגול (לא ממבחן) — שתי פונקציות מצומדות}
+\question מצאו את האקסטרמלים של $I=\int_0^{\pi/2}\big(y'^2+z'^2+2yz\big)\dd x$, עם $y(0)=z(0)=0$, $y(\frac\pi2)=1$, $z(\frac\pi2)=-1$.
+\solution
+\step{1} \textbf{שתי משוואות \en{EL}.} לפי $y$: $F_y=2z$, $F_{y'}=2y'$ \Dthen $2z-2y''=0$ \Dthen $z=y''$. לפי $z$: $F_z=2y$, $F_{z'}=2z'$ \Dthen $2y-2z''=0$ \Dthen $y=z''$.
+\step{2} \textbf{ביטול הצימוד.} מציבים $z=y''$ בשנייה: $y''''=y$. משוואה אופיינית $r^4=1$ \Dthen $r=\pm1,\pm i$:
+\[ y=A\cosh x+B\sinh x+C\cos x+D\sin x,\qquad z=y''=A\cosh x+B\sinh x-C\cos x-D\sin x . \]
+\step{3} \textbf{ארבעה תנאי שפה.} $y(0)=A+C=0$, $z(0)=A-C=0$ \Dthen $A=C=0$. $y(\frac\pi2)=B\sinh\frac\pi2+D=1$, $z(\frac\pi2)=B\sinh\frac\pi2-D=-1$; חיבור: $2B\sinh\frac\pi2=0$ \Dthen $B=0$; חיסור: $2D=2$ \Dthen $D=1$.
+\begin{answerbox}\[ \boxed{y=\sin x,\qquad z=-\sin x} \]\end{answerbox}
+\selfcheck $z=y''=-\sin x$ \Dok{} · $y=z''=\sin x$ \Dok{} · ארבעת תנאי השפה \Dok{}.
+\end{rexample}
+
+\begin{rexample}{דוגמת תרגול (לא ממבחן) — טרנסברסליות: קצה על עקומה}
+\question מצאו את האקסטרמל של $I[y]=\int_0^b y'^2\dd x$ כאשר $y(0)=0$, והקצה הימני $(b,y(b))$ חופשי לנוע על הפרבולה $y=\phi(x)=1+x^2$ ($b>0$ לא נתון).
+\solution
+\step{1} \textbf{\en{EL}.} $F=y'^2$ לא תלוי ב־$y$ \Dthen $F_{y'}=2y'=C$ \Dthen $y=c_1x+c_2$. מ־$y(0)=0$: $c_2=0$, כלומר $y=c_1x$.
+\step{2} \textbf{תנאי המפגש}: $y(b)=\phi(b)$ \Dthen $c_1b=1+b^2$.
+\step{3} \textbf{טרנסברסליות.} $\phi'=2x$, $F=c_1^2$, $F_{y'}=2c_1$:
+\[ \Big[F+(\phi'-y')F_{y'}\Big]_{x=b}=c_1^2+(2b-c_1)\,2c_1=c_1(4b-c_1)=0\ \Rightarrow\ c_1=4b \]
+($c_1=0$ נפסל: הישר $y=0$ לא פוגש את הפרבולה).
+\step{4} \textbf{פתרון שתי המשוואות.} $4b\cdot b=1+b^2$ \Dthen $3b^2=1$ \Dthen $b=\frac{1}{\sqrt3}$, $c_1=\frac{4}{\sqrt3}$.
+\begin{answerbox}\[ \boxed{y=\frac{4}{\sqrt3}\,x,\qquad b=\frac{1}{\sqrt3},\qquad I=c_1^2\,b=\frac{16}{3\sqrt3}} \]\end{answerbox}
+\selfcheck מפגש: $y(b)=\frac43=1+\frac13$ \Dok{} · בדיקה ישירה בלי טרנסברסליות: לכל $b$ האקסטרמל הוא הישר לנקודה $(b,1+b^2)$, ו־$I(b)=\frac{(1+b^2)^2}{b}$; $\frac{dI}{db}=0$ \Dthen $4b^2=1+b^2$ \Dthen $b=\frac{1}{\sqrt3}$ \Dok{}.
+\end{rexample}
+
+\textbf{מבחנים נוספים מאותו סוג (מתכון 34):}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{|c|X|p{0.3\linewidth}|}\hline
+\thead{מבחן} & \thead{מה שונה} & \thead{תשובה}\\\hline
+\en{2015A-Q4} & קצה חופשי ב־$x=0$ אחרי ההצבה $u=y'$; התנאי הטבעי $2x^4u'|_{0}=0$ מתקיים מעצמו והרגולריות קובעת את הקבוע — פתור במלואו ב־\eref{35.2} & $y=\frac{x^2+1}{2}$,\ \ $I_{\min}=1$\\\hline
+\end{tabularx}
+\end{center}
+
+% ============================================================ 35
+\recipe{35}{וריאציות מסדר שני ($y''$): משוואת אוילר–פואסון, תנאים טבעיים וההצבה $u=y'$}
+
+\begin{rtrigger}
+הנגזרת השנייה $y''$ מופיעה בתוך האינטגרנד: $I[y]=\int_a^bF(x,y,y',y'')\dd x$ (״קורה״: $\frac12\mu(y'')^2+\rho y$), ובדרך כלל \textbf{ארבעה} תנאי שפה ($y$ ו־$y'$ בשני הקצוות). אם $F$ תלויה רק ב־$(x,y',y'')$ — בלי $y$ — אפשר להוריד סדר עם $u=y'$.\\
+אין $y''$ \Dthen \rref{32}/\rref{34}.
+\end{rtrigger}
+
+\begin{ringredients}
+\begin{keyformula}
+\[ \mheb{אוילר–פואסון:}\qquad \frac{\partial F}{\partial y}-\frac{d}{dx}\Big(\frac{\partial F}{\partial y'}\Big)+\frac{d^2}{dx^2}\Big(\frac{\partial F}{\partial y''}\Big)=0\qquad\mheb{(מד״ר מסדר 4, ארבעה תנאים).} \]
+\end{keyformula}
+\textbf{איבר השפה} (אחרי שתי אינטגרציות בחלקים): $\Big[\big(F_{y'}-\frac{d}{dx}F_{y''}\big)\eta+F_{y''}\,\eta'\Big]_a^b$. מכאן \textbf{התנאים הטבעיים} בקצה $x_0$:
+\begin{keyformula}
+\[ y'(x_0)\ \mheb{חופשי:}\ \ \left.\frac{\partial F}{\partial y''}\right|_{x_0}=0\qquad\qquad y(x_0)\ \mheb{חופשי:}\ \ \left[\frac{\partial F}{\partial y'}-\frac{d}{dx}\frac{\partial F}{\partial y''}\right]_{x_0}=0 . \]
+\end{keyformula}
+\begin{itemize}
+\item \textbf{הורדת סדר}: אם $F=F(x,y',y'')$ מציבים $u=y'$ \Dthen $I[u]=\int F(x,u,u')\dd x$ — בעיה רגילה מסדר ראשון ב־$u$ (\rref{32}/\rref{34}); בסוף $y=\int u\dd x+C$, ו־$C$ נקבע מתנאי על $y$.
+\item אם $F$ לא תלויה ב־$y$: אינטגרל ראשון $F_{y'}-\frac{d}{dx}F_{y''}=C$.
+\item $y''''=$ קבוע \Dthen פולינום ממעלה 4: $y=\frac{\mheb{קבוע}}{24}x^4+c_3x^3+c_2x^2+c_1x+c_0$.
+\item אוילר (\tref{euler}): $ax^2u''+bxu'+cu=0$, $u=x^\alpha$ \Dthen $a\alpha(\alpha-1)+b\alpha+c=0$.
+\end{itemize}
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{סריקה: האם $y$ עצמו חסר ב־$F$?} אם כן — מציבים $u=y'$ ($u'=y''$), מתרגמים את תנאי השפה: תנאי על $y'$ הופך לתנאי על $u$; תנאי על $y$ \emph{אינו} מגביל את $u$ (נשמר לסוף). קצה שבו אין תנאי על $u$ הוא קצה חופשי \Dthen תנאי טבעי $F_{u'}=0$ שם. פותרים לפי \rref{34}, ואז $y=\int u\dd x+C$.
+\why $I$ תלוי ב־$y$ רק דרך $y'$, ולכן הנעלם האמיתי הוא $u$; הסדר יורד מ־4 ל־2.
+\item \textbf{אחרת — שלוש נגזרות חלקיות}: $F_y$, $F_{y'}$, $F_{y''}$ (כאילו $y,y',y''$ בלתי תלויים).
+\item \textbf{מציבים באוילר–פואסון}: $F_y-\frac{d}{dx}F_{y'}+\frac{d^2}{dx^2}F_{y''}=0$.
+\why כל נגזרת של $\eta$ מועברת ל־$F$ באינטגרציה בחלקים, וכל העברה מוסיפה סימן מינוס: פעם אחת ל־$\eta'$ \Dthen $(-1)$; פעמיים ל־$\eta''$ \Dthen $(-1)^2=+1$.
+\item \textbf{פותרים את המד״ר מסדר 4}: ארבעה קבועים.
+\item \textbf{ארבעה תנאים}: כל תנאי נתון ($y$ או $y'$ בקצה) מציבים; כל תנאי חסר מוחלף בתנאי הטבעי המתאים (חומרי הגלם).
+\assaf אם משתמשים בסימטריה כדי לקצר (״הבעיה סימטרית ל־$x\to-x$ ולכן $y$ זוגית״) — לכתוב שהפתרון יחיד (ארבע משוואות לינאריות לארבעה קבועים), או פשוט להראות שהמקדמים האי־זוגיים מתאפסים, כמו ב־\eref{35.1}.
+\item \textbf{בדיקה}: המד״ר + כל ארבעת התנאים.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{סימן $+$ לפני האיבר השלישי}: $+\frac{d^2}{dx^2}F_{y''}$ (שתי אינטגרציות בחלקים). הטעות הנפוצה: לכתוב מינוס.
+\item \warn \textbf{ב־$u=y'$: התנאי על $y$ לא מגביל את $u$} (\en{2015A-Q4}: $y(1)=1$ קובע רק את קבוע האינטגרציה בסוף).
+\item \warn \textbf{רגולריות במקום תנאי שפה}: ״$y$ לא סינגולרי ב־$x=0$״ פוסל את החזקה השלילית $x^{-4}$ — זה מה שקובע את הקבוע, כי התנאי הטבעי $2x^4u'|_{x=0}=0$ מתקיים מעצמו.
+\item \warn \textbf{מספר התנאים}: סדר 4 \Dthen 4 תנאים. אם ספרתם פחות — חסר תנאי טבעי.
+\item \tip \textbf{פיזיקה לבדיקת סימן}: קורה תפוסה תחת עומס $\rho>0$ (באנרגיה $+\rho y$) שוקעת — $y<0$ באמצע.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2019 מועד ב׳, שאלה 3 — \en{2019B-Q3} — קורה תפוסה בשני קצותיה}
+\question מצאו את האקסטרמל של $I[y]=\int_{-L}^{L}\big[\tfrac12\mu(y'')^2+\rho y\big]\dd x$, $\mu,\rho$ קבועים, עם $y(\pm L)=y'(\pm L)=0$.
+\solution
+\step{1} \textbf{סריקה.} $y$ מופיע ב־$F$ (האיבר $\rho y$) \Dthen אין הורדת סדר; אוילר–פואסון מלאה.
+\step{2} \textbf{נגזרות חלקיות.} $F_y=\rho$, $F_{y'}=0$, $F_{y''}=\mu y''$.
+\step{3} \textbf{אוילר–פואסון.} $\rho-0+\frac{d^2}{dx^2}(\mu y'')=0$ \Dthen $\mu y''''=-\rho$:
+\[ y''''=-\frac{\rho}{\mu} . \]
+\step{4} \textbf{פתרון כללי} (ארבע אינטגרציות): $y=-\frac{\rho}{24\mu}x^4+c_3x^3+c_2x^2+c_1x+c_0$, ו־$y'=-\frac{\rho}{6\mu}x^3+3c_3x^2+2c_2x+c_1$.
+\step{5} \textbf{ארבעה תנאי שפה.} האיברים הזוגיים מתקזזים בהפרש, האי־זוגיים בסכום:
+\[ y(L)-y(-L)=2c_3L^3+2c_1L=0,\qquad y'(L)+y'(-L)=6c_3L^2+2c_1=0 . \]
+מהראשונה $c_1=-c_3L^2$, מהשנייה $c_1=-3c_3L^2$ \Dthen $c_3=0$ ו־$c_1=0$ (הפתרון זוגי). נשאר:
+$y'(L)=-\frac{\rho L^3}{6\mu}+2c_2L=0$ \Dthen $c_2=\frac{\rho L^2}{12\mu}$;\quad
+$y(L)=-\frac{\rho L^4}{24\mu}+\frac{\rho L^4}{12\mu}+c_0=0$ \Dthen $c_0=-\frac{\rho L^4}{24\mu}$.
+\step{6} \textbf{סידור.} $y=-\frac{\rho}{24\mu}\big(x^4-2L^2x^2+L^4\big)$:
+\begin{answerbox}\[ \boxed{y(x)=-\frac{\rho}{24\mu}\,\big(x^2-L^2\big)^2} \]\end{answerbox}
+\selfcheck $y(\pm L)=0$ \Dok{} · $y'=-\frac{\rho}{6\mu}x(x^2-L^2)$ מתאפס ב־$\pm L$ \Dok{} · $y''''=-\frac{\rho}{24\mu}\cdot24=-\frac\rho\mu$ \Dok{} · ממדים: $\frac{\rho}{\mu}L^4$ — אורך \Dok{} · $y(0)=-\frac{\rho L^4}{24\mu}<0$: הקורה שוקעת באמצע \Dok{}.
+\end{rexample}
+
+\begin{rexample}{מבחן 2015 מועד א׳, שאלה 4 — \en{2015A-Q4} — הורדת סדר $u=y'$ + קצה חופשי + אוילר}
+\question מצאו את האקסטרמל ואת הערך המינימלי של $I=\int_0^1\big[x^4(y'')^2+4x^2(y')^2\big]\dd x$, כאשר $y$ לא סינגולרי ב־$x=0$ ו־$y(1)=y'(1)=1$. נסחו את הבעיה במונחי $u=y'$ והראו שתנאי השפה המתאימים הם $u(1)$ קבוע ו־$u(0)$ שרירותי.
+\solution
+\step{1} \textbf{הורדת סדר.} $F$ לא תלויה ב־$y$ \Dthen $u=y'$, $u'=y''$:
+\[ I[u]=\int_0^1\big(x^4u'^2+4x^2u^2\big)\dd x . \]
+\step{2} \textbf{תנאי השפה ל־$u$.} $y'(1)=1$ \Dthen $u(1)=1$ (קבוע). ב־$x=0$ אין שום תנאי על $y'$ \Dthen $u(0)$ שרירותי (קצה חופשי). התנאי $y(1)=1$ לא מגביל את $u$: הוא רק יקבע את קבוע האינטגרציה כשנחזור מ־$u$ ל־$y$. בקצה החופשי נדרש התנאי הטבעי $F_{u'}\big|_{x=0}=2x^4u'\big|_{x=0}=0$ — מתקיים מעצמו לכל $u$ רגולרי.
+\step{3} \textbf{\en{EL} ל־$u$.} $F_u=8x^2u$, $F_{u'}=2x^4u'$, $\frac{d}{dx}F_{u'}=8x^3u'+2x^4u''$ \Dthen $8x^2u-8x^3u'-2x^4u''=0$. מחלקים ב־$-2x^2$:
+\[ x^2u''+4xu'-4u=0 . \]
+\step{4} \textbf{אוילר} ($a=1,\ b=4,\ c=-4$): $u=x^\alpha$ \Dthen $\alpha(\alpha-1)+4\alpha-4=\alpha^2+3\alpha-4=(\alpha-1)(\alpha+4)=0$ \Dthen $\alpha=1,-4$:
+$\ u=Ax+Bx^{-4}$.
+\step{5} \textbf{קבועים.} רגולריות ב־$x=0$ \Dthen $B=0$ (אחרת $u$, ולכן $y$, סינגולריים, וגם $I$ מתבדר). $u(1)=A=1$ \Dthen $u=x$.
+\step{6} \textbf{חזרה ל־$y$.} $y=\int x\dd x=\frac{x^2}{2}+C$; $y(1)=\frac12+C=1$ \Dthen $C=\frac12$.
+\begin{answerbox}\[ \boxed{y=\frac{x^2+1}{2}},\qquad I_{\min}=\int_0^1\big(x^4\cdot1+4x^2\cdot x^2\big)\dd x=\int_0^15x^4\dd x=\boxed{1} \]\end{answerbox}
+\textbf{למה מינימום:} פונקציונל ריבועי ב־$u$ עם $p=x^4\ge0$, $q=4x^2\ge0$ \Dthen $I[u+\eta]=I[u]+\int(x^4\eta'^2+4x^2\eta^2)\ge I[u]$.
+\selfcheck $y(1)=1$, $y'(1)=1$ \Dok{} · אוילר–פואסון ישירות על $y$: $-\frac{d}{dx}(8x^2y')+\frac{d^2}{dx^2}(2x^4y'')=-\frac{d}{dx}(8x^3)+\frac{d^2}{dx^2}(2x^4)=-24x^2+24x^2=0$ \Dok{}.
+\end{rexample}
+
+\begin{rexample}{דוגמת תרגול (לא ממבחן) — קורה רתומה בקצה אחד: שני תנאים טבעיים}
+\question מצאו את האקסטרמל של $I[y]=\int_0^L\big[\tfrac12\mu(y'')^2+\rho y\big]\dd x$ עם $y(0)=y'(0)=0$, כאשר בקצה $x=L$ גם $y$ וגם $y'$ חופשיים.
+\solution
+\step{1} \textbf{אוילר–פואסון} — כמו ב־\eref{35.1}: $y''''=-\frac\rho\mu$ \Dthen $y=-\frac{\rho}{24\mu}x^4+c_3x^3+c_2x^2+c_1x+c_0$.
+\step{2} \textbf{הקצה הנתון.} $y(0)=c_0=0$, $y'(0)=c_1=0$.
+\step{3} \textbf{הקצה החופשי — שני תנאים טבעיים.} $F_{y''}=\mu y''$, $F_{y'}=0$:
+\[ y'(L)\ \mheb{חופשי}\ \Rightarrow\ \mu y''(L)=0,\qquad\quad y(L)\ \mheb{חופשי}\ \Rightarrow\ \Big[0-\frac{d}{dx}(\mu y'')\Big]_{L}=-\mu y'''(L)=0 . \]
+\step{4} \textbf{קבועים.} $y'''=-\frac{\rho}{\mu}x+6c_3$; $y'''(L)=0$ \Dthen $c_3=\frac{\rho L}{6\mu}$. $y''=-\frac{\rho}{2\mu}x^2+6c_3x+2c_2$; $y''(L)=-\frac{\rho L^2}{2\mu}+\frac{\rho L^2}{\mu}+2c_2=0$ \Dthen $c_2=-\frac{\rho L^2}{4\mu}$.
+\begin{answerbox}\[ \boxed{y(x)=-\frac{\rho}{24\mu}\,\big(x^4-4Lx^3+6L^2x^2\big)} \]\end{answerbox}
+\selfcheck $y(0)=y'(0)=0$ \Dok{} · $y''=-\frac{\rho}{2\mu}(x-L)^2$ מתאפס ב־$L$, וגם $y'''=-\frac\rho\mu(x-L)$ \Dok{} · שקיעת הקצה: $y(L)=-\frac{\rho L^4}{8\mu}$ (התוצאה המוכרת של קורה זיזית תחת עומס אחיד) \Dok{}.
+\end{rexample}
+
+\textbf{מבחנים נוספים מאותו סוג (מתכון 35):} אין — \en{2019B-Q3} ו־\en{2015A-Q4} הם שני המבחנים היחידים (2007–2025) עם $y''$ בפונקציונל, ושניהם פתורים למעלה.
+
+% ============================================================ 36
+\recipe{36}{וריאציות דו־ממדיות של שדה $u(x,y)$: מד״ח, סיווג ופתרון}
+
+\begin{rtrigger}
+אינטגרל \textbf{כפול} של ביטוי ב־$u,u_x,u_y$ (או $(\nabla u)^2$): ״קבלו את משוואת אוילר–לגראנז׳ מתוך הפונקציונל״, ״סווגו את המשוואה״, ״מצאו את $u$ הממזערת כאשר על השפה $u=\dots$״. גם: אנרגיה אלקטרוסטטית $\iint[\frac12|\nabla\varphi|^2+\rho\varphi]$, או לגראנז׳יאן תלוי־זמן של מיתר $\iint(\frac12\rho u_t^2-\frac12Tu_x^2)\dd x\dd t$.\\
+אינטגרל יחיד \Dthen מתכונים \rrefs{32}–\rrefs{35}. אחרי שמתקבלת המד״ח — ממשיכים במתכון של המד״ח (לפלס/פואסון: אשכול א׳; גלים: אשכול ג׳).
+\end{rtrigger}
+
+\begin{ringredients}
+\begin{keyformula}
+\[ \frac{\partial F}{\partial u}-\pd{}{x}\Big(\frac{\partial F}{\partial u_x}\Big)-\pd{}{y}\Big(\frac{\partial F}{\partial u_y}\Big)=0\qquad\Big(\mheb{תלת־ממד: מוסיפים}\ -\partial_zF_{u_z};\ \ \mheb{זמן:}\ -\partial_tF_{u_t}\Big) \]
+\end{keyformula}
+\textbf{מילון מוכן} ($F$ \Dthen \en{EL}):
+\begin{center}\small
+\begin{tabular}{|c|c||c|c|}\hline
+\thead{$F$} & \thead{משוואת \en{EL}} & \thead{$F$} & \thead{משוואת \en{EL}}\\\hline
+$\frac12|\nabla u|^2$ & $\lap u=0$ (לפלס) & $\frac12u_x^2-\frac12u_y^2+f\,u$ & $u_{xx}-u_{yy}=f$\\\hline
+$\frac12|\nabla u|^2+f\,u$ & $\lap u=f$ (פואסון) & $\frac12\rho u_t^2-\frac12Tu_x^2$ & $u_{tt}=c^2u_{xx}$, $c^2=\frac T\rho$\\\hline
+$|\nabla u|^2+f\,u$ & $\lap u=\frac f2$ & $\frac12u_t^2-\frac{c^2}{2}u_x^2-\frac k2u^2$ & $u_{tt}=c^2u_{xx}-ku$\\\hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item \textbf{סיווג} (מוסכמת הספר, \rref{48}): כותבים את האיברים מסדר שני כ־$Au_{xx}+2Bu_{xy}+Cu_{yy}$ ומחשבים $\Delta=B^2-AC$: $\Delta>0$ היפרבולית, $\Delta=0$ פרבולית, $\Delta<0$ אליפטית.
+\item \textbf{תנאי שפה טבעי בדו־ממד}: אם $u$ לא נתון על (חלק מ)השפה \Dthen $F_{u_x}n_x+F_{u_y}n_y=0$ שם; עבור $|\nabla u|^2$ זה $\pd{u}{n}=0$ (נוימן).
+\item \textbf{קואורדינטות קוטביות}: הכי פשוט — גוזרים \en{EL} בקרטזיות וכותבים את $\lap$ בקוטביות: $\lap u=u_{rr}+\frac1ru_r+\frac{1}{r^2}u_{\theta\theta}$ (\tref{lap}). אם מתעקשים לעבוד בקוטביות: $\dd x\dd y=r\dd r\dd\theta$, האינטגרנד הוא $\tilde F=rF$, ו־\en{EL}: $\tilde F_u-\partial_r\tilde F_{u_r}-\partial_\theta\tilde F_{u_\theta}=0$.
+\item \textbf{מינימום}: עבור $\frac12|\nabla u|^2(+fu)$ עם $u$ נתון על השפה, $I[u+\eta]=I[u]+\frac12\iint|\nabla\eta|^2\ge I[u]$ \Dthen פתרון \en{EL} הוא המינימום.
+\end{itemize}
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{נגזרות חלקיות של $F$} לפי $u$, $u_x$, $u_y$ — כאילו הם שלושה סימבולים בלתי תלויים. (את $(\nabla u)^2$ פותחים: $u_x^2+u_y^2$.)
+\item \textbf{מציבים ב־\en{EL} הדו־ממדית} ומסדרים.
+\assaf אם נכתב ״\textbf{קבלו} את המשוואה מתוך הפונקציונל״ — כותבים את הגזירה: מציבים $u\to u+\varepsilon\eta$ עם $\eta=0$ על $\partial\Omega$ ודורשים $\frac{dI}{d\varepsilon}\big|_0=0$:
+$\iint\big(F_u\eta+F_{u_x}\eta_x+F_{u_y}\eta_y\big)=0$. כותבים $F_{u_x}\eta_x=\partial_x(F_{u_x}\eta)-\eta\,\partial_xF_{u_x}$ (וכך ל־$y$); לפי משפט הדיברגנץ $\iint\big[\partial_x(F_{u_x}\eta)+\partial_y(F_{u_y}\eta)\big]=\oint_{\partial\Omega}\eta\,(F_{u_x}n_x+F_{u_y}n_y)\dd l=0$ כי $\eta=0$ על השפה. נשאר $\iint\eta\,\big[F_u-\partial_xF_{u_x}-\partial_yF_{u_y}\big]=0$ לכל $\eta$ \Dthen הסוגריים מתאפסים.
+\why זו אותה אינטגרציה בחלקים כמו בחד־ממד; איבר השפה הוא עכשיו אינטגרל קווי.
+\item \textbf{סיווג} (אם נשאל): קוראים $A,B,C$ מהאיברים מסדר שני, מחשבים $\Delta=B^2-AC$, וכותבים את השם.
+\item \textbf{פתרון} (אם נשאל) — לפי סוג המד״ח שהתקבלה:
+לפלס בעיגול/גזרה \Dthen \rref{1}; טבעת \Dthen \rref{2}; פואסון עם מקור \Dthen \rref{8}; מקור ותנאי שפה רדיאליים \Dthen $u=u(r)$ ומד״ר רגילה (\tref{radial}); $u_{xx}-u_{yy}=f$ עם ״תנאי קושי״ על $y=0$ \Dthen מיתר סופי כש־$y$ משחק תפקיד זמן (\rref{26}).
+\item \textbf{אם נשאל $\min I$}: מציבים את הפתרון ומחשבים את האינטגרל הכפול (בקוטביות: $r\dd r\dd\theta$).
+\item \textbf{בדיקה}: הפתרון מקיים את המד״ח ואת תנאי השפה.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{סימן}: $-\frac12u_y^2$ נותן $F_{u_y}=-u_y$, ובתוך \en{EL} יש עוד מינוס: $-\partial_y(-u_y)=+u_{yy}$. לכן מ־$\frac12u_x^2-\frac12u_y^2+fu$ מקבלים $f-u_{xx}+u_{yy}=0$.
+\item \warn \textbf{פקטור 2}: $|\nabla u|^2$ \emph{בלי} $\frac12$ נותן $2\lap u$ — ב־\en{2011A-Q4} וב־\en{2019A-Q1} המקור מתחלק ב־2.
+\item \warn \textbf{קבוע כפלי} ($\frac{1}{8\pi}$ ב־\en{2011A-Q4}) נעלם — לא לסחוב אותו.
+\item \warn \textbf{סיווג עם $2B$}: $B$ הוא \emph{חצי} המקדם של $u_{xy}$.
+\item \tip \textbf{$y$ בתפקיד זמן}: אם המשוואה היפרבולית ונתונים $u(x,0)$ ו־$u_y(x,0)$ — זו בעיית התחלה של משוואת גלים עם $t\to y$.
+\item \tip \textbf{נתון שפה פולינומי בעיגול}: ממירים לקוטביות, $x^2=R^2\cos^2\theta=\frac{R^2}{2}(1+\cos2\theta)$ — רק שני מודים, משווים מקדמים בלי אינטגרלים.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2023 מועד א׳, שאלה 3 (אסף) — \en{2023A-Q3} — פונקציונל דו־ממדי \Dthen מד״ח \Dthen סיווג}
+\question (א) קבלו את משוואת אוילר–לגראנז׳ מתוך $I[u(x,y)]=\iint_\Omega\big[\frac12u_x^2-\frac12u_y^2+f(x)u\big]\dd x\dd y$. (ב) סווגו את המשוואה. (ג) עבור $f(x)=f_0$ קבוע מצאו את הפתרון בתחום $0<x<1,\ 0\le y<\infty$, עם $u(0,y)=u(1,y)=0$ ותנאי קושי $u(x,0)=0$, $u_y(x,0)=0$.
+\solution
+\step{1} \textbf{(א) גזירה מתוך הפונקציונל.} מציבים $u\to u+\varepsilon\eta$, $\eta=0$ על $\partial\Omega$:
+\[ \frac{dI}{d\varepsilon}\Big|_{\varepsilon=0}=\iint_\Omega\big[u_x\eta_x-u_y\eta_y+f\eta\big]\dd x\dd y=0 . \]
+אינטגרציה בחלקים (משפט הדיברגנץ; איבר השפה מתאפס כי $\eta=0$ שם): $\iint u_x\eta_x=-\iint u_{xx}\eta$ ו־$\iint u_y\eta_y=-\iint u_{yy}\eta$. לכן
+$\iint\eta\,\big[-u_{xx}+u_{yy}+f\big]\dd x\dd y=0$ לכל $\eta$ \Dthen הסוגריים מתאפסים.
+\step{2} \textbf{אותו דבר מהנוסחה.} $F_u=f(x)$, $F_{u_x}=u_x$, $F_{u_y}=-u_y$:
+\[ F_u-\partial_xF_{u_x}-\partial_yF_{u_y}=f-u_{xx}-(-u_{yy})=0 . \]
+\begin{answerbox}\[ \boxed{u_{xx}-u_{yy}=f(x)} \]\end{answerbox}
+\step{3} \textbf{(ב) סיווג.} האיברים מסדר שני: $A=1$ (מקדם $u_{xx}$), $2B=0$ (אין $u_{xy}$), $C=-1$ (מקדם $u_{yy}$). $\Delta=B^2-AC=0-(1)(-1)=1>0$.
+\begin{answerbox}\[ \boxed{\Delta=1>0\ \Rightarrow\ \mheb{המשוואה היפרבולית}}\qquad\mheb{(משוואת גלים מאולצת:}\ y\ \mheb{בתפקיד הזמן,}\ c=1). \]\end{answerbox}
+\step{4} \textbf{(ג) — תשובה ומבנה הפתרון} (הפתרון המלא, צעד אחר צעד, נמצא ב־\rref{26}). מפרקים $u=u_p(x)+u_H(x,y)$: $u_p''=f_0$ עם $u_p(0)=u_p(1)=0$ \Dthen $u_p=\frac{f_0}{2}x(x-1)$. ל־$u_H$ נשארת משוואת גלים הומוגנית עם $u_H(x,0)=-u_p=\frac{f_0}{2}x(1-x)$, $\partial_yu_H(x,0)=0$ \Dthen $u_H=\sum a_n\sin(n\pi x)\cos(n\pi y)$, עם $a_n=2\int_0^1\frac{f_0}{2}x(1-x)\sin(n\pi x)\dd x=\frac{2f_0(1-(-1)^n)}{n^3\pi^3}$:
+\begin{answerbox}\[ \boxed{u(x,y)=\frac{f_0}{2}x(x-1)+\frac{4f_0}{\pi^3}\sum_{k=0}^{\infty}\frac{\sin\big((2k+1)\pi x\big)\cos\big((2k+1)\pi y\big)}{(2k+1)^3}} \]\end{answerbox}
+\selfcheck (א) סימנים: המינוס של $-\frac12u_y^2$ והמינוס של \en{EL} נותנים יחד $+u_{yy}$ \Dok{} · (ג) $u_p''=f_0$ וכל איבר בטור מקיים $\partial_{xx}-\partial_{yy}=0$ \Dthen $u_{xx}-u_{yy}=f_0$ \Dok{} · $x=0,1$: $u=0$ \Dok{} · $u_y(x,0)=0$ כי $\partial_y\cos(n\pi y)\big|_0=0$ \Dok{}.
+\end{rexample}
+
+\begin{rexample}{מבחן 2009 מועד א׳, שאלה 4 — \en{2009A-Q4} — עקרון דיריכלה: לפלס בעיגול ו־$\min I$}
+\question נתון $I[u]=\frac12\iint_G|\nabla u|^2\dd x\dd y$, כאשר $G$ העיגול $x^2+y^2<R^2$. (א) מצאו את $u$ הממזער את $I$ בתנאי ש־$u=ax^2$ על שפת $G$. (ב) חשבו את $\min I$.
+\solution
+\step{1} \textbf{\en{EL}.} $F=\frac12(u_x^2+u_y^2)$: $F_u=0$, $F_{u_x}=u_x$, $F_{u_y}=u_y$ \Dthen $-u_{xx}-u_{yy}=0$ \Dthen $\lap u=0$.
+\step{2} \textbf{תנאי השפה בקוטביות.} על $r=R$: $ax^2=aR^2\cos^2\theta=\frac{aR^2}{2}(1+\cos2\theta)$ — קבוע ועוד מוד $\cos2\theta$ יחיד.
+\step{3} \textbf{פתרון לפלס חסום בעיגול} (\rref{1}): $u=A_0+\sum_{n\ge1}r^n(A_n\cos n\theta+B_n\sin n\theta)$ (החזקות $r^{-n}$ ו־$\ln r$ נפסלות כי הן מתבדרות ב־$r=0$). השוואת מקדמים ב־$r=R$: $A_0=\frac{aR^2}{2}$; $A_2R^2=\frac{aR^2}{2}$ \Dthen $A_2=\frac a2$; כל השאר אפס. לכן $u=\frac{aR^2}{2}+\frac a2r^2\cos2\theta$, ובקרטזיות ($r^2\cos2\theta=x^2-y^2$):
+\begin{answerbox}\[ \boxed{u=\frac a2\big(R^2+x^2-y^2\big)} \]\end{answerbox}
+\step{4} \textbf{(ב) הערך המינימלי.} $\nabla u=a(x,-y)$ \Dthen $|\nabla u|^2=a^2(x^2+y^2)=a^2r^2$:
+\[ \min I=\frac12\int_0^{2\pi}\!\!\int_0^Ra^2r^2\cdot r\dd r\dd\theta=\frac12\cdot2\pi\cdot a^2\cdot\frac{R^4}{4} . \]
+\begin{answerbox}\[ \boxed{\min I=\frac{\pi a^2R^4}{4}} \]\end{answerbox}
+\textbf{למה מינימום ולא רק אקסטרמל:} לכל $\eta$ שמתאפסת על השפה $I[u+\eta]=I[u]+\frac12\iint|\nabla\eta|^2\ge I[u]$ (האיבר המעורב $\iint\nabla u\cdot\nabla\eta=-\iint\eta\lap u=0$).
+\selfcheck $u_{xx}+u_{yy}=a-a=0$ \Dok{} · על השפה $y^2=R^2-x^2$: $u=\frac a2(R^2+x^2-R^2+x^2)=ax^2$ \Dok{} · ממדים: $a^2R^4$ תואם $\iint|\nabla u|^2$ עם $u\sim aR^2$ \Dok{}.
+\end{rexample}
+
+\begin{rexample}{מבחן 2019 מועד א׳, שאלה 1 — \en{2019A-Q1} — פואסון רדיאלי בטבעת}
+\question מצאו את האקסטרמל של $\iint_G\Big[(\nabla u)^2+\frac{2u}{\sqrt{x^2+y^2}}\Big]\dd x\dd y$ בטבעת $R_1^2<x^2+y^2<R_2^2$, עבור $u$ שמתאפסת על שפות הטבעת.
+\solution
+\step{1} \textbf{\en{EL}.} $F=u_x^2+u_y^2+\frac{2u}{r}$ (עם $r=\sqrt{x^2+y^2}$): $F_u=\frac2r$, $F_{u_x}=2u_x$, $F_{u_y}=2u_y$ \Dthen $\frac2r-2u_{xx}-2u_{yy}=0$:
+\[ \lap u=\frac1r . \]
+\step{2} \textbf{סימטריה.} המקור $\frac1r$ ותנאי השפה לא תלויים ב־$\theta$ \Dthen מחפשים $u=u(r)$ (הפתרון של בעיית דיריכלה יחיד, ולכן אם מצאנו פתרון רדיאלי — זה הפתרון). $\lap u=\frac1r(ru')'$.
+\step{3} \textbf{מד״ר רגילה.} $\frac1r(ru')'=\frac1r$ \Dthen $(ru')'=1$ \Dthen $ru'=r+A$ \Dthen $u'=1+\frac Ar$ \Dthen $u=r+A\ln r+B$.
+\step{4} \textbf{תנאי שפה.} $u(R_1)=R_1+A\ln R_1+B=0$, $u(R_2)=R_2+A\ln R_2+B=0$. חיסור: $R_2-R_1+A\ln\frac{R_2}{R_1}=0$ \Dthen $A=-\frac{R_2-R_1}{\ln(R_2/R_1)}$; ואז $B=-R_1-A\ln R_1$. הצבה: $u=r-R_1+A\ln\frac{r}{R_1}$:
+\begin{answerbox}\[ \boxed{u(r)=r-R_1-(R_2-R_1)\,\frac{\ln(r/R_1)}{\ln(R_2/R_1)}} \]\end{answerbox}
+\selfcheck $u(R_1)=0$ \Dok{} · $u(R_2)=R_2-R_1-(R_2-R_1)\cdot1=0$ \Dok{} · $(ru')'=(r+A)'=1$ \Dok{} · $F$ קמור ב־$\nabla u$ \Dthen זה המינימום.
+\end{rexample}
+
+\textbf{מבחנים נוספים מאותו סוג (מתכון 36):}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{|c|X|p{0.34\linewidth}|}\hline
+\thead{מבחן} & \thead{מה שונה / הדרך} & \thead{תשובה}\\\hline
+\en{2011A-Q4} & \en{EL} של $\frac{1}{8\pi}\iint[(\nabla u)^2+uf]$ וסיווג. $F_u=f$, $F_{u_x}=2u_x$, $F_{u_y}=2u_y$ \Dthen $f-2\lap u=0$. $A=C=1$, $B=0$ \Dthen $\Delta=-1<0$. הפקטור $\frac{1}{8\pi}$ נעלם & $\lap u=\frac f2$ (פואסון), אליפטית\\\hline
+\en{2020A-Q2} & $E=\iint[\frac12|\nabla\varphi|^2+\rho\varphi]$ בעיגול ברדיוס $R$ \Dthen $\lap\varphi=\rho$. נתון $\varphi_0=\alpha(x^2-y^2)=\alpha R^2\cos2\theta$ בשפה, $\rho=\beta(x^3y+xy^3)=\frac\beta2r^4\sin2\theta$. פרטי $g(r)\sin2\theta$: $r^2g''+rg'-4g=\frac\beta2r^6$ \Dthen $g=\frac{\beta}{64}r^6$; הומוגני $r^2\cos2\theta$, $r^2\sin2\theta$ (ראו \rref{8}) & $\varphi=\alpha r^2\cos2\theta+\frac{\beta}{64}\big(r^6-R^4r^2\big)\sin2\theta$\\\hline
+\en{2020B-Q3a} & אותו פונקציונל בחצי המישור $y\le0$; סעיף א׳ הוא רק הגזירה (צעד 2 באלגוריתם). ההמשך — פונקציית גרין לחצי מישור בהתמרת פורייה (אשכול ה׳) & $\lap\varphi=\rho$\\\hline
+\end{tabularx}
+\end{center}
+
+% ============================================================ 37
+\recipe{37}{אמידת ערכים עצמיים בשיטה וריאציונית: מנת ריילי ופונקציות בוחן (\en{Rayleigh--Ritz})}
+
+\begin{rtrigger}
+(א) נתונה בעיית שטורם–ליוביל עם תנאי שפה הומוגניים ומבקשים \textbf{חסם עליון / הערכה} לערך העצמי הנמוך ($\lambda_1$, לפעמים $\lambda_2$) \textbf{בלי לפתור} את המד״ר — ״בעזרת פונקציית ניסיון״ (הרצאה 26.2).
+(ב) פונקציונל ריבועי עם אילוץ ריבועי ושואלים רק את \textbf{הערך המינימלי} \Dthen הערך העצמי הנמוך כפול ערך האילוץ.\\
+אם מבקשים את \emph{משפחת} האקסטרמלים עצמה \Dthen \rref{33}. אם מבקשים לפתור את בעיית הערכים העצמיים במדויק \Dthen \rref{24}.
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{מוסכמת הסימן — שתי צורות של שטורם–ליוביל (חובה לזהות באיזו צורה המשוואה כתובה):}
+\begin{keyformula}
+\[ \begin{array}{lll}
+\mheb{צורת ההרצאה:} & (py')'+qy+\lambda wy=0 & \Longrightarrow\quad \lambda_1=\min\limits_{y\not\equiv0}\dfrac{\int_a^b\big(p\,y'^2\,\hl{$-$}\,q\,y^2\big)\dd x}{\int_a^bw\,y^2\dd x}\\[14pt]
+\mheb{הצורה השנייה:} & -(py')'+qy=\Lambda wy & \Longrightarrow\quad \Lambda_1=\min\limits_{y\not\equiv0}\dfrac{\int_a^b\big(p\,y'^2\,\hl{$+$}\,q\,y^2\big)\dd x}{\int_a^bw\,y^2\dd x}
+\end{array} \]
+\end{keyformula}
+המינימום הוא על פונקציות שמקיימות את תנאי השפה; $p,w>0$. שתי השורות הן אותה נוסחה: ה־$q$ של צורה אחת הוא מינוס ה־$q$ של השנייה. \textbf{הכלל שלא טועים בו:} מעבירים הכול לצורה $-(py')'+(\dots)y=\lambda wy$, ומה שבסוגריים נכנס למונה עם $+$.
+\begin{itemize}
+\item \textbf{מאיפה זה בא}: כופלים את המשוואה ב־$y$ ומבצעים אינטגרציה על $[a,b]$; $-\int(py')'y=\int py'^2-[pyy']_a^b$ ואיבר השפה מתאפס בתנאי דיריכלה/נוימן. זו ״זהות הערך״ של \rref{33}.
+\item \textbf{עקרון החסם העליון}: לכל פונקציית בוחן $v\not\equiv0$ שמקיימת את תנאי השפה, $\lambda_1\le R[v]$ ($R$ = המנה). שוויון רק ל־$v=X_1$. הוכחה בשורה: $v=\sum c_nX_n$ \Dthen $R[v]=\frac{\sum\lambda_nc_n^2\|X_n\|^2}{\sum c_n^2\|X_n\|^2}\ge\lambda_1$.
+\item \textbf{הערך העצמי השני}: אם $v$ גם \emph{אורתוגונלית} ל־$X_1$ ($\int wX_1v=0$) אז $\lambda_2\le R[v]$. בפועל משיגים אורתוגונליות מסימטריה: $X_1$ זוגית סביב אמצע הקטע \Dthen בוחרים $v$ אי־זוגית סביב האמצע.
+\item \textbf{ריץ (שיפור עם פרמטר)}: $v=\phi_1+C\phi_2$ \Dthen $R(C)=\frac{N(C)}{D(C)}$; דורשים $\frac{dR}{dC}=0$, כלומר $N'D-ND'=0$ (משוואה ריבועית ב־$C$), ובוחרים את השורש שנותן $R$ קטן יותר.
+\end{itemize}
+\textbf{פונקציות בוחן מוכנות} (פולינום מהמעלה הנמוכה ביותר שמקיים את תנאי השפה, בלי אפסים בפנים):
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|}\hline
+\thead{הבעיה} & \thead{פונקציית בוחן} & \thead{החסם $R[v]$} & \thead{הערך המדויק}\\\hline
+$y''+\lambda y=0$, $y(0)=y(L)=0$ & $x(L-x)$ & $10/L^2$ & $\pi^2/L^2\approx9.87/L^2$\\\hline
+$y''+\lambda y=0$, $y'(0)=y(L)=0$ & $L^2-x^2$ & $2.5/L^2$ & $\pi^2/4L^2\approx2.467/L^2$\\\hline
+$y''+\lambda y=0$, $y(0)=y'(L)=0$ & $x(2L-x)$ & $2.5/L^2$ & $\pi^2/4L^2\approx2.467/L^2$\\\hline
+$(ry')'+\lambda ry=0$, $y(1)=0$, חסום ב־$0$ & $1-r^2$ & $6$ & $j_{0,1}^2\approx5.783$\\\hline
+\end{tabular}
+\end{center}
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{מביאים לצורה סטנדרטית ומזהים $p,q,w$.} כותבים במפורש באיזו צורה משתמשים ומה הסימן של $q$ במונה. עבור $u''+\lambda u=0$: $p=1,\ q=0,\ w=1$ \Dthen $R[v]=\frac{\int v'^2}{\int v^2}$.
+\why כל הטעויות במתכון הזה הן טעויות סימן של $q$ או שכחת המשקל $w$.
+\item \textbf{בוחרים פונקציית בוחן $v$} שמקיימת את תנאי השפה (חובה: תנאי דיריכלה; רצוי: גם נוימן), פשוטה לאינטגרציה, ודומה למוד היסודי — בלי אפסים בתוך הקטע. הבחירה הרגילה: פולינום (טבלה למעלה).
+\assaf לכתוב: ״$v$ מקיימת את תנאי השפה, ולכן לפי עקרון המינימום $\lambda_1\le R[v]$״.
+\item \textbf{מחשבים את שני האינטגרלים} — מונה ומכנה — בנפרד.
+\item \textbf{המנה היא חסם עליון}: $\lambda_1\le R[v]$. אם ידוע הערך המדויק — משווים (החסם חייב לצאת \emph{גדול או שווה}).
+\item \textbf{לשיפור (אם נדרש)}: מוסיפים פרמטר, $v=\phi_1+C\phi_2$, מחשבים $N(C),D(C)$, פותרים $N'D-ND'=0$ ובוחרים את השורש עם $R$ הקטן.
+\item \textbf{ל־$\lambda_2$ (אם נדרש)}: בוחרים $v$ שמקיימת את תנאי השפה \emph{ואורתוגונלית ל־$X_1$} (אי־זוגית סביב אמצע הקטע, עם אפס אחד בפנים), ומחשבים את אותה מנה.
+\item \textbf{״מצאו את הערך המינימלי של $I$ תחת $J=c$״}: \en{EL} של $K=I+\lambda J$ היא בעיית שטורם–ליוביל; לפי זהות הערך $I_{\min}=\Lambda_1\cdot c$, ומתקבל ב־$y=\pm A_1X_1$ ($A_1$ מהאילוץ).
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{מלכודת הסימן של $q$.} דוגמה: $y''+(\lambda-x)y=0$. בצורת ההרצאה $q=-x$ \Dthen מונה $\int(y'^2-qy^2)=\int(y'^2+xy^2)$. בצורה השנייה: $-y''+xy=\lambda y$, $q=+x$ \Dthen מונה $\int(y'^2+xy^2)$ — אותו דבר. מי שמציב $q$ של צורה אחת בנוסחה של השנייה מקבל $\int(y'^2-xy^2)$ — שגוי.
+\item \warn \textbf{פונקציית בוחן שלא מקיימת את תנאי השפה} — לא חוקית. למשל $v=1$ בבעיית דיריכלה נותנת $R=0<\pi^2$: ״חסם״ שקטן מהערך האמיתי.
+\item \warn \textbf{לא לשכוח את המשקל $w$} במכנה (ואת $p$ במונה). בבעיה רדיאלית $w=p=r$.
+\item \warn \textbf{כיוון החסם}: מנת ריילי תמיד \emph{גדולה או שווה} ל־$\lambda_1$. יצא מספר קטן מהערך המדויק \Dthen טעות חישוב או אי־קיום תנאי השפה.
+\item \warn \textbf{ל־$\lambda_2$ חובה אורתוגונליות} ל־$X_1$; בלי זה המנה היא שוב רק חסם ל־$\lambda_1$.
+\item \tip הערכה טובה גם בלי פרמטרים: $x(1-x)$ נותנת $10$ מול $\pi^2\approx9.87$ — שגיאה של $1.3\%$. השגיאה בערך העצמי היא מסדר \emph{שני} בשגיאת הפונקציה.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2015 מועד ב׳, שאלה 4 — \en{2015B-Q4} — הערך המינימלי = הערך העצמי הנמוך}
+\question מצאו את הערך המינימלי של $I[y]=\frac12\int_0^1(y')^2\dd x$ תחת האילוץ $\frac12\int_0^1y^2\dd x=1$, עם $y(0)=y(1)=0$.
+\solution
+\step{1} \textbf{$K$ ו־\en{EL}.} $K=\frac12y'^2+\frac\lambda2y^2$ \Dthen $K_y=\lambda y$, $K_{y'}=y'$ \Dthen $\lambda y-y''=0$. מסמנים $\Lambda=-\lambda$: $y''+\Lambda y=0$ (צורת ההרצאה עם $p=1,\ q=0,\ w=1$).
+\step{2} \textbf{סימן הקבוע} (דיריכלה–דיריכלה): $\Lambda<0$: $y=A\cosh\kappa x+B\sinh\kappa x$, $y(0)=A=0$, $y(1)=B\sinh\kappa=0$ \Dthen $B=0$ — נפסל. $\Lambda=0$: $y=A+Bx$, $A=0$, $B=0$ — נפסל. $\Lambda=k^2>0$: $y=A\cos kx+B\sin kx$; $y(0)=A=0$; $y(1)=B\sin k=0$ \Dthen $k=n\pi$:
+\[ y_n=B_n\sin(n\pi x),\qquad\Lambda_n=n^2\pi^2,\qquad n=1,2,\dots \]
+\step{3} \textbf{האמפליטודה מהאילוץ.} $\frac12B_n^2\int_0^1\sin^2(n\pi x)\dd x=\frac12B_n^2\cdot\frac12=1$ \Dthen $B_n=\pm2$.
+\step{4} \textbf{ערך $I$ על המשפחה.} $I_n=\frac12\cdot4n^2\pi^2\int_0^1\cos^2(n\pi x)\dd x=\frac12\cdot4n^2\pi^2\cdot\frac12=n^2\pi^2$. זהות הערך נותנת זאת בלי חישוב: $\frac12\int y'^2=\Lambda_n\cdot\frac12\int y^2=\Lambda_n\cdot1$ \Dok{}.
+\step{5} \textbf{המינימום.} $I_n=n^2\pi^2$ עולה עם $n$ \Dthen המינימום ב־$n=1$. זה מינימום גלובלי לפי מנת ריילי: לכל $y$ עם $y(0)=y(1)=0$, $\int y'^2\ge\pi^2\int y^2$.
+\begin{answerbox}\[ \boxed{I_{\min}=\pi^2,\qquad\mheb{מתקבל עבור}\ \ y=\pm2\sin\pi x} \]\end{answerbox}
+\selfcheck אילוץ: $\frac12\cdot4\cdot\frac12=1$ \Dok{} · תנאי שפה \Dok{} · $I_{\min}=\Lambda_1\cdot c=\pi^2\cdot1$ \Dok{}.
+\end{rexample}
+
+\begin{rexample}{הרצאה 26.2 (לא ממבחן) — אמידת $\lambda_1$ ו־$\lambda_2$ של $u''+\lambda u=0$, $u(0)=u(1)=0$}
+\question העריכו בשיטה וריאציונית את שני הערכים העצמיים הראשונים של $u''+\lambda u=0$ ב־$(0,1)$ עם $u(0)=u(1)=0$. (לשם השוואה, הערכים המדויקים: $\lambda_1=\pi^2\approx9.8696$, $\lambda_2=4\pi^2\approx39.478$.)
+\solution
+\step{1} \textbf{צורה ומנה.} צורת ההרצאה עם $p=1,\ q=0,\ w=1$ \Dthen $R[v]=\dfrac{\int_0^1v'^2\dd x}{\int_0^1v^2\dd x}$.
+\step{2} \textbf{$\lambda_1$ — פונקציית בוחן.} $v_1=x(1-x)=x-x^2$: מתאפסת ב־$0$ וב־$1$, בלי אפסים בפנים. $v_1'=1-2x$.
+\[ \int_0^1(1-2x)^2\dd x=\Big[-\frac{(1-2x)^3}{6}\Big]_0^1=\frac16+\frac16=\frac13,\qquad \int_0^1(x^2-2x^3+x^4)\dd x=\frac13-\frac12+\frac15=\frac{1}{30} . \]
+\begin{answerbox}\[ \boxed{\lambda_1\le\frac{1/3}{1/30}=10}\qquad(\mheb{מדויק:}\ \pi^2\approx9.87;\ \mheb{סטייה}\ 1.3\%) \]\end{answerbox}
+\step{3} \textbf{$\lambda_2$ — אורתוגונליות מסימטריה.} $X_1=\sin\pi x$ זוגית סביב $x=\frac12$. בוחרים $v_2=x(1-x)(x-\frac12)$ — אי־זוגית סביב $\frac12$, ולכן $\int_0^1X_1v_2\dd x=0$. נוח לעבור ל־$s=x-\frac12\in[-\frac12,\frac12]$: $x(1-x)=\frac14-s^2$, $v_2=\frac s4-s^3$, $v_2'=\frac14-3s^2$.
+\[ \int v_2'^2=2\int_0^{1/2}\Big(\frac{1}{16}-\frac32s^2+9s^4\Big)\dd s=2\Big(\frac{1}{32}-\frac{1}{16}+\frac{9}{160}\Big)=\frac{1}{20},\qquad \int v_2^2=2\int_0^{1/2}\Big(\frac{s^2}{16}-\frac{s^4}{2}+s^6\Big)\dd s=\frac{1}{840} . \]
+\begin{answerbox}\[ \boxed{\lambda_2\le\frac{1/20}{1/840}=42}\qquad(\mheb{מדויק:}\ 4\pi^2\approx39.48;\ \mheb{סטייה}\ 6\%) \]\end{answerbox}
+\step{4} \textbf{שיפור בשיטת ריץ ל־$\lambda_1$.} $v=x(1-x)+C\,x^2(1-x)^2$. מחשבים:
+$N(C)=\int_0^1v'^2=\frac13+\frac{2C}{15}+\frac{2C^2}{105}$,\quad $D(C)=\int_0^1v^2=\frac{1}{30}+\frac{C}{70}+\frac{C^2}{630}$.
+התנאי $N'D-ND'=0$ מצטמצם ל־$4C^2+14C-21=0$ \Dthen $C=\frac{-7+\sqrt{133}}{4}\approx1.133$ (השורש השני נותן $R$ גדול יותר), ואז
+$\lambda_1\le56-4\sqrt{133}\approx9.86975$ — מול $\pi^2\approx9.86960$: דיוק של חמש ספרות.
+\selfcheck שני החסמים גדולים מהערכים המדויקים ($10>9.87$, $42>39.48$) \Dok{} · $v_1,v_2$ מתאפסות בקצוות \Dok{} · עבור $C=0$ הנוסחאות של ריץ מחזירות $\frac{1/3}{1/30}=10$ \Dok{}.
+\end{rexample}
+
+\begin{rexample}{דוגמת תרגול (לא ממבחן) — מנת ריילי עם $q\neq0$ ועם משקל: מלכודת הסימן}
+\question העריכו את הערך העצמי הנמוך של: (א) $y''+(\lambda-x)y=0$, $y(0)=y(1)=0$; (ב) התוף המעגלי: $(ry')'+\lambda ry=0$ ב־$0\le r\le1$, $y(1)=0$, $y$ חסום ב־$r=0$.
+\solution
+\step{1} \textbf{(א) זיהוי הצורה.} $y''-xy+\lambda y=0$ היא צורת ההרצאה $(py')'+qy+\lambda wy=0$ עם $p=1$, $q=-x$, $w=1$. המונה: $\int(py'^2-qy^2)=\int(y'^2+xy^2)$. (בדיקה בצורה השנייה: $-y''+xy=\lambda y$ \Dthen $q=+x$ \Dthen $\int(y'^2+xy^2)$ — זהה.)
+\step{2} \textbf{פונקציית בוחן} $v=x(1-x)$ (דיריכלה–דיריכלה). $\int_0^1v'^2=\frac13$ (כמו ב־\eref{37.2}); $\int_0^1x\,v^2\dd x=\int_0^1(x^3-2x^4+x^5)\dd x=\frac14-\frac25+\frac16=\frac{1}{60}$; $\int_0^1v^2=\frac{1}{30}$.
+\begin{answerbox}\[ \boxed{\lambda_1\le\frac{\frac13+\frac{1}{60}}{\frac{1}{30}}=\frac{21}{2}=10.5}\qquad(\mheb{ערך נומרי מדויק:}\ \approx10.37) \]\end{answerbox}
+\step{3} \textbf{(ב) התוף.} צורת ההרצאה עם $p=r$, $q=0$, $w=r$ \Dthen $R[v]=\dfrac{\int_0^1r\,v'^2\dd r}{\int_0^1r\,v^2\dd r}$. פונקציית בוחן $v=1-r^2$: מתאפסת ב־$r=1$, חסומה ב־$0$. $v'=-2r$:
+\[ \int_0^1r\cdot4r^2\dd r=1,\qquad \int_0^1r(1-r^2)^2\dd r=\int_0^1(r-2r^3+r^5)\dd r=\frac12-\frac12+\frac16=\frac16 . \]
+\begin{answerbox}\[ \boxed{\lambda_1\le\frac{1}{1/6}=6}\qquad(\mheb{מדויק:}\ j_{0,1}^2=(2.4048)^2\approx5.783;\ \mheb{סטייה}\ 3.7\%) \]\end{answerbox}
+\selfcheck (א) החסם $10.5$ גדול מ־$10.37$ \Dok{}; הגיוני: $\lambda\approx\pi^2+\langle x\rangle=9.87+0.5$ \Dok{} · (ב) $6>5.783$ \Dok{}; המשקל $r$ מופיע במונה ובמכנה \Dok{}.
+\end{rexample}
+
+\textbf{מבחנים נוספים מאותו סוג (מתכון 37):} הערכה בפונקציית ניסיון לא הופיעה במבחנים 2007–2025 (רק בהרצאה 26.2); הקשר ״מינימום מותנה = ערך עצמי נמוך״ הופיע ב־\en{2015B-Q4} (\eref{37.1}), ובמשפחות של \en{2024A-Q4a} (\eref{33.3}) ו־\en{2025B-Q5a} (\eref{33.2}).
+
+% ============================================================ summary
+\subsection*{כל שאלות המבחנים באשכול ד׳ — טבלת סיכום}
+\begin{center}\small
+\begin{longtable}{|c|p{0.36\linewidth}|c|p{0.33\linewidth}|}\hline
+\thead{מבחן} & \thead{מה נשאל} & \thead{דוגמה} & \thead{תשובה}\\\hline
+\endhead
+\en{2025B-Q5a} & מזעור $\int_0^\pi y^2$ תחת $\int_0^\pi y'^2=\frac\pi2$, $y'(0)=y(\pi)=0$ & 33.2 & $y_n=\pm\frac{\cos((n+\frac12)x)}{n+\frac12}$; $n=0$ הוא מקסימום\\\hline
+\en{2025A-Q4b} & $\int_1^2(x^2y'^2+\frac34y^2)$, $y(1)=1,\ y(2)=0$ & 32.1 & $-\frac13\sqrt x+\frac43x^{-3/2}$\\\hline
+\en{2024B-Q4} & \en{EL} של $\int_0^\ell(y^2y'+2y^2-xy-\frac12y'^2)$; אחר כך גרין נוימן & 32.2 & $y''+4y=x$\\\hline
+\en{2024A-Q4a} & $\int_0^1(y'^2+2x^2)$ תחת $\int y^2=\frac12$, $y'(0)=y'(1)=0$ & 33.3 & $\pm\frac{1}{\sqrt2}$; $\pm\cos n\pi x$\\\hline
+\en{2023B-Q4a} & $\int_0^{\pi/2}(y^2-y'^2)$ תחת $\int xy'=1$, דיריכלה & 33.1 & $\frac{2}{4-\pi}(1-\sin x-\cos x)$ (מקסימום)\\\hline
+\en{2023A-Q3} & $\iint[\frac12u_x^2-\frac12u_y^2+fu]$: \en{EL}, סיווג, פתרון & 36.1 & $u_{xx}-u_{yy}=f$, היפרבולית\\\hline
+\en{2022A-Q2} & $\int_0^1y'^2$ תחת $\int xy'=1$, $y(0)=0,\ y(1)=1$ & 33.4 & $3x^2-2x$, $I=4$\\\hline
+\en{2021A-Q2} & $\int_0^Ly'^2$ תחת $\int y=A$, $y(0)=y(L)=0$ & טבלה (33) & $\frac{6A}{L^3}x(L-x)$, $I=\frac{12A^2}{L^3}$\\\hline
+\en{2020B-Q3a} & \en{EL} של $\iint[\frac12|\nabla\varphi|^2+\rho\varphi]$ (חצי מישור) & טבלה (36) & $\lap\varphi=\rho$\\\hline
+\en{2020A-Q2} & אותו פונקציונל בעיגול, $\varphi_0=\alpha(x^2-y^2)$, $\rho=\beta(x^3y+xy^3)$ & טבלה (36) & $\alpha r^2\cos2\theta+\frac{\beta}{64}(r^6-R^4r^2)\sin2\theta$\\\hline
+\en{2019B-Q3} & $\int_{-L}^L[\frac12\mu y''^2+\rho y]$, $y=y'=0$ בקצוות & 35.1 & $-\frac{\rho}{24\mu}(x^2-L^2)^2$\\\hline
+\en{2019A-Q1} & $\iint[(\nabla u)^2+\frac{2u}{r}]$ בטבעת, $u=0$ בשפות & 36.3 & $r-R_1-(R_2-R_1)\frac{\ln(r/R_1)}{\ln(R_2/R_1)}$\\\hline
+\en{2018B-Q3} & $\int_0^1(-\frac{y'^2}{4}+\frac{xyy'}{2})$, $y(0)=0,\ y(1)=2$ & טבלה (32) & $\frac{2\sinh x}{\sinh1}$ (מקסימום!)\\\hline
+\en{2017A-Q2} & $\int_0^L[\frac12y'^2-\alpha y]$, $y(0)=y(L)=0$ & טבלה (32) & $\frac\alpha2x(L-x)$\\\hline
+\en{2016B-Q2} & $\int_0^{\pi/4}[y'^2-y^2+4y\cos x]$, $y(\frac\pi4)$ חופשי & 34.1 & $x\sin x-(1+\frac\pi4)\sin x$\\\hline
+\en{2016A-Q2} & $\int_0^{\pi/4}[2z-4y^2+y'^2-z'^2]$ & 34.2 & $\sin2x$; $-\frac{x^2}{2}+(\frac4\pi+\frac\pi8)x$\\\hline
+\en{2015B-Q4} & מינימום $\frac12\int_0^1y'^2$ תחת $\frac12\int y^2=1$, דיריכלה & 37.1 & $\pm2\sin\pi x$, $I=\pi^2$\\\hline
+\en{2015A-Q4} & $\int_0^1[x^4y''^2+4x^2y'^2]$, $y(1)=y'(1)=1$ & 35.2 & $\frac{x^2+1}{2}$, $I=1$\\\hline
+\en{2013B-Q4} & $\int_0^2[xy'^3-3yy'^2]$, $y(0)=4,\ y(2)=6$ & 32.4 & $x+4$\\\hline
+\en{2011B-Q4} & $\int_1^e[xy'^2+yy']$, $y(1)=0,\ y(e)=1$ & 32.3 & $\ln x$, $I=\frac32$\\\hline
+\en{2011A-Q4} & \en{EL} של $\frac{1}{8\pi}\iint[(\nabla u)^2+uf]$ וסיווג & טבלה (36) & $\lap u=\frac f2$, אליפטית\\\hline
+\en{2010A-Q2} & מינימום $\int_0^1y'^2$ תחת $\int y=3$, $y(0)=1,\ y(1)=6$ & טבלה (33) & $3x^2+2x+1$, $I=28$\\\hline
+\en{2009A-Q4} & $\frac12\iint|\nabla u|^2$ בעיגול, $u=ax^2$ בשפה & 36.2 & $\frac a2(R^2+x^2-y^2)$, $\frac{\pi a^2R^4}{4}$\\\hline
+\end{longtable}
+\end{center}
+\begin{notebox}
+\textbf{מה אסף אוהב (2023–2025):} סעיף וריאציות קצר (\en{EL} + מד״ר פשוטה או בעיית ערכים עצמיים), כמעט תמיד עם \textbf{אילוץ} או עם \textbf{מלכודת} — איבר שהוא נגזרת מלאה ($y^2y'$), $F_y$ של $\frac34y^2$ שהוא $\frac32y$, המוד $n=0$ בנוימן, ״ממזערות״ שהן מקסימום — ואחריו סעיף על פונקציית גרין (\rref{38}), משוואה אינטגרלית (אשכול ו׳) או סיווג ופתרון מד״ח (\rref{48}, \rref{26}).
+\end{notebox}

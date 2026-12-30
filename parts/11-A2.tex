@@ -1,0 +1,850 @@
+% ============================================================
+%  Part 11-A2 — recipes 6–11 (cluster א׳, Cartesian / cylinder / half-plane)
+% ============================================================
+% local helper: small sketch of a rectangle with the four boundary conditions
+% \rectsketch{bottom}{top}{left}{right}
+\providecommand{\rectsketch}[4]{%
+\begin{tikzpicture}[font=\footnotesize]
+\draw[thick,accent,fill=accentsoft] (0,0) rectangle (3.4,1.7);
+\node[below] at (1.7,0) {#1};
+\node[above] at (1.7,1.7) {#2};
+\node[left] at (0,0.85) {#3};
+\node[right] at (3.4,0.85) {#4};
+\node[text=muted] at (1.7,0.85) {$\lap u=0$};
+\end{tikzpicture}}
+
+% ------------------------------------------------------------
+\recipe{6}{לפלס במלבן / רצועה חצי־אינסופית: סופרפוזיציה של שפות דיריכלה}
+% ------------------------------------------------------------
+\begin{rtrigger}
+רואים $\lap u=u_{xx}+u_{yy}=0$ במלבן $0\le x\le a$, $0\le y\le b$ (או ברצועה $0\le x\le a$, $0\le y<\infty$ עם ״$u$ חסום״ / ״$u\to0$ באינסוף״), ועל \textbf{צלע אחת או יותר נתון ערך שאינו אפס}. שאר הצלעות הומוגניות (לרוב $u=0$; לפעמים צלע אחת עם $u_x=0$).
+
+\textbf{להבדיל:} שני קירות נוימן סמוכים ונתונים קבועים, או שאלה ״מה הפתרון כש־$a=1$?״ $\leftarrow$ \rref{7}. יש אגף ימין ($\lap u=S$) $\leftarrow$ \rref{8}. שלושה משתנים $x,y,z$ $\leftarrow$ \rref{9}. אין אף כיוון סופי (חצי מישור) $\leftarrow$ \rref{11}. גזרה/טבעת $\leftarrow$ \rrefs{1}–\rrefs{3}.
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{1. הכיוון העצמי} = הכיוון שבו \hl{שני הקצוות הומוגניים}. שם פותרים $X''+\lambda X=0$, $\lambda=k^2$ (הטבלה המלאה: \tref{sl}):
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|c|}\hline
+\thead{תנאים ב־$x=0$ / $x=a$} & \thead{$X_n(x)$} & \thead{$k_n$} & \thead{$n$} & \thead{$\int_0^aX_n^2\dd x$}\\\hline
+\en{D--D}: $X(0)=X(a)=0$ & $\sin k_nx$ & $\dfrac{n\pi}{a}$ & $1,2,\dots$ & $a/2$\\\hline
+\en{N--N}: $X'(0)=X'(a)=0$ & $\cos k_nx$ & $\dfrac{n\pi}{a}$ & $0,1,2,\dots$ & $a/2$ \ ($a$ עבור $n=0$)\\\hline
+\en{D--N}: $X(0)=X'(a)=0$ & $\sin k_nx$ & $\dfrac{(2n+1)\pi}{2a}$ & $0,1,2,\dots$ & $a/2$\\\hline
+\en{N--D}: $X'(0)=X(a)=0$ & $\cos k_nx$ & $\dfrac{(2n+1)\pi}{2a}$ & $0,1,2,\dots$ & $a/2$\\\hline
+\end{tabular}
+\end{center}
+\textbf{2. הכיוון השני} (המד״ר $Y''-k_n^2Y=0$): בוחרים את הצורה שמקיימת \emph{מראש} את התנאי ההומוגני שנשאר בכיוון הזה (הסבר מלא: \tref{forms}):
+\begin{center}\small
+\begin{tabular}{|p{52mm}|c|p{70mm}|}\hline
+\thead{התנאי ההומוגני בכיוון $y$} & \thead{הצורה $Y_n(y)$} & \thead{למה}\\\hline
+$u(x,0)=0$ (הנתון על $y=b$) & $\sinh k_ny$ & $\sinh0=0$\\\hline
+$u_y(x,0)=0$ (הנתון על $y=b$) & $\cosh k_ny$ & $(\cosh k y)'=k\sinh ky$ מתאפס ב־$0$\\\hline
+$u(x,b)=0$ (הנתון על $y=0$) & $\sinh k_n(b-y)$ & צורה ״מוזזת״: מתאפסת ב־$y=b$\\\hline
+$u_y(x,b)=0$ (הנתון על $y=0$) & $\cosh k_n(b-y)$ & הנגזרת מתאפסת ב־$y=b$\\\hline
+רצועה $y\to\infty$, $u$ חסום & $e^{-k_ny}$ & $e^{+k_ny}$ מתבדר ונפסל\\\hline
+מוד $k_0=0$ (רק ב־\en{N--N}) & $A_0+B_0y$ & $Y''=0$; ברצועה חצי־אינסופית רק $A_0$\\\hline
+\end{tabular}
+\end{center}
+\begin{keyformula}
+\textbf{התבנית המנורמלת} (נתון $u(x,b)=f(x)$, שלוש הצלעות האחרות $u=0$):
+\[ u(x,y)=\sum_{n=1}^{\infty}f_n\,\frac{\sinh\frac{n\pi y}{a}}{\sinh\frac{n\pi b}{a}}\,\sin\frac{n\pi x}{a},\qquad f_n=\frac2a\int_0^af(x)\sin\frac{n\pi x}{a}\dd x . \]
+רצועה חצי־אינסופית (נתון $u(x,0)=f(x)$, $u=0$ בצדדים, $u$ חסום): $\ u=\sum_{n\ge1}f_n\,e^{-n\pi y/a}\sin\frac{n\pi x}{a}$ עם אותם $f_n$.
+\end{keyformula}
+\textbf{3. מקדמי סינוס שכיחים} על $[0,a]$, $f_n=\frac2a\int_0^af\sin\frac{n\pi x}{a}\dd x$ (בנק האינטגרלים: \tref{integrals}):
+\[ f=1:\ \frac{2\left(1-(-1)^n\right)}{n\pi}\qquad f=x:\ \frac{2a(-1)^{n+1}}{n\pi}\qquad f=x(a-x):\ \frac{4a^2\left(1-(-1)^n\right)}{(n\pi)^3} \]
+($1-(-1)^n$ שווה $2$ ל־$n$ אי־זוגי ו־$0$ ל־$n$ זוגי.)
+
+\textbf{4. ״בולעי קבועים״ הרמוניים.} אם על שתי צלעות \emph{מקבילות} נתונים קבועים $u(x,0)=A$, $u(x,b)=B$: הפונקציה $w=A+\frac{B-A}{b}\,y$ הרמונית ($w_{xx}=w_{yy}=0$) ומקיימת את שניהם. עוברים ל־$v=u-w$.
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{ציור וסימון.} מציירים את המלבן, כותבים ליד כל צלע את התנאי שלה, ומקיפים את הצלעות ה\emph{לא} הומוגניות.
+\begin{center}\rectsketch{$u=0$}{$u=f(x)$}{$u=0$}{$u=g(y)$}\end{center}
+\item \textbf{פיצול (סופרפוזיציה) — חובה כשיותר מצלע אחת אינה אפס.} כותבים $u=u_1+u_2+\dots$, כאשר כל $u_i$ פותרת $\lap u_i=0$, מקבלת את הנתון של \emph{צלע אחת בלבד}, ואפס (מאותו סוג — $u=0$ נשאר $u=0$, $u_x=0$ נשאר $u_x=0$) על שלוש האחרות. \why המשוואה לינארית והומוגנית, לכן סכום פתרונות הוא פתרון, ועל כל צלע בדיוק מחובר אחד תורם את הנתון. הפרדת משתנים דורשת כיוון עם שני קצוות הומוגניים, ובתת־בעיה עם צלע לא־הומוגנית אחת תמיד יש כזה.
+\item \textbf{הפרדת משתנים.} בכל תת־בעיה מציבים $u=X(x)Y(y)$ ומחלקים ב־$XY$:
+\[ \frac{X''}{X}=-\frac{Y''}{Y}=-\lambda . \]
+\assaf אגף שמאל תלוי רק ב־$x$ ואגף ימין רק ב־$y$; $x$ ו־$y$ משתנים בלתי תלויים, ולכן שני האגפים שווים לאותו קבוע.
+\item \textbf{בחירת הכיוון העצמי וסימן הקבוע.} הכיוון העצמי הוא \hl{המקביל לצלע הלא־הומוגנית} (נתון על $y=b$ או $y=0$ $\Leftarrow$ הכיוון העצמי הוא $x$; נתון על $x=a$ או $x=0$ $\Leftarrow$ הכיוון העצמי הוא $y$). בו $X''+\lambda X=0$. \assaf למה $\lambda>0$ (מראים עבור $X(0)=X(a)=0$):
+  \begin{itemize}
+  \item $\lambda=-p^2<0$: $X=A\cosh px+B\sinh px$. $X(0)=0\Rightarrow A=0$; $X(a)=B\sinh pa=0$ ו־$\sinh pa\ne0$ $\Rightarrow B=0$. רק הפתרון הטריוויאלי.
+  \item $\lambda=0$: $X=A+Bx$. $X(0)=0\Rightarrow A=0$; $X(a)=Ba=0\Rightarrow B=0$. טריוויאלי. (ב־\en{N--N} דווקא שורד $X_0=1$!)
+  \item $\lambda=k^2>0$: $X=A\cos kx+B\sin kx$. $X(0)=0\Rightarrow A=0$; $\sin ka=0\Rightarrow k_n=\frac{n\pi}{a}$.
+  \end{itemize}
+  לתנאים אחרים לוקחים את $X_n,k_n$ מטבלה 1 שבחומרי הגלם.
+\item \textbf{הכיוון השני.} עם אותו $k_n$: $Y''-k_n^2Y=0$, שפתרונו הכללי $C\cosh k_ny+D\sinh k_ny$. כופים את התנאי ההומוגני היחיד שנשאר בכיוון הזה — כלומר פשוט בוחרים שורה מטבלה 2. \why כך נשאר קבוע אחד לכל $n$, והוא ייקבע מהצלע הלא־הומוגנית.
+\item \textbf{סכום ומקדמים.} $u_i=\sum_nc_nX_n(x)Y_n(y)$. מציבים את הצלע הלא־הומוגנית, למשל $y=b$:
+\[ \sum_nc_nY_n(b)X_n(x)=f(x)\quad\Longrightarrow\quad c_n\,Y_n(b)=\frac{\int_0^af(x)X_n(x)\dd x}{\int_0^aX_n^2\dd x}. \]
+\hl{טריק המוד היחיד:} אם $f$ כבר כתובה כסכום סופי של $X_n$ (כמו $\sin\frac{2\pi x}{L}-\sin\frac{4\pi x}{L}$) — \emph{לא מחשבים אינטגרלים}. משווים מקדמים: לכל סינוס שמופיע בנתון $c_nY_n(b)=$ המקדם שלו, וכל שאר ה־$c_n$ אפס. \assaf ״מאורתוגונליות הפונקציות העצמיות, הפיתוח יחיד, ולכן משווים מקדמים״.
+\item \textbf{זיהוי האינדקס.} לפני ההשוואה כותבים את הנתון בצורת $X_n$: למשל $\sin\frac{2\pi x}{L}=\sin\frac{n\pi x}{L}$ עם $n=2$; $\sin\frac{3\pi y}{2L}=\sin\frac{m\pi y}{2L}$ עם $m=3$ (אורך הצלע $2L$!); $\sin\frac{\pi x}{2a}=\sin\frac{(2n+1)\pi x}{2a}$ עם $n=0$ (רבע גל, \en{D--N}).
+\item \textbf{רצועה חצי־אינסופית.} אותו אלגוריתם, אלא ש: (א) הכיוון העצמי הוא תמיד הכיוון ה\emph{סופי}; (ב) בכיוון האינסופי $Y_n=e^{-k_ny}$ (\assaf ״$e^{+k_ny}$ נפסל כי הפתרון חסום כש־$y\to\infty$״); (ג) אם על הצלעות הארוכות נתונים קבועים שאינם אפס — קודם מחסרים את הפונקציה הלינארית מסעיף 4 בחומרי הגלם, ורק אז מפרידים.
+\item \textbf{הרכבה ובדיקה.} $u=\sum_iu_i$ (ועוד $w$ אם חיסרתם). בודקים כל אחת מארבע הצלעות על התשובה הסופית.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{ארגומנט ה־$\sinh$ במלבן לא ריבועי.} במלבן $[0,L]\times[0,2L]$ עם כיוון עצמי $x$: $k_n=\frac{n\pi}{L}$, ולכן על הצלע $y=2L$ המכנה הוא $\sinh\!\big(\frac{n\pi}{L}\cdot2L\big)=\sinh(2n\pi)$ — לא $\sinh(n\pi)$. הכלל: \hl{$k_n$ נקבע מאורך הכיוון העצמי; את $y$ של הצלע מציבים בתוך $Y_n$}. הפתרון הרשמי של \en{2023B-Q1b} טעה בדיוק כאן (ראו \eref{6.1}).
+\item \warn שני הכיוונים במלבן לא ריבועי נותנים $k$ שונים: כיוון עצמי $x$ על $[0,L]$ $\Rightarrow\frac{n\pi}{L}$; כיוון עצמי $y$ על $[0,2L]$ $\Rightarrow\frac{m\pi}{2L}$.
+\item \warn נתון על הצלע \emph{התחתונה} ($y=0$) ואפס למעלה $\Leftarrow$ $\sinh k_n(b-y)$, ולא $\sinh k_ny$ (שמתאפס דווקא על הצלע שבה יש נתון).
+\item \warn תנאים מעורבים (\en{D--N}) נותנים $k_n=\frac{(2n+1)\pi}{2a}$, לא $\frac{n\pi}{a}$, והספירה מתחילה מ־$n=0$.
+\item \tip \textbf{רצועה עם קירות נוימן — המוד הקבוע.} אם $u_x(0,y)=u_x(a,y)=0$ ו־$u(x,0)=T_0+T_1\cos\frac{\pi x}{a}$, $u$ חסום: הבסיס הוא $\cos\frac{n\pi x}{a}$ \emph{כולל $n=0$}; למוד $k_0=0$: $Y_0=A_0+B_0y$, וחסימות מחייבת $B_0=0$. לכן $u=T_0+T_1e^{-\pi y/a}\cos\frac{\pi x}{a}$ — הקבוע $T_0$ \emph{לא דועך} (הפתרון שואף לממוצע הנתון, לא לאפס).
+\item \tip אם הנתון על הצלע הוא נוימן ($u_y(x,b)=g(x)$) — אותו אלגוריתם, אבל בצעד 6 מופיע $Y_n'(b)$ במקום $Y_n(b)$.
+\item \tip אי־רציפות בפינה (נתון $1$ על צלע ו־$0$ על השכנה) אינה בעיה: הטור מתכנס בפנים. לא ״מתקנים״ את הנתון.
+\item \textbf{בדיקת ממדים:} $\frac{\sinh k_ny}{\sinh k_nb}$ חסר ממדים, ולכן ל־$u$ יש הממד של הנתון על השפה.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2023 מועד ב׳, שאלה 1ב (אסף) — \en{2023B-Q1b}: מלבן $L\times2L$, שתי צלעות לא הומוגניות}
+\question פתרו $\lap u=0$ במלבן $0\le x\le L$, $0\le y\le2L$ עם
+\[ u(0,y)=0,\qquad u(x,0)=0,\qquad u(L,y)=\sin\frac{\pi y}{2L}+2\sin\frac{3\pi y}{2L},\qquad u(x,2L)=\sin\frac{2\pi x}{L}-\sin\frac{4\pi x}{L}. \]
+\solution
+\step{1 — זיהוי ופיצול} שתי צלעות לא הומוגניות: הימנית ($x=L$) והעליונה ($y=2L$). לכן $u=u_1+u_2$:
+\begin{center}
+\rectsketch{$u_1=0$}{$u_1=\sin\frac{2\pi x}{L}-\sin\frac{4\pi x}{L}$}{$u_1=0$}{$u_1=0$}
+\hspace{4mm}
+\rectsketch{$u_2=0$}{$u_2=0$}{$u_2=0$}{$u_2=\sin\frac{\pi y}{2L}+2\sin\frac{3\pi y}{2L}$}
+\end{center}
+הנתונים כבר סכומים סופיים של סינוסים $\Leftarrow$ טריק המוד היחיד, בלי אינטגרלים.
+
+\step{2 — תת־בעיה 1 (הנתון על $y=2L$)} הכיוון העצמי הוא $x$, כי $u_1(0,y)=u_1(L,y)=0$. מציבים $u_1=X(x)Y(y)$: $\frac{X''}{X}=-\frac{Y''}{Y}=-\lambda$ (כל אגף תלוי במשתנה אחר, לכן קבוע). בעיית \en{D--D} על $[0,L]$: $\lambda<0$ ו־$\lambda=0$ נותנים רק $X\equiv0$ (צעד 4 באלגוריתם), ולכן
+\[ X_n=\sin\frac{n\pi x}{L},\qquad k_n=\frac{n\pi}{L},\qquad n=1,2,\dots \]
+בכיוון $y$: $Y''-k_n^2Y=0$ עם $Y(0)=0$ (כי $u_1(x,0)=0$) $\Rightarrow Y_n=\sinh\frac{n\pi y}{L}$. לכן
+\[ u_1(x,y)=\sum_{n=1}^\infty c_n\sinh\frac{n\pi y}{L}\,\sin\frac{n\pi x}{L}. \]
+מציבים $y=2L$: הארגומנט של ה־$\sinh$ הוא $\frac{n\pi}{L}\cdot2L=2n\pi$:
+\[ \sum_{n=1}^\infty c_n\sinh(2n\pi)\sin\frac{n\pi x}{L}=\sin\frac{2\pi x}{L}-\sin\frac{4\pi x}{L}. \]
+השוואת מקדמים: $n=2$: $c_2\sinh4\pi=1$; $n=4$: $c_4\sinh8\pi=-1$; כל שאר ה־$c_n=0$.
+\[ u_1=\frac{\sinh\frac{2\pi y}{L}}{\sinh4\pi}\,\sin\frac{2\pi x}{L}-\frac{\sinh\frac{4\pi y}{L}}{\sinh8\pi}\,\sin\frac{4\pi x}{L}. \]
+
+\step{3 — תת־בעיה 2 (הנתון על $x=L$)} כעת הכיוון העצמי הוא $y$, כי $u_2(x,0)=u_2(x,2L)=0$. בעיית \en{D--D} על $[0,2L]$ (האורך הוא $2L$!):
+\[ Y_m=\sin\frac{m\pi y}{2L},\qquad p_m=\frac{m\pi}{2L},\qquad m=1,2,\dots \]
+בכיוון $x$: $X''-p_m^2X=0$ עם $X(0)=0$ $\Rightarrow X_m=\sinh\frac{m\pi x}{2L}$. לכן $u_2=\sum_md_m\sinh\frac{m\pi x}{2L}\sin\frac{m\pi y}{2L}$. מציבים $x=L$: $\sinh\frac{m\pi L}{2L}=\sinh\frac{m\pi}{2}$:
+\[ \sum_{m=1}^\infty d_m\sinh\frac{m\pi}{2}\,\sin\frac{m\pi y}{2L}=\sin\frac{\pi y}{2L}+2\sin\frac{3\pi y}{2L}. \]
+הנתון הוא $m=1$ ו־$m=3$: $d_1\sinh\frac\pi2=1$, $d_3\sinh\frac{3\pi}{2}=2$, והשאר אפס.
+\[ u_2=\frac{\sinh\frac{\pi x}{2L}}{\sinh\frac{\pi}{2}}\,\sin\frac{\pi y}{2L}+2\,\frac{\sinh\frac{3\pi x}{2L}}{\sinh\frac{3\pi}{2}}\,\sin\frac{3\pi y}{2L}. \]
+
+\step{4 — הרכבה}
+\begin{answerbox}
+\[ \boxed{\begin{aligned}u(x,y)={}&\frac{\sinh\frac{2\pi y}{L}}{\sinh4\pi}\sin\frac{2\pi x}{L}-\frac{\sinh\frac{4\pi y}{L}}{\sinh8\pi}\sin\frac{4\pi x}{L}\\[2pt]
+&+\frac{\sinh\frac{\pi x}{2L}}{\sinh\frac{\pi}{2}}\sin\frac{\pi y}{2L}+2\,\frac{\sinh\frac{3\pi x}{2L}}{\sinh\frac{3\pi}{2}}\sin\frac{3\pi y}{2L}\end{aligned}} \]
+\end{answerbox}
+\begin{warnbox}
+\warn \textbf{בפתרון הרשמי נפלו טעויות הקלדה.} שם $u_1$ נכתב עם $\sinh(2\pi y)/\sinh(2\pi)$ ו־$\sinh(4\pi y)/\sinh(4\pi)$; הנכון הוא $\sinh\frac{2\pi y}{L}/\sinh4\pi$ ו־$\sinh\frac{4\pi y}{L}/\sinh8\pi$ (כי ב־$y=2L$ הארגומנט הוא $2n\pi$). כמו כן $\sinh(3\pi/2L)$ שם צריך להיות $\sinh(3\pi/2)$. התשובה שבמסגרת נבדקה ב־\en{sympy} (לפלסיאן $=0$ וכל ארבעת התנאים).
+\end{warnbox}
+\selfcheck $x=0$: כל האיברים מכילים $\sin0$ או $\sinh0$ $\Rightarrow0$ \checkmark. $y=0$: כנ״ל \checkmark. $y=2L$: ב־$u_2$ יש $\sin(m\pi)=0$; ב־$u_1$ היחסים שווים $1$ $\Leftarrow$ הנתון \checkmark. $x=L$: ב־$u_1$ יש $\sin(n\pi)=0$; ב־$u_2$ היחסים שווים $1$ \checkmark. ממדים: הכול חסר ממדים, כמו הנתונים.
+\end{rexample}
+
+\begin{rexample}{מבחן 2016 מועד א׳, שאלה 1 — \en{2016A-Q1}: מלבן עם צלע נוימן, רבע גל, מוד יחיד}
+\question פתרו את משוואת לפלס במלבן $0<x<a$, $0<y<b$ עם
+\[ u(0,y)=0,\qquad u(x,0)=0,\qquad \pd{u}{x}(a,y)=0,\qquad u(x,b)=u_0\sin\frac{\pi x}{2a}. \]
+\solution
+\step{1 — זיהוי} רק הצלע העליונה $y=b$ אינה הומוגנית $\Leftarrow$ אין צורך בפיצול, והכיוון העצמי הוא $x$ (שני קצותיו $x=0$, $x=a$ הומוגניים: דיריכלה משמאל, נוימן מימין).
+
+\step{2 — הפרדה} $u=X(x)Y(y)$ $\Leftarrow$ $\frac{X''}{X}=-\frac{Y''}{Y}=-\lambda$ (אגף אחד תלוי ב־$x$ בלבד, השני ב־$y$ בלבד $\Leftarrow$ קבוע). מתקבל $X''+\lambda X=0$, $Y''-\lambda Y=0$.
+
+\step{3 — הבעיה העצמית ב־$x$} התנאים: $X(0)=0$, $X'(a)=0$.
+\begin{itemize}
+\item $\lambda=-p^2<0$: $X=A\cosh px+B\sinh px$; $X(0)=0\Rightarrow A=0$; $X'(a)=Bp\cosh pa=0$, ו־$\cosh pa\ge1$ $\Rightarrow B=0$. נפסל.
+\item $\lambda=0$: $X=A+Bx$; $X(0)=0\Rightarrow A=0$; $X'(a)=B=0$. נפסל.
+\item $\lambda=k^2>0$: $X=A\cos kx+B\sin kx$; $X(0)=0\Rightarrow A=0$; $X'(a)=Bk\cos ka=0\Rightarrow ka=\frac\pi2+n\pi$:
+\end{itemize}
+\[ X_n=\sin\frac{(2n+1)\pi x}{2a},\qquad k_n=\frac{(2n+1)\pi}{2a},\qquad n=0,1,2,\dots \]
+\step{4 — הכיוון $y$} $Y''=k_n^2Y$ עם $Y(0)=0$ (מ־$u(x,0)=0$) $\Rightarrow Y_n=\sinh k_ny$ (ה־$\cosh$ נפסל כי $\cosh0=1\neq0$).
+
+\step{5 — סכום ומקדמים} $u=\sum_{n\ge0}c_n\sinh(k_ny)\sin(k_nx)$. ב־$y=b$:
+\[ \sum_{n\ge0}c_n\sinh(k_nb)\sin\frac{(2n+1)\pi x}{2a}=u_0\sin\frac{\pi x}{2a}. \]
+\hl{זיהוי האינדקס:} $\sin\frac{\pi x}{2a}=\sin\frac{(2n+1)\pi x}{2a}$ עם $n=0$, כלומר הנתון הוא בדיוק $X_0$ ($k_0=\frac{\pi}{2a}$). השוואת מקדמים: $c_0\sinh\frac{\pi b}{2a}=u_0$, ו־$c_n=0$ לכל $n\ge1$.
+\begin{answerbox}
+\[ \boxed{u(x,y)=u_0\,\frac{\sinh\frac{\pi y}{2a}}{\sinh\frac{\pi b}{2a}}\,\sin\frac{\pi x}{2a}} \]
+\end{answerbox}
+\selfcheck $\lap u=u_0\big(\frac{\pi}{2a}\big)^2(-1+1)(\dots)=0$ \checkmark · $u(0,y)=0$ \checkmark · $u_x(a,y)\propto\cos\frac\pi2=0$ \checkmark · $u(x,0)=0$ \checkmark · $u(x,b)=u_0\sin\frac{\pi x}{2a}$ \checkmark · ממד: כמו $u_0$.
+\end{rexample}
+
+\begin{rexample}{מבחן 2012 מועד א׳, שאלה 2 — \en{2012A-Q2}: רצועה חצי־אינסופית עם קבוע על צלע ארוכה}
+\question מצאו פונקציה הרמונית $u(x,y)$ ברצועה $0<x<\infty$, $0<y<1$ עם
+\[ u(x,0)=0,\qquad u(x,1)=1,\qquad u(0,y)=y+\sin2\pi y . \]
+\solution
+\step{1 — זיהוי} הכיוון הסופי הוא $y$, אבל הצלע הארוכה $y=1$ אינה הומוגנית ($u=1$) $\Leftarrow$ אי־אפשר להפריד מיד. מחסרים ״בולע קבועים״: מחפשים $w$ הרמונית עם $w(x,0)=0$, $w(x,1)=1$. לפי הנוסחה $w=A+\frac{B-A}{b}y$ עם $A=0$, $B=1$, $b=1$:
+\[ w(x,y)=y . \]
+\why $w$ לינארית ולכן $\lap w=0$, והיא סופגת את שני התנאים על הצלעות הארוכות.
+
+\step{2 — הבעיה ל־$v=u-w$} $\lap v=0$, ובשפות:
+\[ v(x,0)=0-0=0,\qquad v(x,1)=1-1=0,\qquad v(0,y)=\big(y+\sin2\pi y\big)-y=\sin2\pi y . \]
+בנוסף $v$ חסומה כש־$x\to\infty$ (כי $u$ חסומה ו־$w=y$ חסומה ברצועה).
+\step{3 — הפרדה} $v=X(x)Y(y)$, הכיוון העצמי $y$ (\en{D--D} על $[0,1]$): $Y_n=\sin n\pi y$, $k_n=n\pi$. בכיוון $x$: $X''=k_n^2X\Rightarrow X=Ce^{n\pi x}+De^{-n\pi x}$; חסימות כש־$x\to\infty$ פוסלת את $e^{+n\pi x}$ $\Rightarrow X_n=e^{-n\pi x}$.
+\[ v=\sum_{n\ge1}c_n\,e^{-n\pi x}\sin n\pi y . \]
+\step{4 — מקדמים} ב־$x=0$: $\sum c_n\sin n\pi y=\sin2\pi y$ $\Leftarrow$ מוד יחיד $n=2$: $c_2=1$, השאר אפס. $v=e^{-2\pi x}\sin2\pi y$.
+
+\step{5 — מחזירים את $w$}
+\begin{answerbox}
+\[ \boxed{u(x,y)=y+e^{-2\pi x}\sin2\pi y} \]
+\end{answerbox}
+\selfcheck $\lap u=0+(4\pi^2-4\pi^2)e^{-2\pi x}\sin2\pi y=0$ \checkmark · $y=0$: $0$ \checkmark · $y=1$: $1+0$ \checkmark · $x=0$: $y+\sin2\pi y$ \checkmark · $x\to\infty$: $u\to y$ (חסום; \emph{לא} שואף לאפס, וזה בסדר — זו הפונקציה הלינארית שבין הלוחות).
+\end{rexample}
+
+\begin{rexample}{מבחן 2013 מועד ב׳, שאלה 1 — \en{2013B-Q1}: רצועה עם נתון קבוע (צריך אינטגרל)}
+\question פתרו $\lap u=0$ ברצועה $0<x<1$, $0<y<\infty$ עם $u(0,y)=u(1,y)=0$, $u(x,y\to\infty)=0$, $u(x,0)=1$.
+\solution
+\step{1} הכיוון העצמי הוא $x$ (סופי, \en{D--D} על $[0,1]$): $X_n=\sin n\pi x$, $k_n=n\pi$. בכיוון $y$: $Y_n=e^{-n\pi y}$ (דעיכה באינסוף פוסלת את $e^{+n\pi y}$). לכן $u=\sum_{n\ge1}b_n\,e^{-n\pi y}\sin n\pi x$.
+
+\step{2 — מקדמים} ב־$y=0$: $\sum b_n\sin n\pi x=1$. הנתון $1$ \emph{אינו} פונקציה עצמית $\Leftarrow$ מטילים (נורמה $\int_0^1\sin^2n\pi x\dd x=\frac12$):
+\[ b_n=2\int_0^1\sin n\pi x\dd x=2\left[-\frac{\cos n\pi x}{n\pi}\right]_0^1=\frac{2\left(1-(-1)^n\right)}{n\pi}=\begin{cases}\dfrac{4}{n\pi},& n\ \mheb{אי־זוגי}\\[4pt] 0,& n\ \mheb{זוגי}\end{cases} \]
+\begin{answerbox}
+\[ \boxed{u(x,y)=\frac4\pi\sum_{j=0}^{\infty}\frac{1}{2j+1}\,e^{-(2j+1)\pi y}\sin\big((2j+1)\pi x\big)=\frac2\pi\arctan\frac{\sin\pi x}{\sinh\pi y}} \]
+\end{answerbox}
+\textbf{הצורה הסגורה (רשות):} עם $q=e^{-\pi y+i\pi x}$ הטור הוא $\frac4\pi\,\mathrm{Im}\sum_{n\ \mathrm{odd}}\frac{q^n}{n}=\frac4\pi\,\mathrm{Im}\,\frac12\ln\frac{1+q}{1-q}$, ו־$\arg\frac{1+q}{1-q}=\arctan\frac{2\,\mathrm{Im}\,q}{1-|q|^2}=\arctan\frac{\sin\pi x}{\sinh\pi y}$. במבחן הטור מספיק.
+\selfcheck $x=0,1$: $\sin=0$ \checkmark · $y\to\infty$: $u\to0$ \checkmark · $y\to0^+$, $0<x<1$: $\arctan(+\infty)=\frac\pi2\Rightarrow u\to1$ \checkmark · בדיקה מספרית ב־$(0.3,0.4)$: הטור והצורה הסגורה נותנים שניהם $0.29573$.
+\end{rexample}
+
+\subsubsection*{מבחנים נוספים מאותו סוג (מתכון 6)}
+\begin{center}\small
+\begin{tabular}{|c|p{62mm}|p{78mm}|}\hline
+\thead{מבחן} & \thead{מה שונה} & \thead{תשובה סופית}\\\hline
+\en{2017B-Q2} & רצועה $0<x<\infty$, $0<y<1$; $u(x,0)=u(x,1)=0$, $u(0,y)=1$. זהה ל־\eref{6.4} עם $x\leftrightarrow y$ & $u=\frac4\pi\sum\limits_{j\ge0}\frac{e^{-(2j+1)\pi x}}{2j+1}\sin\big((2j+1)\pi y\big)$\newline $\phantom{u}=\frac2\pi\arctan\frac{\sin\pi y}{\sinh\pi x}$\\\hline
+\en{2024B-Q1} & שני קירות נוימן סמוכים + קבועים; טריק היחידות & פתרון מלא ב־\eref{7.1}\\\hline
+\en{2011A-Q2} & יש מקור $\lap u=x$; אחרי חיסור $w(x)$ נשאר לפלס עם נתון על $y=0$ וצורה מוזזת $\sinh k(L_y-y)$ & פתרון מלא ב־\eref{8.1}\\\hline
+\end{tabular}
+\end{center}
+(בחוברת המבחנים מופיעות אותן שאלות שוב: עמ׳ 14 שאלה 1 $=$ \en{2013B-Q1}; עמ׳ 16 שאלה 2 $=$ \en{2012A-Q2}.)
+
+% ------------------------------------------------------------
+\recipe{7}{לפלס במלבן עם שפות מעורבות (נוימן + קבועים) וטריק היחידות $u\equiv\mathrm{const}$}
+% ------------------------------------------------------------
+\begin{rtrigger}
+מלבן $[0,a]\times[0,b]$ שבו \textbf{שני קירות סמוכים הם נוימן הומוגני} ($u_x(0,y)=0$ ו־$u_y(x,0)=0$), ועל שני הקירות הנגדיים נתונים \textbf{קבועים} ($u(a,y)=c_1$, $u(x,b)=c_2$). כמעט תמיד מגיע סעיף אחרון: ״מה הפתרון כאשר $c_1=c_2$?״ — זה סימן לטריק היחידות.
+
+\textbf{להבדיל:} כל הצלעות דיריכלה $\leftarrow$ \rref{6}. יש מקור $\leftarrow$ \rref{8}. נוימן על \emph{כל} ארבע הצלעות: הפתרון נקבע רק עד כדי קבוע, וצריך תנאי תאימות (ראו מלכודות).
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{1. הבסיס ״רבע גל״} — קצה אחד נוימן וקצה אחד דיריכלה, על קטע באורך $\ell$:
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|}\hline
+\thead{תנאים} & \thead{פונקציות עצמיות} & \thead{$k_n$, $n=0,1,2,\dots$} & \thead{הטלת קבוע $C$: $\ \frac2\ell\int_0^\ell C\,X_n\dd x$}\\\hline
+\en{N--D}: $X'(0)=0$, $X(\ell)=0$ & $\cos k_nx$ & $\dfrac{(2n+1)\pi}{2\ell}$ & $\dfrac{4C(-1)^n}{(2n+1)\pi}$\\\hline
+\en{D--N}: $X(0)=0$, $X'(\ell)=0$ & $\sin k_nx$ & $\dfrac{(2n+1)\pi}{2\ell}$ & $\dfrac{4C}{(2n+1)\pi}$\\\hline
+\end{tabular}
+\end{center}
+הנורמה בשני המקרים: $\int_0^\ell X_n^2\dd x=\frac\ell2$. מקור ה־$(-1)^n$: $\ \int_0^\ell\cos k_nx\dd x=\frac{\sin k_n\ell}{k_n}$ ו־$\sin\big((n+\tfrac12)\pi\big)=(-1)^n$.
+
+\textbf{2. הכיוון השני עם קיר נוימן ב־$0$:} $X''-k^2X=0$, $X'(0)=0$ $\Leftarrow$ \hl{$X=\cosh kx$} (ולא $\sinh$: $(\sinh kx)'|_0=k\ne0$).
+
+\textbf{3. הבסיס \en{N--N}} (שני קצוות נוימן): $\cos\frac{n\pi x}{\ell}$, $n=0,1,2,\dots$, \hl{כולל המוד הקבוע $n=0$}. במוד $k_0=0$ המד״ר בכיוון השני היא $Y''=0$ $\Leftarrow$ $Y_0=A_0+B_0y$.
+\begin{keyformula}
+\textbf{משפט היחידות (לציטוט):} לבעיית לפלס/פואסון בתחום חסום, עם תנאי דיריכלה לפחות על חלק מהשפה ונוימן על השאר, יש \emph{פתרון אחד ויחיד}. לכן: \textbf{כל פונקציה שמקיימת את המד״ח ואת כל תנאי השפה — היא הפתרון.} בפרט, אם $u_x=0$, $u_y=0$ על שני קירות ו־$u=c$ על שני האחרים: $\ u\equiv c$.
+\end{keyformula}
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{קודם כול — בדיקת ״פתרון בלי חישוב״.} שואלים: האם קבוע (או פונקציה לינארית $A+Bx$, $A+By$) מקיים את \emph{כל} ארבעת התנאים? קבוע $c$ מקיים אוטומטית כל תנאי נוימן הומוגני ($c_x=c_y=0$) ואת $\lap c=0$; נשאר רק לבדוק שכל ערכי הדיריכלה שווים לאותו $c$. אם כן — כותבים $u\equiv c$ ומנמקים ביחידות. \assaf ״$u\equiv c$ מקיימת $\lap u=0$ ואת ארבעת תנאי השפה; ממשפט היחידות לבעיה עם תנאי דיריכלה על חלק מהשפה, זהו הפתרון היחיד.״
+\item \textbf{אם לא — פיצול.} $u=u_{A}+u_{B}$ (האינדקסים $A,B$ מסמנים את שתי תתי־הבעיות): ב־$u_{A}$ רק הקיר $x=a$ אינו הומוגני ($u=c_1$), ב־$u_{B}$ רק הקיר $y=b$ ($u=c_2$). קירות הנוימן נשארים נוימן הומוגני בשתי תתי־הבעיות.
+\item \textbf{תת־בעיה עם נתון על $x=a$.} הכיוון העצמי הוא $y$ (שני קצותיו הומוגניים: $u_y(x,0)=0$, $u(x,b)=0$). מציבים $u=X(x)Y(y)$, $\frac{Y''}{Y}=-\frac{X''}{X}=-\lambda$ (כל אגף תלוי במשתנה אחר $\Leftarrow$ קבוע). \assaf פסילת הסימנים עבור $Y'(0)=0$, $Y(b)=0$:
+  \begin{itemize}
+  \item $\lambda=-p^2<0$: $Y=A\cosh py+B\sinh py$; $Y'(0)=Bp=0\Rightarrow B=0$; $Y(b)=A\cosh pb=0$ ו־$\cosh pb\ge1$ $\Rightarrow A=0$. נפסל.
+  \item $\lambda=0$: $Y=A+By$; $Y'(0)=B=0$; $Y(b)=A=0$. נפסל — \hl{ב־\en{N--D} אין מוד קבוע}.
+  \item $\lambda=k^2>0$: $Y=A\cos ky+B\sin ky$; $Y'(0)=Bk=0\Rightarrow B=0$; $\cos kb=0\Rightarrow k_n=\frac{(2n+1)\pi}{2b}$.
+  \end{itemize}
+\item \textbf{הכיוון $x$.} $X''-k_n^2X=0$ עם $X'(0)=0$ $\Leftarrow$ $X_n=\cosh k_nx$. \why זו הצורה היחידה מבין $\cosh,\sinh$ שנגזרתה מתאפסת ב־$x=0$.
+\item \textbf{מקדמים.} $u_{A}=\sum_{n\ge0}A_n\cosh(k_nx)\cos(k_ny)$; ב־$x=a$: $A_n\cosh(k_na)=\frac2b\int_0^bc_1\cos k_ny\dd y=\frac{4c_1(-1)^n}{(2n+1)\pi}$ (טבלה 1).
+\item \textbf{תת־בעיה שנייה} — אותו דבר עם החלפת תפקידים $x\leftrightarrow y$, $a\leftrightarrow b$. \warn ה־$k$ משתנה כי אורך הכיוון העצמי משתנה!
+\item \textbf{מחברים} $u=u_{A}+u_{B}$, ובודקים את ארבע הצלעות.
+\item \textbf{וריאנט \en{N--N}.} אם שני הקירות ה\emph{מקבילים} הם נוימן ($u_x(0,y)=u_x(a,y)=0$): הבסיס $\cos\frac{n\pi x}{a}$ כולל $n=0$, ולמוד הזה $Y_0=A_0+B_0y$; בוחרים לפי התנאי ההומוגני בכיוון $y$: $u(x,0)=0\Rightarrow Y_0=y$; $u_y(x,0)=0\Rightarrow Y_0=1$; $u(x,b)=0\Rightarrow Y_0=b-y$. המקדם של המוד הזה הוא \emph{הממוצע} של הנתון: $\frac1a\int_0^af\dd x$ (נורמה $a$ ולא $a/2$).
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{הטעות הקלאסית: $\sinh$ בכיוון שיש בו קיר נוימן ב־$0$.} כש־$u_x(0,y)=0$ לוקחים $\cosh k_nx$. בדיקה של שנייה: $(\cosh kx)'=k\sinh kx\to0$ ב־$x=0$ \checkmark; $(\sinh kx)'=k\cosh kx\to k\ne0$.
+\item \warn במלבן $L\times2L$: כיוון עצמי $y$ על $[0,2L]$ עם \en{N--D} נותן $k_n=\frac{(2n+1)\pi}{4L}$; כיוון עצמי $x$ על $[0,L]$ נותן $p_m=\frac{(2m+1)\pi}{2L}$. לא להעתיק את אותו $k$ לשתי תתי־הבעיות.
+\item \warn ב־\en{N--D} / \en{D--N} \emph{אין} מוד $n=0$ קבוע (הוא נפסל בצעד 3). מוד קבוע $k_0=0$ קיים רק ב־\en{N--N}. ולהפך: ב־\en{N--N} אסור לשכוח אותו.
+\item \tip \textbf{סעיף ״מה קורה כש־$a=1$״.} אם פתרתם בסעיפים הקודמים בטורים, התשובה הפורמלית $u_{A}+u_{B}|_{a=1}$ נכונה — אבל הבוחן מחפש את המשפט: ״$u\equiv1$ מקיימת את המשוואה ואת כל התנאים, ולכן מיחידות זה הפתרון; כלומר סכום שני הטורים שווה זהותית ל־$1$״. אל תנסו לסכם את הטורים.
+\item \tip אותו טריק עם פונקציה לינארית: $u(0,y)=V_1$, $u(a,y)=V_2$ ונוימן הומוגני למעלה ולמטה $\Leftarrow$ $u=V_1+(V_2-V_1)\frac xa$ (ראו \eref{7.3}).
+\item \warn \textbf{נוימן על כל ארבע הצלעות:} אין יחידות (אפשר להוסיף קבוע), ופתרון קיים רק אם השטף הכולל מתאפס: $\oint\pd{u}{n}\dd s=\iint\lap u\dd A=0$. במקרה כזה כותבים ״$+C$״ בתשובה.
+\item \textbf{״הסבירו במילים״ — למה $u\equiv c$ הגיוני פיזיקלית:} במצב עמיד של טמפרטורה, שני קירות מבודדים (אין שטף) ושני קירות מוחזקים באותה טמפרטורה $c$ — אין שום הפרש טמפרטורות שיניע זרימת חום, ולכן כל הלוח בטמפרטורה $c$.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2024 מועד ב׳, שאלה 1 (אסף) — \en{2024B-Q1}: מלבן $L\times2L$, נוימן + קבועים, סעיפים א–ג}
+\question פתרו $\lap u=0$ במלבן $0\le x\le L$, $0\le y\le2L$ עם תנאי השפה:\\
+(א) $u_x(0,y)=0$, $u_y(x,0)=0$, $u(L,y)=1$, $u(x,2L)=0$.\\
+(ב) $u_x(0,y)=0$, $u_y(x,0)=0$, $u(L,y)=0$, $u(x,2L)=a$ \ ($a\ne0$).\\
+(ג) $u_x(0,y)=0$, $u_y(x,0)=0$, $u(L,y)=1$, $u(x,2L)=a$. מה הפתרון כאשר $a=1$?
+\begin{center}
+\rectsketch{$u_y=0$}{$u=0$}{$u_x=0$}{$u=1$}\hspace{10mm}
+\rectsketch{$u_y=0$}{$u=a$}{$u_x=0$}{$u=0$}
+\end{center}
+\solution
+\textbf{סעיף (א).}
+\step{1 — הכיוון העצמי} הצלע הלא־הומוגנית היא $x=L$ $\Leftarrow$ הכיוון העצמי הוא $y$ על $[0,2L]$, עם $Y'(0)=0$ (מ־$u_y(x,0)=0$) ו־$Y(2L)=0$ (מ־$u(x,2L)=0$). מציבים $u=X(x)Y(y)$: $\frac{Y''}{Y}=-\frac{X''}{X}=-\lambda$ (כל אגף תלוי במשתנה אחר, לכן קבוע). $\lambda<0$ ו־$\lambda=0$ נפסלים (צעד 3 באלגוריתם, עם $b=2L$). עבור $\lambda=k^2$: $Y=A\cos ky+B\sin ky$, $Y'(0)=0\Rightarrow B=0$, ו־$\cos(2kL)=0\Rightarrow2kL=\big(n+\frac12\big)\pi$:
+\[ Y_n(y)=\cos k_ny,\qquad k_n=\frac{(2n+1)\pi}{4L},\qquad n=0,1,2,\dots \]
+\step{2 — הכיוון $x$} $X''-k_n^2X=0$ עם $X'(0)=0$ (מ־$u_x(0,y)=0$) $\Leftarrow$ $X_n=\cosh k_nx$.
+\[ u_{A}(x,y)=\sum_{n=0}^\infty A_n\cosh\frac{(2n+1)\pi x}{4L}\,\cos\frac{(2n+1)\pi y}{4L}. \]
+\step{3 — מקדמים מ־$u(L,y)=1$} $\sum_nA_n\cosh(k_nL)\cos(k_ny)=1$. הנתון $1$ אינו פונקציה עצמית $\Leftarrow$ מטילים. הנורמה: $\int_0^{2L}\cos^2k_ny\dd y=\frac{2L}{2}=L$. האינטגרל:
+\[ \int_0^{2L}\cos k_ny\dd y=\frac{\sin(2k_nL)}{k_n}=\frac{\sin\big((n+\frac12)\pi\big)}{k_n}=\frac{(-1)^n}{k_n}=\frac{4L(-1)^n}{(2n+1)\pi}. \]
+לכן, עם $k_nL=\frac{(2n+1)\pi}{4}$:
+\[ A_n\cosh\frac{(2n+1)\pi}{4}=\frac1L\cdot\frac{4L(-1)^n}{(2n+1)\pi}=\frac{4(-1)^n}{(2n+1)\pi}. \]
+\begin{answerbox}
+\[ \boxed{u_{A}(x,y)=\frac4\pi\sum_{n=0}^\infty\frac{(-1)^n}{2n+1}\;\frac{\cosh\frac{(2n+1)\pi x}{4L}}{\cosh\frac{(2n+1)\pi}{4}}\;\cos\frac{(2n+1)\pi y}{4L}} \]
+\end{answerbox}
+\textbf{סעיף (ב).}
+\step{4 — הכיוון העצמי מתחלף} כעת הצלע הלא־הומוגנית היא $y=2L$ $\Leftarrow$ הכיוון העצמי הוא $x$ על $[0,L]$: $X'(0)=0$, $X(L)=0$ (\en{N--D}, אורך $L$):
+\[ X_m(x)=\cos p_mx,\qquad p_m=\frac{(2m+1)\pi}{2L},\qquad m=0,1,2,\dots \]
+בכיוון $y$: $Y''-p_m^2Y=0$, $Y'(0)=0$ $\Leftarrow$ $Y_m=\cosh p_my$. לכן $u_{B}=\sum_mB_m\cosh(p_my)\cos(p_mx)$.
+
+\step{5 — מקדמים מ־$u(x,2L)=a$} נורמה $\int_0^L\cos^2p_mx\dd x=\frac L2$; $\ \int_0^L\cos p_mx\dd x=\frac{\sin(p_mL)}{p_m}=\frac{(-1)^m}{p_m}=\frac{2L(-1)^m}{(2m+1)\pi}$. ב־$y=2L$ הארגומנט הוא $2p_mL=(2m+1)\pi$:
+\[ B_m\cosh\big((2m+1)\pi\big)=\frac2L\cdot a\cdot\frac{2L(-1)^m}{(2m+1)\pi}=\frac{4a(-1)^m}{(2m+1)\pi}. \]
+\begin{answerbox}
+\[ \boxed{u_{B}(x,y)=\frac{4a}\pi\sum_{m=0}^\infty\frac{(-1)^m}{2m+1}\;\frac{\cosh\frac{(2m+1)\pi y}{2L}}{\cosh\big((2m+1)\pi\big)}\;\cos\frac{(2m+1)\pi x}{2L}} \]
+\end{answerbox}
+\textbf{סעיף (ג).}
+\step{6 — סופרפוזיציה} $u=u_{A}+u_{B}$: שתיהן הרמוניות ומקיימות את שני תנאי הנוימן; ב־$x=L$: $1+0=1$; ב־$y=2L$: $0+a=a$. \checkmark
+
+\step{7 — המקרה $a=1$: טריק היחידות} מנחשים $u\equiv1$ ובודקים: $\lap1=0$ \checkmark; $u_x=0$ \checkmark; $u_y=0$ \checkmark; $u(L,y)=1$ \checkmark; $u(x,2L)=1=a$ \checkmark. \assaf לבעיית לפלס במלבן עם תנאי דיריכלה על שתי צלעות ונוימן על שתי האחרות יש פתרון יחיד (אם $w$ הוא הפרש שני פתרונות, אז $\iint|\nabla w|^2\dd A=\oint w\,\pd{w}{n}\dd s=0$ כי על כל צלע או $w=0$ או $\pd wn=0$; לכן $w$ קבוע, והוא מתאפס על צלע הדיריכלה). מכאן:
+\begin{answerbox}
+\[ \boxed{u=u_{A}+u_{B}\quad\mheb{ובמקרה}a=1:\qquad u(x,y)\equiv1} \]
+\end{answerbox}
+\selfcheck $u_{A}$: $\partial_x\cosh k_nx|_{0}=0$ \checkmark, $\partial_y\cos k_ny|_0=0$ \checkmark, $\cos(2k_nL)=0$ \checkmark, וב־$x=L$ מקבלים את טור הקוסינוסים של $1$ \checkmark. בדיקה מספרית של סעיף (ג) עם $a=1$, $L=1$: סכום שני הטורים בנקודות $(0.3,0.7)$ ו־$(0.8,1.5)$ נותן $1.0000$ \checkmark.
+\end{rexample}
+
+\begin{rexample}{תרגיל הדרכה (לא ממבחן; נבדק ב־\en{sympy}) — שני קירות נוימן מקבילים: המוד $k_0=0$}
+\question פתרו $\lap u=0$ במלבן $0\le x\le a$, $0\le y\le b$ עם $u_x(0,y)=u_x(a,y)=0$, $u(x,0)=0$, $u(x,b)=T_0+T_1\cos\frac{\pi x}{a}$.
+\solution
+\step{1 — הכיוון העצמי} הצלע הלא־הומוגנית היא $y=b$ $\Leftarrow$ הכיוון העצמי הוא $x$, עם $X'(0)=X'(a)=0$ (\en{N--N}). $u=XY$, $X''+\lambda X=0$:
+\begin{itemize}
+\item $\lambda=-p^2<0$: $X=A\cosh px+B\sinh px$; $X'(0)=Bp=0$; $X'(a)=Ap\sinh pa=0\Rightarrow A=0$. נפסל.
+\item $\lambda=0$: $X=A+Bx$; $X'=B=0$ בשני הקצוות, ו־$A$ חופשי $\Leftarrow$ \hl{$X_0=1$ שורד}.
+\item $\lambda=k^2>0$: $X=A\cos kx+B\sin kx$; $X'(0)=0\Rightarrow B=0$; $\sin ka=0\Rightarrow k_n=\frac{n\pi}{a}$, $X_n=\cos\frac{n\pi x}{a}$.
+\end{itemize}
+\step{2 — הכיוון $y$} ל־$n\ge1$: $Y''=k_n^2Y$, $Y(0)=0$ $\Leftarrow$ $Y_n=\sinh\frac{n\pi y}{a}$. למוד $n=0$: $Y''=0\Rightarrow Y_0=A_0+B_0y$, ו־$Y_0(0)=0\Rightarrow A_0=0$, כלומר $Y_0=y$.
+\[ u=B_0\,y+\sum_{n\ge1}c_n\sinh\frac{n\pi y}{a}\cos\frac{n\pi x}{a}. \]
+\step{3 — מקדמים (מוד יחיד)} ב־$y=b$: $B_0b+\sum c_n\sinh\frac{n\pi b}{a}\cos\frac{n\pi x}{a}=T_0+T_1\cos\frac{\pi x}{a}$. הנתון הוא $T_0\cdot X_0+T_1\cdot X_1$ $\Leftarrow$ משווים: $B_0b=T_0$, $c_1\sinh\frac{\pi b}{a}=T_1$, והשאר אפס.
+\begin{answerbox}
+\[ \boxed{u(x,y)=T_0\,\frac yb+T_1\,\frac{\sinh\frac{\pi y}{a}}{\sinh\frac{\pi b}{a}}\cos\frac{\pi x}{a}} \]
+\end{answerbox}
+\selfcheck $\lap u=0$ (איבר לינארי + מוד מופרד) \checkmark · $u_x\propto\sin\frac{\pi x}{a}=0$ ב־$x=0,a$ \checkmark · $y=0$: $0$ \checkmark · $y=b$: $T_0+T_1\cos\frac{\pi x}{a}$ \checkmark. מי ששכח את המוד $n=0$ מאבד את כל האיבר $T_0\frac yb$.
+\end{rexample}
+
+\begin{rexample}{תרגיל הדרכה (לא ממבחן) — ״חושבים, לא מחשבים״: פתרון לינארי מיחידות}
+\question פתרו $\lap u=0$ במלבן $0\le x\le a$, $0\le y\le b$ עם $u_y(x,0)=u_y(x,b)=0$, $u(0,y)=V_1$, $u(a,y)=V_2$.
+\solution
+\step{1 — ניחוש} הנתונים קבועים על שתי צלעות מקבילות, ועל השתיים האחרות נוימן הומוגני. מנסים פונקציה שתלויה רק ב־$x$: $u=A+Bx$. אז $\lap u=0$ ו־$u_y=0$ בכל מקום. $u(0,y)=A=V_1$; $u(a,y)=V_1+Ba=V_2\Rightarrow B=\frac{V_2-V_1}{a}$.
+
+\step{2 — נימוק} הפונקציה מקיימת את המד״ח ואת כל ארבעת התנאים; יש תנאי דיריכלה על חלק מהשפה $\Leftarrow$ מיחידות זהו הפתרון.
+\begin{answerbox}
+\[ \boxed{u(x,y)=V_1+(V_2-V_1)\,\frac xa} \]
+\end{answerbox}
+\step{3 — אותו דבר דרך האלגוריתם (לבקרה)} הכיוון $y$ הוא \en{N--N} $\Leftarrow$ בסיס $\cos\frac{n\pi y}{b}$, $n\ge0$. הנתונים קבועים $\Leftarrow$ רק המוד $n=0$ מעורר, ובו $X_0''=0\Rightarrow X_0=A+Bx$ — בדיוק הפתרון הלינארי. כל המודים $n\ge1$ מקבלים מקדם אפס כי $\int_0^b\cos\frac{n\pi y}{b}\dd y=0$.
+\selfcheck $V_1=V_2=c$ נותן $u\equiv c$ (המקרה של \eref{7.1} סעיף ג) \checkmark.
+\end{rexample}
+
+\subsubsection*{מבחנים נוספים מאותו סוג (מתכון 7)}
+המבחן היחיד מסוג זה בשנים 2007–2025 הוא \en{2024B-Q1} (\eref{7.1}). שאלות קרובות: \en{2016A-Q1} — צלע נוימן אחת ומוד יחיד (\eref{6.2}); \en{2025A-Q2} — אותו רעיון של ״נוימן בכל השפה $\Leftarrow$ אין מצב עמיד״ בבעיית חום (\rref{17}).
+
+% ------------------------------------------------------------
+\recipe{8}{משוואת פואסון במלבן ($\lap u=S(x,y)$): פיתוח בפונקציות עצמיות וניחוש פרטי חד־ממדי}
+% ------------------------------------------------------------
+\begin{rtrigger}
+רואים $u_{xx}+u_{yy}=S(x,y)$ במלבן $[0,a]\times[0,b]$ — \textbf{אגף ימין שאינו אפס} — עם תנאי שפה הומוגניים או לא. מקרים שכיחים: $S$ קבוע; $S$ תלוי רק ב־$x$ (כמו $S=x$); $S$ הוא מכפלת סינוסים.
+
+\textbf{להבדיל:} $S=0$ $\leftarrow$ \rref{6}/\rref{7}. פואסון בעיגול/גזרה (מקור כמו $xy$, $r^p\cos m\theta$) $\leftarrow$ \rref{5}. מקור רדיאלי בכדור $\leftarrow$ \rref{14}.
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{שלוש דרכים — בוחרים לפי צורת המקור:}
+\begin{center}\small
+\begin{tabular}{|p{33mm}|p{58mm}|p{66mm}|}\hline
+\thead{מתי} & \thead{מה עושים} & \thead{נוסחה}\\\hline
+\textbf{א.} $S=S(x)$ בלבד (או קבוע) — \emph{הדרך המהירה} & פתרון פרטי חד־ממדי $w(x)$ שמתאפס על $x=0,a$; אז $v=u-w$ פותר \emph{לפלס} (\rref{6}) & $w''=S(x)$, $\ w(0)=w(a)=0$.\newline $S=-q$: $\ w=\frac q2x(a-x)$\\\hline
+\textbf{ב.} המקור הוא פונקציה עצמית (מכפלת סינוסים) & מוד יחיד: הפתרון הוא אותה פונקציה כפול קבוע & $S=F\sin k_nx\sin p_my$ נותן\newline $u=-\dfrac{F}{k_n^2+p_m^2}\sin k_nx\sin p_my$\\\hline
+\textbf{ג.} מקור כללי, שפות הומוגניות & טור כפול בפונקציות העצמיות $X_m(x)Y_n(y)$ & $c_{mn}=-\dfrac{s_{mn}}{k_m^2+p_n^2}$\\\hline
+\end{tabular}
+\end{center}
+\begin{keyformula}
+\textbf{למה זה עובד:} אם $X_m''=-k_m^2X_m$ ו־$Y_n''=-p_n^2Y_n$ אז \hl{$\lap(X_mY_n)=-(k_m^2+p_n^2)\,X_mY_n$}. לכן עם $u=\sum c_{mn}X_mY_n$ ו־$S=\sum s_{mn}X_mY_n$:
+\[ -(k_m^2+p_n^2)\,c_{mn}=s_{mn},\qquad s_{mn}=\frac{\int_0^a\!\!\int_0^bS(x,y)\,X_m(x)Y_n(y)\dd y\dd x}{\int_0^aX_m^2\dd x\,\int_0^bY_n^2\dd y}. \]
+לדיריכלה על כל השפה: $X_m=\sin\frac{m\pi x}{a}$, $Y_n=\sin\frac{n\pi y}{b}$, והמכנה הוא $\frac a2\cdot\frac b2=\frac{ab}{4}$.
+\end{keyformula}
+\textbf{אינטגרלים שצריך} (\tref{integrals}): $\ \int_0^a\sin\frac{m\pi x}{a}\dd x=\frac{a\left(1-(-1)^m\right)}{m\pi}$, וכן
+\[ \begin{aligned}\int_0^Lx\sin\frac{n\pi x}{L}\dd x&=\frac{L^2(-1)^{n+1}}{n\pi}, &\qquad \int_0^Lx(L-x)\sin\frac{n\pi x}{L}\dd x&=\frac{2L^3\left(1-(-1)^n\right)}{(n\pi)^3},\\
+\int_0^Lx^3\sin\frac{n\pi x}{L}\dd x&=(-1)^{n+1}\!\left(\frac{L^4}{n\pi}-\frac{6L^4}{n^3\pi^3}\right). \end{aligned} \]
+\textbf{דרך רביעית (טור יחיד + מד״ר):} $u=\sum_nY_n(y)\sin k_nx$, $S=\sum_nS_n(y)\sin k_nx$ $\Leftarrow$ לכל $n$: $\ Y_n''-k_n^2Y_n=S_n(y)$ עם תנאי השפה ב־$y=0,b$. עבור $S_n$ קבוע ו־$Y_n(0)=Y_n(b)=0$: $\ Y_n=-\frac{S_n}{k_n^2}\Big[1-\frac{\cosh k_n(y-b/2)}{\cosh(k_nb/2)}\Big]$.
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{מיון.} מסתכלים על $S$ ועל תנאי השפה ובוחרים דרך מהטבלה. אם $S$ תלוי במשתנה אחד בלבד — תמיד דרך א׳.
+\item \textbf{דרך א׳ — ניחוש פרטי חד־ממדי.} מחפשים $w=w(x)$ עם $w''(x)=S(x)$. \why אם $w$ תלויה רק ב־$x$ אז $\lap w=w''$, והמד״ח הופכת למד״ר שפותרים בשתי אינטגרציות; צורת הניחוש ״משקפת״ את המקור (מקור פולינומי ממעלה $p$ $\Leftarrow$ פולינום ממעלה $p+2$). את שני קבועי האינטגרציה קובעים כך ש־\hl{$w(0)=w(a)=0$} (או $w'=0$ אם שם התנאי הוא נוימן), כדי ש־$w$ \emph{לא תקלקל} את התנאים ההומוגניים על הצלעות $x=0,a$.
+\item \textbf{עוברים ל־$v=u-w$.} אז $\lap v=S-S=0$, ותנאי השפה \emph{מתעדכנים על כל הצלעות}: על $x=0,a$ ללא שינוי; על $y=0$ ו־$y=b$: $\ v=u-w(x)$ (ואם התנאי שם הוא נוימן $u_y$, הוא לא משתנה כי $w_y=0$). \warn זה הצעד שבו שוכחים: גם צלע שהייתה $u=0$ הופכת ל־$v=-w(x)\ne0$.
+\item \textbf{פותרים לפלס ל־$v$} לפי \rref{6}: כיוון עצמי $x$, ובכיוון $y$ בוחרים $\sinh k_ny$ / $\cosh k_ny$ / $\sinh k_n(b-y)$ לפי הצלע ההומוגנית. אם שתי הצלעות $y=0,b$ מקבלות אותו נתון $-w(x)$ — צורה סימטרית אחת: $\frac{\cosh k_n(y-b/2)}{\cosh(k_nb/2)}$ (שווה $1$ בשתיהן).
+\item \textbf{מחזירים:} $u=v+w$. \assaf ״$u=v+w$ כאשר $w$ פתרון פרטי של המשוואה האי־הומוגנית ו־$v$ פתרון המשוואה ההומוגנית עם תנאי שפה מתוקנים.״
+\item \textbf{דרך ג׳ — טור כפול} (שפות הומוגניות, מקור כללי): (i) כותבים את הבסיס $X_m(x)Y_n(y)$ לפי תנאי השפה (טבלה 1 של \rref{6} בכל כיוון); (ii) מחשבים $s_{mn}$; (iii) $c_{mn}=-\frac{s_{mn}}{k_m^2+p_n^2}$; (iv) $u=\sum_{m,n}c_{mn}X_mY_n$.
+\item \textbf{שפות לא הומוגניות + מקור:} $u=u_{L}+u_{P}$: הראשון ($u_L$) פותר $\lap u=0$ עם השפות הנתונות (\rref{6}), השני ($u_P$) פותר $\lap u=S$ עם שפות אפס. או — פשוט יותר — דרך א׳, שמטפלת בשניהם יחד.
+\item \textbf{תהודה / מוד אפס:} המכנה $k_m^2+p_n^2$ מתאפס רק במוד $(0,0)$ של נוימן על כל ארבע הצלעות. שם אין פתרון אלא אם $s_{00}=0$ (תנאי תאימות, ראו מלכודות).
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{סימן המינוס:} $c_{mn}=\hl{$-$}\frac{s_{mn}}{k_m^2+p_n^2}$. בדיקה פיזיקלית (עקרון המקסימום): אם $S<0$ בכל התחום ו־$u=0$ על השפה, אז $u>0$ בפנים (מקור חום חיובי $-S$ מחמם).
+\item \warn בדרך א׳: אחרי החיסור, הצלעות $y=0,b$ כבר אינן הומוגניות — $v=-w(x)$ שם (אלא אם הנתון המקורי היה בדיוק $w$, כמו ב־\eref{8.1}).
+\item \tip \textbf{אסף/מירסון אוהבים לתכנן את הנתון כך שיתבטל:} ב־\en{2011A-Q2} הנתון על הצלע העליונה $\frac16x(x^2-L_x^2)$ הוא בדיוק $w(x)$. אם אחרי שמצאתם את $w$ אתם רואים אותו בנתונים — סימן שאתם בדרך הנכונה.
+\item \warn הניחוש $w(x)$ חייב לכבד את \emph{סוג} התנאי על $x=0,a$: דיריכלה $\Leftarrow$ $w=0$; נוימן $\Leftarrow$ $w'=0$. אם שתי הצלעות נוימן ו־$\int_0^aS\dd x\ne0$ אין $w(x)$ כזה — נחשו $w(y)$ או עברו לדרך ג׳.
+\item \warn \textbf{נוימן על כל השפה — תנאי תאימות:} $\iint S\dd A=\oint\pd un\dd s$. עם נוימן הומוגני: פתרון קיים רק אם $\int_0^a\!\!\int_0^bS\dd y\dd x=0$, ואז הוא יחיד עד כדי קבוע. (בבעיית חום זה אומר שאין מצב עמיד — \rref{17}.)
+\item \tip טור כפול מול טור יחיד: שניהם נכונים ושווים (ראו \eref{8.2}). הטור היחיד של דרך א׳ מתכנס מהר יותר וקל יותר לבדיקה.
+\item \textbf{ממדים:} ל־$S$ יש ממד של $u$ חלקי אורך בריבוע; ודאו שב־$w$ וב־$c_{mn}$ מופיע $S$ כפול אורך בריבוע (למשל $Q_0a^2$).
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2011 מועד א׳, שאלה 2 — \en{2011A-Q2}: $\lap u=x$ במלבן, הנתון העליון הוא הפתרון הפרטי}
+\question פתרו $u_{xx}+u_{yy}=x$ במלבן $0<x<L_x$, $0<y<L_y$ עם $u(0,y)=u(L_x,y)=u(x,0)=0$ ו־$u(x,L_y)=\frac16x(x^2-L_x^2)$.
+\solution
+\step{1 — זיהוי} המקור $S=x$ תלוי רק ב־$x$ $\Leftarrow$ דרך א׳: מחפשים $w(x)$ עם $w''=x$ ו־$w(0)=w(L_x)=0$.
+
+\step{2 — הפתרון הפרטי} שתי אינטגרציות: $w'=\frac{x^2}{2}+C_1$, $\ w=\frac{x^3}{6}+C_1x+C_2$. $\ w(0)=0\Rightarrow C_2=0$. $\ w(L_x)=\frac{L_x^3}{6}+C_1L_x=0\Rightarrow C_1=-\frac{L_x^2}{6}$.
+\[ w(x)=\frac{x^3}{6}-\frac{L_x^2x}{6}=\frac16x\left(x^2-L_x^2\right). \]
+זהו \emph{בדיוק} הנתון על הצלע העליונה, $u(x,L_y)=w(x)$.
+\step{3 — הבעיה ל־$v=u-w$} $\lap v=x-w''=x-x=0$, ובשפות:
+\[ v(0,y)=0,\quad v(L_x,y)=0,\quad v(x,L_y)=w(x)-w(x)=0,\quad v(x,0)=0-w(x)=\frac16x\left(L_x^2-x^2\right). \]
+הלא־הומוגניות ״עברה״ מהצלע העליונה לצלע התחתונה.
+
+\step{4 — לפלס ל־$v$ (\rref{6})} הנתון על $y=0$ $\Leftarrow$ כיוון עצמי $x$ (\en{D--D} על $[0,L_x]$): $X_n=\sin k_nx$, $k_n=\frac{n\pi}{L_x}$. בכיוון $y$ צריך $Y(L_y)=0$ $\Leftarrow$ הצורה המוזזת $Y_n=\sinh k_n(L_y-y)$. בצורה מנורמלת:
+\[ v=\sum_{n\ge1}c_n\,\frac{\sinh k_n(L_y-y)}{\sinh k_nL_y}\,\sin k_nx,\qquad c_n=\frac{2}{L_x}\int_0^{L_x}\frac16x\left(L_x^2-x^2\right)\sin\frac{n\pi x}{L_x}\dd x . \]
+\step{5 — האינטגרל} מפרקים: $c_n=\frac{1}{3L_x}\Big[L_x^2\int_0^{L_x}x\sin\frac{n\pi x}{L_x}\dd x-\int_0^{L_x}x^3\sin\frac{n\pi x}{L_x}\dd x\Big]$. מהבנק (עם $L=L_x$):
+\[ c_n=\frac{1}{3L_x}(-1)^{n+1}\left[\frac{L_x^4}{n\pi}-\left(\frac{L_x^4}{n\pi}-\frac{6L_x^4}{n^3\pi^3}\right)\right]=\frac{1}{3L_x}(-1)^{n+1}\,\frac{6L_x^4}{n^3\pi^3}=\frac{2L_x^3(-1)^{n+1}}{n^3\pi^3}. \]
+\step{6 — מחזירים את $w$}
+\begin{answerbox}
+\[ \boxed{u(x,y)=\frac16x\left(x^2-L_x^2\right)+\sum_{n=1}^\infty\frac{2L_x^3(-1)^{n+1}}{n^3\pi^3}\;\frac{\sinh\frac{n\pi(L_y-y)}{L_x}}{\sinh\frac{n\pi L_y}{L_x}}\;\sin\frac{n\pi x}{L_x}} \]
+\end{answerbox}
+\selfcheck $\lap u=w''+0=x$ \checkmark · $x=0,L_x$: $w=0$ ו־$\sin=0$ \checkmark · $y=L_y$: $\sinh0=0\Rightarrow u=w$ \checkmark · $y=0$: הטור הוא טור הסינוסים של $-w$ $\Rightarrow u=w-w=0$ \checkmark · ממדים: $[S]\cdot L_x^3=L_x^3$, מתאים ל־$x^3$ \checkmark.
+\end{rexample}
+
+\begin{rexample}{תרגיל הדרכה (מהמדריך המאוחד; נבדק מספרית) — מקור קבוע, דיריכלה על כל השפה: טור כפול מול טור יחיד}
+\question פתרו $\lap u=-Q_0$ ($Q_0>0$ קבוע) במלבן $[0,a]\times[0,b]$ עם $u=0$ על כל ארבע הצלעות.
+\solution
+\textbf{דרך ג׳ — טור כפול.}
+\step{1 — בסיס} דיריכלה בשני הכיוונים: $X_m=\sin\frac{m\pi x}{a}$, $Y_n=\sin\frac{n\pi y}{b}$, $\ k_m=\frac{m\pi}{a}$, $p_n=\frac{n\pi}{b}$.
+
+\step{2 — הטלת המקור} המכנה $\frac{ab}{4}$:
+\[ s_{mn}=\frac{4}{ab}\int_0^a\!\!\int_0^b(-Q_0)\sin\frac{m\pi x}{a}\sin\frac{n\pi y}{b}\dd y\dd x=-\frac{4Q_0}{ab}\cdot\frac{a\left(1-(-1)^m\right)}{m\pi}\cdot\frac{b\left(1-(-1)^n\right)}{n\pi}. \]
+רק $m,n$ אי־זוגיים שורדים, ואז $s_{mn}=-\frac{16Q_0}{\pi^2mn}$.
+
+\step{3 — מקדמים} $c_{mn}=-\frac{s_{mn}}{k_m^2+p_n^2}=\frac{16Q_0}{\pi^2mn}\cdot\frac{1}{\pi^2\left(\frac{m^2}{a^2}+\frac{n^2}{b^2}\right)}$ (חיובי, כמצופה ממקור חיובי $Q_0$).
+\begin{answerbox}
+\[ \boxed{u(x,y)=\frac{16Q_0}{\pi^4}\sum_{\substack{m\ge1\\ m\ \mathrm{odd}}}\ \sum_{\substack{n\ge1\\ n\ \mathrm{odd}}}\frac{\sin\frac{m\pi x}{a}\,\sin\frac{n\pi y}{b}}{mn\left(\frac{m^2}{a^2}+\frac{n^2}{b^2}\right)}} \]
+\end{answerbox}
+\textbf{דרך א׳ — טור יחיד (לבקרה ולהשוואה).}
+\step{4} $w''=-Q_0$, $w(0)=w(a)=0$ $\Leftarrow$ $w=\frac{Q_0}{2}x(a-x)$. $\ v=u-w$: $\lap v=0$, $v=0$ על $x=0,a$, ו־$v(x,0)=v(x,b)=-w(x)$. שתי הצלעות מקבלות אותו נתון $\Leftarrow$ הצורה הסימטרית:
+\[ v=\sum_{n\ge1}B_n\,\frac{\cosh\frac{n\pi}{a}\big(y-\frac b2\big)}{\cosh\frac{n\pi b}{2a}}\,\sin\frac{n\pi x}{a},\qquad B_n=-\frac2a\int_0^a\frac{Q_0}{2}x(a-x)\sin\frac{n\pi x}{a}\dd x=-\frac{2Q_0a^2\left(1-(-1)^n\right)}{(n\pi)^3}. \]
+\begin{answerbox}
+\[ \boxed{u(x,y)=\frac{Q_0}{2}x(a-x)-\frac{4Q_0a^2}{\pi^3}\sum_{\substack{n\ge1\\ n\ \mathrm{odd}}}\frac{1}{n^3}\,\frac{\cosh\frac{n\pi}{a}\big(y-\frac b2\big)}{\cosh\frac{n\pi b}{2a}}\,\sin\frac{n\pi x}{a}} \]
+\end{answerbox}
+\why הצורה הסימטרית: $\sinh k(b-y)+\sinh ky=2\sinh\frac{kb}{2}\cosh k\big(y-\frac b2\big)$ ו־$\sinh kb=2\sinh\frac{kb}{2}\cosh\frac{kb}{2}$, כלומר סכום שתי תתי־הבעיות (נתון למטה + נתון למעלה) שווה ל־$\frac{\cosh k(y-b/2)}{\cosh(kb/2)}$.
+\selfcheck בדיקה מספרית עם $a=b=1$, $Q_0=1$: במרכז $(0.5,0.5)$ שני הביטויים נותנים $u=0.07367$; ב־$(0.3,0.8)$ שניהם $0.04334$ \checkmark. $u>0$ בפנים \checkmark. ממדים: $Q_0a^2$ \checkmark.
+\end{rexample}
+
+\begin{rexample}{תרגיל הדרכה (מהמדריך המאוחד; נבדק ב־\en{sympy}) — מקור קבוע עם צלע נוימן}
+\question פתרו $\lap u=2$ במלבן $[0,L]\times[0,H]$ עם $u(0,y)=u(L,y)=0$, $u_y(x,0)=0$, $u(x,H)=0$.
+\solution
+\step{1 — פתרון פרטי} המקור קבוע $\Leftarrow$ דרך א׳ עם $w=w(x)$: $w''=2\Rightarrow w=x^2+C_1x+C_2$; $w(0)=0\Rightarrow C_2=0$; $w(L)=L^2+C_1L=0\Rightarrow C_1=-L$. כלומר $w=x(x-L)$.
+
+\step{2 — הבעיה ל־$v=u-w$} $\lap v=0$; $v(0,y)=v(L,y)=0$; $v_y(x,0)=u_y-w_y=0-0=0$ (נוימן לא משתנה כי $w$ לא תלויה ב־$y$); $v(x,H)=0-w=x(L-x)$.
+
+\step{3 — לפלס} הנתון על $y=H$ $\Leftarrow$ כיוון עצמי $x$: $\sin\frac{n\pi x}{L}$. בכיוון $y$: התנאי ההומוגני הוא \emph{נוימן} ב־$y=0$ $\Leftarrow$ $\cosh\frac{n\pi y}{L}$ (ולא $\sinh$).
+\[ v=\sum_{n\ge1}A_n\cosh\frac{n\pi y}{L}\,\sin\frac{n\pi x}{L},\qquad A_n\cosh\frac{n\pi H}{L}=\frac2L\int_0^Lx(L-x)\sin\frac{n\pi x}{L}\dd x=\frac{4L^2\left(1-(-1)^n\right)}{n^3\pi^3}. \]
+רק $n=2j+1$ אי־זוגי שורד, עם $\frac{8L^2}{n^3\pi^3}$.
+\begin{answerbox}
+\[ \boxed{u(x,y)=x(x-L)+\frac{8L^2}{\pi^3}\sum_{j=0}^\infty\frac{1}{(2j+1)^3}\;\frac{\cosh\frac{(2j+1)\pi y}{L}}{\cosh\frac{(2j+1)\pi H}{L}}\;\sin\frac{(2j+1)\pi x}{L}} \]
+\end{answerbox}
+\selfcheck $\lap u=2+0$ \checkmark · $x=0,L$ \checkmark · $u_y\propto\sinh0=0$ ב־$y=0$ \checkmark · $y=H$: $x(x-L)+x(L-x)=0$ \checkmark · סימן: $S=2>0$ ו־$u=0$ בדיריכלה $\Rightarrow u\le0$; אכן $x(x-L)\le0$ הוא האיבר השולט \checkmark.
+\end{rexample}
+
+\subsubsection*{מבחנים נוספים מאותו סוג (מתכון 8)}
+\begin{center}\small
+\begin{tabular}{|c|p{70mm}|p{70mm}|}\hline
+\thead{מבחן} & \thead{מה שונה} & \thead{איפה / תשובה}\\\hline
+חוברת עמ׳ 18 ש׳ 2 & זהה ל־\en{2011A-Q2} & \eref{8.1}\\\hline
+\en{2013A-Q4} & פואסון $\lap u=-Axy$ ב\emph{עיגול} (לא מלבן): מוד זוויתי יחיד $\sin2\theta$ & $u=\frac{A}{12}xy(R^2-x^2-y^2)$; פתרון מלא ב\rref{5}\\\hline
+\en{2025A-Q2} & חום במלבן עם מקור קבוע ונוימן בכל השפה: תנאי התאימות נכשל $\Leftarrow$ אין מצב עמיד & \rref{17}\\\hline
+\end{tabular}
+\end{center}
+(\en{2011A-Q2} היא שאלת פואסון־במלבן היחידה במבחני 2007–2025.)
+
+% ------------------------------------------------------------
+\recipe{9}{משוואת לפלס בתיבה תלת־ממדית ובמנסרה חצי־אינסופית}
+% ------------------------------------------------------------
+\begin{rtrigger}
+רואים $\lap u=u_{xx}+u_{yy}+u_{zz}=0$ עם \textbf{שלושה משתנים קרטזיים}: בתיבה $[0,a]\times[0,b]\times[0,c]$ שבה חמש פאות הומוגניות ואחת לא; או במנסרה חצי־אינסופית $[0,a]\times[0,b]\times[0,\infty)$ עם ארבע פאות צד הומוגניות, נתון על הבסיס $z=0$ ודעיכה כש־$z\to\infty$.
+
+\textbf{להבדיל:} רק $x,y$ $\leftarrow$ \rref{6}. גליל ($\rho,z$) $\leftarrow$ \rref{10}. כדור $\leftarrow$ \rref{12}. אותה הפרדה משולשת עם זמן (ממברנה מלבנית) $\leftarrow$ \rref{29}.
+\end{rtrigger}
+
+\begin{ringredients}
+\begin{keyformula}
+\textbf{הקשר בין שלושת קבועי ההפרדה} ($u=X(x)Y(y)Z(z)$; $x,y$ הכיוונים העצמיים):
+\[ \frac{X''}{X}=-k_m^2,\qquad\frac{Y''}{Y}=-p_n^2\qquad\Longrightarrow\qquad\frac{Z''}{Z}=+\gamma_{mn}^2,\qquad \hl{$\gamma_{mn}=\sqrt{k_m^2+p_n^2}$} . \]
+לדיריכלה על ארבע פאות הצד: $X_m=\sin\frac{m\pi x}{a}$, $Y_n=\sin\frac{n\pi y}{b}$, $\ \gamma_{mn}=\pi\sqrt{\frac{m^2}{a^2}+\frac{n^2}{b^2}}$.
+\end{keyformula}
+\textbf{הכיוון השלישי $Z_{mn}(z)$} — אותו כלל כמו ב\rref{6}, עם $\gamma_{mn}$ במקום $k_n$:
+\begin{center}\small
+\begin{tabular}{|p{72mm}|c|}\hline
+\thead{מצב} & \thead{$Z_{mn}(z)$}\\\hline
+תיבה: $u(x,y,0)=0$, הנתון על $z=c$ & $\sinh\gamma_{mn}z$\\\hline
+תיבה: $u_z(x,y,0)=0$, הנתון על $z=c$ & $\cosh\gamma_{mn}z$\\\hline
+תיבה: $u(x,y,c)=0$, הנתון על $z=0$ & $\sinh\gamma_{mn}(c-z)$\\\hline
+מנסרה חצי־אינסופית, $u\to0$ כש־$z\to\infty$ & $e^{-\gamma_{mn}z}$\\\hline
+מוד $\gamma_{00}=0$ (רק אם נוימן בשני הכיוונים $x$ ו־$y$) & $A_{00}+B_{00}z$\\\hline
+\end{tabular}
+\end{center}
+\textbf{מקדם פורייה כפול} (נתון $u=f(x,y)$ על הפאה, דיריכלה בצדדים; נורמה $\frac a2\cdot\frac b2$):
+\[ A_{mn}\,Z_{mn}(z_{\text{face}})=\frac{4}{ab}\int_0^a\!\!\int_0^bf(x,y)\sin\frac{m\pi x}{a}\sin\frac{n\pi y}{b}\dd y\dd x;\qquad f=V_0:\ \ \frac{16V_0}{\pi^2mn}\ \ (m,n\ \text{odd}),\ \ 0\ \text{otherwise}. \]
+(כי $\int_0^a\sin\frac{m\pi x}{a}\dd x=\frac{a(1-(-1)^m)}{m\pi}=\frac{2a}{m\pi}$ ל־$m$ אי־זוגי; בסיסים אחרים — טבלה 1 של \rref{6}.)
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{אם יותר מפאה אחת אינה אפס — פיצול.} $u=\sum_iu_i$, לכל $u_i$ פאה לא־הומוגנית אחת (בדיוק כמו ב\rref{6}).
+\item \textbf{הפרדה משולשת.} מציבים $u=X(x)Y(y)Z(z)$ ומחלקים ב־$XYZ$:
+\[ \frac{X''}{X}+\frac{Y''}{Y}+\frac{Z''}{Z}=0 . \]
+\assaf כל אחד משלושת המחוברים תלוי במשתנה אחר; אם מזיזים רק את $x$, השניים האחרים לא משתנים, ולכן $\frac{X''}{X}$ חייב להיות קבוע — וכך גם שני האחרים. שלושת הקבועים מסתכמים לאפס.
+\item \textbf{הכיוונים העצמיים} הם \hl{שני הכיוונים המקבילים לפאה הלא־הומוגנית} (נתון על $z=c$ או $z=0$ $\Leftarrow$ $x$ ו־$y$). בכל אחד מהם שני הקצוות הומוגניים, ולכן הקבוע שלילי: $X''=-k_m^2X$, $Y''=-p_n^2Y$ (פסילת הסימנים האחרים — בדיוק כמו בצעד 4 של \rref{6}, לכל כיוון בנפרד). לוקחים $X_m,Y_n$ מטבלת הפונקציות העצמיות לפי התנאים.
+\item \textbf{הכיוון השלישי.} מסכום הקבועים: $\frac{Z''}{Z}=k_m^2+p_n^2=\gamma_{mn}^2>0$ $\Leftarrow$ פתרונות היפרבוליים/מעריכיים. בוחרים שורה מהטבלה שבחומרי הגלם. \assaf במנסרה: ״$e^{+\gamma z}$ נפסל כי $u\to0$ כש־$z\to\infty$״.
+\item \textbf{סכום כפול ומקדמים.} $u=\sum_{m,n}A_{mn}X_m(x)Y_n(y)Z_{mn}(z)$. מציבים את הפאה הלא־הומוגנית ומטילים באינטגרל כפול (נוסחת המקדם שבחומרי הגלם).
+\item \textbf{טריק המוד היחיד.} אם הנתון הוא מכפלה של פונקציות עצמיות, למשל $4\sin2x\cos3y$: קוראים ממנו את $(m,n)$, מחשבים $\gamma_{mn}$ \emph{לכל איבר בנפרד}, ומצמידים לכל איבר את ה־$Z_{mn}$ שלו מנורמל ל־$1$ על הפאה. אין אינטגרלים.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{לא לשכוח את השורש:} $\gamma_{mn}=\sqrt{k_m^2+p_n^2}$, לא $k_m^2+p_n^2$ ולא $k_m+p_n$. למשל $\sin2x\cos3y$ $\Leftarrow$ $\gamma=\sqrt{4+9}=\sqrt{13}$.
+\item \warn לכל זוג $(m,n)$ קצב דעיכה/גידול \emph{אחר}. בנתון עם שני איברים — שני $\gamma$ שונים.
+\item \warn הנתון על פאת צד (למשל $x=a$)? התפקידים מסתובבים: הכיוונים העצמיים הם $y,z$, ו־$\gamma=\sqrt{p_n^2+q_l^2}$ מופיע ב־$\sinh\gamma x$ (ראו \eref{9.3}).
+\item \warn \textbf{נוימן בשני הכיוונים העצמיים} $\Leftarrow$ הבסיס $\cos\frac{m\pi x}{a}\cos\frac{n\pi y}{b}$ כולל את $(m,n)=(0,0)$ עם $\gamma_{00}=0$: שם $Z_{00}=A_{00}+B_{00}z$ (ובמנסרה חסומה: רק הקבוע $A_{00}$, שאינו דועך). אם רק כיוון אחד נוימן — $n=0$ מותר אבל $\gamma_{m0}=k_m\ne0$, ואין מוד מיוחד.
+\item \tip בדיקת ממדים: $\gamma_{mn}$ ביחידות של אחד חלקי אורך; $\frac{\sinh\gamma z}{\sinh\gamma c}$ חסר ממדים.
+\item \tip פיזיקה: מודים גבוהים דועכים מהר יותר הרחק מהפאה הטעונה; רחוק ממנה שולט המוד הנמוך ביותר, $(1,1)$.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{תרגיל הדרכה (מהמדריך המאוחד; המקדמים נבדקו ב־\en{sympy}) — תיבה עם פאה עליונה בפוטנציאל $V_0$}
+\question פתרו $\lap u=0$ בתיבה $[0,a]\times[0,b]\times[0,c]$ כאשר $u=0$ על חמש פאות ו־$u(x,y,c)=V_0$.
+\solution
+\step{1 — כיוונים עצמיים} הפאה הלא־הומוגנית היא $z=c$ $\Leftarrow$ הכיוונים העצמיים $x,y$, שניהם \en{D--D}: $X_m=\sin\frac{m\pi x}{a}$, $Y_n=\sin\frac{n\pi y}{b}$, $\ m,n\ge1$.
+
+\step{2 — הכיוון $z$} $\gamma_{mn}=\pi\sqrt{\frac{m^2}{a^2}+\frac{n^2}{b^2}}$; $\ Z''=\gamma_{mn}^2Z$ עם $Z(0)=0$ $\Leftarrow$ $Z_{mn}=\sinh\gamma_{mn}z$.
+\[ u=\sum_{m,n\ge1}A_{mn}\sinh(\gamma_{mn}z)\sin\frac{m\pi x}{a}\sin\frac{n\pi y}{b}. \]
+\step{3 — מקדמים} ב־$z=c$, עם הנתון הקבוע $V_0$ (האינטגרל הכפול מתפרק למכפלה):
+\[ A_{mn}\sinh(\gamma_{mn}c)=\frac{4V_0}{ab}\int_0^a\sin\frac{m\pi x}{a}\dd x\int_0^b\sin\frac{n\pi y}{b}\dd y=\frac{4V_0}{ab}\cdot\frac{a\left(1-(-1)^m\right)}{m\pi}\cdot\frac{b\left(1-(-1)^n\right)}{n\pi}. \]
+עבור $m,n$ שניהם אי־זוגיים זה $\frac{16V_0}{\pi^2mn}$; אחרת $0$.
+\begin{answerbox}
+\[ \boxed{u(x,y,z)=\frac{16V_0}{\pi^2}\sum_{\substack{m\ge1\\ m\ \mathrm{odd}}}\ \sum_{\substack{n\ge1\\ n\ \mathrm{odd}}}\frac{1}{mn}\,\frac{\sinh\gamma_{mn}z}{\sinh\gamma_{mn}c}\,\sin\frac{m\pi x}{a}\sin\frac{n\pi y}{b},\qquad\gamma_{mn}=\pi\sqrt{\frac{m^2}{a^2}+\frac{n^2}{b^2}}} \]
+\end{answerbox}
+\selfcheck כל איבר: $\partial_{xx}\to-k_m^2$, $\partial_{yy}\to-p_n^2$, $\partial_{zz}\to+\gamma_{mn}^2$, סכום $0$ \checkmark · מתאפס על $x=0,a$, $y=0,b$, $z=0$ \checkmark · ב־$z=c$: מכפלת שני טורי הסינוסים של $1$, כלומר $V_0\cdot1\cdot1$ \checkmark · ממד: כמו $V_0$.
+\end{rexample}
+
+\begin{rexample}{תרגיל הדרכה (מהמדריך המאוחד; נבדק ב־\en{sympy}) — מנסרה חצי־אינסופית, שפות מעורבות, מודים בודדים}
+\question פתרו $\lap u=0$ במנסרה $[0,\pi]\times[0,\pi]\times[0,\infty)$ עם $u(0,y,z)=u(\pi,y,z)=0$, $\ u_y(x,0,z)=u_y(x,\pi,z)=0$, $\ u(x,y,0)=4\sin2x\cos3y+2\sin x$, ו־$u\to0$ כש־$z\to\infty$.
+\solution
+\step{1 — כיוונים עצמיים} $x$: \en{D--D} על $[0,\pi]$ $\Leftarrow$ $X_m=\sin mx$, $k_m=m$, $m\ge1$. $\ y$: \en{N--N} על $[0,\pi]$ $\Leftarrow$ $Y_n=\cos ny$, $p_n=n$, $n\ge0$ (כולל $n=0$!).
+
+\step{2 — הכיוון $z$} $\gamma_{mn}=\sqrt{m^2+n^2}$; דעיכה באינסוף $\Leftarrow$ $Z_{mn}=e^{-\sqrt{m^2+n^2}\,z}$. (אין כאן מוד $\gamma=0$ כי $m\ge1$.)
+\[ u=\sum_{m\ge1}\sum_{n\ge0}A_{mn}\,e^{-\sqrt{m^2+n^2}\,z}\sin mx\cos ny . \]
+\step{3 — זיהוי המודים בנתון} ב־$z=0$: $\sum A_{mn}\sin mx\cos ny=4\sin2x\cos3y+2\sin x$.
+\begin{itemize}
+\item $4\sin2x\cos3y$: $(m,n)=(2,3)$, $A_{23}=4$, $\gamma_{23}=\sqrt{4+9}=\sqrt{13}$.
+\item $2\sin x=2\sin x\cdot\cos(0\cdot y)$: $(m,n)=(1,0)$, $A_{10}=2$, $\gamma_{10}=\sqrt{1+0}=1$.
+\end{itemize}
+כל שאר המקדמים אפס (השוואת מקדמים, מאורתוגונליות).
+\begin{answerbox}
+\[ \boxed{u(x,y,z)=4\sin2x\cos3y\;e^{-\sqrt{13}\,z}+2\sin x\;e^{-z}} \]
+\end{answerbox}
+\selfcheck איבר ראשון: $-4-9+13=0$ \checkmark; איבר שני: $-1-0+1=0$ \checkmark · $x=0,\pi$: $\sin=0$ \checkmark · $u_y\propto\sin3y=0$ ב־$y=0,\pi$ \checkmark · $z=0$ מחזיר את הנתון \checkmark · $z\to\infty$: $u\to0$ \checkmark.
+\end{rexample}
+
+\begin{rexample}{תרגיל הדרכה (לא ממבחן; נבדק בהצבה) — הנתון על פאת צד, מוד יחיד}
+\question פתרו $\lap u=0$ בתיבה $[0,a]\times[0,b]\times[0,c]$ כאשר $u=0$ על חמש פאות ו־$u(a,y,z)=V_0\sin\frac{\pi y}{b}\sin\frac{2\pi z}{c}$.
+\solution
+\step{1} הפאה הלא־הומוגנית היא $x=a$ $\Leftarrow$ הכיוונים העצמיים הם $y$ ו־$z$ (שניהם \en{D--D}): $Y_n=\sin\frac{n\pi y}{b}$, $Z_l=\sin\frac{l\pi z}{c}$.
+
+\step{2} בכיוון $x$: $\frac{X''}{X}=+\gamma_{nl}^2$, $\gamma_{nl}=\pi\sqrt{\frac{n^2}{b^2}+\frac{l^2}{c^2}}$, ו־$X(0)=0$ $\Leftarrow$ $X=\sinh\gamma_{nl}x$.
+
+\step{3} הנתון הוא המוד היחיד $(n,l)=(1,2)$ $\Leftarrow$ $\gamma_{12}=\pi\sqrt{\frac{1}{b^2}+\frac{4}{c^2}}$, והמקדם נקבע מ־$A_{12}\sinh(\gamma_{12}a)=V_0$.
+\begin{answerbox}
+\[ \boxed{u(x,y,z)=V_0\,\frac{\sinh\gamma x}{\sinh\gamma a}\,\sin\frac{\pi y}{b}\sin\frac{2\pi z}{c},\qquad\gamma=\pi\sqrt{\frac{1}{b^2}+\frac{4}{c^2}}} \]
+\end{answerbox}
+\selfcheck $\lap u=\big(\gamma^2-\frac{\pi^2}{b^2}-\frac{4\pi^2}{c^2}\big)u=0$ \checkmark · $x=0$: $\sinh0=0$ \checkmark · $x=a$: היחס שווה $1$ \checkmark · שאר הפאות: $\sin=0$ \checkmark.
+\end{rexample}
+
+\subsubsection*{מבחנים נוספים מאותו סוג (מתכון 9)}
+בקטלוג המבחנים 2007–2025 \textbf{אין} שאלת לפלס בתיבה תלת־ממדית; המתכון מבוסס על המדריך המאוחד ועל חומר ההרצאות. אותה הפרדה משולשת (עם $\omega_{mn}=c\sqrt{k_m^2+p_n^2}$ בזמן במקום $\gamma_{mn}$ במרחב) הופיעה בממברנה מלבנית — \en{2019B-Q1}, ראו \rref{29}; ובחום במלבן — \en{2025A-Q2}, ראו \rref{17}.
+
+% ------------------------------------------------------------
+\recipe{10}{משוואת לפלס בגליל סופי ($0\le\rho\le R$, $0\le z\le H$): בסל $J_m$ ובסל מותאמות $I_m$}
+% ------------------------------------------------------------
+\begin{rtrigger}
+רואים $\lap u=0$ ב\textbf{גליל סופי} עם תלות ב־$z$:
+\[ \lap u=u_{\rho\rho}+\frac1\rho u_\rho+\frac{1}{\rho^2}u_{\varphi\varphi}+u_{zz}=0,\qquad 0\le\rho\le R,\quad 0\le z\le H . \]
+לרוב יש סימטריה אזימוטלית ($\partial_\varphi=0$, כלומר $m=0$). \hl{מיקום הנתון הלא־הומוגני קובע את סוג הבסל:} נתון על \emph{בסיס} ($z=0$ או $z=H$) $\Leftarrow$ $J_m$; נתון על ה\emph{מעטפת} ($\rho=R$) $\Leftarrow$ $I_m$.
+
+\textbf{להבדיל:} גליל ״אינסופי״ בלי תלות ב־$z$ הוא בעיה דו־ממדית קוטבית $\leftarrow$ \rrefs{1}–\rrefs{2}. תוף עגול (גלים) $\leftarrow$ \rref{30}. כדור $\leftarrow$ \rref{12}.
+\end{rtrigger}
+
+\begin{ringredients}
+\begin{center}\small
+\begin{tabular}{|p{26mm}|p{66mm}|p{66mm}|}\hline
+ & \thead{מקרה א׳: המעטפת הומוגנית, הנתון על בסיס} & \thead{מקרה ב׳: הבסיסים הומוגניים, הנתון על המעטפת}\\\hline
+הכיוון העצמי & רדיאלי ($\rho$) & אנכי ($z$)\\\hline
+סימן הקבוע & $\dfrac{Z''}{Z}=+k^2$ & $\dfrac{Z''}{Z}=-\lambda^2$\\\hline
+המד״ר הרדיאלית & $\rho^2P''+\rho P'+(k^2\rho^2-m^2)P=0$\newline (בסל) & $\rho^2P''+\rho P'-(\lambda^2\rho^2+m^2)P=0$\newline (בסל מותאמת)\\\hline
+פתרון רדיאלי & $J_m(k\rho)$ \ ($Y_m$ מתבדר ב־$\rho=0$) & $I_m(\lambda\rho)$ \ ($K_m$ מתבדר ב־$\rho=0$)\\\hline
+ערכים עצמיים & $J_m(kR)=0\Rightarrow k_{mn}=\dfrac{x_{mn}}{R}$ & $Z(0)=Z(H)=0\Rightarrow\lambda_n=\dfrac{n\pi}{H}$\\\hline
+הכיוון השני & $\sinh k_{mn}z$ / $\cosh$ / $\sinh k_{mn}(H-z)$ & $Z_n=\sin\dfrac{n\pi z}{H}$\\\hline
+\end{tabular}
+\end{center}
+($x_{mn}$ הוא האפס ה־$n$ של $J_m$. אפסי $J_0$: $x_{01}\approx2.405$, $x_{02}\approx5.520$, $x_{03}\approx8.654$; אפסי $J_1$: $3.832,\ 7.016,\ 10.173$. טבלת בסל המלאה: \tref{bessel}.)
+\begin{keyformula}
+\textbf{אורתוגונליות בסל — תמיד עם המשקל $\rho$:}
+\[ \int_0^RJ_m\!\Big(\frac{x_{mn}\rho}{R}\Big)J_m\!\Big(\frac{x_{mn'}\rho}{R}\Big)\rho\dd\rho=\frac{R^2}{2}J_{m+1}^2(x_{mn})\,\delta_{nn'} . \]
+\textbf{מקרה א׳} (נתון $u(\rho,H)=f(\rho)$, $u(\rho,0)=0$, $m=0$):
+\[ u=\sum_{n\ge1}A_n\,J_0\!\Big(\frac{x_{0n}\rho}{R}\Big)\sinh\frac{x_{0n}z}{R},\qquad A_n\sinh\frac{x_{0n}H}{R}=\frac{2}{R^2J_1^2(x_{0n})}\int_0^Rf(\rho)\,J_0\!\Big(\frac{x_{0n}\rho}{R}\Big)\rho\dd\rho . \]
+\textbf{מקרה ב׳} (נתון $u(R,z)=F(z)$, $u=0$ בשני הבסיסים, $m=0$):
+\[ u=\sum_{n\ge1}b_n\,\frac{I_0\big(\frac{n\pi\rho}{H}\big)}{I_0\big(\frac{n\pi R}{H}\big)}\,\sin\frac{n\pi z}{H},\qquad b_n=\frac2H\int_0^HF(z)\sin\frac{n\pi z}{H}\dd z . \]
+\end{keyformula}
+\textbf{אינטגרלים וזהויות:} $\ \int_0^xtJ_0(t)\dd t=xJ_1(x)$, ולכן $\int_0^RJ_0(k\rho)\rho\dd\rho=\frac RkJ_1(kR)$; $\ J_0'=-J_1$; $\ I_0'=I_1$; $\ I_0(0)=1$, $I_m(0)=0$ ל־$m\ge1$; $\ I_m(x)>0$ ועולה מונוטונית ל־$x>0$ (אין לה אפסים).
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{ציור ומיון.} מציירים חתך ($\rho$ אופקי, $z$ אנכי) ומסמנים איזה משטח אינו הומוגני. אם גם בסיס וגם המעטפת אינם אפס — פיצול $u=u_1+u_2$, כל אחד במקרה אחר.
+\item \textbf{הפרדה.} $u=P(\rho)\Phi(\varphi)Z(z)$. מהמחזוריות ב־$\varphi$: $\Phi''=-m^2\Phi$, $\Phi=\cos m\varphi,\sin m\varphi$ עם $m$ שלם (\assaf ״הפתרון חייב להיות חד־ערכי: $\Phi(\varphi+2\pi)=\Phi(\varphi)$״). בסימטריה אזימוטלית $m=0$. נשאר
+\[ \frac{P''+\frac1\rho P'-\frac{m^2}{\rho^2}P}{P}=-\frac{Z''}{Z}=\text{const} \]
+(אגף אחד תלוי רק ב־$\rho$, השני רק ב־$z$).
+\item \textbf{מקרה א׳ — המעטפת הומוגנית ($u(R,\varphi,z)=0$).} הכיוון העצמי רדיאלי, ולכן בוחרים $\frac{Z''}{Z}=+k^2$. המד״ר הרדיאלית היא משוואת בסל, $P=AJ_m(k\rho)+BY_m(k\rho)$. \assaf (i) $B=0$ כי $Y_m$ מתבדר על הציר $\rho=0$ שנמצא בתחום; (ii) $J_m(kR)=0\Rightarrow k_{mn}=\frac{x_{mn}}{R}$; (iii) למה לא הסימן ההפוך: עם $\frac{Z''}{Z}=-\lambda^2$ מתקבל $I_m(\lambda\rho)$, שחיובי ועולה ואין לו אפסים — לא יכול להתאפס ב־$\rho=R$; ועם קבוע אפס $P=\rho^m$ (או קבוע) — גם לא מתאפס.\\
+בכיוון $z$: $Z''=k_{mn}^2Z$ $\Leftarrow$ בוחרים $\sinh k_{mn}z$ (אם $u=0$ ב־$z=0$), $\sinh k_{mn}(H-z)$ (אם $u=0$ ב־$z=H$), $\cosh$ לנוימן — בדיוק כמו במלבן.
+\item \textbf{מקדמים במקרה א׳.} מציבים את הבסיס הלא־הומוגני ומטילים \hl{עם המשקל $\rho$} (נוסחת המקדם שבחומרי הגלם). \why משוואת בסל בצורת שטורם–ליוביל היא $(\rho P')'-\frac{m^2}{\rho}P=-k^2\rho P$, ולכן פונקציית המשקל היא $\rho$.
+\item \textbf{מקרה ב׳ — שני הבסיסים הומוגניים ($u(\rho,\varphi,0)=u(\rho,\varphi,H)=0$).} הכיוון העצמי הוא $z$: $Z''=-\lambda^2Z$, $Z(0)=Z(H)=0$ $\Leftarrow$ $Z_n=\sin\frac{n\pi z}{H}$ (פסילת $\lambda^2\le0$ כמו ב־\en{D--D} רגיל). הסימן שהתהפך הופך את המד״ר הרדיאלית לבסל \emph{מותאמת}: $P=AI_m(\lambda_n\rho)+BK_m(\lambda_n\rho)$. \assaf $B=0$ כי $K_m$ מתבדר ב־$\rho=0$.
+\item \textbf{מקדמים במקרה ב׳.} מציבים $\rho=R$ ומטילים בטור סינוסים \emph{רגיל} ב־$z$ (משקל $1$): $A_nI_m\big(\frac{n\pi R}{H}\big)=\frac2H\int_0^HF(z)\sin\frac{n\pi z}{H}\dd z$.
+\item \textbf{טריק המוד היחיד.} נתון שכבר שווה לפונקציה עצמית — $J_0\big(\frac{x_{01}\rho}{R}\big)$ על בסיס, או $\sin\frac{\pi z}{H}\cos2\varphi$ על המעטפת — נותן איבר אחד בלי אינטגרלים (\eref{10.3}).
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \textbf{הבחנה מהירה $J_m$ או $I_m$:} שואלים ״איפה האפסים?״. תנאי הומוגני ב־$\rho=R$ דורש פונקציה רדיאלית \emph{מתנדנדת} עם אפסים $\Leftarrow$ $J_m$ (ואז ב־$z$: $\sinh/\cosh$). תנאי הומוגני ב־$z=0,H$ נותן סינוסים ב־$z$, ולכן ב־$\rho$ פונקציה מונוטונית $\Leftarrow$ $I_m$. \hl{תמיד: מתנדנד בכיוון אחד $\Leftrightarrow$ היפרבולי/מונוטוני בכיוון השני.}
+\item \warn \textbf{המשקל $\rho\dd\rho$} באורתוגונליות של $J_m$ — השכחה הנפוצה ביותר. לעומת זאת, במקרה ב׳ ההטלה היא ב־$z$ עם משקל $1$.
+\item \warn הנורמה מכילה $J_{m+1}^2(x_{mn})$ (עבור $m=0$: $J_1^2(x_{0n})$), לא $J_m^2$ (שהוא אפס שם!).
+\item \warn נוימן על המעטפת ($u_\rho(R,z)=0$): הערכים העצמיים הם אפסי $J_m'$; עבור $m=0$ יש גם $k=0$ (מוד קבוע ב־$\rho$) עם $Z_0=A_0+B_0z$.
+\item \warn נוימן על שני הבסיסים: $Z_n=\cos\frac{n\pi z}{H}$ כולל $n=0$; במוד הזה המד״ר הרדיאלית היא אוילר, והפתרון הרגולרי הוא $\rho^m$ (קבוע עבור $m=0$).
+\item \tip מחוץ לגליל ($\rho>R$) עם בסיסים הומוגניים: מחליפים $I_m\to K_m$ (דועך באינסוף). גליל חלול $R_1<\rho<R_2$: שומרים גם $Y_m$ (מקרה א׳) או גם $K_m$ (מקרה ב׳), כמו $r^{\pm n}$ בטבעת.
+\item \tip גליל חצי־אינסופי ($z\to\infty$) עם מעטפת הומוגנית: $Z=e^{-k_{mn}z}$.
+\item \textbf{בדיקת קצה:} על הציר $\rho=0$ הפתרון חייב להיות סופי; $J_0(0)=I_0(0)=1$.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{תרגיל הדרכה (מהמדריך המאוחד; נבדק מספרית) — בסיס עליון טעון: בסל רגילה $J_0$}
+\question פתרו $\lap u=0$ בגליל $0\le\rho\le R$, $0\le z\le H$ עם $u(R,z)=0$, $u(\rho,0)=0$, $u(\rho,H)=V_0$.
+\solution
+\step{1 — מיון} אין תלות ב־$\varphi$ $\Leftarrow$ $m=0$. המעטפת הומוגנית והנתון על בסיס $\Leftarrow$ מקרה א׳: הכיוון העצמי רדיאלי.
+
+\step{2 — הפרדה} $u=P(\rho)Z(z)$: $\ \frac{P''+P'/\rho}{P}=-\frac{Z''}{Z}=-k^2$. רדיאלי: $\rho^2P''+\rho P'+k^2\rho^2P=0$ $\Leftarrow$ $P=AJ_0(k\rho)+BY_0(k\rho)$; $B=0$ (סופיות ב־$\rho=0$); $J_0(kR)=0\Rightarrow k_n=\frac{x_{0n}}{R}$.
+
+\step{3 — הכיוון $z$} $Z''=k_n^2Z$, $Z(0)=0$ $\Leftarrow$ $Z_n=\sinh\frac{x_{0n}z}{R}$.
+\[ u(\rho,z)=\sum_{n\ge1}A_n\,J_0\!\Big(\frac{x_{0n}\rho}{R}\Big)\sinh\frac{x_{0n}z}{R}. \]
+\step{4 — מקדמים} ב־$z=H$ מטילים עם משקל $\rho$:
+\[ A_n\sinh\frac{x_{0n}H}{R}=\frac{2}{R^2J_1^2(x_{0n})}\int_0^RV_0\,J_0\!\Big(\frac{x_{0n}\rho}{R}\Big)\rho\dd\rho . \]
+האינטגרל: מציבים $t=\frac{x_{0n}\rho}{R}$, כלומר $\rho\dd\rho=\frac{R^2}{x_{0n}^2}t\dd t$, ומשתמשים ב־$\int_0^{x}tJ_0(t)\dd t=xJ_1(x)$:
+\[ \int_0^RJ_0\!\Big(\frac{x_{0n}\rho}{R}\Big)\rho\dd\rho=\frac{R^2}{x_{0n}^2}\cdot x_{0n}J_1(x_{0n})=\frac{R^2J_1(x_{0n})}{x_{0n}}\quad\Longrightarrow\quad A_n\sinh\frac{x_{0n}H}{R}=\frac{2V_0}{x_{0n}J_1(x_{0n})}. \]
+\begin{answerbox}
+\[ \boxed{u(\rho,z)=2V_0\sum_{n=1}^\infty\frac{1}{x_{0n}J_1(x_{0n})}\;\frac{\sinh\frac{x_{0n}z}{R}}{\sinh\frac{x_{0n}H}{R}}\;J_0\!\Big(\frac{x_{0n}\rho}{R}\Big)} \]
+\end{answerbox}
+\selfcheck $\rho=R$: $J_0(x_{0n})=0$ \checkmark · $z=0$: $\sinh0=0$ \checkmark · $z=H$: צריך $2\sum_n\frac{J_0(x_{0n}\rho/R)}{x_{0n}J_1(x_{0n})}=1$; בדיקה מספרית ב־$\rho=0.3R$ עם 2000 איברים נותנת $0.9997$ \checkmark · ממד: כמו $V_0$.
+\end{rexample}
+
+\begin{rexample}{תרגיל הדרכה (מהמדריך המאוחד; נבדק ב־\en{sympy}) — מעטפת טעונה: בסל מותאמת $I_0$}
+\question פתרו $\lap u=0$ בגליל $0\le\rho\le R$, $0\le z\le H$ עם $u(\rho,0)=u(\rho,H)=0$, $u(R,z)=V_0$.
+\solution
+\step{1 — מיון} $m=0$. שני הבסיסים הומוגניים והנתון על המעטפת $\Leftarrow$ מקרה ב׳: הכיוון העצמי הוא $z$.
+
+\step{2 — הבעיה העצמית ב־$z$} $Z''+\lambda^2Z=0$, $Z(0)=Z(H)=0$ $\Leftarrow$ $Z_n=\sin\frac{n\pi z}{H}$, $\lambda_n=\frac{n\pi}{H}$, $n\ge1$.
+
+\step{3 — הכיוון הרדיאלי} $\rho^2P''+\rho P'-\lambda_n^2\rho^2P=0$ $\Leftarrow$ $P=AI_0(\lambda_n\rho)+BK_0(\lambda_n\rho)$; $B=0$ כי $K_0$ מתבדר (לוגריתמית) ב־$\rho=0$.
+\[ u(\rho,z)=\sum_{n\ge1}A_n\,I_0\!\Big(\frac{n\pi\rho}{H}\Big)\sin\frac{n\pi z}{H}. \]
+\step{4 — מקדמים} ב־$\rho=R$: טור סינוסים רגיל של הקבוע $V_0$ על $[0,H]$:
+\[ A_nI_0\!\Big(\frac{n\pi R}{H}\Big)=\frac{2}{H}\int_0^HV_0\sin\frac{n\pi z}{H}\dd z=\frac{2V_0\left(1-(-1)^n\right)}{n\pi}. \]
+רק $n=2j+1$ אי־זוגי שורד, עם $\frac{4V_0}{(2j+1)\pi}$.
+\begin{answerbox}
+\[ \boxed{u(\rho,z)=\frac{4V_0}{\pi}\sum_{j=0}^\infty\frac{1}{2j+1}\;\frac{I_0\big(\frac{(2j+1)\pi\rho}{H}\big)}{I_0\big(\frac{(2j+1)\pi R}{H}\big)}\;\sin\frac{(2j+1)\pi z}{H}} \]
+\end{answerbox}
+\selfcheck $z=0,H$: $\sin=0$ \checkmark · $\rho=R$: היחס $1$, נשאר טור הסינוסים של $V_0$ \checkmark · $\rho=0$: $I_0(0)=1$, סופי \checkmark · כל איבר הרמוני: $I_0(\lambda\rho)\sin\lambda z$ מקיים $\lap=0$ (נבדק ב־\en{sympy}) \checkmark.
+\end{rexample}
+
+\begin{rexample}{תרגיל הדרכה (לא ממבחן; נבדק ב־\en{sympy}) — טריק המוד היחיד בגליל, כולל $m\ne0$}
+\question (א) פתרו $\lap u=0$ בגליל עם $u(R,\varphi,z)=0$, $u(\rho,\varphi,0)=0$, $u(\rho,\varphi,H)=V_0J_0\big(\frac{x_{01}\rho}{R}\big)$.\\
+(ב) פתרו $\lap u=0$ בגליל עם $u=0$ בשני הבסיסים ו־$u(R,\varphi,z)=V_0\sin\frac{\pi z}{H}\cos2\varphi$.
+\solution
+\step{1 — סעיף (א)} מקרה א׳, $m=0$: $u=\sum_nA_nJ_0\big(\frac{x_{0n}\rho}{R}\big)\sinh\frac{x_{0n}z}{R}$. הנתון הוא בדיוק הפונקציה העצמית $n=1$ $\Leftarrow$ $A_1\sinh\frac{x_{01}H}{R}=V_0$, והשאר אפס:
+\begin{answerbox}
+\[ \boxed{u=V_0\,\frac{\sinh\frac{x_{01}z}{R}}{\sinh\frac{x_{01}H}{R}}\,J_0\!\Big(\frac{x_{01}\rho}{R}\Big),\qquad x_{01}\approx2.405} \]
+\end{answerbox}
+\step{2 — סעיף (ב)} מקרה ב׳. הנתון תלוי ב־$\varphi$ דרך $\cos2\varphi$ $\Leftarrow$ $m=2$; וב־$z$ דרך $\sin\frac{\pi z}{H}$ $\Leftarrow$ $n=1$, $\lambda_1=\frac\pi H$. הפונקציה הרדיאלית: $I_2(\lambda_1\rho)$ (הסדר של $I$ הוא $m=2$!). מנרמלים ל־$1$ על המעטפת:
+\begin{answerbox}
+\[ \boxed{u=V_0\,\frac{I_2\big(\frac{\pi\rho}{H}\big)}{I_2\big(\frac{\pi R}{H}\big)}\,\sin\frac{\pi z}{H}\,\cos2\varphi} \]
+\end{answerbox}
+\selfcheck (א) $\rho=R$: $J_0(x_{01})=0$ \checkmark; $z=H$ \checkmark. (ב) הצבה ב־\en{sympy}: $\lap\big[I_2(\lambda\rho)\sin\lambda z\cos2\varphi\big]=0$ \checkmark; על הציר $I_2(0)=0$ — כנדרש מפונקציה עם $\cos2\varphi$, שחייבת להתאפס ב־$\rho=0$ כדי להיות חד־ערכית \checkmark.
+\end{rexample}
+
+\subsubsection*{מבחנים נוספים מאותו סוג (מתכון 10)}
+בקטלוג המבחנים 2007–2025 \textbf{אין} שאלת לפלס בגליל סופי עם תלות ב־$z$. שאלות ״גליל״ שהופיעו הן דו־ממדיות (בלי $z$): \en{2010B-Q3}, \en{2014B-Q1} וחוברת עמ׳ 19 ש׳ 3 (גלילים קואקסיאליים) — כולן ב\rref{2}. פונקציות בסל הופיעו במבחנים בתוף העגול (\rref{30}) ובמעבר למשוואת בסל (\rref{54}).
+
+% ------------------------------------------------------------
+\recipe{11}{לפלס בחצי מישור עליון ($y>0$) או רבע מישור ($x>0,\ y>0$): התמרת פורייה, גרעין פואסון ושיקופים}
+% ------------------------------------------------------------
+\begin{rtrigger}
+רואים $\lap u=u_{xx}+u_{yy}=0$ בתחום \textbf{אינסופי בלי אף כיוון סופי}:
+\begin{itemize}
+\item \textbf{חצי מישור} $-\infty<x<\infty$, $y>0$ (או $y<0$), עם $u(x,0)=f(x)$ — לרוב $\delta$, $\delta'$ או מדרגה — ו־$u\to0$ כש־$|y|\to\infty$.
+\item \textbf{רבע מישור} $x>0$, $y>0$ עם ערכים \emph{קבועים} על שתי הקרניים (אין סקאלת אורך!).
+\end{itemize}
+\textbf{להבדיל:} רצועה חצי־אינסופית (יש כיוון סופי) $\leftarrow$ \rref{6}. גזרה עם קשת $r=R$ $\leftarrow$ \rref{1}. פונקציית גרין ושיטת הדמויות למקור נקודתי $\leftarrow$ \rref{41}.
+\end{rtrigger}
+
+\begin{ringredients}
+\begin{keyformula}
+\textbf{נוסחת פואסון לחצי המישור העליון} ($y>0$):
+\[ u(x,y)=\int_{-\infty}^{\infty}K(x-\xi,y)\,f(\xi)\dd\xi,\qquad K(x,y)=\frac1\pi\,\frac{y}{x^2+y^2}\quad(\text{גרעין פואסון}). \]
+בחצי המישור התחתון ($y<0$): אותה נוסחה עם $|y|=-y$ במקום $y$.
+\end{keyformula}
+\textbf{תכונות הגרעין:} $\lap K=0$ ל־$y>0$; $\ \int_{-\infty}^\infty K\dd x=1$; $\ K(x,y)\to\delta(x)$ כש־$y\to0^+$; $\ \pd Kx=-\dfrac{2xy}{\pi(x^2+y^2)^2}$.
+
+\textbf{פעולת דלתא ונגזרתה} (\tref{delta}):
+\[ \int g(\xi)\,\delta(\xi-a)\dd\xi=g(a),\qquad\int g(\xi)\,\delta'(\xi-a)\dd\xi=-g'(a). \]
+לכן: $f=\delta(x-a)\Rightarrow u=K(x-a,y)$; $\quad f=\delta'(x-a)\Rightarrow u=-\partial_\xi K(x-\xi,y)\big|_{\xi=a}=\hl{$+\partial_xK(x-a,y)$}$.
+
+\textbf{נתון קבוע למקוטעין:} $\ \dfrac1\pi\displaystyle\int_a^b\frac{y\dd\xi}{(x-\xi)^2+y^2}=\frac1\pi\left[\arctan\frac{b-x}{y}-\arctan\frac{a-x}{y}\right]$ (ובגבול $b\to\infty$: $\arctan\to\frac\pi2$).
+
+\textbf{התמרת פורייה (ההסכם הסימטרי של הספר, \tref{ft}):} $F(k)=\frac{1}{\sqrt{2\pi}}\int f(x)e^{ikx}\dd x$, $\ f(x)=\frac{1}{\sqrt{2\pi}}\int F(k)e^{-ikx}\dd k$, $\ f''\to-k^2F$, $\ \mathcal F[f*g]=\sqrt{2\pi}\,FG$.
+
+\textbf{רבע מישור עם ערכים קבועים:} בקוטביות $u=A+B\theta$, $\theta=\arctan\frac yx$ (כי $\lap u(\theta)=\frac{1}{r^2}u''(\theta)$).
+
+\textbf{שיקופים:} $u=0$ על $x=0$ $\Leftarrow$ המשך \emph{אי־זוגי} של הנתון: $f(-\xi)=-f(\xi)$. $\ u_x=0$ על $x=0$ $\Leftarrow$ המשך \emph{זוגי}: $f(-\xi)=f(\xi)$.
+\end{ringredients}
+
+\begin{ralgo}
+\textbf{חצי מישור עליון — הגזירה המלאה (אם מבקשים ״פתרו״; אם רק צריך תשובה, קופצים לצעד 4 עם הנוסחה):}
+\begin{enumerate}
+\item \textbf{התמרה ב־$x$.} מגדירים $\hat u(k,y)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty u(x,y)e^{ikx}\dd x$. \why אין כיוון סופי, ולכן במקום טור פורייה (ספקטרום בדיד) — התמרה (ספקטרום רציף); $x$ הוא הכיוון ה״עצמי״ כי בו התחום הוא כל הישר. לפי כלל הנגזרת $u_{xx}\to(-ik)^2\hat u=-k^2\hat u$, והמד״ח הופכת למד״ר ב־$y$:
+\[ \hat u_{yy}-k^2\hat u=0 . \]
+\item \textbf{פתרון ודעיכה.} $\hat u=C_1(k)e^{+|k|y}+C_2(k)e^{-|k|y}$. \assaf ״$u\to0$ כש־$y\to\infty$ $\Leftarrow$ $C_1=0$״. \hl{חובה $|k|$}: עם $e^{-ky}$ בלי ערך מוחלט, החצי $k<0$ היה מתבדר. מהתנאי ב־$y=0$: $C_2(k)=F(k)$, ההתמרה של $f$. לכן
+\[ \hat u(k,y)=F(k)\,e^{-|k|y}. \]
+\item \textbf{היפוך — מכפלה הופכת לקונבולוציה.} ההתמרה ההפוכה של $e^{-|k|y}$:
+\[ g(x)=\frac{1}{\sqrt{2\pi}}\left(\int_0^\infty e^{-k(y+ix)}\dd k+\int_{-\infty}^0e^{k(y-ix)}\dd k\right)=\frac{1}{\sqrt{2\pi}}\left(\frac{1}{y+ix}+\frac{1}{y-ix}\right)=\sqrt{\frac2\pi}\,\frac{y}{x^2+y^2}. \]
+ממשפט הקונבולוציה $\hat u=FG=\frac{1}{\sqrt{2\pi}}\mathcal F[f*g]$, ולכן $u=\frac{1}{\sqrt{2\pi}}(f*g)=\frac1\pi\int f(\xi)\frac{y}{(x-\xi)^2+y^2}\dd\xi$ — נוסחת פואסון.
+\begin{notebox}
+\textbf{תרגום להסכם של התרגול} (לא סימטרי: $\hat f(k)=\int fe^{ikx}\dd x$, $f=\frac{1}{2\pi}\int\hat fe^{-ikx}\dd k$): שם $\widehat{f*g}=\hat f\hat g$ בלי מקדם, ו־$\mathcal F^{-1}\big[e^{-|k|y}\big]=\frac{1}{2\pi}\cdot\frac{2y}{x^2+y^2}=K(x,y)$ ישירות, כך ש־$u=f*K$. התוצאה הסופית זהה בשני ההסכמים.
+\end{notebox}
+\item \textbf{חישוב האינטגרל לפי סוג הנתון.}
+  \begin{itemize}
+  \item $f$ מכילה $\delta(x-a)$: מציבים $\xi=a$ $\Leftarrow$ $K(x-a,y)$.
+  \item $f$ מכילה $\delta'(x-a)$: $\ \int K(x-\xi,y)\delta'(\xi-a)\dd\xi=-\partial_\xi K(x-\xi,y)\big|_{\xi=a}=\partial_xK(x-a,y)$. \why אינטגרציה בחלקים מעבירה את הנגזרת מהדלתא לגרעין ומוסיפה מינוס; ו־$\partial_\xi$ של פונקציה של $x-\xi$ שווה $-\partial_x$ — מינוס שני. שני המינוסים מתבטלים.
+  \item $f$ קבועה למקוטעין: נוסחת ה־$\arctan$ שבחומרי הגלם.
+  \end{itemize}
+\item \textbf{חצי מישור תחתון.} דעיכה כש־$y\to-\infty$ בוחרת $e^{+|k|y}$ $\Leftarrow$ מחליפים בכל מקום $y\to|y|=-y$.
+\item \textbf{רבע מישור עם קבועים.} הנתונים לא תלויים ב־$r$ ואין אורך אופייני $\Leftarrow$ מחפשים $u=u(\theta)$: $\frac{1}{r^2}u''=0\Rightarrow u=A+B\theta$; קובעים $A,B$ מ־$\theta=0$ (הקרן $y=0$) ומ־$\theta=\frac\pi2$ (הקרן $x=0$). חוזרים לקרטזי עם $\theta=\arctan\frac yx$.
+\item \textbf{רבע מישור עם נתון כללי $u(x,0)=f(x)$, $u(0,y)=0$ — שיקוף.} מרחיבים את $f$ באופן אי־זוגי לכל הישר ומציבים בנוסחת פואסון: $u=\int_0^\infty\big[K(x-\xi,y)-K(x+\xi,y)\big]f(\xi)\dd\xi$. \why פתרון עם נתון אי־זוגי ב־$x$ הוא אי־זוגי ב־$x$, ולכן מתאפס על $x=0$.
+\item \textbf{פואסון בחצי מישור} ($\lap u=\rho$): $u=u_p+u_H$. מוצאים פתרון פרטי $u_p$ כלשהו (למקור רדיאלי $c\,r^p$ בדו־ממד: $u_p=\frac{c\,r^{p+2}}{(p+2)^2}$), ואז $u_H$ הרמונית עם הנתון המתוקן $f(x)-u_p(x,0)$ — דרך נוסחת פואסון.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{סימן כפול בגזירת הגרעין עם $\delta'$.} התוצאה היא $+\partial_xK(x-a,y)$. מי שזוכר רק ״$\delta'$ נותן מינוס״ ושוכח את המינוס של $\partial_\xi(x-\xi)$ — מקבל סימן הפוך. בדיקה: $\delta'(x-a)$ חיובי משמאל ל־$a$ ושלילי מימין, ולכן $u>0$ ל־$x<a$; אכן $\partial_xK(x-a,y)=-\frac{2(x-a)y}{\pi(\dots)^2}>0$ שם.
+\item \warn $e^{-|k|y}$ ולא $e^{-ky}$.
+\item \warn \textbf{רבע מישור בלי סקאלת אורך:} אסור לנסות טור פורייה ב־$r$ — אין $R$ שעליו מוגדרים ערכים עצמיים בדידים. או $u(\theta)$, או שיקוף.
+\item \warn \textbf{יחידות דורשת חסימות.} בחצי מישור אפשר להוסיף $Cy$ (הרמונית, מתאפסת על $y=0$); ברבע מישור אפשר להוסיף $Cxy$. תנאי הדעיכה/החסימות פוסל אותם — כתבו זאת במפורש.
+\item \tip בדיקות מהירות לכל תשובה: (i) $y\to\infty$ $\Leftarrow$ $u\to0$; (ii) $y\to0^+$ הרחק מנקודות הדלתא $\Leftarrow$ $u\to0$ (או לערך הנתון); (iii) זוגיות ב־$x$ כמו של הנתון; (iv) ממדים: $[\delta(x)]=1/\text{length}$, $[\delta'(x)]=1/\text{length}^2$.
+\item \tip \textbf{וריאנט — רצועה אינסופית} $-\infty<x<\infty$, $0<y<b$, $u(x,0)=f$, $u(x,b)=0$: אותה התמרה, אבל במקום $e^{-|k|y}$ הצורה המוזזת $\hat u=F(k)\frac{\sinh|k|(b-y)}{\sinh|k|b}$; מותר להשאיר את התשובה כאינטגרל היפוך.
+\item \textbf{פירוש פיזיקלי:} $K(x-a,y)$ הוא הפוטנציאל בחצי המישור כשכל השפה מוארקת פרט לנקודה $x=a$; $\delta'$ הוא ״דיפול״ על השפה.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2021 מועד ב׳, שאלה 3 (מירסון) — \en{2021B-Q3}: חצי מישור עם נתון $\delta'$}
+\question מצאו פונקציה הרמונית $u(x,y)$ בחצי המישור העליון $y>0$, המקיימת $u(x,y\to+\infty)=0$ ואת תנאי השפה
+\[ u(x,0)=\delta'(x-L)-\delta'(x+L). \]
+\solution
+\step{1 — התמרה ב־$x$ (ההסכם הסימטרי)} $\hat u(k,y)=\frac{1}{\sqrt{2\pi}}\int u\,e^{ikx}\dd x$ $\Leftarrow$ $\hat u_{yy}-k^2\hat u=0$ $\Leftarrow$ $\hat u=C_1e^{|k|y}+C_2e^{-|k|y}$. הדעיכה כש־$y\to\infty$ נותנת $C_1=0$, והתנאי ב־$y=0$ נותן $\hat u=F(k)e^{-|k|y}$, כאשר $F$ ההתמרה של $f(x)=\delta'(x-L)-\delta'(x+L)$.
+
+\step{2 — היפוך} $\mathcal F^{-1}\big[e^{-|k|y}\big]=\sqrt{\frac2\pi}\frac{y}{x^2+y^2}$, וממשפט הקונבולוציה ($\mathcal F[f*g]=\sqrt{2\pi}FG$):
+\[ u(x,y)=\int_{-\infty}^\infty K(x-\xi,y)\,f(\xi)\dd\xi,\qquad K(x,y)=\frac{1}{\pi}\,\frac{y}{x^2+y^2}. \]
+(בהסכם הלא־סימטרי של התרגול: $\mathcal F^{-1}[e^{-|k|y}]=K$ ישירות ו־$u=f*K$ — אותה נוסחה.)
+
+\step{3 — נגזרת הגרעין} גוזרים לפי $x$ (מנה):
+\[ \pd{K}{x}(x,y)=\frac y\pi\cdot\frac{-2x}{(x^2+y^2)^2}=-\frac{2xy}{\pi(x^2+y^2)^2}. \]
+\step{4 — פעולת $\delta'$} לפי $\int g(\xi)\delta'(\xi-a)\dd\xi=-g'(a)$ עם $g(\xi)=K(x-\xi,y)$, ומכיוון ש־$\partial_\xi K(x-\xi,y)=-\partial_xK(x-\xi,y)$:
+\[ \int K(x-\xi,y)\,\delta'(\xi-L)\dd\xi=-\partial_\xi K(x-\xi,y)\Big|_{\xi=L}=+\pd Kx(x-L,y)=-\frac{2(x-L)y}{\pi\left[(x-L)^2+y^2\right]^2}. \]
+באותו אופן עם $a=-L$: $\ \int K(x-\xi,y)\delta'(\xi+L)\dd\xi=\pd Kx(x+L,y)=-\frac{2(x+L)y}{\pi[(x+L)^2+y^2]^2}$.
+
+\step{5 — חיסור}
+\[ u=\pd Kx(x-L,y)-\pd Kx(x+L,y)=-\frac{2y}{\pi}\left[\frac{x-L}{\left[(x-L)^2+y^2\right]^2}-\frac{x+L}{\left[(x+L)^2+y^2\right]^2}\right]. \]
+\begin{answerbox}
+\[ \boxed{u(x,y)=\frac{2y}{\pi}\left[\frac{L-x}{\left[(x-L)^2+y^2\right]^2}+\frac{L+x}{\left[(x+L)^2+y^2\right]^2}\right]} \]
+\end{answerbox}
+\selfcheck הרמוניות: $u$ הוא צירוף של נגזרות־$x$ של $K$ ההרמונית (נבדק גם ב־\en{sympy}: $\lap u=0$) \checkmark · $y\to\infty$: $u\sim\frac{2y\cdot2L}{\pi y^4}\to0$ \checkmark · $y\to0^+$ עם $x\ne\pm L$: המונה $\to0$ והמכנים סופיים $\Rightarrow u\to0$ \checkmark · זוגיות: הנתון זוגי ב־$x$ (החלפת $x\to-x$ מחליפה בין שני האיברים), וכך גם $u$ \checkmark · ממדים: $\frac{y\cdot L}{L^4}=\frac{1}{L^2}$, כמו $\delta'$ \checkmark.
+\end{rexample}
+
+\begin{rexample}{מבחן 2019 מועד א׳, שאלה 4 — \en{2019A-Q4}: רבע מישור עם ערכים קבועים (שתי דרכים)}
+\question מצאו פונקציה הרמונית (חסומה) $u(x,y)$ ברבע המישור $x>0$, $y>0$ עם $u(x,0)=1$, $u(0,y)=0$.
+\solution
+\textbf{דרך א׳ — פתרון זוויתי (המהירה).}
+\step{1 — זיהוי} רבע מישור $=$ גזרה $0<\theta<\frac\pi2$ בלי רדיוס חיצוני. הנתונים קבועים על הקרניים ואינם תלויים ב־$r$; אין בבעיה שום אורך $\Leftarrow$ מחפשים $u=u(\theta)$.
+
+\step{2 — המשוואה} בקוטביות $\lap u=u_{rr}+\frac1ru_r+\frac{1}{r^2}u_{\theta\theta}$; עבור $u(\theta)$ נשאר $\frac{1}{r^2}u''(\theta)=0\Rightarrow u=A+B\theta$.
+
+\step{3 — תנאי שפה} הקרן $y=0$, $x>0$ היא $\theta=0$: $u=A=1$. הקרן $x=0$, $y>0$ היא $\theta=\frac\pi2$: $1+B\frac\pi2=0\Rightarrow B=-\frac2\pi$.
+\begin{answerbox}
+\[ \boxed{u=1-\frac{2\theta}{\pi}=1-\frac2\pi\arctan\frac yx=\frac2\pi\arctan\frac xy} \]
+\end{answerbox}
+(השוויון האחרון: $\arctan\frac yx+\arctan\frac xy=\frac\pi2$ ל־$x,y>0$.)
+
+\textbf{דרך ב׳ — שיקוף + גרעין פואסון (לבקרה).}
+\step{4} התנאי $u(0,y)=0$ $\Leftarrow$ ממשיכים את הנתון באופן אי־זוגי: $f(\xi)=+1$ ל־$\xi>0$, $f(\xi)=-1$ ל־$\xi<0$, ופותרים בחצי המישור העליון:
+\[ u=\frac1\pi\int_0^\infty\frac{y\dd\xi}{(x-\xi)^2+y^2}-\frac1\pi\int_{-\infty}^0\frac{y\dd\xi}{(x-\xi)^2+y^2}. \]
+\step{5} לפי נוסחת ה־$\arctan$ (פונקציה קדומה: $\arctan\frac{\xi-x}{y}$):
+\[ u=\frac1\pi\left[\frac\pi2-\arctan\frac{-x}{y}\right]-\frac1\pi\left[\arctan\frac{-x}{y}+\frac\pi2\right]=\frac2\pi\arctan\frac xy . \]
+אותה תשובה. \checkmark
+
+\selfcheck $y\to0^+$, $x>0$: $\arctan(+\infty)=\frac\pi2\Rightarrow u=1$ \checkmark · $x\to0^+$, $y>0$: $\arctan0=0\Rightarrow u=0$ \checkmark · $0\le u\le1$ (עקרון המקסימום) \checkmark. \assaf בלי דרישת החסימות הפתרון אינו יחיד — אפשר להוסיף $Cxy$, שהרמונית ומתאפסת על שתי הקרניים; הפתרון החסום הוא היחיד.
+\end{rexample}
+
+\begin{rexample}{מבחן 2020 מועד ב׳, שאלה 3 (מירסון) — \en{2020B-Q3}: חצי מישור תחתון, פונקציית גרין ופואסון עם מקור $\rho_0/r^4$}
+\question צפיפות מטען $\rho(x,y)$ נתונה בחצי המישור התחתון $\Omega=\{-\infty<x<\infty,\ y\le0\}$, והפוטנציאל על ציר $x$ הוא $\phi_0(x)$. האנרגיה היא $E[\phi]=\iint\big(\frac12\nabla\phi\cdot\nabla\phi+\rho\phi\big)\dd x\dd y$.\\
+(א) הראו מעקרון הווריאציה איזו משוואה מקיים הפוטנציאל. (ב) פתרו עבור $\rho=0$, $\phi(x,0)=\phi_0(x)$ ($\phi_0$ דועכת מהר), ומצאו את פונקציית גרין של הבעיה. (ג) בעזרת (ב) פתרו עבור $\phi(x,0)=0$, $\rho=\dfrac{\rho_0}{(x^2+y^2)^2}$ (מותר להשאיר אינטגרל).
+\solution
+\step{1 — סעיף (א)} $\mathcal L=\frac12(\phi_x^2+\phi_y^2)+\rho\phi$. משוואת אוילר–לגרנז׳ לשני משתנים (\rref{37}): $\pd{\mathcal L}{\phi}=\partial_x\pd{\mathcal L}{\phi_x}+\partial_y\pd{\mathcal L}{\phi_y}$, כלומר $\rho=\phi_{xx}+\phi_{yy}$:
+\[ \lap\phi=\rho\qquad(\text{משוואת פואסון}). \]
+\step{2 — סעיף (ב): התמרה} עם $\rho=0$: $\hat\phi_{yy}-k^2\hat\phi=0$ $\Leftarrow$ $\hat\phi=C_1e^{|k|y}+C_2e^{-|k|y}$. כעת $y<0$, ולכן חסימות כש־$y\to-\infty$ פוסלת את $e^{-|k|y}$ (שמתבדר שם): $\hat\phi=\hat\phi_0(k)\,e^{+|k|y}=\hat\phi_0(k)\,e^{-|k||y|}$.
+
+\step{3 — היפוך} זו בדיוק נוסחת חצי המישור העליון עם $|y|=-y$ במקום $y$:
+\[ \phi(x,y)=\int_{-\infty}^\infty G(x-x',y)\,\phi_0(x')\dd x',\qquad G(x-x',y)=\frac1\pi\,\frac{|y|}{(x-x')^2+y^2}=-\frac1\pi\,\frac{y}{(x-x')^2+y^2}\quad(y<0). \]
+\step{4 — סעיף (ג): פתרון פרטי} המקור רדיאלי: $\rho=\rho_0r^{-4}$. מנחשים חזקה $\phi_P=Cr^p$. \why הלפלסיאן הרדיאלי הדו־ממדי $\frac1r(r\phi')'$ מוריד את החזקה ב־$2$: $\lap r^p=p^2r^{p-2}$. צריך $p-2=-4\Rightarrow p=-2$, ואז $\lap r^{-2}=4r^{-4}$ $\Leftarrow$ $C=\frac{\rho_0}{4}$:
+\[ \phi_P=\frac{\rho_0}{4r^2}=\frac{\rho_0}{4(x^2+y^2)}. \]
+(אין תהודה: תהודה הייתה רק עבור $p=0$, כלומר מקור $r^{-2}$, ואז הניחוש $\ln^2r$.)
+
+\step{5 — החלק ההומוגני} $\phi_H=\phi-\phi_P$ הרמונית, עם הנתון המתוקן $\phi_H(x,0)=0-\phi_P(x,0)=-\frac{\rho_0}{4x^2}$. מציבים בנוסחת סעיף (ב):
+\[ \phi_H=\int G(x-x',y)\Big(-\frac{\rho_0}{4x'^2}\Big)\dd x'=\frac{\rho_0}{4\pi}\int_{-\infty}^\infty\frac{y}{(x-x')^2+y^2}\,\frac{\dd x'}{x'^2}. \]
+\begin{answerbox}
+\[ \boxed{\phi(x,y)=\frac{\rho_0}{4(x^2+y^2)}+\frac{\rho_0}{4\pi}\int_{-\infty}^{\infty}\frac{y}{(x-x')^2+y^2}\,\frac{\dd x'}{x'^2}\qquad(y<0)} \]
+\end{answerbox}
+\begin{warnbox}
+\warn \textbf{הערה על הפתרון הרשמי:} האינטגרל שבתשובה סינגולרי ב־$x'=0$ (המקור עצמו סינגולרי בראשית, שנמצאת על השפה); קובץ הפתרון משאיר אותו כביטוי פורמלי, וכך גם אנחנו. הנקודה שנבדקת בשאלה היא \emph{הסימן} של הגרעין בחצי המישור התחתון ($|y|=-y$) ובניית $\phi_P+\phi_H$.
+\end{warnbox}
+\selfcheck $\lap\frac{1}{x^2+y^2}=\frac{4}{(x^2+y^2)^2}$ (נבדק ב־\en{sympy}) \checkmark · $G>0$ ל־$y<0$ ו־$\int G\dd x'=1$ \checkmark · על $y=0$: $\phi_P+\phi_H=\frac{\rho_0}{4x^2}-\frac{\rho_0}{4x^2}=0$ \checkmark.
+\end{rexample}
+
+\subsubsection*{מבחנים נוספים מאותו סוג (מתכון 11)}
+שלוש השאלות למעלה (\en{2021B-Q3}, \en{2019A-Q4}, \en{2020B-Q3}) הן כל שאלות חצי־המישור/רבע־המישור במבחני 2007–2025. שאלות קרובות במתכונים אחרים:
+\begin{center}\small
+\begin{tabular}{|c|p{80mm}|p{58mm}|}\hline
+\thead{מבחן} & \thead{הקשר} & \thead{איפה}\\\hline
+\en{2013B-Q1}, \en{2017B-Q2} & רצועה \emph{חצי}־אינסופית (יש כיוון סופי $\Leftarrow$ טור, לא התמרה) & \eref{6.4}\\\hline
+\en{2012A-Q2} & רצועה חצי־אינסופית עם קבוע על צלע ארוכה & \eref{6.3}\\\hline
+\end{tabular}
+\end{center}

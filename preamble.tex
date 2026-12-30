@@ -1,0 +1,143 @@
+% ============================================================
+%  Preamble — ספר המבחן הסופי 77313  (XeLaTeX / tectonic)
+% ============================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,top=15mm,bottom=17mm,left=14mm,right=14mm,headsep=5mm,footskip=8mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[no-math]{fontspec}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{array,booktabs,longtable,tabularx,multirow}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{trees,positioning,arrows.meta}
+\usepackage{titlesec}
+\usepackage[hidelinks,unicode,bookmarksnumbered]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage{hebrew}
+\setotherlanguage{english}
+\input{fonts.tex}
+
+% ---------- colours ----------
+\definecolor{ink}{HTML}{1F2430}
+\definecolor{accent}{HTML}{2F5D8A}
+\definecolor{accentsoft}{HTML}{EEF3F9}
+\definecolor{trigbg}{HTML}{EEF3F9}  \definecolor{trigbd}{HTML}{2F5D8A}
+\definecolor{ingbg}{HTML}{FFF8E6}   \definecolor{ingbd}{HTML}{D9A93C}
+\definecolor{algbg}{HTML}{F6F9FC}   \definecolor{algbd}{HTML}{6F93BB}
+\definecolor{trapbg}{HTML}{FDF0EF}  \definecolor{trapbd}{HTML}{CF7A72}
+\definecolor{exbg}{HTML}{FBFBFC}    \definecolor{exbd}{HTML}{8A94A3}
+\definecolor{tipbg}{HTML}{EFF8F1}   \definecolor{tipbd}{HTML}{6FAA80}
+\definecolor{notebg}{HTML}{F4F2FA}  \definecolor{notebd}{HTML}{9D8FC2}
+\definecolor{ansbg}{HTML}{EAF5EA}   \definecolor{ansbd}{HTML}{8FC295}
+\definecolor{muted}{HTML}{5B6475}
+\color{ink}
+
+% ---------- math macros ----------
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\pdm}[3]{\frac{\partial^2 #1}{\partial #2\,\partial #3}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\lap}{\nabla^2}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\erf}{erf}
+\DeclareMathOperator{\erfc}{erfc}
+\DeclareMathOperator{\Res}{Res}
+\newcommand{\vb}[1]{\mathbf{#1}}
+% Hebrew word inside math (never use \text{עברית}):
+\newcommand{\mheb}[1]{\;\text{\RL{\hebrewfont #1}}\;}
+% Latin/LTR snippet inside Hebrew text (codes like D--N, exam ids):
+\newcommand{\en}[1]{\LR{#1}}
+
+% ---------- layout ----------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt}
+\linespread{1.12}
+\setlist{nosep,topsep=2pt,itemsep=2pt,leftmargin=*}
+\allowdisplaybreaks[2]
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\emergencystretch=2em
+\renewcommand{\arraystretch}{1.25}
+
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[R]{\small\color{muted}ספר המבחן הסופי — משוואות של פיזיקה מתמטית 77313}
+\fancyhead[L]{\small\color{muted}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\color{muted}\thepage}
+
+% cluster heading (\section) and recipe heading
+\titleformat{\section}{\Large\bfseries\color{accent}}{}{0pt}{}[\vspace{-4pt}{\color{accent}\titlerule[1.2pt]}]
+\titlespacing*{\section}{0pt}{6pt}{6pt}
+\titleformat{\subsection}{\large\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+
+% \cluster{אות}{כותרת}  — opens a cluster (new page)
+\newcommand{\cluster}[2]{\clearpage\section{אשכול #1: #2}\markboth{אשכול #1}{}}
+
+% \recipe{number}{title} — recipe header + label rec:<number>
+\newcounter{examplectr}
+\renewcommand{\theHexamplectr}{\currecipe.\arabic{examplectr}}
+\newcommand{\currecipe}{0}
+\newcommand{\recipe}[2]{%
+  \renewcommand{\currecipe}{#1}\setcounter{examplectr}{0}%
+  \vspace{6pt}\pagebreak[3]%
+  \phantomsection\label{rec:#1}%
+  \addcontentsline{toc}{subsection}{מתכון #1: #2}%
+  \begin{tcolorbox}[enhanced,colback=accent,colframe=accent,boxrule=0pt,arc=2.5pt,
+      left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=8pt,after skip=5pt]
+  {\color{white}\large\bfseries מתכון #1\quad\textbar\quad #2}
+  \end{tcolorbox}\nopagebreak}
+
+% cross references
+\newcommand{\rref}[1]{\hyperref[rec:#1]{מתכון~#1 (עמ׳~\pageref{rec:#1})}}
+\newcommand{\rrefs}[1]{\hyperref[rec:#1]{\textbf{#1}}}            % short: just the number, linked
+\newcommand{\eref}[1]{\hyperref[ex:#1]{דוגמה~#1 (עמ׳~\pageref{ex:#1})}}
+\newcommand{\tref}[1]{\hyperref[tool:#1]{עמ׳~\pageref{tool:#1}}}   % toolbox item by key
+\newcommand{\toollabel}[1]{\phantomsection\label{tool:#1}}
+
+% ---------- the five parts ----------
+\tcbset{partbox/.style={enhanced,breakable,boxrule=0.4pt,arc=2pt,left=5pt,right=5pt,top=3pt,bottom=3pt,
+   before skip=5pt,after skip=5pt,fonttitle=\bfseries\small,coltitle=white,
+   attach boxed title to top right={xshift=-6pt,yshift=-\tcboxedtitleheight/2},
+   boxed title style={arc=2pt,boxrule=0pt,top=1pt,bottom=1pt,left=4pt,right=4pt},top=9pt}}
+\newtcolorbox{rtrigger}{partbox,colback=trigbg,colframe=trigbd,title={(א) טריגר זיהוי — 5 שניות},boxed title style={colback=trigbd}}
+\newtcolorbox{ringredients}{partbox,colback=ingbg,colframe=ingbd,title={(ב) חומרי גלם — נוסחאות חובה},boxed title style={colback=ingbd}}
+\newtcolorbox{ralgo}{partbox,colback=algbg,colframe=algbd,title={(ג) אלגוריתם צעד־אחר־צעד},boxed title style={colback=algbd}}
+\newtcolorbox{rtraps}{partbox,colback=trapbg,colframe=trapbd,title={(ד) מלכודות, טריקים של אסף ומקרי קצה},boxed title style={colback=trapbd}}
+% example: \begin{rexample}{source / short title}  -> numbered <recipe>.<k>, label ex:<recipe>.<k>
+\newtcolorbox{rexample}[1]{partbox,colback=exbg,colframe=exbd,boxed title style={colback=exbd},
+   before upper={\refstepcounter{examplectr}\phantomsection\label{ex:\currecipe.\arabic{examplectr}}},
+   title={(ה) דוגמה \currecipe.\the\numexpr\value{examplectr}+1\relax\ — #1}}
+
+% inside an example
+\newcommand{\question}{\textbf{\color{accent}השאלה.}\ }
+\newcommand{\solution}{\par\smallskip\textbf{\color{accent}פתרון מלא.}\ }
+\newcommand{\step}[1]{\par\smallskip\textbf{צעד #1.}\ }
+\newcommand{\why}{\textit{\color{muted}למה? }}
+\newcommand{\selfcheck}{\par\smallskip\textbf{\color{tipbd}בדיקה עצמית מהירה.}\ }
+
+% small boxes
+\tcbset{minibox/.style={enhanced,breakable,boxrule=0pt,arc=1.5pt,left=5pt,right=5pt,top=2.5pt,bottom=2.5pt,
+   before skip=4pt,after skip=4pt,borderline east={2.5pt}{0pt}{#1}}}
+\newtcolorbox{keyformula}[1][]{minibox=ingbd,colback=ingbg,#1}
+\newtcolorbox{warnbox}{minibox=trapbd,colback=trapbg}
+\newtcolorbox{tipbox}{minibox=tipbd,colback=tipbg}
+\newtcolorbox{notebox}{minibox=notebd,colback=notebg}
+\newtcolorbox{answerbox}{enhanced,boxrule=0.5pt,arc=2pt,colback=ansbg,colframe=ansbd,left=5pt,right=5pt,top=1pt,bottom=1pt,before skip=4pt,after skip=4pt}
+\newcommand{\warn}{\textbf{\color{trapbd}זהירות:}\ }
+\newcommand{\tip}{\textbf{\color{tipbd}טיפ:}\ }
+\newcommand{\assaf}{\textbf{\color{accent}נימוק חובה (אסף):}\ }
+\newcommand{\hl}[1]{\colorbox{ingbg}{#1}}
+\newcommand{\goto}[1]{\hyperref[rec:#1]{\colorbox{accent}{\color{white}\bfseries\footnotesize #1}}\,{\footnotesize\color{muted}(עמ׳~\pageref{rec:#1})}}
+
+% tables: header colour
+\newcommand{\thead}[1]{\cellcolor{accentsoft}\textbf{#1}}

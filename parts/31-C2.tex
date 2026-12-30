@@ -1,0 +1,543 @@
+% ============================================================
+%  31-C2 : אשכול ג׳ (המשך) — מתכונים 29, 30, 31, 55
+% ============================================================
+\providecommand{\ctwoimp}{\ensuremath{\Leftarrow}}   % "לכן" (חץ גרירה בכיוון הקריאה מימין לשמאל)
+\providecommand{\ctwook}{\ensuremath{\checkmark}}
+\recipe{29}{גלים בדו־ממד: ממברנה מלבנית, משוואת הלמהולץ וניוון תדרים}
+\begin{rtrigger}
+רואים $u_{tt}=c^2(u_{xx}+u_{yy})$ עבור $u(x,y,t)$ במלבן $0\le x\le a$, $0\le y\le b$ (״ממברנה״, ״קרום״, ״תוף מלבני״, ״גאומטריה דו־ממדית ריבועית״), עם תנאי שפה על ארבע הצלעות ושני תנאי התחלה $u(x,y,0)$, $u_t(x,y,0)$.
+\begin{itemize}
+\item תחום עגול $r\le R$ ← \rref{30}. \quad אין $u_{tt}$ (רק $\lap u=0$ או $\lap u=S$ במלבן) ← \rref{6}, \rref{8}.
+\item משתנה מרחבי אחד בלבד (מיתר) ← \rref{26}. \quad מקור שתלוי בזמן ← מפתחים במודים הדו־ממדיים ופותרים כל $T_{mn}(t)$ כמו ב\rref{28}.
+\item $u_t$ במקום $u_{tt}$ (חום במלבן) ← \rref{23}; אותן פונקציות עצמיות, רק הזמן שונה.
+\end{itemize}
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{פונקציות עצמיות חד־ממדיות} (לכל כיוון בנפרד; הטבלה המלאה ב\tref{sl}). עבור $X''+k^2X=0$ על $[0,a]$:
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|}\hline
+\thead{תנאי בשני הקצוות} & \thead{$X_m(x)$} & \thead{$k_m$} & \thead{$\int_0^aX_m^2\dd x$}\\\hline
+$X(0)=X(a)=0$ (\en{D--D}) & $\sin\frac{m\pi x}{a}$, $m\ge1$ & $\frac{m\pi}{a}$ & $\frac a2$\\\hline
+$X'(0)=X'(a)=0$ (\en{N--N}) & $\cos\frac{m\pi x}{a}$, $m\ge0$ & $\frac{m\pi}{a}$ & $\frac a2$; עבור $m=0$: $a$\\\hline
+$X(0)=X'(a)=0$ (\en{D--N}) & $\sin\frac{(m+\frac12)\pi x}{a}$, $m\ge0$ & $\frac{(m+\frac12)\pi}{a}$ & $\frac a2$\\\hline
+$X'(0)=X(a)=0$ (\en{N--D}) & $\cos\frac{(m+\frac12)\pi x}{a}$, $m\ge0$ & $\frac{(m+\frac12)\pi}{a}$ & $\frac a2$\\\hline
+\end{tabular}
+\end{center}
+בכיוון $y$ אותו דבר עם $b$ במקום $a$: $Y_n(y)$, מספר גל $q_n$.
+\begin{keyformula}
+\textbf{הפתרון הכללי (אחרי שהשפה הומוגנית):} $\phi_{mn}(x,y)=X_m(x)Y_n(y)$,
+\[ u=\sum_{m,n}\big(A_{mn}\cos\omega_{mn}t+B_{mn}\sin\omega_{mn}t\big)X_m(x)Y_n(y),\qquad \boxed{\omega_{mn}=c\sqrt{k_m^2+q_n^2}} \]
+\[ A_{mn}=\frac{\int_0^a\!\!\int_0^b f\,X_mY_n\dd y\dd x}{\int_0^aX_m^2\dd x\,\int_0^bY_n^2\dd y},\qquad
+B_{mn}\,\omega_{mn}=\frac{\int_0^a\!\!\int_0^b g\,X_mY_n\dd y\dd x}{\int_0^aX_m^2\dd x\,\int_0^bY_n^2\dd y}, \]
+כאשר $f=u(x,y,0)$ ו־$g=u_t(x,y,0)$ (של הבעיה ההומוגנית!). בדיריכלה מכל הצדדים: $\phi_{mn}=\sin\frac{m\pi x}{a}\sin\frac{n\pi y}{b}$, המכנה הוא $\frac{ab}{4}$, ו־$\omega_{mn}=\pi c\sqrt{\frac{m^2}{a^2}+\frac{n^2}{b^2}}$.
+\end{keyformula}
+\textbf{משוואת הלמהולץ.} הפרדת הזמן $u=W(x,y)T(t)$ נותנת $\lap W+k^2W=0$ (עם תנאי השפה של $u$) ו־$\ddot T+c^2k^2T=0$. הערכים העצמיים הם $k_{mn}^2=k_m^2+q_n^2$.
+
+\textbf{אינטגרלים שחוזרים} (הבנק המלא ב\tref{integrals}):
+\[ \int_0^\pi\sin ny\dd y=\frac{1-(-1)^n}{n},\qquad \int_0^\pi y\sin ny\dd y=\frac{\pi(-1)^{n+1}}{n},\qquad \int_0^a x(a-x)\sin\frac{m\pi x}{a}\dd x=\frac{2a^3\big(1-(-1)^m\big)}{(m\pi)^3}. \]
+\textbf{הזזה סטטית $w$} (כשהשפה או המקור אינם אפס אך אינם תלויים בזמן): $u=w(x,y)+v$, כאשר $c^2\lap w+F=0$ ו־$w$ מקיימת את תנאי השפה הנתונים. המקרים שמופיעים:
+\begin{center}\small
+\begin{tabular}{|p{0.47\linewidth}|p{0.45\linewidth}|}\hline
+\thead{מה נתון} & \thead{$w$}\\\hline
+$u=C$ על כל השפה, בלי מקור & $w=C$\\\hline
+$u(x,0,t)=u_1$, $u(x,b,t)=u_2$, ובצלעות $x=0,a$ נוימן הומוגני & $w(y)=u_1+\dfrac{u_2-u_1}{b}\,y$\\\hline
+מקור $F(y)$ בלבד, ובצלעות $x=0,a$ נוימן הומוגני & פותרים $c^2w''(y)=-F(y)$ עם שני תנאי השפה ב־$y$ (כמו ב\rref{26})\\\hline
+כל מקרה אחר (שפה שתלויה במקום, מקור $F(x,y)$) & $w$ פותרת בעיית לפלס/פואסון במלבן: \rref{6}, \rref{8}\\\hline
+\end{tabular}
+\end{center}
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{מסדרים את השפה: הזזה סטטית.} אם יש תנאי שפה שאינו אפס (או מקור שאינו תלוי בזמן), בוחרים $w$ מהטבלה שב־(ב) וכותבים $u=w+v$. \why הפרדת משתנים עובדת רק כשהמשוואה וכל תנאי השפה הומוגניים; $w$ ״בולעת״ את האי־הומוגניות, ו־$v$ מקיימת $v_{tt}=c^2\lap v$ עם שפה אפס. למה $w$ לינארית ב־$y$? כי $w$ צריכה לקיים $\lap w=0$; פונקציה של $y$ בלבד מקיימת $w''=0$, כלומר $w=Ay+B$, והיא מקיימת אוטומטית $w_x=0$ (נוימן ב־$x$). שני הקבועים $A,B$ נקבעים משני הערכים הנתונים ב־$y=0,b$.\\
+\assaf בודקים בכתב ש־$w$ מקיימת את המשוואה ואת \emph{כל ארבעת} תנאי השפה.
+\item \textbf{מעדכנים את שני תנאי ההתחלה.} $v(x,y,0)=u(x,y,0)-w(x,y)$, \ $v_t(x,y,0)=u_t(x,y,0)$ (כי $w$ לא תלויה בזמן, $w_t=0$). \warn גם אם $u(x,y,0)=0$, אחרי ההזזה $v(x,y,0)=-w\ne0$.
+\item \textbf{הפרדת שלושה משתנים.} מציבים $v=X(x)Y(y)T(t)$ ומחלקים ב־$c^2XYT$:
+\[ \frac{\ddot T}{c^2T}=\frac{X''}{X}+\frac{Y''}{Y}. \]
+\assaf אגף שמאל תלוי רק ב־$t$ ואגף ימין רק ב־$(x,y)$; אלה משתנים בלתי תלויים, ולכן שני האגפים שווים לאותו קבוע, שנסמן $-k^2$. עכשיו $\frac{X''}{X}=-k^2-\frac{Y''}{Y}$: שמאל תלוי רק ב־$x$ וימין רק ב־$y$, ולכן שוב כל אחד מהם קבוע: $\frac{X''}{X}=-k_x^2$, $\frac{Y''}{Y}=-k_y^2$, עם $k^2=k_x^2+k_y^2$.
+\item \textbf{סימן הקבועים (לכל כיוון בנפרד).} פותרים $X''+\lambda X=0$ עם שני תנאי השפה של הכיוון $x$:
+\begin{itemize}
+\item $\lambda<0$ ($\lambda=-\mu^2$): $X=Ae^{\mu x}+Be^{-\mu x}$. שני תנאי שפה הומוגניים נותנים $A=B=0$ (למשל בדיריכלה: $A+B=0$ ו־$A(e^{\mu a}-e^{-\mu a})=0$, ו־$e^{\mu a}\ne e^{-\mu a}$). נפסל.
+\item $\lambda=0$: $X=Ax+B$. בדיריכלה–דיריכלה ובתנאים מעורבים יוצא $A=B=0$, נפסל. \hl{בנוימן–נוימן $X=B$ (קבוע) שורד}: זה המוד $m=0$, $\cos0=1$.
+\item $\lambda=k^2>0$: $X=A\cos kx+B\sin kx$, ותנאי השפה בוחרים את השורה המתאימה בטבלה שב־(ב).
+\end{itemize}
+אותו דבר ל־$Y$. \why לכן בזמן מקבלים תמיד $\ddot T+\omega^2T=0$ עם $\omega^2=c^2(k_m^2+q_n^2)\ge0$, כלומר תנודות.
+\item \textbf{כותבים את הטור הכפול} מ־(ב). אם קיים מוד עם $\omega=0$ (רק כשכל ארבע הצלעות נוימן, $m=n=0$), החלק הזמני שלו הוא $A_{00}+B_{00}t$ ולא $\cos,\sin$.
+\item \textbf{לפני שמחשבים אינטגרלים — מקצרים בעין:}
+\begin{itemize}
+\item נתון התחלה שהוא כבר $X_m(x)Y_n(y)$ (למשל $A\sin\frac{2\pi x}{L}\sin\frac{3\pi y}{L}$): \textbf{מוד יחיד}, משווים מקדמים ואין אינטגרלים.
+\item $v_t(x,y,0)=0$ \ctwoimp{} כל $B_{mn}=0$. \quad $v(x,y,0)=0$ \ctwoimp{} כל $A_{mn}=0$.
+\item נתון שלא תלוי ב־$x$, ובכיוון $x$ יש נוימן–נוימן: שורד רק $m=0$, כי $\int_0^a\cos\frac{m\pi x}{a}\dd x=0$ לכל $m\ge1$. הבעיה הופכת למיתר חד־ממדי בכיוון $y$.
+\item נתון שהוא מכפלה $f_1(x)f_2(y)$: האינטגרל הכפול מתפרק למכפלה של שני אינטגרלים חד־ממדיים.
+\end{itemize}
+\item \textbf{מחשבים את המקדמים} בנוסחאות ההטלה שב־(ב). \warn הנרמול בכיוון עם מוד $0$ הוא $a$ ולא $\frac a2$; ובמקדם של המהירות יש חלוקה ב־$\omega_{mn}$.
+\item \textbf{מחזירים את $w$:} $u=w+v$. בודקים: ארבע צלעות, $t=0$ לשני התנאים.
+\item \textbf{אם שואלים על תדירויות/ניוון:} כותבים $\omega_{mn}$ ומחפשים זוגות $(m,n)\ne(m',n')$ עם אותה $\omega$. בריבוע ($a=b$): $\omega_{mn}=\omega_{nm}$ לכל $m\ne n$, כלומר לתדירות אחת יש שתי צורות בלתי תלויות, וכל צירוף לינארי שלהן הוא גם אופן תנודה באותה תדירות.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{שוכחים את $m=0$ בנוימן.} ב־\en{2024A-Q3} המוד $m=0$ הוא \emph{היחיד} ששורד; מי שכתב $m\ge1$ קיבל $v\equiv0$.
+\item \warn $\omega_{mn}=c\sqrt{k_m^2+q_n^2}$ — שורש של סכום ריבועים, לא $k_m+q_n$. למשל $\sqrt{4+9}=\sqrt{13}$ ולא $5$.
+\item \warn \textbf{התוף אינו הרמוני:} התדירויות $\sqrt{m^2+n^2}$ אינן כפולות שלמות של היסודית, ולכן בדרך כלל התנועה אינה מחזורית. (יוצא מן הכלל: כששורד רק $m=0$ התדירויות הן $cq_n$ והתנועה מחזורית, כמו במיתר.)
+\item \textbf{ניוון בריבוע — מה לכתוב.} המודים $(1,2)$ ו־$(2,1)$ בריבוע $a\times a$ הם בעלי אותה תדירות $\omega=\frac{\pi c}{a}\sqrt5$. צירוף $\alpha\,\phi_{12}+\beta\,\phi_{21}$ משנה את קווי הצומת (הקווים שעליהם $u=0$ בכל זמן): מהזהות $\sin X\sin2Y\pm\sin2X\sin Y=2\sin X\sin Y(\cos Y\pm\cos X)$ יוצא ש־$\phi_{12}+\phi_{21}$ מתאפס על האלכסון $x+y=a$, ו־$\phi_{12}-\phi_{21}$ על האלכסון $y=x$. יש גם ניוון ״מקרי״: $1^2+7^2=5^2+5^2=50$.
+\item \textbf{מתי אין ניוון:} אם $\frac{a^2}{b^2}$ אי־רציונלי, כל התדירויות שונות זו מזו. אם $\frac ab$ רציונלי יש ניוונים (למשל $a=2b$: $\omega_{2,2}=\omega_{4,1}$, כי $\frac{4}{4}+4=\frac{16}{4}+1$).
+\item \textbf{אינטגרציה בחלקים עם שני קבועים:} $\frac2\pi\int_0^\pi w(y)\sin ny\dd y$ עם $w(0)=u_1$, $w(\pi)=u_2$ נותן תמיד $\frac{2}{\pi n}\big(u_1-u_2(-1)^n\big)$; ה־$(-1)^n$ נצמד לערך שבקצה $y=\pi$.
+\item \textbf{מקור שתלוי בזמן} $F(x,y,t)$: מפתחים $F=\sum F_{mn}(t)\phi_{mn}$, ופותרים $\ddot T_{mn}+\omega_{mn}^2T_{mn}=F_{mn}(t)$ (ניחוש/דוהמל, תהודה כש־$\Omega=\omega_{mn}$) בדיוק כמו ב\rref{28}.
+\item \tip תשובה מוכנה ל״הסבירו במילים״: ״מכיוון שהנתונים אינם תלויים ב־$x$ ותנאי השפה ב־$x$ הם נוימן, הפתרון אינו תלוי ב־$x$ והממברנה מתנהגת כמיתר בכיוון $y$״.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2024 מועד א׳, שאלה 3 (אסף) — \en{2024A-Q3}}
+\question פתרו את משוואת הגלים $\pdd ut=\lap u$ בגאומטריה דו־ממדית ריבועית $0\le x\le\pi$, $0\le y\le\pi$. תנאי שפה: $\pd ux(x=0,y,t)=0$, $\pd ux(x=\pi,y,t)=0$, $u(x,y=0,t)=u_1$, $u(x,y=\pi,t)=u_2$, כאשר $u_1,u_2\ne0$. תנאי קושי: $u(x,y,t=0)=\pd ut(x,y,t=0)=0$. (הנוסח אומת מול טופס המבחן; כאן $c=1$.)
+\solution
+\step{1} \textbf{הזזה סטטית.} שתי צלעות ($y=0,\pi$) אינן הומוגניות וקבועות בזמן. מחפשים $w(y)$ עם $\lap w=w''(y)=0$, כלומר $w=Ay+B$. מ־$w(0)=u_1$: $B=u_1$. מ־$w(\pi)=u_2$: $A\pi+u_1=u_2$, כלומר $A=\frac{u_2-u_1}{\pi}$.
+\[ w(y)=u_1+\frac{u_2-u_1}{\pi}\,y . \]
+בדיקה: $\lap w=0$ \ \ctwook{}, \ $w_x=0$ ב־$x=0,\pi$ \ \ctwook{}, \ $w(0)=u_1$, $w(\pi)=u_2$ \ \ctwook{}.
+\step{2} \textbf{הבעיה ל־$v=u-w$.} $v_{tt}=\lap v$; \ $v_x(0,y,t)=v_x(\pi,y,t)=0$; \ $v(x,0,t)=v(x,\pi,t)=0$;
+\[ v(x,y,0)=0-w(y)=-u_1-\frac{u_2-u_1}{\pi}\,y,\qquad v_t(x,y,0)=0 . \]
+\step{3} \textbf{הפרדה.} $v=X(x)Y(y)T(t)$ \ctwoimp{} $\frac{\ddot T}{T}=\frac{X''}{X}+\frac{Y''}{Y}$. כל אחד משלושת הביטויים תלוי במשתנה בלתי תלוי אחר, ולכן כל אחד קבוע: $X''=-k_x^2X$, $Y''=-k_y^2Y$, $\ddot T=-(k_x^2+k_y^2)T$.\\
+כיוון $x$ (נוימן–נוימן): קבוע שלילי נותן $X=Ae^{\mu x}+Be^{-\mu x}$, ומ־$X'(0)=X'(\pi)=0$ יוצא $A=B=0$; קבוע אפס נותן $X=Ax+B$ ו־$X'=A=0$, כלומר $X=1$ שורד; קבוע חיובי נותן $X=\cos mx$. בסך הכול $X_m=\cos mx$, $m=0,1,2,\dots$\\
+כיוון $y$ (דיריכלה–דיריכלה): קבוע שלילי ואפס נפסלים ($Y=Ay+B$ עם $Y(0)=Y(\pi)=0$ נותן $A=B=0$); נשאר $Y_n=\sin ny$, $n=1,2,\dots$\\
+זמן: $\omega_{mn}=\sqrt{m^2+n^2}$, ולכן
+\[ v=\sum_{m=0}^\infty\sum_{n=1}^\infty\big(A_{mn}\cos\omega_{mn}t+B_{mn}\sin\omega_{mn}t\big)\cos mx\,\sin ny . \]
+\step{4} \textbf{מהירות התחלתית אפס.} $v_t(x,y,0)=\sum B_{mn}\omega_{mn}\cos mx\sin ny=0$ \ctwoimp{} $B_{mn}=0$ לכל $m,n$ (כי $\omega_{mn}\ge1>0$).
+\step{5} \textbf{רק $m=0$ שורד.} $v(x,y,0)=-w(y)$ לא תלוי ב־$x$. בהטלה על $\cos mx$ עם $m\ge1$ מופיע $\int_0^\pi\cos mx\dd x=\big[\frac{\sin mx}{m}\big]_0^\pi=0$, ולכן $A_{mn}=0$ לכל $m\ge1$. נשאר $m=0$, עם $\omega_{0n}=n$. הנרמול: $\int_0^\pi1^2\dd x=\pi$ ו־$\int_0^\pi\sin^2ny\dd y=\frac\pi2$:
+\[ A_{0n}=\frac{1}{\pi}\cdot\frac{2}{\pi}\int_0^\pi\!\!\dd x\int_0^\pi\big(-w(y)\big)\sin ny\dd y=-\frac2\pi\int_0^\pi w(y)\sin ny\dd y . \]
+\step{6} \textbf{האינטגרל.} משתמשים ב־$\int_0^\pi\sin ny\dd y=\frac{1-(-1)^n}{n}$ ו־$\int_0^\pi y\sin ny\dd y=\frac{\pi(-1)^{n+1}}{n}$ (בחלקים: $\big[-\frac{y\cos ny}{n}\big]_0^\pi+\frac1n\int_0^\pi\cos ny\dd y=-\frac{\pi(-1)^n}{n}+0$):
+\[ \begin{aligned}
+\int_0^\pi w\sin ny\dd y&=u_1\frac{1-(-1)^n}{n}+\frac{u_2-u_1}{\pi}\cdot\frac{\pi(-1)^{n+1}}{n}
+=\frac{u_1-u_1(-1)^n-u_2(-1)^n+u_1(-1)^n}{n}\\
+&=\frac{u_1-u_2(-1)^n}{n}
+\end{aligned} \]
+(שני האיברים $\mp u_1(-1)^n$ מתבטלים). לכן $A_{0n}=-\frac2\pi\cdot\frac{u_1-u_2(-1)^n}{n}=\frac{2}{\pi n}\big(u_2(-1)^n-u_1\big)$.
+\step{7} \textbf{מחזירים את $w$.}
+\begin{answerbox}\[ \boxed{u(x,y,t)=u_1+\frac{u_2-u_1}{\pi}\,y+\sum_{n=1}^{\infty}\frac{2}{\pi n}\big(u_2(-1)^n-u_1\big)\cos(nt)\,\sin(ny)} \]\end{answerbox}
+הפתרון אינו תלוי ב־$x$: הממברנה מתנהגת כמיתר בכיוון $y$. כל התדירויות שלמות, ולכן התנועה מחזורית במחזור $2\pi$.
+\selfcheck $y=0$: כל $\sin ny=0$ ונשאר $u_1$ \ctwook{}. \ $y=\pi$: נשאר $u_1+(u_2-u_1)=u_2$ \ctwook{}. \ $u_x\equiv0$ \ctwook{}. \ $t=0$: הטור הוא טור הסינוסים של $-w$, ולכן $u=w-w=0$ \ctwook{} (נבדק נומרית). \ $u_t(t=0)$: כל איבר מכיל $\sin(n\cdot0)=0$ \ctwook{}. \ בונוס: ב־$t=\pi$ מקבלים $\cos n\pi=(-1)^n$ והטור שווה ל־$w(\pi-y)$, כלומר $u=w(y)+w(\pi-y)=u_1+u_2$ בכל הממברנה — חצי מחזור אחרי ההתחלה הקרום שטוח בגובה $u_1+u_2$.
+\end{rexample}
+
+\begin{rexample}{מבחן 2019 מועד ב׳, שאלה 1 (מאירסון) — \en{2019B-Q1}}
+\question פתרו $\pdd ut=c^2\Big(\pdd ux+\pdd uy\Big)$ עבור $u(x,y,t)$ באזור $0<x<L$, $0<y<L$, $t>0$, עם תנאי השפה (כפי שנדפס) $u(x{=}0,y{=}0,t)=u(x{=}L,y{=}0,t)=u(x{=}0,y{=}L,t)=u(x{=}L,y{=}L,t)=1$ ותנאי ההתחלה $u(x,y,0)=1$, $\ \pd ut(x,y,0)=A\sin\frac{2\pi x}{L}\sin\frac{3\pi y}{L}$.
+\begin{warnbox}
+\warn \textbf{הנוסח המודפס דו־משמעי.} כלשונו התנאי נתון רק בארבע \emph{הפינות} של הריבוע, וזה אינו מגדיר בעיה. הכוונה (וכך בפתרון הרשמי) היא $u=1$ על \emph{כל שפת} הריבוע: $u(0,y,t)=u(L,y,t)=u(x,0,t)=u(x,L,t)=1$. במבחן כותבים משפט אחד: ״אני מפרש את התנאי כ־$u=1$ על כל ארבע הצלעות״ וממשיכים.
+\end{warnbox}
+\solution
+\step{1} \textbf{הזזה.} השפה קבועה ($=1$) על כל הצלעות, ולכן $w=1$ ($\lap w=0$ \ctwook{}). מגדירים $v=u-1$:
+\[ v_{tt}=c^2\lap v,\quad v=0\mheb{על כל השפה,}\quad v(x,y,0)=1-1=0,\quad v_t(x,y,0)=A\sin\frac{2\pi x}{L}\sin\frac{3\pi y}{L}. \]
+\step{2} \textbf{מודים.} דיריכלה בשני הכיוונים (קבוע שלילי או אפס נפסלים בשניהם): $\phi_{mn}=\sin\frac{m\pi x}{L}\sin\frac{n\pi y}{L}$, $m,n\ge1$, $\ \omega_{mn}=\frac{\pi c}{L}\sqrt{m^2+n^2}$, ו־
+\[ v=\sum_{m,n\ge1}\big(A_{mn}\cos\omega_{mn}t+B_{mn}\sin\omega_{mn}t\big)\sin\frac{m\pi x}{L}\sin\frac{n\pi y}{L}. \]
+\step{3} \textbf{מוד יחיד — משווים מקדמים.} $v(x,y,0)=0$ \ctwoimp{} $A_{mn}=0$ לכולם. $v_t(x,y,0)=\sum B_{mn}\omega_{mn}\phi_{mn}=A\,\phi_{23}$. הפונקציות $\phi_{mn}$ אורתוגונליות, ולכן הפיתוח יחיד: $B_{23}\,\omega_{23}=A$ וכל שאר ה־$B_{mn}$ אפס. כאן
+\[ \omega_{23}=\frac{\pi c}{L}\sqrt{2^2+3^2}=\frac{\sqrt{13}\,\pi c}{L},\qquad B_{23}=\frac{A}{\omega_{23}}=\frac{AL}{\sqrt{13}\,\pi c}. \]
+\begin{answerbox}\[ \boxed{u(x,y,t)=1+\frac{AL}{\sqrt{13}\,\pi c}\,\sin\frac{2\pi x}{L}\,\sin\frac{3\pi y}{L}\,\sin\frac{\sqrt{13}\,\pi c\,t}{L}} \]\end{answerbox}
+\selfcheck על כל צלע אחד הסינוסים המרחביים מתאפס \ctwoimp{} $u=1$ \ctwook{}. \ $t=0$: $\sin0=0$ \ctwoimp{} $u=1$ \ctwook{}. \ $u_t(t=0)=\frac{AL}{\sqrt{13}\pi c}\cdot\frac{\sqrt{13}\pi c}{L}\sin\sin=A\sin\frac{2\pi x}{L}\sin\frac{3\pi y}{L}$ \ctwook{}. \ ממדים: $A$ מהירות, $\frac{L}{c}$ זמן \ctwoimp{} $\frac{AL}{c}$ אורך \ctwook{}.\\
+\warn בקובץ הפתרון הרשמי מודפס בתשובה הסופית $\sin\frac{3\pi x}{L}$ במקום $\sin\frac{3\pi y}{L}$ — שגיאת הקלדה.
+\end{rexample}
+
+\begin{rexample}{תרגיל בסגנון ההרצאה/תרגול 10 (לא שאלת מבחן): טור כפול מלא וניוון}
+\question ממברנה מלבנית $0\le x\le a$, $0\le y\le b$ קשורה בכל שפתה ($u=0$). ברגע $t=0$: $u(x,y,0)=h\,x(a-x)\,y(b-y)$, $u_t(x,y,0)=0$. (א) מצאו את $u$. (ב) עבור $a=b$: אילו מהמודים שבפתרון מנוונים?
+\solution
+\step{1} השפה כבר הומוגנית, אין צורך ב־$w$. דיריכלה בשני הכיוונים: $\phi_{mn}=\sin\frac{m\pi x}{a}\sin\frac{n\pi y}{b}$, $\omega_{mn}=\pi c\sqrt{\frac{m^2}{a^2}+\frac{n^2}{b^2}}$. \ $u_t(x,y,0)=0$ \ctwoimp{} $B_{mn}=0$.
+\step{2} \textbf{מקדמים.} הנתון הוא מכפלה $f_1(x)f_2(y)$, ולכן האינטגרל הכפול מתפרק:
+\[ A_{mn}=\frac{4}{ab}\,h\int_0^a x(a-x)\sin\frac{m\pi x}{a}\dd x\cdot\int_0^b y(b-y)\sin\frac{n\pi y}{b}\dd y
+=\frac{4h}{ab}\cdot\frac{2a^3\big(1-(-1)^m\big)}{(m\pi)^3}\cdot\frac{2b^3\big(1-(-1)^n\big)}{(n\pi)^3}. \]
+עבור $m$ זוגי או $n$ זוגי המקדם אפס. עבור $m,n$ אי־זוגיים $1-(-1)^m=2$, ולכן $A_{mn}=\frac{4h}{ab}\cdot\frac{4a^3}{m^3\pi^3}\cdot\frac{4b^3}{n^3\pi^3}=\frac{64\,h\,a^2b^2}{\pi^6m^3n^3}$.
+\begin{answerbox}\[ \boxed{u(x,y,t)=\frac{64\,h\,a^2b^2}{\pi^6}\sum_{\substack{m,n\ge1\\ m,n\ \mathrm{odd}}}\frac{1}{m^3n^3}\,\sin\frac{m\pi x}{a}\,\sin\frac{n\pi y}{b}\,\cos\Big(\pi c\,t\sqrt{\tfrac{m^2}{a^2}+\tfrac{n^2}{b^2}}\Big)} \]\end{answerbox}
+\step{3} \textbf{(ב) ניוון בריבוע.} עבור $a=b$: $\omega_{mn}=\frac{\pi c}{a}\sqrt{m^2+n^2}=\omega_{nm}$. בפתרון מופיעים רק $m,n$ אי־זוגיים; הזוגות $(1,3)$ ו־$(3,1)$ שניהם מופיעים, עם אותה תדירות $\frac{\pi c}{a}\sqrt{10}$ ואותו מקדם $\frac{1}{27}$, ולכן הם מתאחדים לאופן תנודה אחד $\propto\phi_{13}+\phi_{31}$. כך גם $(1,5),(5,1)$ וכו׳. המודים $(1,1),(3,3),\dots$ אינם מנוונים מהסוג הזה.
+\selfcheck שפה: כל $\phi_{mn}=0$ על ארבע הצלעות \ctwook{}. \ $t=0$ במרכז ($x=\frac a2$, $y=\frac b2$): הטור נותן $\frac{64ha^2b^2}{\pi^6}\Big(\sum_{m\ \mathrm{odd}}\frac{\sin(m\pi/2)}{m^3}\Big)^2=\frac{64ha^2b^2}{\pi^6}\Big(\frac{\pi^3}{32}\Big)^2=\frac{ha^2b^2}{16}$, וזה בדיוק $h\cdot\frac{a^2}{4}\cdot\frac{b^2}{4}$ \ctwook{}. \ ממדים: $h\,a^2b^2$ ביחידות של $u$ \ctwook{}.
+\end{rexample}
+
+\begin{notebox}
+\textbf{מבחנים נוספים מאותו סוג.} במבחני 2007–2025 הופיעו רק שתי שאלות ממברנה מלבנית, ושתיהן פתורות למעלה:
+\begin{center}\small
+\begin{tabular}{|c|p{0.36\linewidth}|p{0.42\linewidth}|}\hline
+\thead{מבחן} & \thead{מה מיוחד} & \thead{תשובה}\\\hline
+\en{2024A-Q3} & נוימן ב־$x$, קבועים $u_1,u_2$ ב־$y$; רק $m=0$ & \eref{29.1}\\\hline
+\en{2019B-Q1} & $u=1$ על השפה; מהירות שהיא מוד $(2,3)$ & \eref{29.2}\\\hline
+\en{2023A-Q3} (סעיף ג׳) & $u_{xx}-u_{yy}=f_0$ במלבן: זו משוואת גלים חד־ממדית שבה $y$ בתפקיד הזמן & שייך ל\rref{26}\\\hline
+\end{tabular}
+\end{center}
+\end{notebox}
+
+% ------------------------------------------------------------
+\recipe{30}{גלים בתוף מעגלי / גליל ($0\le r\le a$) ופונקציות בסל $J_n$}
+\begin{rtrigger}
+רואים $u_{tt}=c^2\lap u$ בתוך \textbf{עיגול} $0\le r\le a$, $0\le\theta<2\pi$ (״תוף״, ״ממברנה עגולה״), עם שפה קשורה $u(a,\theta,t)=0$ (או חופשית $u_r(a,\theta,t)=0$), או שמבקשים ״תדרי נגינה״ $\omega_{nm}$, או שהתשובה צריכה להיכתב ב־$J_n\big(\frac{\alpha_{nm}r}{a}\big)$.
+\begin{itemize}
+\item ממברנה מלבנית ← \rref{29}. \quad חום בדיסק (אותן פונקציות בסל, זמן $e^{-D k^2t}$) ← \rref{23}. \quad לפלס בגליל ← \rref{10}.
+\item כדור בתלת־ממד עם סימטריה כדורית (לא בסל!) ← \rref{31}. \quad מד״ר שצריך להפוך לבסל ← \rref{54}.
+\end{itemize}
+סימון: $\alpha_{nm}$ הוא האפס החיובי ה־$m$ של $J_n$ (בתרגול 10 הוא נקרא $k_{nm}$, ובמדריך המאוחד הרדיוס נקרא $R$, כלומר $\omega_{nm}=c\,\alpha_{nm}/R$).
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{לפלסיאן קוטבי} (\tref{lap}): $\lap u=u_{rr}+\frac1ru_r+\frac1{r^2}u_{\theta\theta}=\frac1r(ru_r)_r+\frac{1}{r^2}u_{\theta\theta}$.
+
+\textbf{משוואת בסל מסדר $n$} והפתרון הסופי בראשית (\tref{bessel}):
+\[ r^2P''+rP'+\big(k^2r^2-n^2\big)P=0\ \Longrightarrow\ P(r)=A\,J_n(kr)+B\,Y_n(kr),\qquad Y_n(kr)\xrightarrow[r\to0]{}-\infty\ \Rightarrow\ B=0 . \]
+\begin{keyformula}
+\textbf{שפה קשורה $u(a,\theta,t)=0$:} $J_n(ka)=0$ \ctwoimp{} $k_{nm}=\dfrac{\alpha_{nm}}{a}$, \ $\boxed{\omega_{nm}=\dfrac{c\,\alpha_{nm}}{a}}$, \ $n=0,1,2,\dots$, $m=1,2,\dots$
+\[ u=\sum_{n=0}^\infty\sum_{m=1}^\infty J_n\Big(\frac{\alpha_{nm}r}{a}\Big)\Big[\big(a_{nm}\cos n\theta+b_{nm}\sin n\theta\big)\cos\omega_{nm}t+\big(c_{nm}\cos n\theta+d_{nm}\sin n\theta\big)\sin\omega_{nm}t\Big] \]
+\textbf{אורתוגונליות עם משקל $r$:}
+\[ \int_0^a J_n\Big(\frac{\alpha_{nm}r}{a}\Big)J_n\Big(\frac{\alpha_{nm'}r}{a}\Big)\,r\dd r=\frac{a^2}{2}\,J_{n+1}^2(\alpha_{nm})\,\delta_{mm'} \]
+\textbf{מקדמים במקרה הסימטרי} ($f=u(r,0)$, $g=u_t(r,0)$ תלויים רק ב־$r$ \ctwoimp{} רק $n=0$; $\alpha_m\equiv\alpha_{0m}$):
+\[ u=\sum_{m=1}^\infty J_0\Big(\frac{\alpha_mr}{a}\Big)\big[c_m\cos\omega_mt+d_m\sin\omega_mt\big],\qquad \omega_m=\frac{c\,\alpha_m}{a}, \]
+\[ c_m=\frac{2}{a^2J_1^2(\alpha_m)}\int_0^a f(r)\,J_0\Big(\frac{\alpha_mr}{a}\Big)\,r\dd r,\qquad
+d_m\,\omega_m=\frac{2}{a^2J_1^2(\alpha_m)}\int_0^a g(r)\,J_0\Big(\frac{\alpha_mr}{a}\Big)\,r\dd r . \]
+\end{keyformula}
+\textbf{מקדמים במקרה הכללי} ($f(r,\theta)$): מטילים גם על הזווית, $\int_0^{2\pi}\cos^2n\theta\dd\theta=\pi$ עבור $n\ge1$ ו־$2\pi$ עבור $n=0$:
+\[ a_{nm}=\frac{2}{\pi a^2J_{n+1}^2(\alpha_{nm})}\int_0^a\!\!\int_0^{2\pi}f\,J_n\Big(\frac{\alpha_{nm}r}{a}\Big)\cos n\theta\ r\dd\theta\dd r\quad(n\ge1),\qquad a_{0m}:\ \frac{2}{\pi}\to\frac1\pi . \]
+ל־$b_{nm}$ מחליפים $\cos n\theta\to\sin n\theta$; ל־$c_{nm}\omega_{nm}$, $d_{nm}\omega_{nm}$ מחליפים $f\to g$.
+
+\textbf{אפסים} ($J_n(\alpha_{nm})=0$; $J_n'(\beta_{nm})=0$ לשפה חופשית) ו\textbf{ערכי $J_1$ באפסי $J_0$}:
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|c|}\hline
+\thead{} & \thead{$m=1$} & \thead{$m=2$} & \thead{$m=3$} & \thead{$m=4$}\\\hline
+$\alpha_{0m}$ (אפסי $J_0$) & $2.4048$ & $5.5201$ & $8.6537$ & $11.7915$\\\hline
+$J_1(\alpha_{0m})$ & $0.5191$ & $-0.3403$ & $0.2715$ & $-0.2325$\\\hline
+$\alpha_{1m}$ (אפסי $J_1$) & $3.8317$ & $7.0156$ & $10.1735$ & $13.3237$\\\hline
+$\alpha_{2m}$ (אפסי $J_2$) & $5.1356$ & $8.4172$ & $11.6198$ & $14.7960$\\\hline
+$\beta_{0m}$ (אפסי $J_0'=-J_1$) & $0$ (מוד קבוע) & $3.8317$ & $7.0156$ & $10.1735$\\\hline
+$\beta_{1m}$ (אפסי $J_1'$) & $1.8412$ & $5.3314$ & $8.5363$ & $11.7060$\\\hline
+\end{tabular}
+\end{center}
+\textbf{זהויות ואינטגרלים} (כאן $k$ כללי; אחר כך מציבים $ka=\alpha_{0m}$):
+\[ \big(x^\nu J_\nu\big)'=x^\nu J_{\nu-1}\ \ \Big(\text{so }\int xJ_0\dd x=xJ_1,\ \int x^2J_1\dd x=x^2J_2\Big),\qquad J_0'=-J_1,\qquad J_{\nu-1}+J_{\nu+1}=\frac{2\nu}{x}J_\nu . \]
+\[ \int_0^a rJ_0(kr)\dd r=\frac{a}{k}J_1(ka),\qquad \int_0^a r^3J_0(kr)\dd r=\frac{a^3}{k}J_1(ka)-\frac{2a^2}{k^2}J_2(ka),\qquad \int_0^a\delta(r-r_0)J_0(kr)\,r\dd r=r_0J_0(kr_0). \]
+\textbf{מוכן לשימוש באפס $\alpha$ של $J_0$} (שם $J_2(\alpha)=\frac2\alpha J_1(\alpha)$):
+\[ \int_0^a J_0\Big(\frac{\alpha r}{a}\Big)r\dd r=\frac{a^2J_1(\alpha)}{\alpha},\qquad \int_0^a\Big(1-\frac{r^2}{a^2}\Big)J_0\Big(\frac{\alpha r}{a}\Big)r\dd r=\frac{4a^2J_1(\alpha)}{\alpha^3}. \]
+\textbf{שפה חופשית} $u_r(a)=0$: $k_{nm}=\beta_{nm}/a$, והנורמה היא $\frac{a^2}{2}\big(1-\frac{n^2}{\beta_{nm}^2}\big)J_n^2(\beta_{nm})$. \quad \textbf{גליל} עם תלות גם ב־$z$: מכפילים ב־$Z(z)$ מהטבלה ב\tref{sl} ו־$\omega=c\sqrt{\alpha_{nm}^2/a^2+q^2}$.
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{שפה לא אפס?} אם $u(a,\theta,t)=C$ קבוע: $u=C+v$ ($\lap C=0$), ומעדכנים $v(r,\theta,0)=u(r,\theta,0)-C$, $v_t=u_t$. בסוף מחזירים את $C$.
+\item \textbf{מפרידים את הזמן:} $v=W(r,\theta)T(t)$ \ctwoimp{} $\frac{\ddot T}{c^2T}=\frac{\lap W}{W}=-k^2$. \assaf שמאל תלוי רק ב־$t$, ימין רק במקום, ולכן שניהם קבוע. מקבלים $\ddot T+c^2k^2T=0$ ומשוואת הלמהולץ $\lap W+k^2W=0$.
+\item \textbf{מפרידים זווית:} $W=P(r)\Theta(\theta)$, כופלים ב־$\frac{r^2}{P\Theta}$:
+\[ \frac{r(rP')'}{P}+k^2r^2=-\frac{\Theta''}{\Theta}=n^2 . \]
+\assaf שמאל תלוי רק ב־$r$ וימין רק ב־$\theta$ \ctwoimp{} קבוע. \textbf{הסימן נקבע מהמחזוריות} $\Theta(\theta+2\pi)=\Theta(\theta)$: קבוע שלילי נותן $e^{\pm\mu\theta}$ שאינו מחזורי — נפסל; קבוע אפס נותן $\Theta=A\theta+B$, מחזורי רק אם $A=0$, כלומר $\Theta=1$ \hl{שורד ($n=0$)}; קבוע חיובי $n^2$ נותן $\cos n\theta,\sin n\theta$, ומחזור $2\pi$ מחייב $n$ שלם. לכן $\Theta_n\in\{1,\cos n\theta,\sin n\theta\}$, $n=1,2,\dots$
+\item \textbf{המשוואה הרדיאלית} היא בסל מסדר $n$: $r^2P''+rP'+(k^2r^2-n^2)P=0$ \ctwoimp{} $P=AJ_n(kr)+BY_n(kr)$. \assaf $Y_n$ מתבדרת ב־$r=0$, והראשית בתוך התחום, ולכן $B=0$.\\
+\why למה $k^2>0$? עם $-k^2$ במקום $k^2$ הפתרון הסופי בראשית הוא $I_n(kr)$, שהיא חיובית ועולה ואין לה אפסים חיוביים, ולכן אינה יכולה להתאפס ב־$r=a$. עם $k=0$ המשוואה היא אוילר, $P=r^n$ (או קבוע), וגם היא אינה מתאפסת ב־$r=a$. (בשפה \emph{חופשית} המוד $k=0$, $n=0$, $P=1$ כן שורד.)
+\item \textbf{תנאי השפה קובע את $k$:} $J_n(ka)=0$ \ctwoimp{} $k=\alpha_{nm}/a$, $\omega_{nm}=c\alpha_{nm}/a$. כותבים את הטור הכפול מ־(ב).
+\item \textbf{מקצרים בעין לפני האינטגרלים:}
+\begin{itemize}
+\item נתונים שלא תלויים ב־$\theta$ \ctwoimp{} רק $n=0$ (טור יחיד ב־$J_0$). נתון $\propto\cos n_0\theta$ \ctwoimp{} רק $n=n_0$.
+\item \textbf{מוד יחיד:} נתון כמו $5J_0(\alpha_{01}r/a)$ או $J_3(\alpha_{32}r/a)\sin3\theta$ הוא כבר פונקציה עצמית — משווים מקדמים בלי אינטגרלים. מזהים את $(n,m)$ כך: $n$ = סדר הבסל = המכפיל של $\theta$; $m$ = מספר האפס שבארגומנט.
+\item $u_t(\cdot,0)=0$ \ctwoimp{} אין $\sin\omega t$. \quad $u(\cdot,0)=0$ \ctwoimp{} אין $\cos\omega t$.
+\end{itemize}
+\item \textbf{מקדמים בהטלה עם המשקל $r$} (נוסחאות ב־(ב)). \why המשוואה הרדיאלית בצורת שטורם–ליוביל היא $(rP')'-\frac{n^2}{r}P=-k^2\,r\,P$, כלומר פונקציית המשקל היא $r$ (\rref{24}); זה גם היעקוביאן $r\dd r\dd\theta$.
+\item \textbf{מחשבים את האינטגרל:} לפולינום ב־$r$ — מציבים $x=kr$ ומשתמשים ב־$\int x^\nu J_{\nu-1}\dd x=x^\nu J_\nu$ עם אינטגרציה בחלקים (כל פעם מורידים את החזקה ב־2). ל־$\delta(r-r_0)$ — מציבים $r=r_0$ (לא לשכוח את ה־$r_0$ מהמשקל). בסוף מפשטים עם $J_0(\alpha_{0m})=0$ ועם $J_2(\alpha_{0m})=\frac{2}{\alpha_{0m}}J_1(\alpha_{0m})$.
+\item \textbf{כותבים תשובה} ובודקים: $r=a$, $t=0$, סימן המקדם הראשון, ממדים.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{שוכחים את המשקל $r$} באינטגרל ההטלה: $\int_0^af\,J_0\,r\dd r$ ולא $\int_0^af\,J_0\dd r$.
+\item \warn \textbf{הנורמה היא עם $J_{n+1}$}, לא עם $J_n$ (שהרי $J_n(\alpha_{nm})=0$): $\frac{a^2}{2}J_{n+1}^2(\alpha_{nm})$. ל־$n=0$: $\frac{a^2}2J_1^2(\alpha_{0m})$.
+\item \warn עבור $n=0$ הנרמול הזוויתי הוא $2\pi$ ולא $\pi$ (המקדם $\frac1\pi$ במקום $\frac2\pi$), ואין איבר $\sin0\theta$.
+\item \warn חובה לנמק בכתב את זריקת $Y_n$ (מתבדרת בראשית). בטבעת $a_1<r<a_2$ \emph{אין} לזרוק אותה: $P=AJ_n(kr)+BY_n(kr)$ והתנאי הוא $J_n(ka_1)Y_n(ka_2)-J_n(ka_2)Y_n(ka_1)=0$ (משאירים כמשוואה).
+\item \textbf{התוף אינו הרמוני:} $\omega_{02}/\omega_{01}=5.5201/2.4048\approx2.295$, לא $2$. התנועה אינה מחזורית.
+\item \textbf{ניוון:} לכל $n\ge1$ לשתי הצורות $J_n\cos n\theta$ ו־$J_n\sin n\theta$ אותה תדירות $\omega_{nm}$ (ניוון כפול, סיבוב של קווי הצומת). מודי $n=0$ אינם מנוונים.
+\item \textbf{שפה חופשית} ($u_r(a)=0$): $J_n'(ka)=0$ \ctwoimp{} $\beta_{nm}$; ל־$n=0$ האפסים הם אפסי $J_1$ (כי $J_0'=-J_1$) \emph{וגם} $\beta=0$: מוד קבוע עם חלק זמני $A_0+B_0t$ (כמו מוד האפס בנוימן–נוימן, \rref{26}), $A_0=\frac{2}{a^2}\int_0^af\,r\dd r$, $B_0=\frac{2}{a^2}\int_0^ag\,r\dd r$.
+\item \textbf{גזרה של תוף} $0<\theta<\gamma$ עם $u=0$ על הרדיוסים: $\Theta=\sin\frac{n\pi\theta}{\gamma}$ וסדר הבסל הוא $\nu=\frac{n\pi}{\gamma}$ (לא בהכרח שלם): $J_{n\pi/\gamma}(kr)$.
+\item \tip בדיקה מהירה של מקדמים: 2–3 איברים ראשונים ב־$r=0$ (שם $J_0(0)=1$) צריכים להתקרב ל־$f(0)$.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{תרגיל מלא בסגנון תרגול 10: תוף עם צורה התחלתית פרבולית $u(r,0)=1-\frac{r^2}{a^2}$}
+\question תוף מעגלי ברדיוס $a$, קשור בשפתו: $u_{tt}=c^2\lap u$, $u(a,\theta,t)=0$. תנאי התחלה: $u(r,\theta,0)=1-\frac{r^2}{a^2}$, $u_t(r,\theta,0)=0$. מצאו את $u$. (מקור: המקרה הסימטרי של תרגול 10 עם $f(r)$ מפורש; לא שאלת מבחן.)
+\solution
+\step{1} \textbf{סימטריה.} המשוואה, השפה ושני תנאי ההתחלה אינם תלויים ב־$\theta$, ולכן $u=u(r,t)$ ושורד רק $n=0$. ההפרדה $u=P(r)T(t)$ נותנת $\frac{\ddot T}{c^2T}=\frac{(rP')'}{rP}=-k^2$ (כל אגף תלוי במשתנה אחר), כלומר $r^2P''+rP'+k^2r^2P=0$: בסל מסדר $0$, $P=AJ_0(kr)+BY_0(kr)$. $Y_0$ מתבדרת ב־$r=0$ \ctwoimp{} $B=0$. \ $P(a)=0$ \ctwoimp{} $J_0(ka)=0$ \ctwoimp{} $k_m=\frac{\alpha_m}{a}$, כאשר $\alpha_m\equiv\alpha_{0m}$.
+\step{2} \textbf{טור.} $u=\sum_{m\ge1}J_0\big(\frac{\alpha_mr}{a}\big)\big[c_m\cos\frac{c\alpha_mt}{a}+d_m\sin\frac{c\alpha_mt}{a}\big]$. \ $u_t(r,0)=0$ \ctwoimp{} $d_m=0$.
+\step{3} \textbf{מקדם $c_m$} — הטלה עם משקל $r$, נורמה $\frac{a^2}{2}J_1^2(\alpha_m)$:
+\[ c_m=\frac{2}{a^2J_1^2(\alpha_m)}\Big[\underbrace{\int_0^a rJ_0(kr)\dd r}_{I_1}-\frac{1}{a^2}\underbrace{\int_0^a r^3J_0(kr)\dd r}_{I_3}\Big],\qquad k=\frac{\alpha_m}{a}. \]
+\step{4} \textbf{$I_1$.} מציבים $x=kr$ ($r=\frac xk$, $\dd r=\frac{\dd x}{k}$) ומשתמשים ב־$\int xJ_0\dd x=xJ_1$:
+\[ I_1=\frac{1}{k^2}\int_0^{ka}xJ_0(x)\dd x=\frac{1}{k^2}\Big[xJ_1(x)\Big]_0^{ka}=\frac{a}{k}J_1(ka)=\frac{a^2}{\alpha_m}J_1(\alpha_m). \]
+\step{5} \textbf{$I_3$.} בחלקים עם $U=r^2$, $\dd V=rJ_0(kr)\dd r$, כלומר $\dd U=2r\dd r$ ו־$V=\frac rkJ_1(kr)$ (לפי צעד 4):
+\[ I_3=\Big[\frac{r^3}{k}J_1(kr)\Big]_0^a-\frac2k\int_0^ar^2J_1(kr)\dd r=\frac{a^3}{k}J_1(ka)-\frac2k\cdot\frac{1}{k^3}\Big[x^2J_2(x)\Big]_0^{ka}=\frac{a^3}{k}J_1(ka)-\frac{2a^2}{k^2}J_2(ka). \]
+(השתמשנו ב־$\int x^2J_1\dd x=x^2J_2$.) עם $ka=\alpha_m$: $I_3=\frac{a^4}{\alpha_m}J_1(\alpha_m)-\frac{2a^4}{\alpha_m^2}J_2(\alpha_m)$.
+\step{6} \textbf{פישוט באפס.} מהרקורסיה $J_0+J_2=\frac2xJ_1$ ומ־$J_0(\alpha_m)=0$: $J_2(\alpha_m)=\frac{2}{\alpha_m}J_1(\alpha_m)$. לכן
+\[ I_1-\frac{I_3}{a^2}=\frac{a^2J_1(\alpha_m)}{\alpha_m}-\frac{a^2J_1(\alpha_m)}{\alpha_m}+\frac{2a^2}{\alpha_m^2}\cdot\frac{2J_1(\alpha_m)}{\alpha_m}=\frac{4a^2J_1(\alpha_m)}{\alpha_m^3}, \]
+\[ c_m=\frac{2}{a^2J_1^2(\alpha_m)}\cdot\frac{4a^2J_1(\alpha_m)}{\alpha_m^3}=\frac{8}{\alpha_m^3\,J_1(\alpha_m)} . \]
+\begin{answerbox}\[ \boxed{u(r,t)=\sum_{m=1}^{\infty}\frac{8}{\alpha_m^3\,J_1(\alpha_m)}\,J_0\Big(\frac{\alpha_mr}{a}\Big)\cos\Big(\frac{c\,\alpha_m\,t}{a}\Big),\qquad J_0(\alpha_m)=0} \]\end{answerbox}
+אם הנתון הוא $A\big(1-\frac{r^2}{a^2}\big)$ — כל המקדמים מוכפלים ב־$A$.
+\selfcheck $r=a$: $J_0(\alpha_m)=0$ \ctwook. \ $u_t(t=0)$: $\sin0=0$ \ctwook. \ מספרים (mpmath): $c_1=1.1080$, $c_2=-0.1398$, $c_3=0.0455$, $c_4=-0.0210$; שלושה איברים ב־$r=0$ נותנים $1.0137\approx1$ \ctwook, והטור המלא ב־$r=0.3a$ נותן $0.9100=1-0.09$ \ctwook. \ הדעיכה המהירה ($\sim\alpha_m^{-3}$) נובעת מכך ש־$f$ מתאפסת בשפה. \ ממדים: $c_m$ חסר ממד, $\frac{c\alpha_mt}{a}$ חסר ממד \ctwook.
+\end{rexample}
+
+\begin{rexample}{תרגול 10: מכה על טבעת ($u_t=\delta(r-r_0)$) ותנאי התחלה שהם מודים}
+\question תוף מעגלי ברדיוס $1$, $u_{tt}=c^2\lap u$, $u(1,\theta,t)=0$. מצאו את $u$ עבור: (א) $u(r,\theta,0)=0$, $u_t(r,\theta,0)=\delta(r-r_0)$, $0<r_0<1$ (בתרגול רדיוס הטבעת מסומן $a$); (ב) $u(r,\theta,0)=5J_0(\alpha_{01}r)$, $u_t(r,\theta,0)=J_3(\alpha_{32}r)\sin3\theta$.
+\solution
+\step{1} \textbf{(א) צורת הפתרון.} הנתונים סימטריים \ctwoimp{} $n=0$; $Y_0$ נזרקת (מתבדרת במרכז); $J_0(k)=0$ \ctwoimp{} $k_m=\alpha_m\equiv\alpha_{0m}$:
+\[ u=\sum_{m\ge1}J_0(\alpha_mr)\big[c_m\cos(c\alpha_mt)+d_m\sin(c\alpha_mt)\big]. \]
+$u(r,0)=0$ \ctwoimp{} $c_m=0$ (התוף מתחיל שטוח).
+\step{2} \textbf{המקדם $d_m$.} $u_t(r,0)=\sum_m c\,\alpha_m d_m J_0(\alpha_mr)=\delta(r-r_0)$. מטילים עם משקל $r$ (נורמה $\frac12J_1^2(\alpha_m)$ כי $a=1$):
+\[ c\,\alpha_m\,d_m=\frac{2}{J_1^2(\alpha_m)}\int_0^1\delta(r-r_0)\,J_0(\alpha_mr)\,r\dd r=\frac{2\,r_0\,J_0(\alpha_mr_0)}{J_1^2(\alpha_m)}\ \Longrightarrow\ d_m=\frac{2r_0J_0(\alpha_mr_0)}{c\,\alpha_m\,J_1^2(\alpha_m)}. \]
+הדלתא ״שולפת״ את האינטגרנד בנקודה $r=r_0$, כולל ה־$r_0$ שמגיע מהמשקל.
+\begin{answerbox}\[ \boxed{u(r,t)=\frac{2r_0}{c}\sum_{m=1}^{\infty}\frac{J_0(\alpha_mr_0)}{\alpha_m\,J_1^2(\alpha_m)}\,J_0(\alpha_mr)\,\sin(c\,\alpha_mt)} \]\end{answerbox}
+\step{3} \textbf{(ב) מודים — משווים מקדמים.} בטור הכללי, ב־$t=0$: $u=\sum J_n(\alpha_{nm}r)[a_{nm}\cos n\theta+b_{nm}\sin n\theta]$ ו־$u_t=\sum c\,\alpha_{nm}J_n(\alpha_{nm}r)[c_{nm}\cos n\theta+d_{nm}\sin n\theta]$. הנתון $5J_0(\alpha_{01}r)$ הוא בדיוק המוד $(n,m)=(0,1)$ \ctwoimp{} $a_{01}=5$ וכל השאר אפס. הנתון $J_3(\alpha_{32}r)\sin3\theta$ הוא המוד $(3,2)$ עם $\sin$ \ctwoimp{} $c\,\alpha_{32}\,d_{32}=1$, כלומר $d_{32}=\frac{1}{c\,\alpha_{32}}$, וכל השאר אפס (יחידות הפיתוח מהאורתוגונליות).
+\begin{answerbox}\[ \boxed{u(r,\theta,t)=5J_0(\alpha_{01}r)\cos(c\,\alpha_{01}t)+\frac{1}{c\,\alpha_{32}}\,J_3(\alpha_{32}r)\,\sin3\theta\,\sin(c\,\alpha_{32}t)} \]\end{answerbox}
+כאן $\alpha_{01}=2.4048$ ו־$\alpha_{32}=9.7610$ (האפס השני של $J_3$).
+\selfcheck (א) $r=1$: $J_0(\alpha_m)=0$ \ctwook; $t=0$: $u=0$ \ctwook; בדיקת המקדמים (mpmath): $\sum_m\frac{2r_0J_0(\alpha_mr_0)}{J_1^2(\alpha_m)}\int_0^1h(r)J_0(\alpha_mr)r\dd r\to r_0h(r_0)$ לפונקציית מבחן $h$ שמתאפסת בשפה \ctwook. (ב) $t=0$: $u=5J_0(\alpha_{01}r)$ \ctwook, $u_t=\frac{c\alpha_{32}}{c\alpha_{32}}J_3\sin3\theta$ \ctwook; $r=1$: $J_0(\alpha_{01})=J_3(\alpha_{32})=0$ \ctwook.
+\end{rexample}
+
+\begin{rexample}{פיתוח הקבוע $1$ בטור פורייה–בסל: תוף שמקבל מכה אחידה (לא שאלת מבחן)}
+\question תוף ברדיוס $a$, קשור בשפה, נח במצב שטוח ומקבל ברגע $t=0$ מהירות אחידה: $u(r,0)=0$, $u_t(r,0)=v_0$. מצאו את $u$, ובדרך את הפיתוח של $f=1$ לפי $J_0(\alpha_mr/a)$.
+\solution
+\step{1} סימטרי \ctwoimp{} $n=0$; $u(r,0)=0$ \ctwoimp{} $c_m=0$: $u=\sum_m d_mJ_0\big(\frac{\alpha_mr}{a}\big)\sin\frac{c\alpha_mt}{a}$, עם $\omega_m=\frac{c\alpha_m}{a}$.
+\step{2} $u_t(r,0)=\sum_m d_m\omega_mJ_0\big(\frac{\alpha_mr}{a}\big)=v_0$. לפי (ב) ולפי $\int_0^aJ_0\big(\frac{\alpha_mr}{a}\big)r\dd r=\frac{a^2J_1(\alpha_m)}{\alpha_m}$ (\eref{30.1}, צעד 4):
+\[ d_m\omega_m=\frac{2}{a^2J_1^2(\alpha_m)}\cdot v_0\cdot\frac{a^2J_1(\alpha_m)}{\alpha_m}=\frac{2v_0}{\alpha_mJ_1(\alpha_m)}\ \Longrightarrow\ d_m=\frac{2v_0}{\alpha_mJ_1(\alpha_m)}\cdot\frac{a}{c\,\alpha_m}=\frac{2v_0\,a}{c\,\alpha_m^2J_1(\alpha_m)}. \]
+\begin{answerbox}\[ \boxed{u(r,t)=\frac{2v_0a}{c}\sum_{m=1}^\infty\frac{1}{\alpha_m^2J_1(\alpha_m)}J_0\Big(\frac{\alpha_mr}{a}\Big)\sin\frac{c\,\alpha_mt}{a}},\qquad\quad 1=\sum_{m=1}^\infty\frac{2}{\alpha_mJ_1(\alpha_m)}J_0\Big(\frac{\alpha_mr}{a}\Big)\ \ (0\le r<a) \]\end{answerbox}
+\selfcheck ממדים: $\frac{v_0a}{c}$ אורך \ctwook. \ $r=a$ \ctwook, $t=0$ \ctwook. \ מקדמי הפיתוח של $1$: $1.602,\,-1.065,\,0.851,\,-0.730$ — דעיכה איטית ($\sim m^{-1/2}$), כי $f=1$ אינה מתאפסת בשפה; 400 איברים ב־$r=0.5a$ נותנים $0.9994$ \ctwook.
+\end{rexample}
+
+\begin{notebox}
+\textbf{מבחנים נוספים מאותו סוג.} במבחני 2007–2025 שבידינו \emph{לא הופיעה} שאלת תוף מעגלי/בסל גלילי; החומר נלמד בתרגול 10 ומופיע בדף הנוסחאות, ולכן הוא ״מועמד״. שאלות קרובות שפתורות במקומות אחרים: חום בדיסק/גליל — \rref{23}; לפלס בגליל — \rref{10}; זיהוי מד״ר שהיא בסל — \rref{54}; הגרסה הכדורית ($w=ru$, בלי בסל) — \rref{31}.
+\end{notebox}
+
+% ------------------------------------------------------------
+\recipe{31}{גלים כדוריים תלת־ממדיים ($0\le r<\infty$ או כדור) — הצבת $w=ru$ והשתקפויות}
+\begin{rtrigger}
+רואים $u_{tt}=c^2\lap u$ ב\textbf{תלת־ממד} (כל המרחב $0\le r<\infty$, כדור $r\le R$ או קליפה $R_1\le r\le R_2$), כאשר תנאי ההתחלה (והשפה) תלויים \textbf{רק ב־$r$}: $u(r,0)=\varphi(r)$, $u_t(r,0)=\psi(r)$.
+\begin{itemize}
+\item עיגול דו־ממדי (תוף) ← \rref{30}; שם ההצבה $w=ru$ \emph{לא} עובדת וצריך בסל.
+\item חום בכדור ($u_t=D\lap u$) — אותה הצבה $w=ru$, אבל הזמן אקספוננציאלי ← \rref{23}.
+\item אחרי ההצבה מקבלים מיתר: חצי־אינסופי ← \rref{25}; סופי ← \rref{26}.
+\end{itemize}
+\end{rtrigger}
+
+\begin{ringredients}
+\begin{keyformula}
+\textbf{הזהות המרכזית} (לפונקציה שתלויה רק ב־$r$; \tref{lap}):
+\[ \lap u=\frac{1}{r^2}\pd{}{r}\Big(r^2\pd ur\Big)=\frac1r\pdd{(ru)}{r}\qquad\Longrightarrow\qquad w=ru:\quad \boxed{w_{tt}=c^2w_{rr}},\quad w(0,t)=0, \]
+\[ w(r,0)=r\varphi(r),\qquad w_t(r,0)=r\psi(r). \]
+\textbf{כל המרחב} — המשכה אי־זוגית $F(s)=s\,\varphi(|s|)$, $G(s)=s\,\psi(|s|)$ ($s\in\R$) ודלמבר:
+\[ u(r,t)=\frac{F(r+ct)+F(r-ct)}{2r}+\frac{1}{2cr}\int_{r-ct}^{r+ct}G(s)\dd s,\qquad
+u(0,t)=F'(ct)+t\,\psi(ct). \]
+\textbf{כדור $r\le R$ עם $u(R,t)=0$:} $w(0)=w(R)=0$ \ctwoimp{}
+\[ u=\frac1r\sum_{n=1}^\infty\Big(a_n\cos\frac{n\pi ct}{R}+b_n\sin\frac{n\pi ct}{R}\Big)\sin\frac{n\pi r}{R},\quad a_n=\frac2R\int_0^R r\varphi\sin\frac{n\pi r}{R}\dd r,\quad b_n\frac{n\pi c}{R}=\frac2R\int_0^R r\psi\sin\frac{n\pi r}{R}\dd r. \]
+\end{keyformula}
+\textbf{הפתרון הכללי:} $u=\dfrac{f(r-ct)+g(r+ct)}{r}$ — גל יוצא וגל נכנס, שניהם עם משרעת $\propto\frac1r$.\\
+\textbf{תרגום תנאי שפה מ־$u$ ל־$w$:} $u(R,t)=u_0$ \ctwoimp{} $w(R,t)=Ru_0$. \quad $u_r(R,t)=0$ \ctwoimp{} $w_r(R,t)=\frac{w(R,t)}{R}$ (תנאי רובין!). \quad קליפה $R_1\le r\le R_2$ עם $u=0$ בשתי השפות: $w\propto\sin\frac{n\pi(r-R_1)}{R_2-R_1}$, ואין דרישה ב־$r=0$.\\
+\textbf{אינטגרל שימושי:} $\int_0^R r(R-r)\sin\frac{n\pi r}{R}\dd r=\frac{2R^3(1-(-1)^n)}{(n\pi)^3}$; \ $\int_0^R r\sin\frac{n\pi r}{R}\dd r=\frac{R^2(-1)^{n+1}}{n\pi}$ (\tref{integrals}).
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{מנמקים סימטריה כדורית.} \assaf ״המשוואה, התחום ותנאי ההתחלה/השפה אינם תלויים בזוויות, ולכן (מיחידות הפתרון) גם $u$ אינה תלויה בהן: $u=u(r,t)$, וכל הנגזרות הזוויתיות בלפלסיאן מתאפסות״.
+\item \textbf{מציבים $w=ru$} ומראים את החישוב: $u=\frac wr$ \ctwoimp{} $u_r=\frac{w_r}{r}-\frac{w}{r^2}$ \ctwoimp{} $r^2u_r=rw_r-w$ \ctwoimp{} $(r^2u_r)_r=w_r+rw_{rr}-w_r=rw_{rr}$. לכן $\lap u=\frac{w_{rr}}{r}$, וגם $u_{tt}=\frac{w_{tt}}{r}$; מכפילים ב־$r$: $w_{tt}=c^2w_{rr}$.
+\item \textbf{תנאי בראשית.} \assaf $u$ סופית ב־$r=0$, ולכן $w(0,t)=0\cdot u(0,t)=0$. זה תנאי ״קצה קשור״ ב־$r=0$. \why זה מה שמחליף תנאי שפה בראשית והופך את הבעיה למיתר על $r\ge0$.
+\item \textbf{מתרגמים את הנתונים:} $w(r,0)=r\varphi(r)$, $w_t(r,0)=r\psi(r)$, ותנאי שפה ב־$r=R$ לפי (ב).
+\item \textbf{פותרים את המיתר:}
+\begin{itemize}
+\item \emph{כל המרחב:} חצי־ישר עם קצה קשור \ctwoimp{} שיטת ההשתקפויות (\rref{25}): ממשיכים את הנתונים באופן \textbf{אי־זוגי} לכל $s\in\R$ ומפעילים דלמבר. \why פתרון דלמבר עם נתונים אי־זוגיים הוא אי־זוגי ב־$r$ בכל זמן, ולכן מתאפס ב־$r=0$ — בדיוק התנאי $w(0,t)=0$. ההמשכה האי־זוגית של $r\varphi(r)$ היא $F(s)=s\,\varphi(|s|)$ (ה־$s$ כבר מחליף סימן; בתוך $\varphi$ שמים $|s|$).
+\item \emph{כדור עם $u(R)=0$:} מיתר קשור–קשור באורך $R$ \ctwoimp{} \rref{26}: $w''+\lambda w=0$, $w(0)=w(R)=0$; קבוע שלילי ($\sinh$) ואפס ($Ar+B$) נפסלים, נשאר $\sin\frac{n\pi r}{R}$.
+\item \emph{שפה לא אפס $u(R,t)=u_0$:} קודם הזזה סטטית $u=u_0+v$ (כלומר $w=u_0r+rv$), ואז $v(R)=0$.
+\end{itemize}
+\item \textbf{חוזרים ל־$u=\frac wr$,} ומפרקים לשני ענפים: $r>ct$ (אפשר להוריד את הערך המוחלט) ו־$r<ct$ (הגל שנכנס כבר ״עבר דרך הראשית״ וחזר בסימן הפוך).
+\item \textbf{בודקים את $r\to0$} בלופיטל: $u(0,t)=\lim\frac{w}{r}=w_r(0,t)$ — חייב לצאת סופי.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{הערך המוחלט חיוני:} $\varphi(|r-ct|)$ ולא $\varphi(r-ct)$. עבור $r<ct$ הארגומנט שלילי, ו־$\varphi$ מוגדרת רק ל־$r\ge0$. לעומת זאת $r+ct>0$ תמיד, ושם אין צורך בערך מוחלט.
+\item \warn \textbf{לא מכפילים פעמיים בסימן:} ההמשכה האי־זוגית של $r\varphi(r)$ היא $s\varphi(|s|)$ ולא $-s\varphi(|s|)$ ולא $|s|\varphi(|s|)$ (האחרונה זוגית!).
+\item \warn \textbf{שוכחים את הפקטור $r$ בשפה:} $u(R,t)=u_0$ נותן $w(R,t)=Ru_0$ ולא $u_0$. ובמקדמים: מטילים את $r\varphi(r)$ (לא את $\varphi$) על $\sin\frac{n\pi r}{R}$, בלי משקל נוסף.
+\item \warn \textbf{נוימן על הספירה אינו נוימן ל־$w$:} $u_r(R)=0$ \ctwoimp{} $Rw_r(R)=w(R)$, ולכן $\tan kR=kR$ (משוואה טרנסצנדנטית), ובנוסף המוד $k=0$: $w=r$, כלומר $u=$ קבוע, עם חלק זמני $A_0+B_0t$.
+\item \textbf{מה לכתוב על הפיזיקה:} הגל היוצא נחלש כמו $\frac1r$ (האנרגיה מתפזרת על ספירה ששטחה $4\pi r^2$); הגל הנכנס מתחזק כמו $\frac1r$, מתמקד בראשית, ויוצא ממנה \emph{בסימן הפוך} (״השתקפות מקצה קשור״ של $w$). בתלת־ממד האות חולף ולא משאיר ״זנב״ (עקרון הויגנס).
+\item \textbf{במרכז:} $u(0,t)=\varphi(ct)+ct\,\varphi'(ct)+t\,\psi(ct)$. אם ל־$\varphi$ יש קפיצה, במרכז מתקבלת התבדרות רגעית (מיקוד) — ראו \eref{31.2}.
+\item \tip בכדור: המודים $\frac{\sin(n\pi r/R)}{r}$ הם פונקציות בסל כדוריות $j_0$; בראשית $\frac{\sin(n\pi r/R)}{r}\to\frac{n\pi}{R}$ (סופי). התדירויות $\frac{n\pi c}{R}$ הרמוניות, והתנועה מחזורית במחזור $\frac{2R}{c}$.
+\item נוסחת קירכהוף/פואסון הכללית (ללא סימטריה כדורית) לא הופיעה במבחנים.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2016 מועד ב׳, שאלה 4 (מאירסון; גם דוגמה בתרגול 9) — \en{2016B-Q4}}
+\question פתרו את משוואת הגלים $\pdd ut=c^2\lap u$ בתחום $0\le r<\infty$ (מרחב תלת־ממדי) עם תנאי ההתחלה $u(r,0)=\varphi(r)$, $\pd ut(r,0)=0$.
+\solution
+\step{1} \textbf{סימטריה.} המשוואה ותנאי ההתחלה אינם תלויים בזוויות, ולכן $u=u(r,t)$ ו־
+\[ \pdd ut=\frac{c^2}{r^2}\pd{}{r}\Big(r^2\pd ur\Big). \]
+\step{2} \textbf{הצבה $w=ru$.} $u_r=\frac{w_r}{r}-\frac{w}{r^2}$ \ctwoimp{} $r^2u_r=rw_r-w$ \ctwoimp{} $\pd{}{r}(r^2u_r)=w_r+rw_{rr}-w_r=rw_{rr}$. מציבים: $\frac{w_{tt}}{r}=\frac{c^2}{r^2}\cdot rw_{rr}$, כלומר
+\[ w_{tt}=c^2w_{rr},\qquad r>0,\ t>0 . \]
+\step{3} \textbf{תנאים ל־$w$.} $u$ סופית בראשית \ctwoimp{} $w(0,t)=0$. \ $w(r,0)=r\varphi(r)$, \ $w_t(r,0)=r\cdot0=0$.
+\step{4} \textbf{השתקפות אי־זוגית.} זה מיתר חצי־אינסופי עם קצה קשור. ממשיכים את $w(r,0)$ באופן אי־זוגי לכל הישר: $F(s)=s\,\varphi(|s|)$. בדיקה: $F(-s)=(-s)\varphi(|-s|)=-s\varphi(|s|)=-F(s)$ \ctwook, ול־$s>0$: $F(s)=s\varphi(s)$ \ctwook. דלמבר עם מהירות התחלתית אפס:
+\[ w(r,t)=\frac12\big[F(r+ct)+F(r-ct)\big]=\frac12\big[(r+ct)\,\varphi(r+ct)+(r-ct)\,\varphi(|r-ct|)\big]. \]
+($r+ct>0$ תמיד, ולכן שם אין צורך בערך מוחלט.) ואכן $w(0,t)=\frac12[ct\,\varphi(ct)-ct\,\varphi(ct)]=0$ \ctwook.
+\step{5} \textbf{חוזרים ל־$u=w/r$.}
+\begin{answerbox}\[ \boxed{u(r,t)=\frac{(r+ct)\,\varphi(r+ct)+(r-ct)\,\varphi(|r-ct|)}{2r}} \]\end{answerbox}
+בשני ענפים: עבור $r>ct$: $u=\frac{(r+ct)\varphi(r+ct)+(r-ct)\varphi(r-ct)}{2r}$; \ עבור $r<ct$: $u=\frac{(r+ct)\varphi(r+ct)-(ct-r)\varphi(ct-r)}{2r}$ — הגל שנכנס למרכז יצא ממנו בסימן הפוך.
+\step{6} \textbf{הגבול $r\to0$} (לופיטל, גזירה לפי $r$ של מונה ומכנה; ליד $r=0$ הענף הוא $r<ct$):
+\[ u(0,t)=\lim_{r\to0}\frac{F(ct+r)+F(r-ct)}{2r}=\frac{F'(ct)+F'(-ct)}{2}=F'(ct)=\varphi(ct)+ct\,\varphi'(ct), \]
+כי הנגזרת של פונקציה אי־זוגית היא זוגית. סופי \ctwook.
+\selfcheck $t=0$: $u=\frac{r\varphi(r)+r\varphi(r)}{2r}=\varphi(r)$ \ctwook. \ $u_t(r,0)=\frac{c\,F'(r)-c\,F'(r)}{2r}=0$ \ctwook. \ המשוואה: $w$ היא סכום של פונקציה של $r+ct$ ופונקציה של $r-ct$ \ctwook{} (נבדק גם ב־sympy עם $\varphi$ מפורשת, כולל איבר מהירות). \ ממדים: $u$ ביחידות של $\varphi$ \ctwook.
+\end{rexample}
+
+\begin{rexample}{תרגיל (לא שאלת מבחן): ״בלון שמתפוצץ״ — $\varphi$ מפורשת, שני הענפים וההשתקפות במרכז}
+\question במרחב התלת־ממדי: $u_{tt}=c^2\lap u$, $u(r,0)=u_0$ עבור $r<a$ ו־$0$ עבור $r>a$, $u_t(r,0)=0$. מצאו את $u(r,t)$ ותארו מה מודד צופה ברדיוס $r>a$.
+\solution
+\step{1} לפי \eref{31.1}: $u=\frac{F(r+ct)+F(r-ct)}{2r}$ עם $F(s)=s\varphi(|s|)$, כלומר $F(s)=u_0\,s$ עבור $|s|<a$ ו־$F(s)=0$ עבור $|s|>a$.
+\step{2} \textbf{מחלקים לאזורים} לפי השאלה אם $r+ct$ ו־$|r-ct|$ קטנים מ־$a$ (תמיד $|r-ct|\le r+ct$):
+\begin{itemize}
+\item $r+ct<a$: שני האיברים ״דולקים״: $u=\frac{u_0(r+ct)+u_0(r-ct)}{2r}=u_0$.
+\item $r+ct>a$ וגם $|r-ct|<a$: רק האיבר השני: $u=\frac{u_0(r-ct)}{2r}$.
+\item $|r-ct|>a$: $u=0$.
+\end{itemize}
+\begin{answerbox}\[ \boxed{u(r,t)=\begin{cases}u_0, & r+ct<a\\[2pt] \dfrac{u_0\,(r-ct)}{2r}, & |r-ct|<a<r+ct\\[6pt] 0, & |r-ct|>a\end{cases}} \]\end{answerbox}
+\step{3} \textbf{צופה ברדיוס $r>a$:} שקט עד $t_1=\frac{r-a}{c}$; אז $u$ קופץ ל־$\frac{u_0a}{2r}$ (ב־$t_1$: $r-ct=a$), יורד לינארית, עובר באפס ב־$t=\frac rc$, מגיע ל־$-\frac{u_0a}{2r}$ ב־$t_2=\frac{r+a}{c}$, ואז חוזר בבת אחת לאפס ונשאר שם. החלק השלילי הוא הגל שנכנס למרכז והשתקף בסימן הפוך; המשרעת דועכת כמו $\frac1r$; משך האות $\frac{2a}{c}$ ואין ״זנב״.
+\selfcheck $t=0$: $r<a$ \ctwoimp{} $r+0<a$ \ctwoimp{} $u_0$ \ctwook; $r>a$ \ctwoimp{} $|r|>a$ \ctwoimp{} $0$ \ctwook. \ האזור האמצעי: $w=\frac{u_0}{2}(r-ct)$ פונקציה של $r-ct$ \ctwook. \ במרכז: $u(0,t)=u_0$ עבור $ct<a$ ו־$0$ עבור $ct>a$; ברגע $ct=a$ הנוסחה $u(0,t)=F'(ct)$ מתבדרת (ל־$F$ יש קפיצה ב־$s=a$) — מיקוד רגעי של חזית הקפיצה.
+\end{rexample}
+
+\begin{rexample}{תרגיל (לא שאלת מבחן): גלים בתוך כדור $r\le R$ עם שפה קשורה}
+\question $u_{tt}=c^2\lap u$ בכדור $0\le r\le R$, $u(R,t)=0$, $u(r,0)=u_0\big(1-\frac rR\big)$, $u_t(r,0)=0$. מצאו את $u(r,t)$.
+\solution
+\step{1} הנתונים תלויים רק ב־$r$ \ctwoimp{} $u=u(r,t)$. \ $w=ru$: \ $w_{tt}=c^2w_{rr}$, \ $w(0,t)=0$ (סופיות), \ $w(R,t)=R\cdot0=0$,
+\[ w(r,0)=u_0\,r\Big(1-\frac rR\Big)=\frac{u_0}{R}\,r(R-r),\qquad w_t(r,0)=0 . \]
+\step{2} מיתר קשור–קשור באורך $R$ (\rref{26}): הפרדה $w=X(r)T(t)$, $X''+\lambda X=0$, $X(0)=X(R)=0$; $\lambda<0$ נותן $\sinh$ שאינו מתאפס פעמיים, $\lambda=0$ נותן $Ar+B=0$; נשאר $X_n=\sin\frac{n\pi r}{R}$, $\omega_n=\frac{n\pi c}{R}$. \ $w_t(r,0)=0$ \ctwoimp{} אין $\sin\omega_nt$:
+\[ w=\sum_{n\ge1}a_n\cos\frac{n\pi ct}{R}\sin\frac{n\pi r}{R},\qquad a_n=\frac2R\cdot\frac{u_0}{R}\int_0^Rr(R-r)\sin\frac{n\pi r}{R}\dd r=\frac{2u_0}{R^2}\cdot\frac{2R^3\big(1-(-1)^n\big)}{(n\pi)^3}. \]
+עבור $n$ זוגי $a_n=0$; עבור $n$ אי־זוגי $a_n=\frac{8u_0R}{\pi^3n^3}$.
+\begin{answerbox}\[ \boxed{u(r,t)=\frac{8u_0R}{\pi^3}\sum_{n=1,3,5,\dots}\frac{1}{n^3}\cdot\frac{\sin\frac{n\pi r}{R}}{r}\,\cos\frac{n\pi c\,t}{R}} \]\end{answerbox}
+\selfcheck $r=R$: $\sin n\pi=0$ \ctwook. \ $r\to0$, $t=0$: $\frac{\sin(n\pi r/R)}{r}\to\frac{n\pi}{R}$, ולכן $u(0,0)=\frac{8u_0}{\pi^2}\sum_{n\ \mathrm{odd}}\frac1{n^2}=\frac{8u_0}{\pi^2}\cdot\frac{\pi^2}{8}=u_0$ \ctwook. \ נומרית ב־$r=0.3R$, $t=0$: הטור נותן $0.7u_0$ \ctwook. \ ממדים \ctwook. \ התנועה מחזורית במחזור $\frac{2R}{c}$.
+\end{rexample}
+
+\begin{notebox}
+\textbf{מבחנים נוספים מאותו סוג.}
+\begin{center}\small
+\begin{tabular}{|p{0.22\linewidth}|p{0.42\linewidth}|p{0.26\linewidth}|}\hline
+\thead{מבחן} & \thead{מה מיוחד} & \thead{תשובה}\\\hline
+\en{2016B-Q4} & גלים בכל המרחב, $u_t(r,0)=0$ & \eref{31.1}\\\hline
+\en{2016A-Q4}, \en{2019B-Q4}, \en{2020B-Q1}, \en{2022A-Q4} & אותה הצבה $w=ru$ אבל ל\emph{משוואת החום} בכדור/חצי כדור & פתורות ב\rref{23}\\\hline
+\end{tabular}
+\end{center}
+\end{notebox}
+
+% ------------------------------------------------------------
+\recipe{55}{אנרגיית המיתר $E(t)$: משפט שימור האנרגיה, דעיכה בריסון, פירוק למודים והוכחת יחידות}
+\begin{rtrigger}
+השאלה (או סעיף בה) אומרת: ״הראו שהאנרגיה נשמרת״, ״הראו שהאנרגיה דועכת בזמן״ (מיתר מרוסן $u_{tt}+2\alpha u_t=c^2u_{xx}$), ״בטאו את האנרגיה בעזרת מקדמי הטור $a_n,b_n$״, ״הוכיחו שהפתרון יחיד״, או שרוצים בדיקת סבירות לטור שהתקבל.
+\begin{itemize}
+\item לפתור את המיתר עצמו ← \rref{26} (סופי), \rref{27} (מרוסן), \rref{25} (אינסופי).
+\item יחידות למשוואת לפלס/פואסון (לא גלים) ← \rref{14}.
+\end{itemize}
+\end{rtrigger}
+
+\begin{ringredients}
+\begin{keyformula}
+\textbf{הגדרה} (מיתר בצפיפות אורכית $\rho$ ומתיחות $T_0$, $c^2=\frac{T_0}{\rho}$):
+\[ \boxed{E(t)=\frac12\int_0^L\big(\rho\,u_t^2+T_0\,u_x^2\big)\dd x=\frac\rho2\int_0^L\big(u_t^2+c^2u_x^2\big)\dd x}\qquad(\text{kinetic}+\text{elastic}) \]
+אם $\rho$ לא נתון, כותבים עם $\rho=1$: $E=\frac12\int_0^L(u_t^2+c^2u_x^2)\dd x$ (כך במדריך המאוחד).
+
+\textbf{מאזן האנרגיה} עבור $u_{tt}+2\alpha u_t=c^2u_{xx}+F(x,t)$:
+\[ \frac{\dd E}{\dd t}=\underbrace{T_0\big[u_x\,u_t\big]_{x=0}^{x=L}}_{\mheb{הספק דרך הקצוות}}\ \underbrace{-\,2\alpha\int_0^L\rho\,u_t^2\dd x}_{\mheb{ריסון}\le0}\ +\underbrace{\int_0^L\rho\,F\,u_t\dd x}_{\mheb{הספק המקור}} \]
+\textbf{קצה קשור} $u=0$ \ctwoimp{} $u_t=0$ שם; \ \textbf{קצה חופשי} $u_x=0$. בשני המקרים איבר השפה מתאפס.
+
+\textbf{אנרגיה לפי מודים} (קשור–קשור, $u=\sum_{n\ge1}(a_n\cos\omega_nt+b_n\sin\omega_nt)\sin k_nx$, $k_n=\frac{n\pi}{L}$, $\omega_n=ck_n$):
+\[ \boxed{E=\frac{\rho L}{4}\sum_{n=1}^\infty\omega_n^2\big(a_n^2+b_n^2\big)}\qquad(\mheb{קבוע בזמן; כל מוד שומר על האנרגיה שלו}) \]
+\end{keyformula}
+אותה נוסחה נכונה לכל זוג תנאי שפה מהטבלה ב\tref{sl} (עם $k_n$, $\omega_n$ המתאימים), כי הנורמה היא תמיד $\frac L2$. בנוימן–נוימן מתווסף מוד האפס $A_0+B_0t$ שתורם $\frac{\rho L}{2}B_0^2$.
+
+\textbf{אורתוגונליות שבשימוש} ($n,m\ge1$): $\int_0^L\sin k_nx\sin k_mx\dd x=\int_0^L\cos k_nx\cos k_mx\dd x=\frac L2\delta_{nm}$.
+
+\textbf{סכומים לבדיקת פרסבל} (\tref{series}): $\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}{6}$, \ $\sum_{n\ \mathrm{odd}}\frac{1}{n^2}=\frac{\pi^2}{8}$, \ $\sum_{n\ge1}\frac1{n^4}=\frac{\pi^4}{90}$, \ $\sum_{n\ \mathrm{odd}}\frac1{n^4}=\frac{\pi^4}{96}$.
+
+\textbf{אנרגיה התחלתית מהנתונים} ($u(x,0)=f$, $u_t(x,0)=g$): $E(0)=\frac\rho2\int_0^L\big(g^2+c^2f'^2\big)\dd x$.
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{כותבים את ההגדרה} של $E(t)$ ומציינים מהו כל איבר (קינטי / אלסטי).
+\item \textbf{גוזרים לפי הזמן מתחת לסימן האינטגרל:}
+\[ \frac{\dd E}{\dd t}=\int_0^L\big(\rho\,u_t\,u_{tt}+T_0\,u_x\,u_{xt}\big)\dd x . \]
+\assaf גבולות האינטגרל $0,L$ קבועים בזמן ו־$u$ גזירה ברציפות פעמיים, ולכן מותר להכניס את $\frac{\dd}{\dd t}$ פנימה; $\pd{}{t}(u_t^2)=2u_tu_{tt}$ ו־$\pd{}{t}(u_x^2)=2u_xu_{xt}$ (ה־$2$ מבטל את ה־$\frac12$).
+\item \textbf{אינטגרציה בחלקים באיבר האלסטי} — מעבירים את הנגזרת לפי $x$ מ־$u_t$ אל $u_x$ (עם $U=u_x$, $\dd V=u_{xt}\dd x$, $V=u_t$):
+\[ \int_0^Lu_x\,u_{xt}\dd x=\big[u_x\,u_t\big]_0^L-\int_0^Lu_{xx}\,u_t\dd x . \]
+\why רוצים שבאינטגרנד יופיע $u_t\cdot(\rho u_{tt}-T_0u_{xx})$, כי את הסוגריים יודעים מהמשוואה.
+\item \textbf{מציבים את המשוואה.} $\frac{\dd E}{\dd t}=T_0[u_xu_t]_0^L+\int_0^Lu_t\big(\rho u_{tt}-T_0u_{xx}\big)\dd x$, ו־$\rho u_{tt}-T_0u_{xx}=\rho(u_{tt}-c^2u_{xx})$ שווה ל־$0$ (מיתר חופשי), ל־$-2\alpha\rho u_t$ (ריסון) או ל־$\rho F-2\alpha\rho u_t$ (עם מקור).
+\item \textbf{מאפסים את איבר השפה} מתנאי השפה, קצה־קצה. \assaf בקצה קשור $u(0,t)=0$ \emph{לכל} $t$, ולכן גם הנגזרת בזמן $u_t(0,t)=0$; בקצה חופשי $u_x=0$. מסקנה: $\dot E=0$ (שימור) או $\dot E=-2\alpha\int\rho u_t^2\le0$ (דעיכה).
+\item \textbf{אם מבקשים $E$ לפי מקדמים:} גוזרים את הטור ($u_t$, $u_x$), מעלים בריבוע, ומשתמשים באורתוגונליות — האיברים המעורבים $n\ne m$ נופלים; ואז $\sin^2+\cos^2=1$. בדיקה: משווים ל־$E(0)$ מהנתונים (פרסבל).
+\item \textbf{אם מבקשים יחידות:} מניחים שני פתרונות $u_1,u_2$ לאותה בעיה, מגדירים $w=u_1-u_2$; $w$ פותרת את הבעיה ההומוגנית לגמרי (בלי מקור, שפה אפס, התחלה אפס). לכן $E_w(0)=0$; $\dot E_w\le0$ ו־$E_w\ge0$ \ctwoimp{} $E_w(t)\equiv0$ \ctwoimp{} $w_t\equiv0$ וגם $w_x\equiv0$ \ctwoimp{} $w$ קבועה \ctwoimp{} $w\equiv w(x,0)=0$.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{קצה מונע} $u(0,t)=h(t)$ עם $h'\ne0$: $u_t(0,t)=h'(t)\ne0$, איבר השפה $-T_0u_x(0,t)h'(t)$ אינו אפס, והאנרגיה \emph{אינה} נשמרת — הקצה משקיע עבודה. (קצה קבוע $u(0,t)=B$ כן שומר: $u_t=0$ שם.)
+\item \warn \textbf{״$\dot E\le0$״ לא אומר ״$E\to0$״ בלי נימוק;} ולהפך — כשיש ריסון וגם מקור קבוע $F(x)$ הפתרון שואף למצב היציב $w(x)$ ולא לאפס. את משפט האנרגיה מפעילים אז על $v=u-w$ (\rref{27}).
+\item \warn בפירוק למודים של מיתר \textbf{מרוסן} האנרגיה אינה $\frac{\rho L}{4}\sum\omega_n^2(a_n^2+b_n^2)$ קבועה; כל מוד דועך כמו $e^{-2\alpha t}$ (כפול גורם מתנדנד חסום), ועדיין $E=\frac{\rho L}{4}\sum_n\big(\dot T_n^2+\omega_n^2T_n^2\big)$.
+\item \textbf{קצה עם קפיץ (רובין)} $T_0u_x(L,t)=-\kappa u(L,t)$: $T_0u_xu_t\big|_L=-\kappa uu_t=-\frac{\dd}{\dd t}\big(\frac\kappa2u^2(L,t)\big)$, ולכן נשמר $E+\frac\kappa2u^2(L,t)$ (מוסיפים את אנרגיית הקפיץ).
+\item \textbf{מיתר אינסופי:} אותה הוכחה עם $\int_{-\infty}^\infty$, ואיבר השפה מתאפס אם $u_x,u_t\to0$ כש־$|x|\to\infty$ (נתונים בעלי תומך סופי).
+\item \textbf{ממברנה (דו־ממד):} $E=\frac\rho2\iint\big(u_t^2+c^2|\nabla u|^2\big)\dd A$; אותה הוכחה עם משפט הדיברגנץ: $\dot E=\rho c^2\oint u_t\,\pd un\dd\ell$, ומתאפס בדיריכלה ($u_t=0$) ובנוימן ($\pd un=0$).
+\item \textbf{צומת של שני מיתרים} ($x<0$: $c_1$; $x>0$: $c_2$; רציפות של $u$ ושל $T_0u_x$) — לא הופיע במבחנים. גל נכנס במשרעת $1$ מוחזר במשרעת $R=\frac{Z_1-Z_2}{Z_1+Z_2}$ ועובר במשרעת $T=\frac{2Z_1}{Z_1+Z_2}$, כאשר $Z_i=\frac{T_0}{c_i}$. מקרי קצה: $Z_2\to\infty$ (קצה קשור) $R=-1$; $Z_2\to0$ (קצה חופשי) $R=+1$.
+\item \tip תשובה מוכנה ל״למה האנרגיה נשמרת בקצה קשור/חופשי״: ״ההספק שהקצה מעביר למיתר הוא (כוח)$\times$(מהירות) $=\mp T_0u_x\cdot u_t$; בקצה קשור המהירות אפס, בקצה חופשי הכוח הרוחבי אפס — בשני המקרים לא נעשית עבודה״.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{הוכחה מלאה: $\frac{\dd E}{\dd t}=0$ לקצוות קשורים/חופשיים (משפט מההרצאה; לא שאלת מבחן)}
+\question מיתר $0\le x\le L$ מקיים $u_{tt}=c^2u_{xx}$, ובכל אחד מהקצוות נתון $u=0$ (קשור) או $u_x=0$ (חופשי). הוכיחו שהאנרגיה $E(t)=\frac12\int_0^L(\rho u_t^2+T_0u_x^2)\dd x$ אינה תלויה בזמן.
+\solution
+\step{1} \textbf{גוזרים מתחת לאינטגרל} (גבולות קבועים, $u$ חלקה):
+\[ \frac{\dd E}{\dd t}=\frac12\int_0^L\Big(\rho\,\pd{}{t}\big(u_t^2\big)+T_0\,\pd{}{t}\big(u_x^2\big)\Big)\dd x=\int_0^L\big(\rho\,u_t\,u_{tt}+T_0\,u_x\,u_{xt}\big)\dd x . \]
+\step{2} \textbf{אינטגרציה בחלקים באיבר השני.} $U=u_x$, $\dd V=u_{xt}\dd x=\pd{}{x}(u_t)\dd x$ \ctwoimp{} $\dd U=u_{xx}\dd x$, $V=u_t$:
+\[ \int_0^LT_0\,u_x\,u_{xt}\dd x=T_0\big[u_x\,u_t\big]_0^L-\int_0^LT_0\,u_{xx}\,u_t\dd x . \]
+\step{3} \textbf{מאחדים ומציבים את המשוואה.}
+\[ \frac{\dd E}{\dd t}=T_0\big[u_xu_t\big]_0^L+\int_0^Lu_t\big(\rho\,u_{tt}-T_0\,u_{xx}\big)\dd x=T_0\big[u_xu_t\big]_0^L+\rho\int_0^Lu_t\underbrace{\big(u_{tt}-c^2u_{xx}\big)}_{=0}\dd x , \]
+כי $T_0=\rho c^2$. נשאר רק איבר השפה:
+\[ \frac{\dd E}{\dd t}=T_0\Big[u_x(L,t)\,u_t(L,t)-u_x(0,t)\,u_t(0,t)\Big]. \]
+\step{4} \textbf{תנאי השפה.} בכל קצה $x_0\in\{0,L\}$ בנפרד: אם קשור, $u(x_0,t)=0$ לכל $t$, גוזרים לפי $t$ ומקבלים $u_t(x_0,t)=0$; אם חופשי, $u_x(x_0,t)=0$. בשני המקרים המכפלה $u_x(x_0,t)u_t(x_0,t)=0$. לכן לכל ארבעת הצירופים (קשור–קשור, קשור–חופשי, חופשי–קשור, חופשי–חופשי):
+\begin{answerbox}\[ \boxed{\frac{\dd E}{\dd t}=0\quad\Longrightarrow\quad E(t)=E(0)=\frac12\int_0^L\Big(\rho\,g(x)^2+T_0\,f'(x)^2\Big)\dd x} \]\end{answerbox}
+כאשר $f=u(x,0)$, $g=u_t(x,0)$.
+\selfcheck דוגמה מפורשת: $u=\sin\frac{\pi x}{L}\cos\frac{\pi ct}{L}$ (קשור–קשור). $\frac\rho2\int u_t^2=\frac{\rho L}{4}\omega_1^2\sin^2\omega_1t$, $\frac{T_0}{2}\int u_x^2=\frac{\rho c^2L}{4}k_1^2\cos^2\omega_1t$, והסכום $\frac{\rho L}{4}\omega_1^2$ קבוע \ctwook. \ ממדים: $\rho u_t^2\dd x$ = (מסה/אורך)(מהירות)$^2$(אורך) = אנרגיה \ctwook.
+\end{rexample}
+
+\begin{rexample}{דעיכת האנרגיה במיתר מרוסן (המדריך המאוחד; הניסוח בסגנון אסף, לא שאלת מבחן)}
+\question הראו שעבור $u_{tt}+2\alpha u_t=c^2u_{xx}$ ב־$[0,L]$, עם $\alpha>0$ ועם $u(0,t)=0$, $u_x(L,t)=0$, האנרגיה $E(t)=\frac12\int_0^L(\rho u_t^2+T_0u_x^2)\dd x$ מקיימת $\frac{\dd E}{\dd t}=-2\alpha\int_0^L\rho u_t^2\dd x\le0$. מתי יש שוויון?
+\solution
+\step{1} כמו ב\eref{55.1}, צעדים 1–2 (הם אינם תלויים במשוואה):
+\[ \frac{\dd E}{\dd t}=T_0\big[u_xu_t\big]_0^L+\rho\int_0^Lu_t\big(u_{tt}-c^2u_{xx}\big)\dd x . \]
+\step{2} \textbf{מציבים את המשוואה:} $u_{tt}-c^2u_{xx}=-2\alpha u_t$:
+\[ \frac{\dd E}{\dd t}=T_0\big[u_xu_t\big]_0^L-2\alpha\int_0^L\rho\,u_t^2\dd x . \]
+\step{3} \textbf{שפה:} ב־$x=0$: $u(0,t)=0$ לכל $t$ \ctwoimp{} $u_t(0,t)=0$. ב־$x=L$: $u_x(L,t)=0$. לכן $[u_xu_t]_0^L=0$.
+\begin{answerbox}\[ \boxed{\frac{\dd E}{\dd t}=-2\alpha\int_0^L\rho\,u_t^2\dd x\ \le\ 0} \]\end{answerbox}
+האינטגרנד $\rho u_t^2\ge0$ ו־$\alpha>0$, ולכן $E$ פונקציה לא־עולה של הזמן. שוויון ($\dot E=0$) רק ברגעים שבהם $u_t\equiv0$ לכל $x$ (המיתר עומד רגעית), או כאשר $\alpha=0$ — ואז חוזרים לשימור המדויק.
+\selfcheck מוד יחיד (sympy): $u=T(t)\sin\frac{\pi x}{2L}$ עם $\ddot T+2\alpha\dot T+\omega^2T=0$; אז $E=\frac{\rho L}{4}(\dot T^2+\omega^2T^2)$ ו־$\dot E=\frac{\rho L}{2}\dot T(\ddot T+\omega^2T)=-\alpha\rho L\dot T^2=-2\alpha\rho\cdot\frac L2\dot T^2$ \ctwook. \ ממדים: $[\alpha]=1/$זמן \ctwoimp{} אנרגיה/זמן \ctwook.
+\end{rexample}
+
+\begin{rexample}{אנרגיה לפי מודים ובדיקת פרסבל למיתר מרוט $u(x,0)=x(L-x)$ (המדריך המאוחד; לא שאלת מבחן)}
+\question מיתר קשור–קשור, $u_{tt}=c^2u_{xx}$, $u=\sum_{n\ge1}(a_n\cos\omega_nt+b_n\sin\omega_nt)\sin k_nx$, $k_n=\frac{n\pi}{L}$, $\omega_n=ck_n$. (א) הוכיחו $E=\frac{\rho L}{4}\sum\omega_n^2(a_n^2+b_n^2)$. (ב) בדקו עבור $u(x,0)=x(L-x)$, $u_t(x,0)=0$, וחשבו בדרך את $\sum_{k\ge0}\frac{1}{(2k+1)^4}$.
+\solution
+\step{1} \textbf{גוזרים את הטור.}
+\[ u_t=\sum_n\omega_n\big(-a_n\sin\omega_nt+b_n\cos\omega_nt\big)\sin k_nx,\qquad u_x=\sum_nk_n\big(a_n\cos\omega_nt+b_n\sin\omega_nt\big)\cos k_nx . \]
+\step{2} \textbf{מעלים בריבוע ומבצעים אינטגרל.} $u_t^2$ הוא סכום כפול על $n,m$; מ־$\int_0^L\sin k_nx\sin k_mx\dd x=\frac L2\delta_{nm}$ נשארים רק האיברים $n=m$. כך גם ל־$u_x^2$ עם $\int_0^L\cos k_nx\cos k_mx\dd x=\frac L2\delta_{nm}$:
+\[ \int_0^Lu_t^2\dd x=\frac L2\sum_n\omega_n^2\big(-a_n\sin\omega_nt+b_n\cos\omega_nt\big)^2,\qquad \int_0^Lu_x^2\dd x=\frac L2\sum_nk_n^2\big(a_n\cos\omega_nt+b_n\sin\omega_nt\big)^2 . \]
+\step{3} \textbf{מחברים.} $E=\frac\rho2\int u_t^2+\frac{\rho c^2}{2}\int u_x^2$, ו־$c^2k_n^2=\omega_n^2$:
+\[ E=\frac{\rho L}{4}\sum_n\omega_n^2\Big[\big(-a_n\sin\omega_nt+b_n\cos\omega_nt\big)^2+\big(a_n\cos\omega_nt+b_n\sin\omega_nt\big)^2\Big]. \]
+פותחים את הסוגריים: האיברים המעורבים $\mp2a_nb_n\sin\omega_nt\cos\omega_nt$ מתבטלים, ונשאר $a_n^2(\sin^2+\cos^2)+b_n^2(\cos^2+\sin^2)=a_n^2+b_n^2$.
+\begin{answerbox}\[ \boxed{E=\frac{\rho L}{4}\sum_{n=1}^\infty\omega_n^2\big(a_n^2+b_n^2\big)} \]\end{answerbox}
+\step{4} \textbf{(ב) המקדמים.} $b_n=0$; $a_n=\frac2L\int_0^Lx(L-x)\sin\frac{n\pi x}{L}\dd x=\frac2L\cdot\frac{2L^3(1-(-1)^n)}{(n\pi)^3}$, כלומר $a_n=0$ ל־$n$ זוגי ו־$a_{2k+1}=\frac{8L^2}{\pi^3(2k+1)^3}$.
+\step{5} \textbf{שני חישובים של $E$.} מהנתונים: $f'=L-2x$, $g=0$:
+\[ E(0)=\frac{\rho c^2}{2}\int_0^L(L-2x)^2\dd x=\frac{\rho c^2}{2}\Big[-\frac{(L-2x)^3}{6}\Big]_0^L=\frac{\rho c^2}{2}\cdot\frac{L^3+L^3}{6}=\frac{\rho c^2L^3}{6}. \]
+מהטור:
+\[ E=\frac{\rho L}{4}\sum_{k\ge0}\frac{(2k+1)^2\pi^2c^2}{L^2}\cdot\frac{64L^4}{\pi^6(2k+1)^6}=\frac{16\rho c^2L^3}{\pi^4}\sum_{k\ge0}\frac{1}{(2k+1)^4}. \]
+משווים: $\frac{16}{\pi^4}\sum\frac{1}{(2k+1)^4}=\frac16$.
+\begin{answerbox}\[ \boxed{E=\frac{\rho\,c^2L^3}{6},\qquad \sum_{k=0}^\infty\frac{1}{(2k+1)^4}=\frac{\pi^4}{96}} \]\end{answerbox}
+\selfcheck הערך $\frac{\pi^4}{96}$ מוכר מהטבלה \ctwook{} (sympy מאשר שהטור מסתכם ל־$\frac{\rho c^2L^3}{6}$). \ ממדים: כאן $u(x,0)=x(L-x)$ נלקח ״כמו שהוא״, ולכן $[E]=\rho c^2L^3$; עם משרעת $h$ ($u=hx(L-x)$) הכול מוכפל ב־$h^2$. \ עם $\rho=1$ מתקבלת הנוסחה שבמדריך המאוחד, $\frac{c^2L^3}{6}$.
+\end{rexample}
+
+\begin{rexample}{הוכחת יחידות הפתרון של משוואת הגלים בשיטת האנרגיה (משפט מההרצאה; לא שאלת מבחן)}
+\question הוכיחו שלבעיה $u_{tt}+2\alpha u_t=c^2u_{xx}+F(x,t)$ ב־$0<x<L$, $t>0$ ($\alpha\ge0$), עם $u(0,t)=h_1(t)$, $u_x(L,t)=h_2(t)$, $u(x,0)=f(x)$, $u_t(x,0)=g(x)$, יש לכל היותר פתרון אחד.
+\solution
+\step{1} \textbf{ההפרש.} יהיו $u_1,u_2$ שני פתרונות, $w=u_1-u_2$. המשוואה ותנאי השפה לינאריים, ולכן המקור והנתונים מתבטלים בחיסור:
+\[ w_{tt}+2\alpha w_t=c^2w_{xx},\qquad w(0,t)=0,\quad w_x(L,t)=0,\qquad w(x,0)=0,\quad w_t(x,0)=0 . \]
+\step{2} \textbf{האנרגיה של $w$ ב־$t=0$.} $w(x,0)=0$ לכל $x$ \ctwoimp{} $w_x(x,0)=0$; וגם $w_t(x,0)=0$. לכן $E_w(0)=\frac\rho2\int_0^L(0+c^2\cdot0)\dd x=0$.
+\step{3} \textbf{האנרגיה אינה עולה.} לפי \eref{55.2} (שפה: $w_t(0,t)=0$, $w_x(L,t)=0$): $\dot E_w=-2\alpha\rho\int_0^Lw_t^2\dd x\le0$, ולכן $E_w(t)\le E_w(0)=0$ לכל $t>0$.
+\step{4} \textbf{האנרגיה אינה שלילית.} $E_w(t)=\frac\rho2\int_0^L(w_t^2+c^2w_x^2)\dd x\ge0$ כי האינטגרנד סכום ריבועים. משני הצעדים: $E_w(t)\equiv0$.
+\step{5} \textbf{מסקנה.} אינטגרל של פונקציה רציפה אי־שלילית שווה אפס רק אם היא אפס זהותית: $w_t\equiv0$ וגם $w_x\equiv0$. לכן $w$ אינה תלויה ב־$t$ ולא ב־$x$, כלומר קבועה, ומ־$w(x,0)=0$ הקבוע הוא אפס.
+\begin{answerbox}\[ \boxed{w\equiv0\quad\Longrightarrow\quad u_1\equiv u_2} \]\end{answerbox}
+ההוכחה זהה לכל צירוף של תנאי שפה מסוג דיריכלה/נוימן (נתונים כלשהם $h_1,h_2$): ב־$w$ הם תמיד הופכים להומוגניים, ואיבר השפה $T_0[w_xw_t]_0^L$ מתאפס.
+\selfcheck איפה נכנס כל נתון? המשוואה — בצעד 3; תנאי השפה — בצעד 3 (איבר השפה); שני תנאי ההתחלה — בצעד 2. אם חסר אחד מהם ההוכחה נופלת (ואכן בלי $u_t(x,0)$ הפתרון אינו יחיד).
+\end{rexample}
+
+\begin{notebox}
+\textbf{מבחנים נוספים מאותו סוג.} במבחני 2007–2025 שבידינו אין שאלה שמוקדשת לאנרגיית המיתר; המתכון משמש כסעיף ״הראו/נמקו״ וכבדיקה עצמית לטורים של \rref{26} ו\rref{27} (משווים $E(0)$ מהנתונים ל־$\frac{\rho L}{4}\sum\omega_n^2(a_n^2+b_n^2)$). שאלות המיתר המרוסן עצמן (\en{2023B-Q3}, \en{2017A-Q3}, \en{2013B-Q2}) פתורות ב\rref{27}.
+\end{notebox}

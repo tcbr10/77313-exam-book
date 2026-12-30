@@ -1,0 +1,687 @@
+% ============================================================
+%  50-E : אשכול ה׳ — פונקציות גרין (מתכונים 38–41)
+% ============================================================
+\providecommand{\xs}{x_<}
+\providecommand{\xg}{x_>}
+\cluster{ה׳}{פונקציות גרין למד״ר ולמד״ח}
+
+\begin{notebox}
+\textbf{מפת האשכול — איזו שיטה לבחור (10 שניות).} בכל האשכול נקודת המקור מסומנת $\xi$ (במבחנים של אסף היא נכתבת $x'$ — זה אותו דבר), ו־$\xs=\min(x,\xi)$, $\xg=\max(x,\xi)$.
+\begin{center}\small
+\begin{tabular}{|p{0.47\linewidth}|p{0.45\linewidth}|}\hline
+\thead{מה רואים בשאלה} & \thead{לאן הולכים}\\\hline
+״מצאו את פונקציית גרין״ / ״השאירו כאינטגרל״ / ״השיטה השנייה״, קטע סופי $[a,b]$ & \rref{38} — שני פתרונות הומוגניים וּורונסקיאן\\\hline
+אופרטור אוילר ($x^2y''$, $xy'$), קצה סינגולרי, $[0,\infty)$, כל הישר, אופרטור לא צמוד & \rref{39}\\\hline
+המקור הוא פונקציה עצמית (למשל $\sin t\cos t$), ״$\omega$ אינו שלם״, ״האם קיים פתרון?״, ״השיטה הראשונה״ & \rref{40} — טור עצמי, פרדהולם\\\hline
+$\lap G=\delta(\vb r-\vb r')$ בחצי מרחב / רבע מישור / עיגול / כדור & \rref{41} — דמויות ונוסחת פואסון\\\hline
+\end{tabular}
+\end{center}
+\textbf{אצל אסף:} ״השיטה הראשונה שלמדנו״ = פיתוח בפונקציות עצמיות (מתכון 40); ״השיטה השנייה״ = בנייה משני פתרונות הומוגניים (מתכונים 38–39). אם לא נאמר באיזו שיטה — בוחרים לפי הטבלה; שתי השיטות נותנות אותה $G$.
+\end{notebox}
+
+% ------------------------------------------------------------
+\recipe{38}{גרין בשיטה 1א׳ (״השיטה השנייה״): שני פתרונות הומוגניים, ורונסקיאן ותפירה בקטע סופי $[a,b]$}
+
+\begin{rtrigger}
+מד״ר לינארית מסדר שני $a_2(x)y''+a_1(x)y'+a_0(x)y=f(x)$ על \textbf{קטע סופי} $[a,b]$ עם תנאי שפה הומוגניים בשני הקצוות, והניסוח: ״מצאו את פונקציית גרין של האופרטור״, ״פתרו בעזרת פונקציית גרין והשאירו כאינטגרל״, ״פתרו $Ly=\delta(x-x')$״, ״רמז: השיטה השנייה שלמדנו״.
+
+\textbf{אם במקום זה רואים:} קצה אינסופי / סינגולרי או $x^2y''$ $\to$ \rref{39}; מקור שהוא פונקציה עצמית אחת, או שאלת קיום (״$\omega$ אינו שלם״) $\to$ \rref{40}; \textbf{תנאי התחלה} בזמן (ולא תנאי שפה) $\to$ גרין סיבתית / דוהאמל, \rref{28}; מד״ח $\to$ \rref{41}.
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{הגדרה.} $G(x,\xi)$ היא התגובה למקור נקודתי ב־$\xi$:
+\[ a_2(x)\pdd{G}{x}+a_1(x)\pd{G}{x}+a_0(x)G=\delta(x-\xi), \]
+ובנוסף $G$ מקיימת, כפונקציה של $x$, את אותם תנאי שפה הומוגניים של הבעיה. פיזיקלית: $G$ היא צורת המיתר תחת כוח נקודתי ב־$\xi$; אלגברית: ״המטריצה ההופכית״ של $L$.
+\textbf{תנאי התפירה ב־$x=\xi$:}
+\[ G(\xi^+,\xi)=G(\xi^-,\xi),\qquad \left.\pd{G}{x}\right|_{x=\xi^+}-\left.\pd{G}{x}\right|_{x=\xi^-}=\frac{1}{a_2(\xi)} . \]
+\begin{keyformula}
+\textbf{המוסכמה הנעולה של הספר} ($y_1$ מקיים את תנאי השפה ב־$a$, $y_2$ את התנאי ב־$b$, שניהם פותרים $Ly=0$):
+\[ \boxed{G(x,\xi)=\frac{y_1(\xs)\,y_2(\xg)}{a_2(\xi)\,W(\xi)}
+=\begin{dcases}\dfrac{y_1(x)\,y_2(\xi)}{a_2(\xi)W(\xi)}, & a\le x<\xi\\ \dfrac{y_1(\xi)\,y_2(x)}{a_2(\xi)W(\xi)}, & \xi<x\le b\end{dcases}}
+\qquad W=y_1y_2'-y_1'y_2 \]
+\[ \boxed{y(x)=\int_a^b G(x,\xi)f(\xi)\dd\xi
+= y_2(x)\int_a^x\frac{y_1(\xi)f(\xi)}{a_2(\xi)W(\xi)}\dd\xi+y_1(x)\int_x^b\frac{y_2(\xi)f(\xi)}{a_2(\xi)W(\xi)}\dd\xi} \]
+\end{keyformula}
+\textbf{כלל החלוקה.} מחלקים \textbf{תמיד} ב־$a_2(\xi)W(\xi)$, כאשר $a_2$ הוא המקדם של $y''$ \textbf{במשוואה כפי שהיא כתובה, עם $\delta$ (או $f$) לבדו באגף ימין}.
+\begin{itemize}
+\item אם המשוואה כבר בצורה צמודה $(py')'+qy=f$ אז $a_2=p$ ו־$a_2W=pW=$ \textbf{קבוע} (בדיקת חישוב מצוינת), ו־$G(x,\xi)=G(\xi,x)$.
+\item \textbf{אם אתם כפלתם את המשוואה ב־$\rho(x)$ כדי להגיע לצורה צמודה}, $\rho=\frac{1}{a_2}e^{\int\frac{a_1}{a_2}\dd x}$, $p=a_2\rho$ — אז גם אגף ימין הוכפל והפך ל־$\rho f$. הפונקציה $\tilde G=\frac{y_1(\xs)y_2(\xg)}{pW}$ (מכנה קבוע, סימטרית) שייכת למשוואה המוכפלת, ולכן
+\[ y(x)=\int_a^b\tilde G(x,\xi)\,\rho(\xi)f(\xi)\dd\xi,\qquad\mheb{כלומר} G(x,\xi)=\tilde G(x,\xi)\,\rho(\xi). \]
+לא מערבבים: $p$ של הצורה הצמודה עם $f$ של המשוואה המקורית.
+\end{itemize}
+\textbf{פתרונות ״מוזזים״ שמקיימים תנאי שפה אוטומטית} (הרחבה: \tref{forms}):
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|}\hline
+\thead{תנאי} & \thead{$y''+k^2y=0$} & \thead{$y''-k^2y=0$} & \thead{$y''=0$}\\\hline
+$y(a)=0$ & $\sin k(x-a)$ & $\sinh k(x-a)$ & $x-a$\\\hline
+$y'(a)=0$ & $\cos k(x-a)$ & $\cosh k(x-a)$ & $1$\\\hline
+$y(b)=0$ & $\sin k(x-b)$ & $\sinh k(x-b)$ & $x-b$\\\hline
+$y'(b)=0$ & $\cos k(x-b)$ & $\cosh k(x-b)$ & $1$\\\hline
+\end{tabular}
+\end{center}
+\textbf{זהויות לוורונסקיאן:} $\sin A\cos B-\cos A\sin B=\sin(A-B)$,\quad $\sinh A\cosh B-\cosh A\sinh B=\sinh(A-B)$.
+
+\textbf{תנאי שפה לא הומוגניים} $y(a)=\alpha$, $y(b)=\beta$: $G$ נבנית תמיד עם תנאים הומוגניים. מוצאים $\phi$ פשוטה שמקיימת את התנאים (ישר $\alpha+\frac{\beta-\alpha}{b-a}(x-a)$, או צירוף של $y_1,y_2$ — ואז $L\phi=0$), מגדירים $v=y-\phi$, ואז $Lv=f-L\phi$ עם תנאים הומוגניים: $y=\phi+\int_a^bG\,(f-L\phi)\dd\xi$.
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{סדרו את המשוואה.} כתבו $a_2y''+a_1y'+a_0y=f$ עם \textbf{כל} האיברים שמכילים את $y$ באגף שמאל (גם $\pm k^2y$, $\omega^2y$ — הם חלק מהאופרטור) ורשמו בצד את $a_2(x)$. \why מ־$a_2$ נקבעת הקפיצה $1/a_2(\xi)$; טעות ב־$a_2$ = טעות בכל הנרמול של $G$.
+\item \textbf{בדקו ש־$G$ קיימת.} לבעיה ההומוגנית ($f=0$, אותם תנאי שפה) צריך להיות רק הפתרון $y\equiv0$. \assaf ״הבעיה ההומוגנית בעלת פתרון טריוויאלי בלבד, ולכן פונקציית גרין קיימת ויחידה״. אם יש פתרון לא טריוויאלי (ערך עצמי אפס; סימן: $W=0$) — עוברים ל\rref{40} (פרדהולם).
+\item \textbf{פתרו את ההומוגנית $Ly=0$} (\tref{ode}): מקדמים קבועים $\Rightarrow$ $e^{rx}$, וכותבים בצורת $\sin,\cos$ או $\sinh,\cosh$; אם יש גורם משותף כמו $e^{-2x}$ — מחלקים בו (רק לצורך ההומוגנית!).
+\item \textbf{בחרו $y_1$ שמקיים את התנאי ב־$a$ ו־$y_2$ שמקיים את התנאי ב־$b$} — מהטבלה למעלה. \why כך כל ענף של $G$ מקיים אוטומטית את תנאי השפה שבצד שלו, ונשארים רק שני תנאי התפירה. \warn $y_1$ ו־$y_2$ הם \textbf{לא} ״שני הפתרונות הבסיסיים״ אלא שני צירופים מיוחדים.
+\item \textbf{ורונסקיאן.} $W(x)=y_1y_2'-y_1'y_2$ (בסדר הזה!), ואז $a_2(\xi)W(\xi)$. בצורה צמודה — לוודא שיצא קבוע. \why הנוסחה $\frac{y_1(\xs)y_2(\xg)}{a_2W}$ רציפה ב־$x=\xi$ באופן אוטומטי, וקפיצת הנגזרת שלה היא $\frac{y_1(\xi)y_2'(\xi)-y_1'(\xi)y_2(\xi)}{a_2(\xi)W(\xi)}=\frac{1}{a_2(\xi)}$ — בדיוק מה שנדרש.
+\item \textbf{כתבו את $G$} בשני ענפים לפי הנוסחה הנעולה. \assaf משפט אחד: ״$G$ רציפה ב־$x=\xi$, נגזרתה קופצת שם ב־$1/a_2(\xi)$ (מאינטגרציה של המשוואה על $[\xi-\epsilon,\xi+\epsilon]$: רק האיבר $a_2G''$ תורם), וכל ענף מקיים את תנאי השפה שלו״.
+\item \textbf{הפתרון.} $y(x)=\int_a^bG(x,\xi)f(\xi)\dd\xi$, ומפצלים ב־$\xi=x$: באינטגרל $\int_a^x$ מתקיים $\xi<x$ ולכן $\xs=\xi$ — שם יושב $y_1(\xi)$ בפנים ו־$y_2(x)$ בחוץ; ב־$\int_x^b$ להפך. אם נאמר ״השאירו כאינטגרל״ — \textbf{עוצרים כאן}. אחרת מחשבים (\tref{integrals}, \tref{di}).
+\item \textbf{בדיקה.} ענף שמאל מקיים את התנאי ב־$a$; ענף ימין את התנאי ב־$b$; רציפות; קפיצה; ואם חושב $y$ — להציב במשוואה.
+\end{enumerate}
+\begin{notebox}
+\textbf{דרך שקולה — ״ארבעה קבועים״ (כך כתובים רוב הפתרונות הרשמיים):} $G=Ay_a+By_b$ עבור $x<\xi$ ו־$G=Cy_a+Dy_b$ עבור $x>\xi$; שני תנאי שפה + רציפות + קפיצה = ארבע משוואות ל־$A,B,C,D$ (שתלויים ב־$\xi$). התוצאה זהה; הנוסחה הנעולה רק חוסכת את האלגברה. אם נתקעתם עם הוורונסקיאן — זו דרך המילוט.
+\end{notebox}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{לחלק ב־$a_2W$, לא לכפול ולא לשכוח את $a_2$.} בפתרון הרשמי של \en{2024A-Q4b} הקבוע $pW$ הופיע בתשובה הממוסגרת כ\textbf{מכפיל} במקום כמחלק — טעות (\eref{38.2}).
+\item \warn \textbf{הקפיצה נקבעת מהמקדם של $y''$ כשבאגף ימין $\delta$ לבדה:} $2y''+y'-y=\delta$ $\Rightarrow$ קפיצה $\frac12$; $-x^2y''-\dots=\delta$ $\Rightarrow$ קפיצה $-\frac{1}{\xi^2}$; $e^{-2x}y''+\dots=\delta$ $\Rightarrow$ קפיצה $e^{2\xi}$. האיבר $a_1y'$ \textbf{אינו} משנה את הקפיצה.
+\item \warn \textbf{גבולות האינטגרלים ב״השאירו כאינטגרל״:} האינטגרל שמוכפל ב־$y_1(x)$ הוא $\int_x^b$ (ולא $\int_0^x$). בפתרון הרשמי של \en{2025B-Q2b} נכתב פעמיים $\int_0^x$ — טעות (\eref{38.1}).
+\item \warn \textbf{סדר הוורונסקיאן.} $W=y_1y_2'-y_1'y_2$ עם $y_1$ = הפתרון של הקצה \textbf{השמאלי}. היפוך הסדר הופך את סימן $G$.
+\item \tip \textbf{סימן צפוי:} עבור $y''-k^2y=\delta$ עם \en{D--D}, $G<0$ (מיתר שנמשך ״למטה״ כי $y''=+\delta$ פירושו שבירה כלפי מעלה של השיפוע). אם יצא $G>0$ — יש טעות סימן.
+\item \tip \textbf{נוימן בשני הקצוות} (\en{2024B-Q4}): $y_1=\cos k(x-a)$, $y_2=\cos k(x-b)$, $W=k\sin k(b-a)$. צריך $\sin k(b-a)\ne0$; אחרת $k^2$ ערך עצמי ואין $G$ רגילה (\rref{40}). עבור $y''=f$ עם \en{N--N} אין $G$ אף פעם ($y\equiv1$ פותר את ההומוגנית).
+\item \tip \textbf{ממדים:} $[G]=[y]/([f]\cdot[x])$. \textbf{סימטריה:} בצורה צמודה $G(x,\xi)=G(\xi,x)$; אם יצאה לא סימטרית — או שהאופרטור לא צמוד (ואז זה בסדר, \rref{39}) או שיש טעות.
+\item \tip \textbf{אם המקור הוא פונקציה עצמית אחת} (כמו $\frac{f_0}{2}\sin 2t$) — אל תחשבו אינטגרלים עם הוורונסקיאן; השיטה הספקטרלית נותנת את התשובה בשתי שורות (\eref{40.1}).
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2025 מועד ב׳, שאלה 2ב (אסף) — \en{2025B-Q2b}}
+\question נתונה $y''(x)-k^2y(x)=f_0e^{2x}$, $x\in[0,\pi]$, כאשר $k,f_0\ne0$ ממשיים. מצאו את פונקציית גרין עבור $y(0)=0$, $y(\pi)=0$ וכתבו את הפתרון (השאירו כאינטגרל).
+\solution
+\step{1} \textbf{סידור.} $a_2=1$, $a_1=0$, $a_0=-k^2$, $f=f_0e^{2x}$. הקפיצה היא $1/a_2=1$.
+\step{2} \textbf{קיום.} ההומוגנית $y''=k^2y$ עם \en{D--D}: $y=A\sinh kx+B\cosh kx$; $y(0)=0\Rightarrow B=0$; $y(\pi)=A\sinh k\pi=0\Rightarrow A=0$ כי $\sinh k\pi\ne0$ לכל $k\ne0$ ממשי. רק הפתרון הטריוויאלי $\Rightarrow$ $G$ קיימת ויחידה \textbf{לכל} $k$ (אין כאן רזוננס: הערכים העצמיים של $\frac{d^2}{dx^2}$ הם $-n^2<0$, ו־$k^2>0$).
+\step{3} \textbf{שני הפתרונות.} מהטבלה: $y_1=\sinh kx$ (מקיים $y_1(0)=0$), $y_2=\sinh k(x-\pi)$ (מקיים $y_2(\pi)=0$).
+\step{4} \textbf{ורונסקיאן.}
+\[ W=y_1y_2'-y_1'y_2=k\big[\sinh kx\cosh k(x-\pi)-\cosh kx\sinh k(x-\pi)\big]=k\sinh\big(kx-k(x-\pi)\big)=k\sinh k\pi . \]
+קבוע — כצפוי, כי $p=1$.
+\step{5} \textbf{פונקציית גרין.}
+\begin{answerbox}
+\[ \boxed{G(x,\xi)=\frac{\sinh(k\xs)\,\sinh\big(k(\xg-\pi)\big)}{k\sinh k\pi}
+=\begin{dcases}\dfrac{\sinh kx\,\sinh k(\xi-\pi)}{k\sinh k\pi}, & 0\le x<\xi\\\dfrac{\sinh k\xi\,\sinh k(x-\pi)}{k\sinh k\pi}, & \xi<x\le\pi\end{dcases}} \]
+\end{answerbox}
+\step{6} \textbf{הפתרון כאינטגרל} (זו התשובה שהשאלה מבקשת):
+\begin{answerbox}
+\[ \boxed{y(x)=\frac{f_0}{k\sinh k\pi}\left[\sinh k(x-\pi)\int_0^x\sinh(k\xi)\,e^{2\xi}\dd\xi+\sinh kx\int_x^\pi\sinh k(\xi-\pi)\,e^{2\xi}\dd\xi\right]} \]
+\end{answerbox}
+\textbf{הערות על הפתרון הרשמי.} (1) שם נבחרו $y_1=e^{kx}-e^{-kx}=2\sinh kx$, $y_2=e^{kx}-e^{2\pi k}e^{-kx}=2e^{k\pi}\sinh k(x-\pi)$, $W=2k(e^{2\pi k}-1)$ — אותה $G$ בדיוק (הקבועים מצטמצמים). (2) \warn באינטגרל השני של $y(x)$ נכתבו שם הגבולות $\int_0^x$ — \textbf{טעות}; הנכון $\int_x^\pi$. (3) כטור עצמי (\rref{40}): $G=-\frac2\pi\sum_{n=1}^\infty\frac{\sin nx\sin n\xi}{n^2+k^2}$; הסכום מתחיל ב־$n=1$ (בפתרון הרשמי נכתב $n=0$ — טעות קולמוס, האיבר $n=0$ ממילא אפס).
+\step{7} \textbf{(רשות — אם מבקשים לחשב.)} פונקציה קדומה (נבדקת בגזירה):
+\[ \int e^{2s}\sinh k(s-s_0)\dd s=\frac{e^{2s}\big[2\sinh k(s-s_0)-k\cosh k(s-s_0)\big]}{4-k^2}\qquad(k\ne2). \]
+לכן
+\[ \begin{aligned}
+I_1&=\int_0^x\sinh(k\xi)e^{2\xi}\dd\xi=\frac{e^{2x}\big[2\sinh kx-k\cosh kx\big]+k}{4-k^2},\\
+I_2&=\int_x^\pi\sinh k(\xi-\pi)e^{2\xi}\dd\xi=\frac{-ke^{2\pi}-e^{2x}\big[2\sinh k(x-\pi)-k\cosh k(x-\pi)\big]}{4-k^2}.
+\end{aligned} \]
+בצירוף $\sinh k(x-\pi)\,I_1+\sinh kx\,I_2$ האיברים עם ״$2$״ מתבטלים, ונשאר
+\[ \begin{aligned}
+&\frac{k e^{2x}\big[\sinh kx\cosh k(x-\pi)-\cosh kx\sinh k(x-\pi)\big]+k\sinh k(x-\pi)-ke^{2\pi}\sinh kx}{4-k^2}\\
+&\qquad=\frac{k\big[e^{2x}\sinh k\pi-\sinh k(\pi-x)-e^{2\pi}\sinh kx\big]}{4-k^2}.
+\end{aligned} \]
+מחלקים ב־$k\sinh k\pi$ וכופלים ב־$f_0$:
+\begin{answerbox}
+\[ \boxed{y(x)=\frac{f_0}{4-k^2}\left[e^{2x}-\frac{\sinh k(\pi-x)+e^{2\pi}\sinh kx}{\sinh k\pi}\right]} \]
+\end{answerbox}
+\selfcheck $y(0)=\frac{f_0}{4-k^2}[1-1]=0$ · $y(\pi)=\frac{f_0}{4-k^2}[e^{2\pi}-e^{2\pi}]=0$ · $\frac{f_0e^{2x}}{4-k^2}$ הוא בדיוק הפתרון הפרטי ($(4-k^2)Ae^{2x}=f_0e^{2x}$), והשאר הומוגני · $G<0$ כצפוי · עבור $k=2$ גם הסוגריים מתאפסים: סינגולריות סליקה ולא רזוננס.
+\end{rexample}
+
+\begin{rexample}{מבחן 2024 מועד א׳, שאלה 4ב (אסף; גם תרגול 6 דוגמה 6) — \en{2024A-Q4b}}
+\question פתרו $e^{-2x}y''(x)-2e^{-2x}y'(x)-\mu(\mu+2)e^{-2x}y(x)=\delta(x-\xi)$ על $x\in[0,1]$, $\mu>0$, עם $y(0)=y(1)=0$. רמז: השתמשו בשיטה השנייה שלמדנו למציאת פונקציית גרין.
+\solution
+\step{1} \textbf{סידור וזיהוי הצורה הצמודה.} $a_2=e^{-2x}$, $a_1=-2e^{-2x}$. מכיוון ש־$(e^{-2x})'=-2e^{-2x}=a_1$, האופרטור הוא
+\[ Ly=\big(e^{-2x}y'\big)'-\mu(\mu+2)e^{-2x}y, \qquad p=a_2=e^{-2x}. \]
+\why $a_1=a_2'$ הוא הסימן לכך שהמשוואה כבר צמודה לעצמה; אז $pW$ חייב לצאת קבוע והקפיצה היא $1/p(\xi)=e^{2\xi}$.
+\step{2} \textbf{הומוגנית.} מחלקים ב־$e^{-2x}$ (מותר: רק לצורך $Ly=0$): $y''-2y'-\mu(\mu+2)y=0$. מציבים $e^{rx}$:
+\[ r^2-2r-\mu(\mu+2)=0\ \Rightarrow\ r=1\pm\sqrt{1+\mu(\mu+2)}=1\pm(\mu+1)\ \Rightarrow\ r=\mu+2,\ -\mu . \]
+כלומר $y=e^{x}\big(Ae^{(\mu+1)x}+Be^{-(\mu+1)x}\big)$ = $e^x$ כפול צירוף של $\sinh,\cosh$ של $(\mu+1)x$.
+\step{3} \textbf{בחירת $y_1,y_2$.} $y_1=e^{x}\sinh\big((\mu+1)x\big)$ מקיים $y_1(0)=0$; $y_2=e^{x}\sinh\big((\mu+1)(x-1)\big)$ מקיים $y_2(1)=0$.
+\step{4} \textbf{ורונסקיאן.} נסמן $y_i=e^xs_i$ עם $s_1=\sinh((\mu+1)x)$, $s_2=\sinh((\mu+1)(x-1))$. אז $y_i'=e^x(s_i+s_i')$ ו־
+\[ W=e^{2x}\big[s_1(s_2+s_2')-(s_1+s_1')s_2\big]=e^{2x}(s_1s_2'-s_1's_2)=e^{2x}(\mu+1)\sinh\big((\mu+1)x-(\mu+1)(x-1)\big)=(\mu+1)e^{2x}\sinh(\mu+1). \]
+\[ a_2(\xi)W(\xi)=e^{-2\xi}\cdot(\mu+1)e^{2\xi}\sinh(\mu+1)=(\mu+1)\sinh(\mu+1)\quad\mheb{— קבוע.} \]
+\step{5} \textbf{התשובה} (הפתרון של המשוואה עם $\delta$ הוא $G$ עצמה):
+\begin{answerbox}
+\[ \boxed{y(x)=G(x,\xi)=\frac{e^{x+\xi}\,\sinh\big((\mu+1)\xs\big)\,\sinh\big((\mu+1)(\xg-1)\big)}{(\mu+1)\sinh(\mu+1)}} \]
+\end{answerbox}
+\textbf{השוואה לתרגול ולפתרון הרשמי.} זהה לצורה האקספוננציאלית של תרגול 6:
+$\dfrac{\big(e^{(\mu+2)\xs}-e^{-\mu\xs}\big)\big(e^{(\mu+2)\xg}-e^{2\mu+2}e^{-\mu\xg}\big)}{(2\mu+2)(e^{2\mu+2}-1)}$.
+\warn בקובץ הפתרון של \en{2024A} (עמ׳ 8) הקבוע $\frac{\mu+1}{e^{\mu+1}}\sinh(\mu+1)$ מופיע בתשובה הממוסגרת \textbf{כמכפיל} במקום כמחלק — טעות: רק עם \textbf{חלוקה} ב־$pW$ קפיצת הנגזרת יוצאת $1/p(\xi)=e^{2\xi}$.
+\selfcheck $x=0$: $\sinh0=0$ · $x=1$: $\sinh((\mu+1)\cdot0)=0$ · סימטריה $x\leftrightarrow\xi$ (אופרטור צמוד) · $G<0$ בתוך הקטע ($\sinh$ של מספר שלילי) · קפיצה: $\frac{W(\xi)}{a_2(\xi)W(\xi)}=e^{2\xi}$.
+\end{rexample}
+
+\begin{rexample}{מבחן 2024 מועד ב׳, שאלה 4 סעיפים ב–ג (אסף) — \en{2024B-Q4}, תנאי נוימן}
+\question (א) נתון $I[y]=\int_0^\ell\big(y^2y'+2y^2-xy-\frac12y'^2\big)\dd x$; כתבו את משוואת אוילר־לגראנז׳ ($\ell\ne0$). (ב) המשוואה מ־(א) היא $\hat Ly=f(x)$ עם $\hat L$ אופרטור מסדר שני. מצאו את פונקציית גרין של $\hat L$ על $[0,\ell]$ עם $y'(0)=y'(\ell)=0$. (ג) כתבו את הפתרון בעזרת פונקציית גרין (השאירו כאינטגרל).
+\solution
+\step{0} \textbf{סעיף (א) בקצרה} (המתכון המלא: \rref{32}). $F_y=2yy'+4y-x$, $F_{y'}=y^2-y'$, $\frac{d}{dx}F_{y'}=2yy'-y''$. אוילר־לגראנז׳ $F_y-\frac{d}{dx}F_{y'}=0$ נותן $4y-x+y''=0$, כלומר
+\[ y''+4y=x\quad\Rightarrow\quad \hat L=\frac{d^2}{dx^2}+4,\qquad f(x)=x,\qquad a_2=1. \]
+(האיבר $y^2y'=\frac{d}{dx}\frac{y^3}{3}$ הוא נגזרת שלמה ואינו תורם — מלכודת מכוונת.)
+\step{1} \textbf{שני הפתרונות.} ההומוגנית $y''+4y=0$: $\cos2x,\sin2x$. נוימן $\Rightarrow$ צורות $\cos$ מוזזות: $y_1=\cos2x$ ($y_1'(0)=-2\sin0=0$), $y_2=\cos2(x-\ell)$ ($y_2'(\ell)=0$).
+\step{2} \textbf{ורונסקיאן.}
+\[ W=\cos2x\cdot\big(-2\sin2(x-\ell)\big)+2\sin2x\cos2(x-\ell)=2\sin\big(2x-2(x-\ell)\big)=2\sin2\ell . \]
+\assaf דרוש $\sin2\ell\ne0$. אם $\ell=\frac{m\pi}{2}$ אז $4=\big(\frac{m\pi}{\ell}\big)^2$ הוא ערך עצמי של בעיית נוימן, $y_1\propto y_2$, ואין פונקציית גרין (ראו הטבלה שבסוף \rref{40}).
+\step{3} \textbf{סעיף (ב).}
+\begin{answerbox}
+\[ \boxed{G(x,\xi)=\frac{\cos(2\xs)\,\cos\big(2(\xg-\ell)\big)}{2\sin2\ell}} \]
+\end{answerbox}
+\step{4} \textbf{סעיף (ג) — כאינטגרל.}
+\begin{answerbox}
+\[ \boxed{y(x)=\int_0^\ell G(x,\xi)\,\xi\dd\xi=\frac{\cos2(x-\ell)}{2\sin2\ell}\int_0^x\xi\cos2\xi\dd\xi+\frac{\cos2x}{2\sin2\ell}\int_x^\ell\xi\cos2(\xi-\ell)\dd\xi} \]
+\end{answerbox}
+\step{5} \textbf{(רשות) חישוב.} בחלקים: $\int\xi\cos2(\xi-c)\dd\xi=\frac{\xi}{2}\sin2(\xi-c)+\frac14\cos2(\xi-c)$. לכן
+\[ \int_0^x\xi\cos2\xi\dd\xi=\frac x2\sin2x+\frac{\cos2x-1}{4},\qquad \int_x^\ell\xi\cos2(\xi-\ell)\dd\xi=\frac14-\frac x2\sin2(x-\ell)-\frac14\cos2(x-\ell). \]
+מציבים; האיברים $\pm\frac14\cos2x\cos2(x-\ell)$ מתבטלים:
+\[ 2\sin2\ell\cdot y=\frac x2\underbrace{\big[\sin2x\cos2(x-\ell)-\cos2x\sin2(x-\ell)\big]}_{\sin2\ell}+\frac14\big[\cos2x-\underbrace{\cos2(x-\ell)}_{\cos2x\cos2\ell+\sin2x\sin2\ell}\big]. \]
+מחלקים ב־$2\sin2\ell$ ומשתמשים ב־$\frac{1-\cos2\ell}{\sin2\ell}=\tan\ell$:
+\begin{answerbox}
+\[ \boxed{y(x)=\frac x4-\frac{\sin2x}{8}+\frac{\tan\ell}{8}\cos2x} \]
+\end{answerbox}
+\selfcheck $y''+4y=x$: $\frac x4\cdot4=x$, ושני האחרים הומוגניים · $y'(0)=\frac14-\frac14=0$ · $y'(\ell)=\frac14-\frac{\cos2\ell}{4}-\frac{\tan\ell\sin2\ell}{4}=\frac14-\frac{\cos2\ell+2\sin^2\ell}{4}=0$ · $\ell\to\frac\pi2$: $\tan\ell\to\infty$ — רזוננס, כצפוי.
+\end{rexample}
+
+\begin{rexample}{מבחן 2018 מועד א׳, שאלה 3 (מאירסון) — \en{2018A-Q3}, מקור $\delta$ בתוך מד״ח}
+\question מצאו פתרון פרטי של משוואת הגלים המאולצת $\pdd{u}{t}-c^2\pdd{u}{x}=\varepsilon\,e^{-t/\tau}\delta(x)$, $\tau>0$, המקיים $u(-L,t)=u(L,t)=0$.
+\solution
+\step{1} \textbf{ניחוש צורת הפתרון הפרטי.} $u_p=e^{-t/\tau}X(x)$. \why המקור הוא מכפלה של $e^{-t/\tau}$ בפונקציה של $x$ בלבד, והגזירה לפי $t$ משחזרת את $e^{-t/\tau}$ (כל גזירה מוציאה $-\frac1\tau$); לכן הגורם הזמני מצטמצם ונשארת מד״ר ב־$x$. (אין רזוננס: $e^{-t/\tau}$ דועך, והאופנים החופשיים של המיתר מתנדנדים.)
+\step{2} \textbf{הצבה.} $\frac{1}{\tau^2}X-c^2X''=\varepsilon\delta(x)$. מחלקים ב־$-c^2$ ומסמנים $\kappa=\frac{1}{c\tau}$:
+\[ X''-\kappa^2X=-\frac{\varepsilon}{c^2}\,\delta(x),\qquad X(\pm L)=0 . \]
+זו בדיוק משוואת גרין של $\frac{d^2}{dx^2}-\kappa^2$ על $[-L,L]$ עם \en{D--D} ומקור ב־$\xi=0$, כפול $-\frac{\varepsilon}{c^2}$: $\ X(x)=-\frac{\varepsilon}{c^2}G(x,0)$.
+\step{3} \textbf{בניית $G$.} $a_2=1$; $y_1=\sinh\kappa(x+L)$ (מתאפס ב־$-L$), $y_2=\sinh\kappa(x-L)$ (מתאפס ב־$L$).
+\[ W=\kappa\big[\sinh\kappa(x+L)\cosh\kappa(x-L)-\cosh\kappa(x+L)\sinh\kappa(x-L)\big]=\kappa\sinh(2\kappa L). \]
+\[ G(x,\xi)=\frac{\sinh\kappa(\xs+L)\,\sinh\kappa(\xg-L)}{\kappa\sinh2\kappa L}. \]
+\step{4} \textbf{הצבת $\xi=0$.} עבור $x<0$: $G(x,0)=\frac{\sinh\kappa(x+L)\sinh(-\kappa L)}{\kappa\sinh2\kappa L}$; עבור $x>0$: $G(x,0)=\frac{\sinh(\kappa L)\sinh\kappa(x-L)}{\kappa\sinh2\kappa L}$. בשני המקרים, עם $\sinh2\kappa L=2\sinh\kappa L\cosh\kappa L$:
+\[ G(x,0)=-\frac{\sinh\kappa(L-|x|)}{2\kappa\cosh\kappa L}. \]
+\step{5} \textbf{חזרה ל־$u_p$.} $X=-\frac{\varepsilon}{c^2}G(x,0)=\frac{\varepsilon}{2c^2\kappa}\frac{\sinh\kappa(L-|x|)}{\cosh\kappa L}$, ו־$\frac{1}{c^2\kappa}=\frac{\tau}{c}$:
+\begin{answerbox}
+\[ \boxed{u_p(x,t)=\frac{\varepsilon\tau}{2c}\,\frac{\sinh\!\big(\frac{L-|x|}{c\tau}\big)}{\cosh\!\big(\frac{L}{c\tau}\big)}\,e^{-t/\tau}} \]
+\end{answerbox}
+\textbf{אותה תשובה כטור (״השיטה הראשונה״, \rref{40}).} הפונקציות העצמיות של \en{D--D} על $[-L,L]$ הן $X_n=\sin\frac{n\pi(x+L)}{2L}$, $\lambda_n=\big(\frac{n\pi}{2L}\big)^2$, $\|X_n\|^2=L$, ו־$X_n(0)=\sin\frac{n\pi}{2}$:
+\[ u_p=\sum_{n=1}^\infty\frac{\varepsilon\tau^2\sin\frac{n\pi}{2}}{L\big[1+\big(\frac{n\pi c\tau}{2L}\big)^2\big]}\,e^{-t/\tau}\sin\frac{n\pi(x+L)}{2L}. \]
+\warn בפתרון הסרוק של \en{2018A} ״השיטה השנייה״ משתמשת ב־$\sin\frac{n\pi x}{2L}$ — שגוי (קובץ התיקון הרשמי: $\sin\frac{n\pi(x+L)}{2L}$), וגם המכנה שם ($1+\frac{\pi^2n^2c^2\tau^2}{L^2}$) חסר את ה־$4$.
+\selfcheck $x=\pm L$: $\sinh0=0$ · זוגיות ב־$x$ (המקור סימטרי) · קפיצה: $X'(0^+)-X'(0^-)=-2\cdot\frac{\varepsilon}{2c^2\kappa}\kappa=-\frac{\varepsilon}{c^2}$ · $u_p>0$ עבור $\varepsilon>0$ · ממדים: $[\varepsilon]=[u]\cdot\frac{\mheb{אורך}}{\mheb{זמן}^2}$, ולכן $\frac{\varepsilon\tau}{c}$ בממדי $u$.
+\end{rexample}
+
+\textbf{מבחנים נוספים מאותו סוג (מתכון 38):}
+\begin{center}\small
+\begin{tabular}{|p{0.16\linewidth}|p{0.33\linewidth}|p{0.42\linewidth}|}\hline
+\thead{מקור} & \thead{מה שונה} & \thead{תשובה}\\\hline
+\en{2015B-Q2a} & $y''=f$, $y(0)=y(1)=0$; $y_1=x$, $y_2=x-1$, $W=1$ & $G=\xs(\xg-1)$;\ $y=(x-1)\int_0^x\xi f\dd\xi+x\int_x^1(\xi-1)f\dd\xi$. סעיף ב׳: מצב יציב של $u_t=u_{xx}+x$ $\Rightarrow$ $u_s''=-x$ $\Rightarrow$ $u_s=\frac{x-x^3}{6}$\\\hline
+\en{2025A-Q4a} & $y''+\omega^2y=\frac{f_0}{2}\sin2t$, \en{D--D} על $[0,\pi]$ — שתי השיטות & \eref{40.1}: $G=\frac{\sin\omega\xs\sin\omega(\xg-\pi)}{\omega\sin\omega\pi}$, $y=\frac{f_0\sin2t}{2(\omega^2-4)}$\\\hline
+\en{2020A-Q1} & $y''+\gamma y'=\sin kx$ — אופרטור לא צמוד & \eref{39.3}\\\hline
+\en{2016B-Q1}, \en{2023A-Q4a} & אופרטור אוילר, קצה סינגולרי / אינסופי & \eref{39.2}, \eref{39.1}\\\hline
+\end{tabular}
+\end{center}
+
+% ------------------------------------------------------------
+\recipe{39}{גרין בשיטה 1ב׳: אופרטור אוילר, קליפה כדורית, תחומים אינסופיים $[0,\infty)$, $\R$ ואופרטורים לא צמודים}
+
+\begin{rtrigger}
+אותה שאלה כמו ב\rref{38} (״מצאו את פונקציית גרין״), אבל לפחות אחד מאלה: (1) המקדמים הם חזקות — $x^2y''$, $xy'$ (\textbf{אופרטור אוילר}; רמז אופייני: ״חפשו פתרון מהצורה $y=x^\alpha$״); (2) קצה \textbf{סינגולרי} ($a_2=0$ שם) עם תנאי ״$|y(0)|<\infty$״; (3) תחום \textbf{אינסופי}: $[0,\infty)$ או כל הישר, עם ״$y(\infty)=0$״ / ״חסום״; (4) אופרטור \textbf{לא צמוד לעצמו} (יש $\gamma y'$ ואין לו ״בן זוג״ ב־$a_2'$).
+
+\textbf{ההבדל מ\rrefs{38}:} שם בוחרים $y_1,y_2$ לפי ערך בקצה; כאן בוחרים לפי \textbf{התנהגות} (חסום / דועך). אין טור עצמי בדיד בתחום אינסופי, ולכן \rref{40} לא רלוונטי כאן.
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{משוואת אוילר (מוסכמה 8, \tref{euler}):} $ax^2y''+bxy'+cy=0$, מציבים $y=x^\alpha$:
+\[ a\,\alpha(\alpha-1)+b\,\alpha+c=0 . \]
+שני שורשים ממשיים: $x^{\alpha_1},x^{\alpha_2}$ · שורש כפול: $x^{\alpha},\ x^{\alpha}\ln x$ · מרוכבים $\sigma\pm i\beta$: $x^\sigma\cos(\beta\ln x),\ x^\sigma\sin(\beta\ln x)$.
+
+\textbf{איך בוחרים $y_1$ (שמאל) ו־$y_2$ (ימין):}
+\begin{center}\small
+\begin{tabular}{|p{0.30\linewidth}|p{0.24\linewidth}|p{0.36\linewidth}|}\hline
+\thead{הקצה} & \thead{התנאי} & \thead{בוחרים}\\\hline
+$x=0$ סינגולרי (אוילר) & $y(0)=0$ או $|y(0)|<\infty$ & החזקה החיובית $x^{\mu}$; לא $x^{-\mu}$, לא $\ln x$\\\hline
+$x\to+\infty$ & $y\to0$ / חסום & $x^{-\mu}$ (אוילר);\quad $e^{-kx}$ (מקדמים קבועים)\\\hline
+$x\to-\infty$ & $y\to0$ / חסום & $e^{+kx}$\\\hline
+קצה רגיל $x=b$ & $y(b)=0$ & צירוף שמתאפס: $\big(\frac xb\big)^{\alpha_1}-\big(\frac xb\big)^{\alpha_2}$\\\hline
+\end{tabular}
+\end{center}
+\begin{keyformula}
+\textbf{הנוסחה היא אותה נוסחה} (המוסכמה הנעולה): $G(x,\xi)=\dfrac{y_1(\xs)\,y_2(\xg)}{a_2(\xi)W(\xi)}$, $W=y_1y_2'-y_1'y_2$. \textbf{תוצאות מוכנות:}
+\[ \begin{aligned}
+&(x^2y')'-\mu(\mu+1)y=\delta(x-\xi)\ \mheb{על}\ [0,\infty): && G=-\frac{1}{2\mu+1}\,\frac{\xs^{\,\mu}}{\xg^{\,\mu+1}}\\
+&y''-k^2y=\delta(x-\xi)\ \mheb{על}\ \R: && G=-\frac{e^{-k|x-\xi|}}{2k}\\
+&y''-k^2y=\delta(x-\xi)\ \mheb{על}\ [0,\infty),\ y(0)=0: && G=-\frac{\sinh(k\xs)\,e^{-k\xg}}{k}\\
+&a_2y''+a_1y'+a_0y=\delta(x-\xi)\ \mheb{על}\ \R\ \mheb{(מקדמים קבועים):} && G=\frac{1}{a_2(r_--r_+)}\begin{dcases}e^{r_+(x-\xi)}, & x<\xi\\ e^{r_-(x-\xi)}, & x>\xi\end{dcases}
+\end{aligned} \]
+בשורה האחרונה $r_\pm$ שורשי $a_2r^2+a_1r+a_0=0$ עם $\mathrm{Re}\,r_+>0>\mathrm{Re}\,r_-$.
+\end{keyformula}
+\textbf{אופרטור לא צמוד} ($a_1\ne a_2'$): הנוסחה תקפה כלשונה, אבל $a_2W$ \textbf{אינו קבוע} ו־$G(x,\xi)\ne G(\xi,x)$ — זה תקין. בדיקת הוורונסקיאן: נוסחת אבל $W(x)=W_0\,e^{-\int\frac{a_1}{a_2}\dd x}$. לחלופין כופלים ב־$\rho=\frac{1}{a_2}e^{\int\frac{a_1}{a_2}}$ ומקבלים $\tilde G$ סימטרית עם $pW$ קבוע, ואז $G(x,\xi)=\tilde G(x,\xi)\rho(\xi)$ (הכלל מ\rref{38}).
+
+\textbf{קליפה כדורית (החלק הרדיאלי של הלפלסיאן בכדור, $\ell=0$):} $(r^2\varphi')'=-Q\,\delta(r-R)$, $\varphi$ חסום ב־$0$ ו־$\varphi(\infty)=0$: $y_1=1$, $y_2=\frac1r$, $pW=r^2\cdot(-\frac{1}{r^2})=-1$, לכן $G(r,\xi)=-\frac{1}{\max(r,\xi)}$ ו־
+\[ \varphi(r)=-Q\,G(r,R)=\begin{dcases}\frac QR, & r<R\\ \frac Qr, & r>R\end{dcases}\qquad\mheb{(קבוע בפנים, קולון בחוץ).} \]
+לכל $\ell$: זו השורה הראשונה במסגרת עם $\mu=\ell$ — $r_<^{\ell}/r_>^{\ell+1}$ מוכר מפיתוח הפוטנציאל (\rref{12}).
+\begin{notebox}
+\textbf{לא להתבלבל — גרין סיבתית (בעיית התחלה בזמן).} אם נתונים \textbf{תנאי התחלה} $y(0),\dot y(0)$ ולא תנאי שפה: $G(t,\tau)=\theta(t-\tau)\dfrac{y_1(\tau)y_2(t)-y_1(t)y_2(\tau)}{a_2(\tau)W(\tau)}$, למשל $\ddot y+\omega^2y$: $\ G=\theta(t-\tau)\frac{\sin\omega(t-\tau)}{\omega}$, ו־$y(t)=y(0)\cos\omega t+\frac{\dot y(0)}{\omega}\sin\omega t+\frac1\omega\int_0^tf(\tau)\sin\omega(t-\tau)\dd\tau$ (דוהאמל). המתכון המלא: \rref{28} (גלים) ו\rref{18} (חום); הנוסחאות: \tref{ode}.
+\end{notebox}
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{סדרו את המשוואה ורשמו את $a_2(x)$ כולל הסימן.} בדקו אם $a_1=a_2'$ (צמוד; אז $p=a_2$). \why הקפיצה היא $1/a_2(\xi)$: באוילר $1/\xi^2$ ולא $1$; עם מינוס מוביל — קפיצה שלילית.
+\item \textbf{פתרו את ההומוגנית.} אוילר: $x^\alpha$ והמשוואה האינדיציאלית; מקדמים קבועים: $e^{rx}$. \why באוילר כל איבר $x^ky^{(k)}$ מחזיר את אותה חזקה $x^\alpha$, ולכן $x^\alpha$ הוא הניחוש שמשחזר את עצמו.
+\item \textbf{מיינו את שני הפתרונות לפי הקצוות.} $y_1$ = זה שמקיים את התנאי בקצה השמאלי, $y_2$ = בימני. \assaf לכתוב במפורש מי נפסל ולמה: ״$x^{-\mu-1}\to\infty$ כאשר $x\to0$, לכן משמאל ל־$\xi$ נשאר רק $x^\mu$; $x^{\mu}\to\infty$ כאשר $x\to\infty$, לכן מימין נשאר רק $x^{-\mu-1}$״ (בהנחה $\mu>0$ — לכתוב את ההנחה).
+\item \textbf{ורונסקיאן ו־$a_2(\xi)W(\xi)$.} בצורה צמודה — לוודא קבוע. באופרטור לא צמוד — לוודא מול נוסחת אבל.
+\item \textbf{כתבו את $G$ בשני ענפים.} אם האופרטור צמוד — בדקו סימטריה. אם לא — \textbf{אל ״תתקנו״} את חוסר הסימטריה.
+\item \textbf{הפתרון:} $y(x)=\int G(x,\xi)f(\xi)\dd\xi$ על כל התחום, מפוצל ב־$\xi=x$ כמו ב\rref{38}.
+\item \textbf{בדיקה בארבעה קבועים} (מומלץ כשיש זמן): $G=Ay_1$ משמאל, $Dy_2$ מימין; רציפות + קפיצה נותנות את $A,D$ — חייב להתלכד עם הנוסחה.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{טעות דפוס בטופס \en{2023A-Q4a}:} מודפס ״$2xy(x)$״; הכוונה $2xy'(x)$ (כך בפתרון הרשמי, וכך ההדרכה $y=x^\alpha$ עובדת). אם בבחינה איבר נראה ״לא אוילרי״ — לשאול את המשגיח/לציין את ההנחה.
+\item \warn \textbf{קפיצה באוילר:} $x^2y''+\dots=\delta$ $\Rightarrow$ $\frac{1}{\xi^2}$; $-x^2y''-\dots=\delta$ $\Rightarrow$ $-\frac{1}{\xi^2}$ (\en{2016B-Q1}); $2y''+\dots=\delta$ $\Rightarrow$ $\frac12$ (\en{2018B-Q1}).
+\item \warn \textbf{״$|y(0)|<\infty$״ הוא תנאי שפה לגיטימי} בקצה סינגולרי — הוא זה שפוסל את $x^{-\lambda}$ או $\ln x$. ״$\lambda\ne0$״ (\en{2016B}) נועד למנוע שורש כפול ($\ln x$).
+\item \warn \textbf{המקור ב־$0$:} ״$=\delta(x)$״ (\en{2018B-Q1}, \en{2018A-Q3}) פירושו פשוט $\xi=0$ — מציבים בסוף.
+\item \tip \textbf{סימן צפוי:} לאופרטורים ״דוחים״ ($y''-k^2y$, $(x^2y')'-\mu(\mu+1)y$) עם תנאי אפס/דעיכה — $G<0$ בכל התחום.
+\item \tip \textbf{בדיקה דרך התמרת פורייה (כל הישר):} במוסכמת הספר $y''\to-k^2\hat y$, ולכן ל־$y''-\kappa^2y=\delta$: $\hat G\propto-\frac{1}{k^2+\kappa^2}$ — לורנציאן שהתמרתו ההפוכה $e^{-\kappa|x|}$ (\tref{ft}).
+\item \tip \textbf{קשר לדמויות:} $-\frac{\sinh(k\xs)e^{-k\xg}}{k}=-\frac{1}{2k}\big[e^{-k|x-\xi|}-e^{-k(x+\xi)}\big]$ — גרין של כל הישר פחות ״דמות״ ב־$-\xi$; זה הרעיון של \rref{41} בממד אחד.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2023 מועד א׳, שאלה 4א (אסף) — \en{2023A-Q4a}, אוילר על $[0,\infty)$}
+\question מצאו את פונקציית גרין של האופרטור $Ly(x)=x^2y''(x)+2xy'(x)-\mu(\mu+1)y(x)$ בקטע $[0,\infty)$ עם תנאי השפה $y(0)=0$, $y(\infty)=0$. הדרכה: חפשו פתרון מהצורה $y=x^\alpha$. (בטופס מודפס $2xy(x)$ — טעות דפוס.)
+\solution
+\step{1} \textbf{סידור.} $a_2=x^2$, $a_1=2x=a_2'$ $\Rightarrow$ האופרטור צמוד: $Ly=(x^2y')'-\mu(\mu+1)y$, $p=x^2$. הקפיצה: $\frac{1}{\xi^2}$. נניח $\mu>0$.
+\step{2} \textbf{הומוגנית.} $y=x^\alpha$: $x^2\cdot\alpha(\alpha-1)x^{\alpha-2}+2x\cdot\alpha x^{\alpha-1}-\mu(\mu+1)x^\alpha=0$, כלומר
+\[ \alpha(\alpha-1)+2\alpha-\mu(\mu+1)=0\ \Rightarrow\ \alpha(\alpha+1)=\mu(\mu+1)\ \Rightarrow\ \alpha_1=\mu,\quad\alpha_2=-\mu-1 . \]
+(בדיקה: $\alpha=-\mu-1$ נותן $(-\mu-1)(-\mu)=\mu(\mu+1)$.)
+\step{3} \textbf{מיון לפי הקצוות.} ליד $x=0$: $x^{-\mu-1}\to\infty$, ואילו $x^\mu\to0$ $\Rightarrow$ $y_1=x^\mu$. כאשר $x\to\infty$: $x^\mu\to\infty$, ואילו $x^{-\mu-1}\to0$ $\Rightarrow$ $y_2=x^{-\mu-1}$.
+\step{4} \textbf{ורונסקיאן.}
+\[ W=x^\mu\cdot\big(-(\mu+1)\big)x^{-\mu-2}-\mu x^{\mu-1}\cdot x^{-\mu-1}=-\frac{(\mu+1)+\mu}{x^2}=-\frac{2\mu+1}{x^2},\qquad pW=-(2\mu+1)\ \mheb{(קבוע).} \]
+\step{5} \textbf{התשובה.}
+\begin{answerbox}
+\[ \boxed{G(x,\xi)=-\frac{1}{2\mu+1}\,\frac{\xs^{\,\mu}}{\xg^{\,\mu+1}}=\begin{dcases}-\frac{x^\mu}{(2\mu+1)\,\xi^{\mu+1}}, & 0\le x<\xi\\ -\frac{\xi^{\mu}}{(2\mu+1)\,x^{\mu+1}}, & x>\xi\end{dcases}} \]
+\end{answerbox}
+\step{6} \textbf{אימות בשיטת ארבעת הקבועים (כך בפתרון הרשמי).} $G=Ax^\mu$ משמאל, $G=Dx^{-\mu-1}$ מימין. רציפות: $A\xi^\mu=D\xi^{-\mu-1}\Rightarrow D=A\xi^{2\mu+1}$. קפיצה:
+\[ -(\mu+1)D\xi^{-\mu-2}-\mu A\xi^{\mu-1}=\frac{1}{\xi^2}\ \Rightarrow\ -(2\mu+1)A\xi^{\mu-1}=\xi^{-2}\ \Rightarrow\ A=-\frac{1}{(2\mu+1)\xi^{\mu+1}},\quad D=-\frac{\xi^{\mu}}{2\mu+1}. \]
+\selfcheck $G(0,\xi)=0$ · $G\to0$ כאשר $x\to\infty$ · סימטריה $x\leftrightarrow\xi$ · $G<0$ · קפיצה: $-\frac{1}{2\mu+1}\big[-\frac{\mu+1}{\xi^2}-\frac{\mu}{\xi^2}\big]=+\frac{1}{\xi^2}$ · עבור $\mu=\ell$ זהו $r_<^\ell/r_>^{\ell+1}$ המוכר מהכדור.
+\end{rexample}
+
+\begin{rexample}{מבחן 2016 מועד ב׳, שאלה 1 (מאירסון) — \en{2016B-Q1}, קצה סינגולרי, מקדם מוביל שלילי, לא צמוד}
+\question מצאו את פונקציית גרין של $\hat Ly=-x^2y''-xy'+\lambda^2y$ על $0<x<1$, $\lambda\ne0$, עם $|y(0)|<\infty$ ו־$y(1)=0$.
+\solution
+\step{1} \textbf{סידור.} $a_2=-x^2$, $a_1=-x$. $a_2'=-2x\ne a_1$ $\Rightarrow$ \textbf{לא} בצורה צמודה. הקפיצה: $\frac{1}{a_2(\xi)}=-\frac{1}{\xi^2}$.
+\step{2} \textbf{הומוגנית.} $x^\alpha$: $-\alpha(\alpha-1)-\alpha+\lambda^2=0\Rightarrow\alpha^2=\lambda^2\Rightarrow\alpha=\pm\lambda$. ניקח $\lambda>0$ (ל־$\lambda<0$ מחליפים $\lambda\to|\lambda|$; $\lambda\ne0$ מבטיח שני שורשים שונים).
+\step{3} \textbf{מיון.} חסום ב־$0$: $y_1=x^{\lambda}$ ($x^{-\lambda}$ מתבדר). מתאפס ב־$1$: $y_2=x^{-\lambda}-x^{\lambda}$.
+\step{4} \textbf{ורונסקיאן.}
+\[ W=x^\lambda\big(-\lambda x^{-\lambda-1}-\lambda x^{\lambda-1}\big)-\lambda x^{\lambda-1}\big(x^{-\lambda}-x^{\lambda}\big)=-\frac{\lambda}{x}-\lambda x^{2\lambda-1}-\frac{\lambda}{x}+\lambda x^{2\lambda-1}=-\frac{2\lambda}{x}. \]
+\[ a_2(\xi)W(\xi)=(-\xi^2)\cdot\Big(-\frac{2\lambda}{\xi}\Big)=2\lambda\,\xi\qquad\mheb{(לא קבוע — כי האופרטור לא צמוד; תקין).} \]
+\step{5} \textbf{התשובה.}
+\begin{answerbox}
+\[ \boxed{G(x,\xi)=\frac{\xs^{\,\lambda}\big(\xg^{-\lambda}-\xg^{\,\lambda}\big)}{2\lambda\,\xi}
+=\begin{dcases}\frac{x^{\lambda}\big(\xi^{-\lambda}-\xi^{\lambda}\big)}{2\lambda\,\xi}, & 0<x<\xi\\ \frac{\xi^{\lambda}\big(x^{-\lambda}-x^{\lambda}\big)}{2\lambda\,\xi}, & \xi<x<1\end{dcases}} \]
+\end{answerbox}
+\step{6} \textbf{אותו דבר דרך הצורה הצמודה (הדרך של הפתרון הרשמי) — הדגמת כלל ה־$\rho$.} כופלים ב־$\rho=-\frac1x$: $\ xy''+y'-\frac{\lambda^2}{x}y=(xy')'-\frac{\lambda^2}{x}y$, $p=x$, ואגף ימין הופך ל־$\rho(x)\delta(x-\xi)=-\frac1\xi\delta(x-\xi)$. כעת $pW=x\cdot(-\frac{2\lambda}{x})=-2\lambda$ קבוע, $\tilde G=\frac{y_1(\xs)y_2(\xg)}{-2\lambda}$ סימטרית, ו־$G=\tilde G\cdot\rho(\xi)=\frac{y_1(\xs)y_2(\xg)}{2\lambda\xi}$ — אותה תשובה. מי ששוכח את הגורם $\rho(\xi)$ מקבל תשובה שגויה בגורם $-\frac1\xi$.
+\selfcheck $x\to0$: $x^\lambda\to0$ חסום · $x=1$: $1-1=0$ · $G>0$ (האופרטור הוא ״מינוס״ אופרטור דוחה) · קפיצה: $\frac{W(\xi)}{a_2W}=\frac{-2\lambda/\xi}{2\lambda\xi}=-\frac{1}{\xi^2}$ · $G$ אינה סימטרית (הגורם $\frac1\xi$) — צפוי.
+\end{rexample}
+
+\begin{rexample}{מבחן 2020 מועד א׳, שאלה 1 (מאירסון) — \en{2020A-Q1}, אופרטור לא צמוד $y''+\gamma y'$}
+\question נתון $\mathcal L=\frac{d^2}{dx^2}+\gamma\frac{d}{dx}$ והמשוואה $\mathcal Ly=\sin kx$ עם $y(0)=y(L)=0$. מצאו את פונקציית גרין וכתבו את הפתרון בצורה אינטגרלית.
+\solution
+\step{1} \textbf{סידור.} $a_2=1$, $a_1=\gamma$, $a_0=0$; $a_2'=0\ne\gamma$ $\Rightarrow$ לא צמוד. קפיצה $1$.
+\step{2} \textbf{הומוגנית וקיום.} $r^2+\gamma r=0\Rightarrow r=0,-\gamma$: $y=A+Be^{-\gamma x}$. עם \en{D--D}: $A+B=0$ ו־$A+Be^{-\gamma L}=0$ $\Rightarrow$ $B(e^{-\gamma L}-1)=0\Rightarrow B=A=0$. רק טריוויאלי $\Rightarrow$ $G$ קיימת.
+\step{3} \textbf{בחירה.} $y_1=1-e^{-\gamma x}$ (מתאפס ב־$0$);\quad $y_2=1-e^{\gamma(L-x)}$ (מתאפס ב־$L$).
+\step{4} \textbf{ורונסקיאן.} $y_1'=\gamma e^{-\gamma x}$, $y_2'=\gamma e^{\gamma(L-x)}$:
+\[ W=(1-e^{-\gamma x})\gamma e^{\gamma(L-x)}-\gamma e^{-\gamma x}\big(1-e^{\gamma(L-x)}\big)=\gamma e^{\gamma L}e^{-\gamma x}-\gamma e^{-\gamma x}=\gamma\big(e^{\gamma L}-1\big)e^{-\gamma x}. \]
+(שני האיברים $\mp\gamma e^{\gamma L-2\gamma x}$ התבטלו. בדיקה מול אבל: $W\propto e^{-\int\gamma\dd x}=e^{-\gamma x}$.)
+\step{5} \textbf{פונקציית גרין} — מחלקים ב־$a_2(\xi)W(\xi)=\gamma(e^{\gamma L}-1)e^{-\gamma\xi}$, כלומר כופלים ב־$e^{\gamma\xi}$:
+\begin{answerbox}
+\[ \boxed{G(x,\xi)=\frac{\big(1-e^{-\gamma\xs}\big)\big(1-e^{\gamma(L-\xg)}\big)\,e^{\gamma\xi}}{\gamma\,\big(e^{\gamma L}-1\big)}} \]
+\end{answerbox}
+\step{6} \textbf{הפתרון כאינטגרל.} בתוך האינטגרלים: $(1-e^{-\gamma\xi})e^{\gamma\xi}=e^{\gamma\xi}-1$ ו־$(1-e^{\gamma(L-\xi)})e^{\gamma\xi}=e^{\gamma\xi}-e^{\gamma L}$:
+\begin{answerbox}
+\[ \boxed{y(x)=\frac{1}{\gamma(e^{\gamma L}-1)}\left[\big(1-e^{\gamma(L-x)}\big)\int_0^x\big(e^{\gamma\xi}-1\big)\sin k\xi\dd\xi+\big(1-e^{-\gamma x}\big)\int_x^L\big(e^{\gamma\xi}-e^{\gamma L}\big)\sin k\xi\dd\xi\right]} \]
+\end{answerbox}
+\step{7} \textbf{(רשות) צורה סגורה — בדרך הישירה, לבדיקה.} פתרון פרטי $y_p=A\sin kx+B\cos kx$ (\why המקור $\sin kx$, והאיבר $\gamma y'$ מערבב $\sin\leftrightarrow\cos$, לכן צריך את שניהם): $-k^2A-\gamma kB=1$, $-k^2B+\gamma kA=0$ $\Rightarrow$ $A=-\frac{1}{k^2+\gamma^2}$, $B=-\frac{\gamma}{k(k^2+\gamma^2)}$. אז $y=y_p+C_1+C_2e^{-\gamma x}$, ומ־$y(0)=y(L)=0$, עם $D=k(k^2+\gamma^2)(e^{\gamma L}-1)$:
+\[ y(x)=-\frac{k\sin kx+\gamma\cos kx}{k(k^2+\gamma^2)}+\frac{e^{\gamma L}(\gamma\cos kL+k\sin kL)-\gamma}{D}+\frac{e^{\gamma L}\big(\gamma-\gamma\cos kL-k\sin kL\big)}{D}\,e^{-\gamma x}. \]
+(זהות עם האינטגרל של שלב 6 נבדקה מספרית.)
+\selfcheck $G(0,\xi)=G(L,\xi)=0$ · $G$ לא סימטרית בגלל $e^{\gamma\xi}$ — צפוי · כלל ה־$\rho$: $\rho=e^{\gamma x}$, $(e^{\gamma x}y')'=e^{\gamma x}f$, $pW=\gamma(e^{\gamma L}-1)$ קבוע, $G=\tilde G\,e^{\gamma\xi}$ · גבול $\gamma\to0$: $G\to\frac{(\gamma\xs)(-\gamma(L-\xg))}{\gamma\cdot\gamma L}=\frac{\xs(\xg-L)}{L}$ — גרין של $y''$ על $[0,L]$.
+\end{rexample}
+
+\begin{rexample}{מבחן 2010 מועד ב׳, שאלה 2 (וגם חוברת המבחנים עמ׳ 19 שאלה 2) — \en{2010B-Q2}, כל הישר}
+\question מצאו את פונקציית גרין של האופרטור $Ly=y''-y$ הפועל על פונקציות $y(x)$ חסומות על $-\infty<x<\infty$.
+\solution
+\step{1} $a_2=1$ (קפיצה $1$), צמוד ($p=1$). הומוגנית: $e^{x}$, $e^{-x}$.
+\step{2} \textbf{מיון.} חסום כאשר $x\to-\infty$: $y_1=e^{x}$ ($e^{-x}$ מתפוצץ שם). חסום כאשר $x\to+\infty$: $y_2=e^{-x}$.
+\step{3} $W=e^{x}\cdot(-e^{-x})-e^{x}\cdot e^{-x}=-2$.
+\step{4} $G=\frac{e^{\xs}e^{-\xg}}{-2}$, ו־$\xg-\xs=|x-\xi|$:
+\begin{answerbox}
+\[ \boxed{G(x,\xi)=-\frac12\,e^{-|x-\xi|}},\qquad y(x)=-\frac12\int_{-\infty}^{\infty}e^{-|x-\xi|}f(\xi)\dd\xi . \]
+\end{answerbox}
+(באופן כללי ל־$y''-k^2y$: $G=-\frac{e^{-k|x-\xi|}}{2k}$.)
+\step{5} \textbf{אימות בהתמרת פורייה} (מוסכמת הספר, \tref{ft}): $G''\to-k^2\hat G$, $\delta(x-\xi)\to\frac{e^{ik\xi}}{\sqrt{2\pi}}$, לכן $\hat G=-\frac{e^{ik\xi}}{\sqrt{2\pi}(k^2+1)}$ ו־
+\[ G=-\frac{1}{2\pi}\int_{-\infty}^{\infty}\frac{e^{-ik(x-\xi)}}{k^2+1}\dd k=-\frac{1}{2\pi}\cdot\pi e^{-|x-\xi|}=-\frac12e^{-|x-\xi|}. \]
+\selfcheck רציפה ב־$x=\xi$ · קפיצה: $-\frac12(-1)-\big(-\frac12(+1)\big)=1$ · דועכת בשני הכיוונים · סימטרית ושלילית · תלויה רק ב־$x-\xi$ (אופרטור עם מקדמים קבועים על כל הישר).
+\end{rexample}
+
+\begin{rexample}{מבחן 2018 מועד ב׳, שאלה 1 (מאירסון) — \en{2018B-Q1}, מקדם מוביל $2$ ואיבר $y'$}
+\question פתרו $2y''(x)+y'(x)-y(x)=\delta(x)$ על $-\infty<x<\infty$ עם $y(x\to\pm\infty)=0$.
+\solution
+\step{1} $a_2=2$ $\Rightarrow$ קפיצה $\frac12$ (האיבר $y'$ לא משנה אותה). המקור ב־$\xi=0$.
+\step{2} $2r^2+r-1=0\Rightarrow r=\frac{-1\pm3}{4}$: $r_+=\frac12$, $r_-=-1$.
+\step{3} דועך ב־$-\infty$: $y_1=e^{x/2}$; דועך ב־$+\infty$: $y_2=e^{-x}$.
+\step{4} $W=e^{x/2}(-e^{-x})-\frac12e^{x/2}e^{-x}=-\frac32e^{-x/2}$;\quad $a_2W(\xi=0)=2\cdot(-\frac32)=-3$.
+\begin{answerbox}
+\[ \boxed{y(x)=G(x,0)=\begin{dcases}-\tfrac13e^{x/2}, & x<0\\ -\tfrac13e^{-x}, & x>0\end{dcases}} \]
+\end{answerbox}
+\selfcheck רציף ב־$0$ ($-\frac13$) · קפיצה: $y'(0^+)-y'(0^-)=\frac13-\big(-\frac16\big)=\frac12$ · מתאים לנוסחה $\frac{1}{a_2(r_--r_+)}=\frac{1}{2\cdot(-\frac32)}=-\frac13$.
+\end{rexample}
+
+\textbf{מבחנים ותרגילים נוספים מאותו סוג (מתכון 39):}
+\begin{center}\small
+\begin{tabular}{|p{0.17\linewidth}|p{0.37\linewidth}|p{0.37\linewidth}|}\hline
+\thead{מקור} & \thead{מה שונה} & \thead{תשובה}\\\hline
+תרגול 6, דוגמה 5 & $xu''+u'=(xu')'=f$ על $[0,1]$, $u(1)=0$, $u(0)$ סופי; $y_1=1$, $y_2=\ln x$, $pW=1$ & $G=\ln\xg$; עבור $f=x$: $u=\frac{x^2-1}{4}$\\\hline
+דוגמת המדריך המאוחד & $x^2y''+xy'-y=\delta(x-\xi)$ על $(0,1]$, $|y(0)|<\infty$, $y(1)=0$; $y_1=x$, $y_2=x-\frac1x$, $W=\frac2x$, $a_2W=2\xi$ & $G=\dfrac{\xs\big(\xg-\frac{1}{\xg}\big)}{2\xi}$ (לא סימטרית)\\\hline
+חוברת עמ׳ 19, שאלה 2 & זהה ל־\en{2010B-Q2} & \eref{39.4}\\\hline
+\en{2016A-Q3} & $u_{tt}-u_{xx}=\delta(x-\frac\pi2)$, תנאי \textbf{התחלה} אפס — גרין סיבתית לכל אופן: $\ddot T_n+n^2T_n=F_n$ $\Rightarrow$ $T_n=\frac{F_n}{n^2}(1-\cos nt)$ & $u=\sum_{j\ge0}\frac{2(-1)^j}{\pi(2j+1)^2}\big(1-\cos(2j+1)t\big)\sin(2j+1)x$; הפתרון המלא ב\rref{28}\\\hline
+\en{2018A-Q3} & $X''-\kappa^2X=-\frac{\varepsilon}{c^2}\delta(x)$ על $[-L,L]$ (קטע סופי) & \eref{38.4}\\\hline
+\end{tabular}
+\end{center}
+
+% ------------------------------------------------------------
+\recipe{40}{גרין בשיטה 2 (״השיטה הראשונה״, ספקטרלית): פיתוח בפונקציות עצמיות של $(L-\Lambda)y=f$, אלטרנטיבת פרדהולם וגרין מוכללת}
+
+\begin{rtrigger}
+מד״ר מסדר שני על \textbf{קטע סופי} עם תנאי שפה הומוגניים, שבה האופרטור ״הפשוט״ ($y''$, או אופרטור שטורם–ליוביל מוכר) מופיע יחד עם פרמטר: $y''+\omega^2y=f$, $y''-k^2y=f$, $u''+u=\epsilon\sin x$, ואחד מהבאים:
+״פתרו בעזרת פונקציות עצמיות / טור״, ״השיטה הראשונה שלמדנו״, ״$\omega$ אינו שלם״ (= הבטחה שאין תהודה), ״עבור אילו ערכים קיים פתרון?״, ״מצאו תנאי על $f$״, או שהמקור $f$ הוא \textbf{פונקציה עצמית אחת} (למשל $\sin t\cos t=\frac12\sin2t$).
+
+\textbf{אם במקום זה רואים:} ״השיטה השנייה״ או בקשה לצורה סגורה של $G$ $\to$ \rref{38}; קצה אינסופי / אוילר $\to$ \rref{39} (שם אין טור בדיד); מד״ח עם $\lap G=\delta$ $\to$ \rref{41}; אותו רעיון בתוך מד״ח עם מקור (פיתוח $u=\sum T_n(t)X_n(x)$) $\to$ \rref{18}.
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{שתי שפות לאותו דבר} (בוחרים אחת וכותבים במפורש באיזו עובדים):
+\begin{itemize}
+\item \textbf{שפת הספר (מוסכמה 4):} $y''+ky=f$, עם $X_n''=-\lambda_nX_n$ ואותם תנאי שפה. אז $X_n''+kX_n=(k-\lambda_n)X_n$.
+\item \textbf{שפת תרגול 6 / המדריך המאוחד:} $(\hat L-\Lambda)y=f$ עם $\hat Lu_n=\lambda_n^{(L)}u_n$. עבור $\hat L=\frac{d^2}{dx^2}$: $\lambda_n^{(L)}=-\lambda_n$ (שלילי!), ו־$y''+\omega^2y$ פירושו $\Lambda=-\omega^2$.
+\end{itemize}
+\begin{keyformula}
+\[ \boxed{y=\sum_n c_nX_n,\qquad c_n=\frac{f_n}{k-\lambda_n},\qquad f_n=\frac{\int_a^bf\,X_n\,w\dd x}{\|X_n\|^2},\quad \|X_n\|^2=\int_a^bX_n^2\,w\dd x} \]
+\[ \boxed{G(x,\xi)=\sum_n\frac{X_n(x)\,X_n(\xi)}{\|X_n\|^2\,(k-\lambda_n)}}\qquad\Big(=\sum_n\frac{u_n(x)\,u_n(\xi)}{\lambda_n^{(L)}-\Lambda}\Big) \]
+בשפת התרגול $u_n=X_n/\|X_n\|$ מנורמלות, ולכן אין מכנה $\|X_n\|^2$.
+\end{keyformula}
+\textbf{תבניות נפוצות} (הרחבה: \tref{sl}):
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|}\hline
+\thead{תנאים על $[0,L]$} & \thead{$X_n$} & \thead{$\lambda_n$} & \thead{$\|X_n\|^2$}\\\hline
+\en{D--D} & $\sin\frac{n\pi x}{L}$, $n\ge1$ & $\big(\frac{n\pi}{L}\big)^2$ & $\frac L2$\\\hline
+\en{N--N} & $\cos\frac{n\pi x}{L}$, $n\ge0$ & $\big(\frac{n\pi}{L}\big)^2$ & $L$ ($n=0$), $\frac L2$ ($n\ge1$)\\\hline
+\en{D--N} & $\sin\frac{(n+\frac12)\pi x}{L}$, $n\ge0$ & $\big(\frac{(n+\frac12)\pi}{L}\big)^2$ & $\frac L2$\\\hline
+\end{tabular}
+\end{center}
+על $[0,\pi]$ \en{D--D}: $X_n=\sin nx$, $\lambda_n=n^2$, $\|X_n\|^2=\frac\pi2$, ולכן עבור $y''+\omega^2y=f$: \ $G=\frac2\pi\sum_{n\ge1}\frac{\sin nx\sin n\xi}{\omega^2-n^2}$.
+
+\textbf{אלטרנטיבת פרדהולם.} אם $k=\lambda_m$ (ערך עצמי — לבעיה ההומוגנית יש פתרון $X_m\ne0$), אז אין $G$ רגילה, ופתרון קיים \textbf{אם״ם}
+\[ \boxed{\int_a^bf(x)\,X_m(x)\,w(x)\dd x=0}\qquad\Rightarrow\qquad y=y_p+C\,X_m\ \ (C\ \mheb{שרירותי}). \]
+\textbf{גרין מוכללת (מתוקנת)} $G_m$: פותרת $LG_m=\delta(x-\xi)-\frac{X_m(x)X_m(\xi)}{\|X_m\|^2}$ (מוציאים את האופן הבעייתי מהמקור), ובטור: $G_m=\sum_{n\ne m}\frac{X_nX_n(\xi)}{\|X_n\|^2(k-\lambda_n)}$. דוגמה מוכנה: $y''=f$, \en{N--N} על $[0,L]$ ($X_0=1$): $G_m=-\frac{x^2+\xi^2}{2L}+\xg$ (עד קבוע), ו־$y=\int_0^LG_mf\dd\xi+C$ בתנאי $\int_0^Lf\dd x=0$.
+
+\textbf{זהויות לזיהוי מקור שהוא פונקציה עצמית} (\tref{trig}): $\sin t\cos t=\frac12\sin2t$, $\sin^3x=\frac34\sin x-\frac14\sin3x$, $\cos^2x=\frac12(1+\cos2x)$.
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{זהו את האופרטור והפרמטר.} כתבו $y''+ky=f$ (או $(py')'+qy+kwy=f$): מה $k$, מה $f$, מה תנאי השפה. \why הפונקציות העצמיות נקבעות רק מהחלק ״הקבוע״ של האופרטור ומתנאי השפה; הפרמטר $k$ רק מזיז את הערכים העצמיים. \warn כל האיברים עם $y$ (כמו $\omega^2y$, $-k^2y$) הם חלק מהאופרטור ולא מהמקור.
+\item \textbf{בעיית הערכים העצמיים עם אותם תנאי שפה} (\tref{sl}): $X_n$, $\lambda_n$, $\|X_n\|^2$. \assaf ״$X_n''+\lambda_nX_n=0$ עם אותם תנאי שפה; $\{X_n\}$ שלמה ואורתוגונלית (בעיית שטורם–ליוביל רגולרית), ולכן אפשר לפרוס בה את $y$ ואת $f$״.
+\item \textbf{בדיקת קיום (תהודה).} האם $k=\lambda_m$ לאיזה $m$? למשל $y''+\omega^2y$ עם \en{D--D} על $[0,\pi]$: תהודה אם״ם $\omega^2=n^2$, כלומר $\omega$ שלם. \assaf ״$\omega$ אינו שלם $\Rightarrow$ $k-\lambda_n=\omega^2-n^2\ne0$ לכל $n$ $\Rightarrow$ הבעיה ההומוגנית בעלת פתרון טריוויאלי בלבד ו־$G$ קיימת ויחידה״. אם יש תהודה — קפצו לצעד 7.
+\item \textbf{פרסו את המקור.} \hl{קודם בודקים בעין} אם $f$ כבר צירוף סופי של $X_n$ (אחרי זהות טריגונומטרית). אם כן — \textbf{טריק המוד הבודד}: $f_n$ נקראים ישירות, אין אף אינטגרל, ובטור נשאר איבר אחד. אחרת: $f_n=\frac{1}{\|X_n\|^2}\int fX_nw$ (\tref{integrals}).
+\item \textbf{הציבו $y=\sum c_nX_n$ והשוו מקדמים.} $y''+ky=\sum c_n(k-\lambda_n)X_n=\sum f_nX_n$ $\Rightarrow$ $c_n=\frac{f_n}{k-\lambda_n}$. \why אורתוגונליות: כפל ב־$X_m$ ואינטגרציה משאירה רק $m=n$. \assaf ״כל $X_n$ מקיים את תנאי השפה, ולכן גם הטור״.
+\item \textbf{כתבו את התשובה}, ואם התבקשה $G$ — את הטור $G=\sum\frac{X_n(x)X_n(\xi)}{\|X_n\|^2(k-\lambda_n)}$ ואת $y=\int G f\dd\xi$. \why הצבת $f=\sum f_mX_m$ ב־$\int Gf\dd\xi$ ושימוש ב־$\int X_nX_m=\|X_n\|^2\delta_{nm}$ מחזירה בדיוק את $c_n$ של צעד 5 — זה ״קריסת קרונקר״ של הפתרון הרשמי.
+\item \textbf{אם יש תהודה ($k=\lambda_m$) — פרדהולם.} מחשבים $f_m$ (או $\int fX_mw$):
+\begin{itemize}
+\item $f_m\ne0$ $\Rightarrow$ \textbf{אין פתרון}. \assaf ״המקור מאלץ את האופן $X_m$ בתדירות העצמית שלו; משוואת המקדם היא $0\cdot c_m=f_m\ne0$ — סתירה״.
+\item $f_m=0$ $\Rightarrow$ \textbf{אינסוף פתרונות}: $c_m$ חופשי, שאר ה־$c_n$ כרגיל; $y=y_p+CX_m$. ה־$G$ המתאימה היא המוכללת (בלי האיבר $n=m$).
+\end{itemize}
+\item \textbf{בדיקה.} כל איבר מקיים את תנאי השפה; $c_n$ דועכים כמו $f_n/n^2$; אם קל — מציבים פתרון סגור (וריאציית פרמטרים או ניחוש, \tref{guess}) ומשווים ערך בנקודה.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{סימן המכנה.} בשפת הספר המכנה $k-\lambda_n$; בשפת התרגול $\lambda_n^{(L)}-\Lambda$. עבור $y''+\omega^2y$: שניהם נותנים $\omega^2-n^2$. עבור $y''-k^2y$ (\en{2025B-Q2b}): $-k^2-n^2=-(n^2+k^2)$, ולכן $G=-\frac2\pi\sum\frac{\sin nx\sin n\xi}{n^2+k^2}$ — \textbf{שלילית}. מי שכותב $\frac{1}{n^2-\omega^2}$ מקבל תשובה בסימן הפוך.
+\item \warn \textbf{הנרמול.} $G$ מחולקת ב־$\|X_n\|^2$; עם $u_n=\sqrt{\frac2\pi}\sin nx$ המנורמלות הגורם $\frac2\pi$ כבר בפנים. אל תכפילו אותו פעמיים, ואל תשכחו אותו.
+\item \warn \textbf{״$\omega$ אינו שלם״} אינו קישוט — זו ההבטחה ש־$\omega^2\ne n^2$. בתשובה של \en{2025A-Q4a} יש בעיה רק ב־$\omega=2$ (המוד היחיד שמאולץ). כתבו: ״עבור $\omega=2$ אין פתרון; עבור $\omega$ שלם אחר — אינסוף פתרונות $y+B\sin\omega t$״.
+\item \warn \textbf{מוד $n=0$ בנוימן.} ב־\en{N--N} יש $X_0=1$, $\lambda_0=0$. עבור $y''=f$ זה \textbf{תמיד} תהודה: צריך $\int_0^Lf=0$. פיזיקלית: מוט מבודד עם מקור חום — אין מצב עמיד אלא אם סך המקור אפס (\rref{17}). ב־$y''+4y$ עם \en{N--N} על $[0,\ell]$ (\en{2024B-Q4}): תהודה כש־$4=\big(\frac{m\pi}{\ell}\big)^2$, כלומר $\sin2\ell=0$.
+\item \tip \textbf{שקילות לשיטה השנייה:} כש־$W=0$ בבניית \rref{38} — זה בדיוק המקרה $k=\lambda_m$ כאן. ולהפך: כשמותר לבחור, מקור של מוד אחד $\Rightarrow$ כאן (שתי שורות); מקור כללי ובקשה לצורה סגורה $\Rightarrow$ \rref{38}.
+\item \tip \textbf{אופרטור לא צמוד} ($y''+\gamma y'$): הפונקציות העצמיות אינן אורתוגונליות במשקל $1$. כופלים קודם ב־$\rho=e^{\gamma x}$ לצורה צמודה, ואז $w=\rho$ (או עוברים ל\rref{38}).
+\item \tip \textbf{נוסח מוכן ל״הסבירו במילים״:} ״$G$ קיימת אם״ם הבעיה ההומוגנית בעלת הפתרון הטריוויאלי בלבד, כלומר הפרמטר אינו ערך עצמי. כשהוא ערך עצמי, פתרון קיים רק אם המקור אורתוגונלי לפונקציה העצמית המתאימה (פרדהולם), ואז הוא לא יחיד״.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2025 מועד א׳, שאלה 4א (אסף) — \en{2025A-Q4a}, שתי השיטות}
+\question נתונה $y''(t)+\omega^2y(t)=f_0\sin t\cos t$, $f_0$ קבוע. פתרו באמצעות פונקציית גרין על $[0,\pi]$ עם $y(0)=y(\pi)=0$; $\omega$ אינו שלם.
+\solution
+\step{1} \textbf{זיהוי.} $k=\omega^2$, תנאי \en{D--D} על $[0,\pi]$. קודם כל המקור: $f=f_0\sin t\cos t=\frac{f_0}{2}\sin2t$ — \textbf{פונקציה עצמית אחת} ($n=2$). בשפת התרגול: $\hat L=\frac{d^2}{dt^2}$, $\Lambda=-\omega^2$.
+\step{2} \textbf{בעיית ערכים עצמיים.} $X_n=\sin nt$, $\lambda_n=n^2$, $\|X_n\|^2=\frac\pi2$, $n\ge1$ (או מנורמלות $u_n=\sqrt{\frac2\pi}\sin nt$).
+\step{3} \textbf{קיום.} $\omega\notin\mathbb Z$ $\Rightarrow$ $\omega^2-n^2\ne0$ לכל $n$ $\Rightarrow$ $G$ קיימת.
+\step{4} \textbf{גרין כטור (השיטה הראשונה, כמו בפתרון הרשמי).}
+\[ G(t,t')=\sum_{n=1}^\infty\frac{X_n(t)X_n(t')}{\|X_n\|^2(\omega^2-n^2)}=\frac2\pi\sum_{n=1}^\infty\frac{\sin nt\,\sin nt'}{\omega^2-n^2}. \]
+\step{5} \textbf{הפתרון — קריסת קרונקר.} $\int_0^\pi\sin nt'\sin2t'\dd t'=\frac\pi2\delta_{n2}$ (\tref{integrals}), לכן
+\[ y(t)=\int_0^\pi G(t,t')\,\frac{f_0}{2}\sin2t'\dd t'=\frac2\pi\cdot\frac{f_0}{2}\sum_{n=1}^\infty\frac{\sin nt}{\omega^2-n^2}\cdot\frac\pi2\delta_{n2}=\frac{f_0}{2}\,\frac{\sin2t}{\omega^2-4}. \]
+(בשפת השלבים: $f_2=\frac{f_0}{2}$, שאר ה־$f_n=0$, ו־$c_2=\frac{f_0/2}{\omega^2-4}$.)
+\begin{answerbox}
+\[ \boxed{y(t)=\frac{f_0\,\sin2t}{2(\omega^2-4)}},\qquad G(t,t')=\frac2\pi\sum_{n=1}^\infty\frac{\sin nt\,\sin nt'}{\omega^2-n^2}=\frac{\sin(\omega t_<)\,\sin\omega(t_>-\pi)}{\omega\sin\omega\pi} \]
+\end{answerbox}
+\step{6} \textbf{השיטה השנייה (צורה סגורה, \rref{38}) — לבדיקה.} $a_2=1$. $y_1=\sin\omega t$ ($y_1(0)=0$), $y_2=\sin\omega(t-\pi)$ ($y_2(\pi)=0$):
+\[ W=\omega\big[\sin\omega t\cos\omega(t-\pi)-\cos\omega t\sin\omega(t-\pi)\big]=\omega\sin\big(\omega t-\omega(t-\pi)\big)=\omega\sin\omega\pi\ne0, \]
+ולכן $G=\frac{\sin(\omega t_<)\sin\omega(t_>-\pi)}{\omega\sin\omega\pi}$ (שוויון לטור נבדק מספרית). הפתרון: $y=\frac{f_0/2}{\omega\sin\omega\pi}\big[y_2(t)I_1+y_1(t)I_2\big]$ עם (בעזרת $\sin A\sin B=\frac12[\cos(A-B)-\cos(A+B)]$)
+\[ I_1=\int_0^t\sin\omega s\sin2s\dd s=\frac{2\sin\omega t\cos2t-\omega\cos\omega t\sin2t}{\omega^2-4}, \]
+\[ I_2=\int_t^\pi\sin\omega(s-\pi)\sin2s\dd s=-\frac{2\sin\omega(t-\pi)\cos2t-\omega\cos\omega(t-\pi)\sin2t}{\omega^2-4}. \]
+בצירוף $y_2I_1+y_1I_2$ איברי ה־$\cos2t$ מתבטלים ($2\sin\omega t\sin\omega(t-\pi)\cos2t$ מופיע פעם ב־$+$ ופעם ב־$-$), ונשאר
+\[ \frac{\omega\sin2t}{\omega^2-4}\big[\sin\omega t\cos\omega(t-\pi)-\cos\omega t\sin\omega(t-\pi)\big]=\frac{\omega\sin2t\,\sin\omega\pi}{\omega^2-4}. \]
+מחלקים ב־$\omega\sin\omega\pi$ וכופלים ב־$\frac{f_0}{2}$ — אותה תוצאה. (הפתרון הרשמי מעיר בצדק שהדרך הזאת ארוכה בהרבה.)
+\step{7} \textbf{דרך ישירה (לבדיקה).} ניחוש $A\sin2t$ (\why המקור $\sin2t$ ואין איבר $y'$, לכן אין צורך ב־$\cos2t$): $(\omega^2-4)A=\frac{f_0}{2}$. הומוגני $B\sin\omega t+C\cos\omega t$: $y(0)=0\Rightarrow C=0$; $y(\pi)=B\sin\omega\pi=0\Rightarrow B=0$ (כי $\omega\notin\mathbb Z$).
+\step{8} \textbf{מה אם $\omega$ שלם} (״למה נאמר $\omega$ אינו שלם?״). $\omega^2=m^2$ ערך עצמי. פרדהולם: $\int_0^\pi\sin2t\sin mt\dd t=\frac\pi2\delta_{m2}$. עבור $\omega=2$ — שונה מאפס $\Rightarrow$ \textbf{אין פתרון}; עבור $\omega=1,3,4,\dots$ — אפס $\Rightarrow$ \textbf{אינסוף פתרונות} $y=\frac{f_0\sin2t}{2(m^2-4)}+B\sin mt$.
+\selfcheck $y''+\omega^2y=\frac{f_0(\omega^2-4)\sin2t}{2(\omega^2-4)}=\frac{f_0}{2}\sin2t=f_0\sin t\cos t$ \checkmark · $y(0)=y(\pi)=0$ \checkmark · ממדים: $[y]=[f_0]/[\omega^2]$ \checkmark · $\omega\to2$: מתבדר — תהודה, כצפוי.
+\end{rexample}
+
+\begin{rexample}{תרגול 6, דוגמה 1 — טור עצמי כשהמקור \emph{אינו} מוד אחד}
+\question פתרו $u''+u=\epsilon\sin x$ על $[0,\frac\pi2]$ עם $u(0)=u(\frac\pi2)=0$, בפיתוח בפונקציות עצמיות.
+\solution
+\step{1} $k=1$, \en{D--D} עם $L=\frac\pi2$. בשפת התרגול: $\hat L=\frac{d^2}{dx^2}$, $\Lambda=-1$.
+\step{2} $X_n=\sin2nx$ ($\frac{n\pi x}{L}=2nx$), $\lambda_n=4n^2$, $\|X_n\|^2=\frac L2=\frac\pi4$. קיום: $1\ne4n^2$ לכל $n\ge1$ \checkmark.
+\step{3} \textbf{פריסת המקור.} $\sin x$ \textbf{אינו} מוד של הקטע הזה (המודים הם $\sin2x,\sin4x,\dots$), לכן צריך אינטגרל. עם $\sin2nx\sin x=\frac12[\cos(2n-1)x-\cos(2n+1)x]$:
+\[ \int_0^{\pi/2}\sin2nx\,\sin x\dd x=\frac12\left[\frac{\sin(2n-1)x}{2n-1}-\frac{\sin(2n+1)x}{2n+1}\right]_0^{\pi/2}. \]
+עם $\sin\frac{(2n-1)\pi}{2}=-(-1)^n$ ו־$\sin\frac{(2n+1)\pi}{2}=(-1)^n$:
+\[ \int_0^{\pi/2}\sin2nx\sin x\dd x=\frac{(-1)^{n+1}}{2}\left[\frac{1}{2n-1}+\frac{1}{2n+1}\right]=\frac{(-1)^{n+1}}{2}\cdot\frac{4n}{4n^2-1}=\frac{2n(-1)^n}{1-4n^2}. \]
+לכן $f_n=\frac{\epsilon}{\pi/4}\cdot\frac{2n(-1)^n}{1-4n^2}=\frac{8\epsilon}{\pi}\,\frac{n(-1)^n}{1-4n^2}$.
+\step{4} $c_n=\frac{f_n}{k-\lambda_n}=\frac{f_n}{1-4n^2}$.
+\begin{answerbox}
+\[ \boxed{u(x)=\frac{8\epsilon}{\pi}\sum_{n=1}^\infty\frac{n(-1)^n}{(1-4n^2)^2}\sin2nx=-\frac{\epsilon}{2}\,x\cos x} \]
+\end{answerbox}
+\step{5} \textbf{השוואה לצורה הסגורה.} ניחוש בתהודה (המקור $\sin x$ פותר את ההומוגנית $u''+u=0$, לכן כופלים ב־$x$, \tref{guess}): $u_p=-\frac\epsilon2x\cos x$. בדיקה: $(x\cos x)''=-2\sin x-x\cos x$, ולכן $(-\frac\epsilon2x\cos x)''+(-\frac\epsilon2x\cos x)=\epsilon\sin x$ \checkmark. ו־$u_p(0)=0$, $u_p(\frac\pi2)=-\frac\epsilon2\cdot\frac\pi2\cdot0=0$ — התנאים כבר מתקיימים, אז אין הומוגני.
+\begin{warnbox}
+\warn בהערה שבדף התרגול כתוב $-\epsilon x\cos x$ — חסר גורם $\frac12$ ($(-x\cos x)''+(-x\cos x)=2\sin x$). הטור נכון; השוויון לטור נבדק מספרית.
+\end{warnbox}
+\selfcheck הטור והצורה הסגורה שווים מספרית (למשל ב־$x=0.7$: שניהם $-0.2677\epsilon$) \checkmark · כל איבר מתאפס ב־$0$ וב־$\frac\pi2$ \checkmark · $c_n\sim\frac{1}{n^3}$ — התכנסות מהירה \checkmark.
+\end{rexample}
+
+\begin{rexample}{תרגול 6, דוגמאות 2–3 — פרדהולם: אפס או אינסוף פתרונות}
+\question פתרו $u''+u=\epsilon\sin x$ ואחר כך $u''+u=\epsilon\sin2x$, על $[0,\pi]$ עם $u(0)=u(\pi)=0$.
+\solution
+\step{1} \textbf{בדיקת קיום.} $k=1$, \en{D--D} על $[0,\pi]$: $X_n=\sin nx$, $\lambda_n=n^2$. $k=1=\lambda_1$ — \textbf{תהודה}. הבעיה ההומוגנית $u''+u=0$ עם התנאים מתקיימת ע״י $X_1=\sin x\ne0$, ולכן אין $G$ רגילה. פרדהולם: פתרון קיים אם״ם $\int_0^\pi f\sin x\dd x=0$.
+\step{2} \textbf{$f=\epsilon\sin x$:} $\int_0^\pi\epsilon\sin^2x\dd x=\frac{\epsilon\pi}{2}\ne0$ $\Rightarrow$ \textbf{אין פתרון}. בדיקה ישירה: הפרטי $-\frac\epsilon2x\cos x$ (תהודה, \eref{40.2}), הכללי $-\frac\epsilon2x\cos x+A\sin x+B\cos x$; $u(0)=0\Rightarrow B=0$; $u(\pi)=-\frac\epsilon2\pi\cdot(-1)=\frac{\epsilon\pi}{2}\ne0$ — ושום $A$ לא מתקן, כי $\sin\pi=0$.
+\step{3} \textbf{$f=\epsilon\sin2x$:} $\int_0^\pi\sin2x\sin x\dd x=0$ $\Rightarrow$ \textbf{אינסוף פתרונות}. פריסה: $c_n(1-n^2)=f_n$, ורק $f_2=\epsilon\ne0$ $\Rightarrow$ $c_2=\frac{\epsilon}{1-4}=-\frac\epsilon3$; המשוואה ל־$c_1$ היא $0\cdot c_1=0$ — $c_1$ חופשי.
+\begin{answerbox}
+\[ f=\epsilon\sin x:\ \mheb{אין פתרון};\qquad f=\epsilon\sin2x:\ \boxed{u(x)=-\frac{\epsilon}{3}\sin2x+C\sin x,\quad C\ \mheb{שרירותי}} \]
+\end{answerbox}
+\selfcheck $(-\frac\epsilon3\sin2x)''+(-\frac\epsilon3\sin2x)=\frac{4\epsilon}{3}\sin2x-\frac\epsilon3\sin2x=\epsilon\sin2x$ \checkmark · $C\sin x$ פותר את ההומוגנית ומתאפס בקצוות \checkmark.
+\end{rexample}
+
+\begin{rexample}{דוגמת המדריך המאוחד (עמ׳ 62) — פרדהולם עם פרמטר וגרין מוכללת}
+\question פתרו $y''+y=\cos x+\alpha\sin x$ על $[0,\pi]$ עם $y(0)=y(\pi)=0$. עבור איזה $\alpha$ קיים פתרון? מצאו אותו בעזרת גרין מוכללת.
+\solution
+\step{1} \textbf{תהודה.} $k=1=\lambda_1$ ($X_1=\sin x$). פרדהולם:
+\[ \int_0^\pi\sin x\,(\cos x+\alpha\sin x)\dd x=\underbrace{\int_0^\pi\sin x\cos x\dd x}_{0}+\alpha\frac\pi2=\frac{\alpha\pi}{2}=0\ \Rightarrow\ \boxed{\alpha=0}. \]
+\step{2} \textbf{גרין מוכללת} — מוציאים את האופן $n=1$: $\ G_{\rm gen}(x,\xi)=\frac2\pi\sum_{n=2}^\infty\frac{\sin nx\,\sin n\xi}{1-n^2}$.
+\step{3} \textbf{פריסת $\cos x$ בסינוסים} (\tref{fourier}): $f_n=\frac2\pi\int_0^\pi\cos x\sin nx\dd x=\frac{2n\big(1+(-1)^n\big)}{\pi(n^2-1)}$ ל־$n\ge2$ ($f_1=0$). רק $n=2j$ זוגיים שורדים: $f_{2j}=\frac{8j}{\pi(4j^2-1)}$.
+\step{4} $c_{2j}=\frac{f_{2j}}{1-4j^2}=-\frac{8j}{\pi(4j^2-1)^2}$, ו־$c_1=C$ חופשי.
+\begin{answerbox}
+\[ \boxed{y(x)=C\sin x-\frac{8}{\pi}\sum_{j=1}^\infty\frac{j}{(4j^2-1)^2}\sin2jx=\frac x2\sin x+C'\sin x}\qquad(\alpha=0) \]
+\end{answerbox}
+\step{5} \textbf{צורה סגורה (לבדיקה).} $y_p=\frac x2\sin x$ (תהודה עם $\cos x$ $\Rightarrow$ כפל ב־$x$): $(\frac x2\sin x)''=\cos x-\frac x2\sin x$ $\Rightarrow$ $y_p''+y_p=\cos x$ \checkmark, ו־$y_p(0)=y_p(\pi)=0$. רכיב ה־$\sin x$ של $y_p$ הוא $\frac2\pi\int_0^\pi\frac x2\sin^2x\dd x=\frac\pi4$, ולכן הטור $=\frac x2\sin x-\frac\pi4\sin x$ — נבדק מספרית; ההפרש נבלע ב־$C$.
+\selfcheck עבור $\alpha\ne0$: הפרטי של $\alpha\sin x$ הוא $-\frac\alpha2x\cos x$, ו־$y(\pi)=\frac{\alpha\pi}{2}\ne0$ — אין פתרון, בהתאם לפרדהולם \checkmark.
+\end{rexample}
+
+\textbf{מבחנים נוספים מאותו סוג (מתכון 40):}
+\begin{center}\small
+\begin{tabular}{|p{0.17\linewidth}|p{0.42\linewidth}|p{0.32\linewidth}|}\hline
+\thead{מקור} & \thead{מה שונה} & \thead{תשובה / איפה}\\\hline
+\en{2025B-Q2b} & $y''-k^2y=f_0e^{2x}$, \en{D--D} על $[0,\pi]$; $G$ כטור & $G=-\frac2\pi\sum_{n\ge1}\frac{\sin nx\sin n\xi}{n^2+k^2}$; צורה סגורה \eref{38.1}\\\hline
+\en{2018A-Q3} & $X''-\kappa^2X=-\frac{\varepsilon}{c^2}\delta(x)$ על $[-L,L]$ — טור ב־$\sin\frac{n\pi(x+L)}{2L}$ & \eref{38.4}\\\hline
+\en{2024B-Q4} & $y''+4y=x$, \en{N--N} על $[0,\ell]$; $\sin2\ell=0$ $\Rightarrow$ תהודה & \eref{38.3}\\\hline
+\en{2025A-Q2} & חום עם מקור קבוע ונוימן מכל הצדדים — מוד $n=0$, תנאי פרדהולם נכשל & \rref{17}\\\hline
+\end{tabular}
+\end{center}
+
+\textbf{טבלת קיום — מתי אין פונקציית גרין רגילה} (\en{$X''+\lambda X=0$}, הפרמטר $k$ ב־$y''+ky=f$):
+\begin{center}\small
+\begin{tabular}{|c|c|c|}\hline
+\thead{תנאים על $[0,L]$} & \thead{$G$ לא קיימת כאשר} & \thead{תנאי פרדהולם}\\\hline
+\en{D--D} & $k=\big(\frac{n\pi}{L}\big)^2$, $n\ge1$ & $\int_0^Lf\sin\frac{n\pi x}{L}\dd x=0$\\\hline
+\en{N--N} & $k=\big(\frac{n\pi}{L}\big)^2$, $n\ge0$ (גם $k=0$!) & $\int_0^Lf\cos\frac{n\pi x}{L}\dd x=0$ ($k=0$: $\int_0^Lf=0$)\\\hline
+\en{D--N}, \en{N--D} & $k=\big(\frac{(n+\frac12)\pi}{L}\big)^2$, $n\ge0$ & $\int_0^Lf\,X_n\dd x=0$\\\hline
+מחזוריים & $k=\big(\frac{2n\pi}{L}\big)^2$, $n\ge0$ & $f$ אורתוגונלית ל־$\cos$ ול־$\sin$ של המוד\\\hline
+$y''-k^2y$, $k\ne0$ (כל תנאי) & לעולם לא (אין ערך עצמי שלילי) & —\\\hline
+\end{tabular}
+\end{center}
+
+% ------------------------------------------------------------
+\recipe{41}{פונקציית גרין למד״ח: $\lap G=\delta(\vb r-\vb r')$ בדו־ממד ובתלת־ממד — שיטת הדמויות ונוסחת פואסון}
+
+\begin{rtrigger}
+מד״ח אליפטית $\lap u=f$ (פואסון/לפלס) ב־\textbf{דו־ממד או תלת־ממד}, והשאלה מבקשת ״פונקציית גרין״, ״מקור נקודתי / מטען נקודתי ליד משטח מוארק״, ״שיטת הדמויות״, או נוסחה אינטגרלית לפתרון בעיית דיריכלה. התחום: כל המרחב, חצי־מרחב $z>0$ / חצי־מישור $y>0$, רבע מישור $x,y>0$, עיגול או כדור ברדיוס $a$.
+
+\textbf{אם במקום זה רואים:} מד״ר עם $\delta(x-\xi)$ $\to$ \rref{38}–\rref{40}; חצי מישור עם נתון שפה מפורש ($\delta'$, מדרגה) שנפתר בהתמרת פורייה $\to$ \rref{11} (שם כל שאלות המבחן מהסוג הזה); עיגול/כדור עם נתון שהוא סכום הרמוניות $\to$ \rref{1}, \rref{12} (טור, בלי אינטגרל).
+\end{rtrigger}
+
+\begin{ringredients}
+\begin{keyformula}
+\textbf{גרין של כל המרחב} ($\lap G_0=\delta(\vb r-\vb r')$, \textbf{סימן שלילי} בתלת־ממד):
+\[ \boxed{\mheb{3D:}\ G_0=-\frac{1}{4\pi|\vb r-\vb r'|}\qquad\qquad \mheb{2D:}\ G_0=\frac{1}{2\pi}\ln|\vb r-\vb r'|=\frac{1}{4\pi}\ln\big[(x-x')^2+(y-y')^2\big]} \]
+\textbf{נוסחת הייצוג} (משפט גרין השני; $\hat n'$ נורמל \textbf{החוצה} מ־$\Omega$; $\lap u=f$ ב־$\Omega$):
+\[ \boxed{u(\vb r)=\int_\Omega G(\vb r,\vb r')f(\vb r')\dd V'+\oint_{\partial\Omega}\Big[u\,\pd{G}{n'}-G\,\pd{u}{n'}\Big]\dd A'} \]
+דיריכלה: בוחרים $G=0$ על השפה $\Rightarrow$ $u=\int Gf+\oint u\,\partial_{n'}G$. נוימן (תחום אינסופי): $\partial_{n'}G=0$ $\Rightarrow$ $u=\int Gf-\oint G\,\partial_{n'}u$.
+\end{keyformula}
+\textbf{שיטת הדמויות:} $G=G_0+H$, כאשר $H$ הוא סכום של מקורות ״דמות״ \textbf{מחוץ} ל־$\Omega$ (ולכן $\lap H=0$ בתוך $\Omega$), שמבטלים את $G$ (דיריכלה) או את $\partial_nG$ (נוימן) על השפה. $\vb r'=(x',y',z')$ הוא המקור, $\vb r'^{*}$ הדמות.
+\begin{center}\small\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|p{0.17\linewidth}|p{0.21\linewidth}|p{0.53\linewidth}|}\hline
+\thead{תחום} & \thead{דמויות} & \thead{$G$}\\\hline
+חצי־מרחב $z>0$, דיריכלה & $\vb r'^{*}=(x',y',-z')$, מטען $-1$ & $-\frac{1}{4\pi|\vb r-\vb r'|}+\frac{1}{4\pi|\vb r-\vb r'^{*}|}$\\\hline
+חצי־מרחב $z>0$, נוימן & אותה נקודה, מטען $+1$ & $-\frac{1}{4\pi|\vb r-\vb r'|}-\frac{1}{4\pi|\vb r-\vb r'^{*}|}$\\\hline
+חצי־מישור $y>0$, דיריכלה & $(x',-y')$, מטען $-1$ & $\frac{1}{4\pi}\ln\dfrac{(x-x')^2+(y-y')^2}{(x-x')^2+(y+y')^2}$\\\hline
+חצי־מישור $y>0$, נוימן & $(x',-y')$, מטען $+1$ & $\frac{1}{4\pi}\ln\Big[\big((x-x')^2+(y-y')^2\big)\big((x-x')^2+(y+y')^2\big)\Big]$\\\hline
+רבע מישור $x,y>0$, דיריכלה & $(-x',y')$, $(x',-y')$ מטען $-1$; $(-x',-y')$ מטען $+1$ & $\frac{1}{4\pi}\ln\dfrac{\big[(x-x')^2+(y-y')^2\big]\big[(x+x')^2+(y+y')^2\big]}{\big[(x+x')^2+(y-y')^2\big]\big[(x-x')^2+(y+y')^2\big]}$\\\hline
+עיגול $r<a$, דיריכלה & נקודת ההיפוך $\vb r'^{*}=\frac{a^2}{r'^2}\vb r'$ & $\frac{1}{2\pi}\Big[\ln|\vb r-\vb r'|-\ln\Big(\frac{r'}{a}\,|\vb r-\vb r'^{*}|\Big)\Big]$\\\hline
+כדור $r<a$, דיריכלה & $\vb r'^{*}=\frac{a^2}{r'^2}\vb r'$, מטען $-\frac{a}{r'}$ & $-\frac{1}{4\pi|\vb r-\vb r'|}+\frac{a/r'}{4\pi|\vb r-\vb r'^{*}|}$\\\hline
+\end{tabular}
+\end{center}
+\textbf{גרעיני פואסון} (= $\partial_{n'}G$ על השפה; $u=\oint u\,\partial_{n'}G\dd A'$ כש־$f=0$):
+\[ \begin{aligned}
+&\mheb{חצי־מישור:}\ u=\frac{y}{\pi}\int_{-\infty}^{\infty}\frac{u(x',0)\dd x'}{(x-x')^2+y^2}
+&&\mheb{חצי־מרחב:}\ u=\frac{z}{2\pi}\iint\frac{u(x',y',0)\dd x'\dd y'}{\big[(x-x')^2+(y-y')^2+z^2\big]^{3/2}}\\
+&\mheb{עיגול:}\ u=\frac{1}{2\pi}\int_0^{2\pi}\frac{(a^2-r^2)\,u(a,\theta')\dd\theta'}{a^2+r^2-2ar\cos(\theta-\theta')}
+&&\mheb{כדור:}\ u=\frac{a(a^2-r^2)}{4\pi}\oint\frac{u(a,\Omega')\dd\Omega'}{|\vb r-\vb r'|^3}\Big|_{r'=a}
+\end{aligned} \]
+כל הבניות והגרעינים בטבלה נבדקו ב־\en{sympy} ($\lap G=0$ מחוץ למקור, $G=0$ או $\partial_nG=0$ על השפה, הגרעין המתקבל).
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{כתבו את $G_0$ לפי הממד.} 3D: $-\frac{1}{4\pi R}$; 2D: $\frac{1}{2\pi}\ln R$, עם $R=|\vb r-\vb r'|$. \why בתלת־ממד $\lap\frac1r=-4\pi\delta$, לכן צריך את המקדם $-\frac{1}{4\pi}$; בדו־ממד $\oint\nabla(\frac{1}{2\pi}\ln r)\cdot\hat n\dd\ell=\frac{1}{2\pi r}\cdot2\pi r=1$. \assaf ״$G_0$ הרמונית לכל $\vb r\ne\vb r'$, והשטף שלה דרך ספרה (מעגל) קטנה סביב המקור הוא $1$, ולכן $\lap G_0=\delta$״.
+\item \textbf{בנו את הדמויות.} לכל שפה מישורית — שיקוף של המקור דרכה: סימן $-$ לדיריכלה, $+$ לנוימן. בפינה ($90^\circ$): שלוש דמויות, הסימנים מתחלפים (שתי השיקופות היחידות $-$, הדמות האלכסונית $+$). לעיגול/כדור: נקודת ההיפוך $\frac{a^2}{r'^2}\vb r'$, עם מטען $-\frac{a}{r'}$ בכדור, או $\ln\frac{r'}{a}$ בעיגול. \assaf ״כל הדמויות נמצאות מחוץ ל־$\Omega$, ולכן $H$ הרמונית בתוך $\Omega$ ו־$\lap G=\delta$ שם; בנוסף $G$ מקיימת את תנאי השפה — ולכן זו פונקציית גרין, ומיחידות בעיית דיריכלה היא היחידה״.
+\item \textbf{בדקו את תנאי השפה בהצבה.} על $z=0$: $|\vb r-\vb r'|=|\vb r-\vb r'^{*}|$, לכן $G=0$ (דיריכלה) או $\partial_zG=0$ (נוימן). בעיגול: על $r=a$ מתקיים $|\vb r-\vb r'^{*}|=\frac{a}{r'}|\vb r-\vb r'|$.
+\item \textbf{גזרו לפי הנורמל \underline{החיצוני}.} בחצי־מרחב $z>0$ הנורמל החיצוני הוא $-\hat z$: $\partial_{n'}G=-\partial_{z'}G|_{z'=0}$. בעיגול/כדור: $\partial_{n'}=+\partial_{r'}$ ב־$r'=a$.
+\item \textbf{הרכיבו את הפתרון:} $u=\int_\Omega Gf\dd V'+\oint u\,\partial_{n'}G\dd A'$. אם $f=0$ נשאר רק איבר השפה (גרעין פואסון); אם השפה מוארקת נשאר רק איבר המקור.
+\item \textbf{בדיקה:} נתון קבוע $u=V$ על השפה צריך לתת $u\equiv V$ (הגרעין מתנרמל ל־$1$); הגרעין חיובי; $u\to$ הנתון כשמתקרבים לשפה.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{כיוון הנורמל.} ב־$z>0$ הנורמל החיצוני הוא $-\hat z$: $\partial_{n'}G=-\partial_{z'}G$. שכחת המינוס הופכת את סימן כל הפתרון; בדיקה מהירה — הגרעין חייב להיות \textbf{חיובי}.
+\item \warn \textbf{סימן $G_0$ בתלת־ממד:} $\lap\big(-\frac{1}{4\pi r}\big)=\delta$. בספרי אלקטרוסטטיקה $\lap\phi=-\rho/\varepsilon_0$, ואז הפוטנציאל של מטען נקודתי $+\frac{1}{4\pi\varepsilon_0r}$ — אותה פיזיקה, סימן מוסכמה הפוך. עובדים לפי צורת המשוואה במבחן.
+\item \warn \textbf{הדמות בעיגול/כדור אינה ״מטען $-1$ במרחק שווה״}: היא בנקודת ההיפוך $\frac{a^2}{r'^2}\vb r'$, ובכדור המטען $-\frac{a}{r'}$. בדיקה: $r'\to a$ — הדמות מתלכדת עם המקור ו־$G\to0$.
+\item \warn \textbf{נוימן בתחום חסום:} אי אפשר לדרוש $\partial_nG=0$ על כל השפה ($\oint\partial_nG=\int\lap G=1\ne0$). הטבלה נותנת נוימן רק לחצי־מרחב/חצי־מישור (תחום אינסופי). בתחום חסום — תנאי תאימות $\oint\partial_nu=\int f$ (\rref{40}, \rref{17}).
+\item \warn \textbf{פינה בזווית $\frac\pi m$} — מספר סופי של דמויות ($2m-1$). פינה בזווית אחרת (למשל $\frac{2\pi}{3}$) — שיקופים לא נסגרים; עוברים להפרדת משתנים בגזרה (\rref{3}).
+\item \tip \textbf{ממד אחד:} אותו רעיון — $G$ של כל הישר פחות דמות ב־$-\xi$ נותנת את $G$ של חצי הישר עם דיריכלה ב־$0$ (\rref{39}, מלכודות).
+\item \tip \textbf{״רבע מישור עם ערכים קבועים״} נפתר הכי מהר זוויתית, $u=u(\theta)$ (\eref{11.2}); הדמויות כאן נותנות את אותה תשובה (\eref{41.2}).
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{דוגמת המדריך המאוחד (עמ׳ 63, דוגמה א׳) — חצי־מרחב: גרין, נוסחת פואסון ויישום}
+\question (א) מצאו את פונקציית גרין של $\lap$ בחצי־המרחב $z>0$ עם $G=0$ על $z=0$, ובעזרתה פתרו $\lap u=0$, $u(x,y,0)=f(x,y)$, $u\to0$ באינסוף. (ב) יישום (המחשה, לא שאלת מבחן): $f=V$ בתוך העיגול $x^2+y^2<b^2$ ו־$0$ מחוצה לו; מצאו את $u$ על ציר $z$.
+\solution
+\step{1} \textbf{גרין.} מקור ב־$\vb r'=(x',y',z')$, $z'>0$; דמות $\vb r'^{*}=(x',y',-z')$ בעלת מטען $-1$, מחוץ לתחום:
+\[ G=-\frac{1}{4\pi}\Big[(x-x')^2+(y-y')^2+(z-z')^2\Big]^{-1/2}+\frac{1}{4\pi}\Big[(x-x')^2+(y-y')^2+(z+z')^2\Big]^{-1/2}. \]
+על $z=0$ שני הסוגריים שווים $\Rightarrow$ $G=0$ \checkmark.
+\step{2} \textbf{נגזרת נורמלית.} $\partial_{z'}\big[\cdots(z\mp z')^2\big]^{-1/2}=\pm(z\mp z')\big[\cdots\big]^{-3/2}$. ב־$z'=0$ שני האיברים שווים, ו־$\rho^2\equiv(x-x')^2+(y-y')^2$:
+\[ \left.\pd{G}{z'}\right|_{z'=0}=-\frac{1}{4\pi}\cdot\frac{z}{(\rho^2+z^2)^{3/2}}-\frac{1}{4\pi}\cdot\frac{z}{(\rho^2+z^2)^{3/2}}=-\frac{z}{2\pi(\rho^2+z^2)^{3/2}}. \]
+הנורמל החיצוני $-\hat z$: $\ \pd{G}{n'}=-\pd{G}{z'}=+\frac{z}{2\pi(\rho^2+z^2)^{3/2}}>0$ \checkmark.
+\step{3} \textbf{הפתרון} ($S=0$, נשאר איבר השפה):
+\begin{answerbox}
+\[ \boxed{u(x,y,z)=\frac{z}{2\pi}\int_{-\infty}^{\infty}\!\!\int_{-\infty}^{\infty}\frac{f(x',y')\dd x'\dd y'}{\big[(x-x')^2+(y-y')^2+z^2\big]^{3/2}}} \]
+\end{answerbox}
+\step{4} \textbf{(ב) על הציר} $x=y=0$: $\rho=r'$ (רדיוס בקוטביות במישור), $\dd x'\dd y'=r'\dd r'\dd\varphi'$:
+\[ u(0,0,z)=\frac{zV}{2\pi}\int_0^{2\pi}\!\!\int_0^b\frac{r'\dd r'\dd\varphi'}{(r'^2+z^2)^{3/2}}=zV\Big[-\frac{1}{\sqrt{r'^2+z^2}}\Big]_0^b=zV\Big(\frac1z-\frac{1}{\sqrt{b^2+z^2}}\Big). \]
+\begin{answerbox}
+\[ \boxed{u(0,0,z)=V\Big(1-\frac{z}{\sqrt{z^2+b^2}}\Big)} \]
+\end{answerbox}
+\selfcheck נרמול: $f\equiv V$ ($b\to\infty$) נותן $u=V$, כלומר $\frac{z}{2\pi}\iint\frac{\dd A'}{(\rho^2+z^2)^{3/2}}=1$ (נבדק ב־\en{sympy}) \checkmark · $z\to0^+$: $u\to V$ (מרכז העיגול) \checkmark · $z\gg b$: $u\approx\frac{Vb^2}{2z^2}$ — שדה דיפול, כמו ״מטען שפה $\pi b^2V$ ודמותו״ \checkmark.
+\end{rexample}
+
+\begin{rexample}{דוגמת המדריך המאוחד (עמ׳ 63, דוגמה ב׳) — רבע מישור: שלוש דמויות}
+\question מצאו את $G(x,y;x',y')$ המקיימת $\lap G=\delta(x-x')\delta(y-y')$ ברבע המישור $x>0$, $y>0$, עם $G(0,y)=G(x,0)=0$. כתבו את הפתרון של $\lap u=0$ ברבע המישור עם $u(x,0)=g(x)$, $u(0,y)=0$, ובדקו עם $g\equiv1$ (\en{2019A-Q4}).
+\solution
+\step{1} \textbf{דמויות.} מקור $+1$ ב־$(x',y')$. שיקוף דרך $x=0$: $-1$ ב־$(-x',y')$; דרך $y=0$: $-1$ ב־$(x',-y')$; כדי לבטל את שתיהן יחד צריך $+1$ ב־$(-x',-y')$. כולן ברביעים אחרים \checkmark. עם $G_0=\frac{1}{4\pi}\ln R^2$:
+\begin{answerbox}
+\[ \boxed{G=\frac{1}{4\pi}\ln\frac{\big[(x-x')^2+(y-y')^2\big]\big[(x+x')^2+(y+y')^2\big]}{\big[(x+x')^2+(y-y')^2\big]\big[(x-x')^2+(y+y')^2\big]}} \]
+\end{answerbox}
+\step{2} \textbf{תנאי שפה.} ב־$x=0$: $(x\mp x')^2=x'^2$, כך שהגורם הראשון במונה שווה לראשון במכנה והשני לשני — המנה $1$, $\ln1=0$ \checkmark. ב־$y=0$ אותו דבר עם $y$ \checkmark. ($\lap G=0$ מחוץ למקור נבדק ב־\en{sympy}.)
+\step{3} \textbf{גרעין על הקרן $y'=0$} (נורמל חיצוני $-\hat y$): $\ \pd{G}{n'}=-\left.\pd{G}{y'}\right|_{y'=0}$. גוזרים כל לוגריתם: $\partial_{y'}\ln\big[(x\mp x')^2+(y-y')^2\big]=\frac{-2(y-y')}{[\cdots]}$ ו־$\partial_{y'}\ln\big[(x\mp x')^2+(y+y')^2\big]=\frac{2(y+y')}{[\cdots]}$. ב־$y'=0$:
+\[ -\left.\pd{G}{y'}\right|_{y'=0}=\frac{y}{\pi}\left[\frac{1}{(x-x')^2+y^2}-\frac{1}{(x+x')^2+y^2}\right]=\frac{4xx'y}{\pi\big[(x-x')^2+y^2\big]\big[(x+x')^2+y^2\big]}. \]
+\step{4} \textbf{הפתרון.} על הקרן $x'=0$ הנתון אפס, ולכן:
+\begin{answerbox}
+\[ \boxed{u(x,y)=\frac{y}{\pi}\int_0^\infty g(x')\left[\frac{1}{(x-x')^2+y^2}-\frac{1}{(x+x')^2+y^2}\right]\dd x'} \]
+\end{answerbox}
+זו בדיוק נוסחת חצי־המישור עם ההמשכה האי־זוגית $g(-x')=-g(x')$ (\eref{11.2}, דרך ב׳).
+\step{5} \textbf{בדיקה עם $g\equiv1$.} עם הפונקציה הקדומה $\int\frac{y\dd x'}{(x'-c)^2+y^2}=\arctan\frac{x'-c}{y}$:
+\[ u=\frac1\pi\Big[\arctan\frac{x'-x}{y}-\arctan\frac{x'+x}{y}\Big]_0^\infty=\frac1\pi\Big[\Big(\frac\pi2-\frac\pi2\Big)-\Big(\arctan\frac{-x}{y}-\arctan\frac{x}{y}\Big)\Big]=\frac2\pi\arctan\frac xy, \]
+בדיוק התשובה של \en{2019A-Q4} (נבדק גם מספרית).
+\selfcheck $G<0$ ליד המקור, $G=0$ על שתי הקרניים \checkmark · הגרעין חיובי ל־$x,y>0$ \checkmark · $u(x,0^+)=1$, $u(0,y)=0$ \checkmark.
+\end{rexample}
+
+\begin{rexample}{הרצאה / המדריך המאוחד — עיגול: נקודת ההיפוך ונוסחת פואסון}
+\question מצאו את פונקציית גרין של דיריכלה לעיגול $r<a$, והסיקו את נוסחת פואסון לפתרון $\lap u=0$, $u(a,\theta)=h(\theta)$. בדקו עם $h=\cos\theta$.
+\solution
+\step{1} \textbf{הדמות.} למקור ב־$\vb r'$ ($r'<a$) מציבים דמות בנקודת ההיפוך $\vb r'^{*}=\frac{a^2}{r'^2}\vb r'$ ($|\vb r'^{*}|=\frac{a^2}{r'}>a$ — מחוץ לעיגול):
+\[ G=\frac{1}{2\pi}\Big[\ln|\vb r-\vb r'|-\ln\Big(\frac{r'}{a}|\vb r-\vb r'^{*}|\Big)\Big]. \]
+\step{2} \textbf{תנאי שפה} — בקוטביות, $|\vb r-\vb r'|^2=r^2+r'^2-2rr'\cos(\theta-\theta')$ ו־
+\[ \frac{r'^2}{a^2}|\vb r-\vb r'^{*}|^2=\frac{r'^2}{a^2}\Big(r^2+\frac{a^4}{r'^2}-2r\frac{a^2}{r'}\cos(\theta-\theta')\Big)=\frac{r^2r'^2}{a^2}+a^2-2rr'\cos(\theta-\theta'). \]
+ב־$r=a$ שני הביטויים שווים ($a^2+r'^2-2ar'\cos$), ולכן $G(a,\theta)=0$ \checkmark.
+\step{3} \textbf{הגרעין.} $\partial_{n'}=\partial_{r'}$ ב־$r'=a$, ו־$\dd A'=a\dd\theta'$. גוזרים (עם $\psi\equiv\theta-\theta'$ ו־$D\equiv a^2+r^2-2ar\cos\psi$):
+\[ \partial_{r'}\tfrac{1}{4\pi}\ln|\vb r-\vb r'|^2\Big|_{a}=\frac{a-r\cos\psi}{2\pi D},\qquad \partial_{r'}\tfrac{1}{4\pi}\ln\Big(\frac{r^2r'^2}{a^2}+a^2-2rr'\cos\psi\Big)\Big|_{a}=\frac{r^2/a-r\cos\psi}{2\pi D}. \]
+ההפרש כפול $a$: $\ a\cdot\frac{a-r^2/a}{2\pi D}=\frac{a^2-r^2}{2\pi D}$.
+\begin{answerbox}
+\[ \boxed{u(r,\theta)=\frac{1}{2\pi}\int_0^{2\pi}\frac{a^2-r^2}{a^2+r^2-2ar\cos(\theta-\theta')}\,h(\theta')\dd\theta'} \]
+\end{answerbox}
+\step{4} \textbf{בדיקה עם $h=\cos\theta$.} הפיתוח $\frac{a^2-r^2}{a^2+r^2-2ar\cos\psi}=1+2\sum_{n\ge1}\big(\frac ra\big)^n\cos n\psi$ ואורתוגונליות נותנים $u=\frac ra\cos\theta$ — בדיוק הפתרון של \rref{1} בטור (נבדק מספרית). ועבור $h\equiv1$: $u\equiv1$.
+\step{5} \textbf{האנלוג בכדור} (אותה בנייה, מטען דמות $-\frac{a}{r'}$): $u=\frac{a(a^2-r^2)}{4\pi}\oint\frac{h(\Omega')\dd\Omega'}{(a^2+r^2-2ar\cos\gamma)^{3/2}}$, $\gamma$ הזווית בין $\vb r$ ל־$\vb r'$. בדיקה: $h=\cos\theta$ נותן $\frac ra\cos\theta$ (נבדק מספרית).
+\selfcheck הגרעין חיובי ל־$r<a$ ואינטגרלו $1$ \checkmark · $r=0$: $u(0)=\frac{1}{2\pi}\int h$ — ערך ממוצע \checkmark · $r\to a$: הגרעין מתרכז ב־$\theta'=\theta$ (נעשה $\delta$) \checkmark.
+\end{rexample}
+
+\textbf{מבחנים נוספים מאותו סוג (מתכון 41):} במבחני 2007–2025 לא נשאלה בנייה מפורשת של דמויות בדו/תלת־ממד; שאלות חצי־המישור נפתרו כולן בהתמרת פורייה וגרעין פואסון ונמצאות ב\rref{11}:
+\begin{center}\small
+\begin{tabular}{|p{0.17\linewidth}|p{0.47\linewidth}|p{0.27\linewidth}|}\hline
+\thead{מבחן} & \thead{הקשר לגרין / דמויות} & \thead{איפה}\\\hline
+\en{2021B-Q3} & חצי מישור, נתון $\delta'(x\mp L)$ — נגזרת של גרעין פואסון $=\partial_{n'}G$ & \eref{11.1}\\\hline
+\en{2019A-Q4} & רבע מישור — שיקוף אי־זוגי $=$ שלוש הדמויות של \eref{41.2} & \eref{11.2}\\\hline
+\en{2020B-Q3} & חצי מישור \textbf{תחתון}: ״מצאו את פונקציית גרין״, $G=-\frac{y}{\pi[(x-x')^2+y^2]}$ ($y<0$) & \eref{11.3}\\\hline
+\en{2018A-Q3} & דמות בממד אחד: $e^{-k|x-\xi|}-e^{-k(x+\xi)}$ & \rref{39}, \eref{38.4}\\\hline
+\end{tabular}
+\end{center}

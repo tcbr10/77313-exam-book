@@ -1,0 +1,874 @@
+% ============================================================
+%  חלק 21-B2 — אשכול ב׳ (המשך): מתכונים 19–24
+% ============================================================
+\providecommand{\ok}{\ensuremath{\checkmark}}
+
+% ------------------------------------------------------------
+\recipe{19}{ריאקציה–דיפוזיה צומחת $u_t=Du_{xx}+\alpha u$ בקטע סימטרי $[-L,L]$ וסף יציבות ב־$t\to\infty$}
+% ------------------------------------------------------------
+\begin{rtrigger}
+רואים משוואת דיפוזיה עם איבר \textbf{צמיחה} ליניארי חיובי: $u_t=Du_{xx}+\alpha u$ (אצל אסף: $u_t=u_{xx}+u$; זו הליניאריזציה של משוואת פישר $u_t=u_{xx}+u(1-u)$ סביב $u=0$), בדרך כלל בקטע \textbf{סימטרי} $x\in[-L,L]$ עם שפות הומוגניות, תנאי התחלה ״מפוצל״ (מדרגה $\theta(x)$), וסעיף ב׳ בנוסח ״נתון $L<\pi/2$; איך נראה הפתרון ב־$t\gg1$?״.
+\begin{itemize}
+\item איבר \textbf{דעיכה} $-\alpha u$ עם שפות לא־אפסיות $\Leftarrow$ \rref{20}.\quad איבר $u_x$ (סחיפה) או מקור תלוי־זמן $\Leftarrow$ \rref{21}.
+\item אין איבר $\pm\alpha u$ כלל ושפות הומוגניות $\Leftarrow$ \rref{15}.\quad הישר האינסופי $\Leftarrow$ \rref{22} (שם מציבים $u=e^{\alpha t}w$).
+\end{itemize}
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{1. הזזת הציר.} מגדירים $x'=x+L\in[0,2L]$. מאחר ש־$\partial_x=\partial_{x'}$ המשוואה לא משתנה, והשפות $x=\mp L$ הופכות ל־$x'=0,\,2L$. \hl{אורך הקטע הוא $2L$} — בכל נוסחה מהטבלה הראשית (\tref{sl}) מחליפים $L\to2L$ ו־$x\to x+L$:
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|c|}\hline
+\thead{שפות ב־$x=\pm L$} & \thead{$X_n(x)$} & \thead{$\lambda_n=k_n^2$} & \thead{$n$} & \thead{$\int_{-L}^{L}X_n^2\dd x$}\\\hline
+\en{N--N}: $u_x=0$ & $\cos\dfrac{n\pi(x+L)}{2L}$ & $\left(\dfrac{n\pi}{2L}\right)^2$ & $0,1,2,\dots$ & $2L$ ל־$n=0$;\ \ $L$ ל־$n\ge1$\\\hline
+\en{D--D}: $u=0$ & $\sin\dfrac{n\pi(x+L)}{2L}$ & $\left(\dfrac{n\pi}{2L}\right)^2$ & $1,2,\dots$ & $L$\\\hline
+\end{tabular}
+\end{center}
+\textbf{2. פישוט לפי זוגיות} (לא חובה, אבל נותן תשובה יפה): עם $n=2k+1$ אי־זוגי ו־$n=2m$ זוגי,
+\[ \begin{aligned}
+\cos\frac{(2k+1)\pi(x+L)}{2L}&=(-1)^{k+1}\sin\frac{(2k+1)\pi x}{2L}, &\qquad \cos\frac{2m\pi(x+L)}{2L}&=(-1)^m\cos\frac{m\pi x}{L},\\
+\sin\frac{(2k+1)\pi(x+L)}{2L}&=(-1)^{k}\cos\frac{(2k+1)\pi x}{2L}, &\qquad \sin\frac{2m\pi(x+L)}{2L}&=(-1)^m\sin\frac{m\pi x}{L}.
+\end{aligned} \]
+\textbf{3. החלק הזמני — קצב הצמיחה של כל אופן.}
+\begin{keyformula}
+\[ \dot T_n=\left(\alpha-D\lambda_n\right)T_n\ \Longrightarrow\ T_n(t)=T_n(0)\,e^{\sigma_n t},\qquad \boxed{\sigma_n=\alpha-D\lambda_n=\alpha-D\Big(\frac{n\pi}{2L}\Big)^2} \]
+אופן $n$ \textbf{גדל} אם $\sigma_n>0$, \textbf{דועך} אם $\sigma_n<0$, ו״קפוא״ אם $\sigma_n=0$. \ בזמנים ארוכים שולט האופן עם $\sigma_n$ \textbf{הגדול ביותר} שמקדמו אינו אפס.
+\end{keyformula}
+\textbf{4. מקדמים} (נוימן; בדיריכלה אין $a_0$ ומחליפים $\cos\to\sin$):
+\[ a_0=\frac{1}{2L}\int_{-L}^{L}u(x,0)\dd x,\qquad a_n=\frac{1}{L}\int_{-L}^{L}u(x,0)\cos\frac{n\pi(x+L)}{2L}\dd x\quad(n\ge1). \]
+\textbf{5. סף היציבות (אורך קריטי).} האופן הלא־אחיד הראשון ($n=1$) גדל אם ורק אם $\alpha>D\big(\frac{\pi}{2L}\big)^2$, כלומר
+\[ L>L_c=\frac{\pi}{2}\sqrt{\frac{D}{\alpha}}\qquad\big(\mheb{עבור} D=\alpha=1:\ L_c=\tfrac{\pi}{2}\big). \]
+בקטע $[0,\ell]$ (אורך $\ell$): $\ell_c=\pi\sqrt{D/\alpha}$ — אותו דבר עם $\ell=2L$.\\
+\textbf{6. הצבה שקולה:} $u=e^{\alpha t}w$ נותנת $w_t=Dw_{xx}$ עם אותן שפות \textbf{הומוגניות} ואותו תנאי התחלה; כלומר ״פותרים חום רגיל (\rref{15}) וכופלים ב־$e^{\alpha t}$״.
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{הזזה.} כותבים $x'=x+L$, $x'\in[0,2L]$, ומציינים: $\partial_x=\partial_{x'}$, ולכן המשוואה והשפות (נוימן נשאר נוימן) נשמרות. \why כל הטבלאות כתובות לקטע שמתחיל ב־$0$; בלי הזזה צריך לטפל בנפרד בזוגיים ובאי־זוגיים וקל לאבד חצי מהאופנים.
+\item \textbf{הפרדת משתנים.} מציבים $u=X(x')T(t)$ במשוואה $u_t=Du_{xx}+\alpha u$ ומחלקים ב־$DXT$:
+\[ \frac{\dot T-\alpha T}{D\,T}=\frac{X''}{X}=-\lambda. \]
+\assaf אגף שמאל תלוי רק ב־$t$ ואגף ימין רק ב־$x'$; שני משתנים בלתי תלויים — ולכן שני האגפים שווים לאותו קבוע, שנסמן $-\lambda$.
+\item \textbf{סימן הקבוע — שלושת המקרים} (כאן לנוימן $X'(0)=X'(2L)=0$):
+ \begin{itemize}
+ \item $\lambda=-\kappa^2<0$: $X=A\cosh\kappa x'+B\sinh\kappa x'$. $X'(0)=\kappa B=0\Rightarrow B=0$; $X'(2L)=A\kappa\sinh2\kappa L=0\Rightarrow A=0$ (כי $\sinh$ מתאפס רק באפס). רק הפתרון הטריוויאלי — \textbf{נפסל}.
+ \item $\lambda=0$: $X=A+Bx'$, $X'=B=0$ $\Rightarrow$ $X_0=1$ \textbf{שורד} (בנוימן–נוימן תמיד יש אופן קבוע!). בדיריכלה: $A=0$ וגם $2LB=0$ — נפסל.
+ \item $\lambda=k^2>0$: $X=A\cos kx'+B\sin kx'$. $X'(0)=kB=0\Rightarrow B=0$; $X'(2L)=-Ak\sin2kL=0\Rightarrow k_n=\frac{n\pi}{2L}$.
+ \end{itemize}
+ מכאן $X_n=\cos\frac{n\pi(x+L)}{2L}$, $n=0,1,2,\dots$ \why $\cos$ מקיים אוטומטית נגזרת אפס ב־$x'=0$; בדיריכלה בוחרים $\sin$, שמתאפס אוטומטית ב־$x'=0$.
+\item \textbf{החלק הזמני.} מהאגף השמאלי: $\dot T_n=(\alpha-D\lambda_n)T_n\Rightarrow T_n=a_ne^{\sigma_nt}$, $\sigma_n=\alpha-D\lambda_n$. \warn האיבר $+\alpha$ נכנס ל\textbf{כל} האופנים, כולל $n=0$: $T_0=a_0e^{\alpha t}$ (לא קבוע!).
+\item \textbf{סופרפוזיה ומקדמים.} $u=\sum_{n\ge0}a_ne^{\sigma_nt}X_n(x)$. מציבים $t=0$, כופלים ב־$X_m$ ומבצעים אינטגרציה על $[-L,L]$ (אורתוגונליות) — הנוסחאות בחומרי הגלם, סעיף 4. אם תנאי ההתחלה הוא מדרגה/חלקי — האינטגרל מתבצע רק על החלק שבו $u(x,0)\ne0$, אבל \textbf{הנרמול נשאר} $\frac1{2L}$ ו־$\frac1L$.
+ \tip \textbf{אופן יחיד:} אם $u(x,0)$ הוא כבר קבוע, $\cos\frac{m\pi x}{L}$ או $\sin\frac{(2k+1)\pi x}{2L}$ — זו פונקציה עצמית של נוימן (ראו סעיף 2 בחומרי הגלם); משווים מקדמים בלי אינטגרלים.
+\item \textbf{פישוט (רשות).} מפרידים זוגיים/אי־זוגיים לפי $\sin\frac{n\pi}{2}$: לזוגי $n=2m$ הוא $0$, לאי־זוגי $n=2k+1$ הוא $(-1)^k$; ואז משתמשים בזהויות הזוגיות כדי לחזור למשתנה $x$.
+\item \textbf{זמנים ארוכים.} כותבים את רשימת הקצבים $\sigma_0>\sigma_1>\sigma_2>\dots$, מציבים את הנתון על $L$ וקובעים לכל אופן: גדל / דועך. הפתרון ב־$t\gg1$ הוא האופן (או האופנים) עם $\sigma>0$; אם כולם דועכים — $u\to0$ והאופן האיטי ביותר קובע את הצורה. \assaf לכתוב במפורש את אי־השוויון, למשל: ״$L<\frac\pi2\Rightarrow\frac{\pi}{2L}>1\Rightarrow\sigma_n=1-\big(\frac{n\pi}{2L}\big)^2<0$ לכל $n\ge1$״.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{נרמול:} גם כשהאינטגרל על $\theta(x)$ הוא רק מ־$0$ עד $L$, אורך הקטע הוא $2L$: $a_0$ עם $\frac{1}{2L}$ ו־$a_n$ עם $\frac1L$ (ולא $\frac1L$ ו־$\frac2L$).
+\item \warn \textbf{אופן האפס בנוימן} הוא כאן האופן \textbf{השולט והגדל} ($\sigma_0=\alpha$). מי ששוכח את $n=0$ מפסיד את כל סעיף ב׳.
+\item \warn \textbf{דיריכלה שונה מנוימן:} בדיריכלה אין $n=0$, ולכן אם $L<L_c$ \textbf{כל} האופנים דועכים ו־$u\to0$ (החומר ״בורח״ דרך השפות מהר מקצב הריאקציה); אם $L>L_c$ האופן $n=1$ גדל.
+\item \warn לא לבלבל $\lambda_n$ עם $k_n$: הקצב הוא $\alpha-Dk_n^2$ עם $k_n=\frac{n\pi}{2L}$ (\textbf{בריבוע}).
+\item \warn שפות \textbf{לא־הומוגניות} + איבר $\alpha u$: אסור להציב $u=e^{\alpha t}w$ (השפה תהפוך לתלויה בזמן). קודם מחסירים מצב עמיד $Dw''+\alpha w=0\Rightarrow w=A\cos\sqrt{\alpha/D}\,x+B\sin\sqrt{\alpha/D}\,x$ (בצמיחה — טריגונומטרי; בדעיכה — היפרבולי, \rref{20}).
+\item \textbf{מקרה הסף} $L=L_c$: $\sigma_1=0$ — האופן $n=1$ לא גדל ולא דועך (נשאר $a_1X_1$).
+\item \textbf{משפטים מוכנים ל״הסבירו / איך נראה הפתרון״:}
+ \begin{itemize}
+ \item ״הקצוות מבודדים (נוימן), ולכן הדיפוזיה רק מחליקה ואינה מוציאה חומר; הריאקציה מגדילה את הכמות הכוללת כמו $e^{\alpha t}$.״
+ \item ״בקטע קצר ($L<L_c$) הדיפוזיה מחליקה כל אי־אחידות מהר יותר מקצב הצמיחה, ולכן כל האופנים הלא־אחידים דועכים והפרופיל נעשה אחיד: $u\approx\bar u_0e^{\alpha t}$, כאשר $\bar u_0$ הוא הממוצע המרחבי של תנאי ההתחלה.״
+ \item ״בקטע ארוך ($L>L_c$) גם אופנים לא־אחידים גדלים, והפרופיל נשאר לא־אחיד.״
+ \end{itemize}
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2025 מועד ב׳, שאלה 3 (אסף) — \en{2025B-Q3}}
+\question (א) פתרו את משוואת הריאקציה–דיפוזיה $u_t=u_{xx}+u$ בתחום $x\in[-L,L]$, עם $u_x(-L,t)=0$, $u_x(L,t)=0$ ותנאי התחלה $u(x,0)=\theta(x)$ (מדרגה: $1$ עבור $x>0$ ו־$0$ עבור $x<0$).\\
+(ב) נתון $L<\pi/2$. איך נראה הפתרון בזמנים ארוכים $t\gg1$?
+\solution
+\step{1 — הזזה} $x'=x+L\in[0,2L]$; $\partial_x=\partial_{x'}$. הבעיה: $u_t=u_{x'x'}+u$, $u_{x'}(0,t)=u_{x'}(2L,t)=0$. כאן $D=1$, $\alpha=1$.
+\step{2 — הפרדה} $u=X(x')T(t)$: $\ \dfrac{\dot T-T}{T}=\dfrac{X''}{X}=-\lambda$ (כל אגף תלוי במשתנה אחר $\Rightarrow$ קבוע).
+\step{3 — סימן הקבוע} $\lambda<0$: $X=A\cosh\kappa x'+B\sinh\kappa x'$; $X'(0)=0\Rightarrow B=0$; $X'(2L)=A\kappa\sinh2\kappa L=0\Rightarrow A=0$ — נפסל. $\lambda=0$: $X=A+Bx'$, $X'=B=0$ $\Rightarrow X_0=1$ שורד. $\lambda=k^2>0$: $X=A\cos kx'+B\sin kx'$; $X'(0)=0\Rightarrow B=0$; $X'(2L)=-Ak\sin2kL=0\Rightarrow k_n=\frac{n\pi}{2L}$. לכן
+\[ X_n(x)=\cos\frac{n\pi(x+L)}{2L},\qquad \lambda_n=\Big(\frac{n\pi}{2L}\Big)^2,\qquad n=0,1,2,\dots \]
+\step{4 — זמן} $\dot T_n=(1-\lambda_n)T_n\Rightarrow T_n=a_ne^{(1-\lambda_n)t}$, ולכן
+\[ u(x,t)=\sum_{n=0}^{\infty}a_n\,e^{\left(1-\left(\frac{n\pi}{2L}\right)^2\right)t}\cos\frac{n\pi(x+L)}{2L}. \]
+\step{5 — מקדמים} ב־$t=0$: $\theta(x)=\sum a_nX_n$. אופן האפס (הממוצע):
+\[ a_0=\frac{1}{2L}\int_{-L}^{L}\theta(x)\dd x=\frac{1}{2L}\int_0^L1\dd x=\frac12 . \]
+עבור $n\ge1$ (הנורמה $\int_{-L}^LX_n^2=L$):
+\[ \begin{aligned}
+a_n&=\frac1L\int_{-L}^{L}\theta(x)\cos\frac{n\pi(x+L)}{2L}\dd x=\frac1L\int_0^L\cos\frac{n\pi(x+L)}{2L}\dd x
+=\frac1L\cdot\frac{2L}{n\pi}\Big[\sin\frac{n\pi(x+L)}{2L}\Big]_{x=0}^{x=L}\\
+&=\frac{2}{n\pi}\Big(\sin n\pi-\sin\frac{n\pi}{2}\Big)=-\frac{2}{n\pi}\sin\frac{n\pi}{2}.
+\end{aligned} \]
+$n=2m$ זוגי: $\sin m\pi=0\Rightarrow a_{2m}=0$. \ $n=2k+1$ אי־זוגי: $\sin\frac{(2k+1)\pi}{2}=(-1)^k\Rightarrow a_{2k+1}=\dfrac{2(-1)^{k+1}}{(2k+1)\pi}$.
+\step{6 — פישוט} $\cos\frac{(2k+1)\pi(x+L)}{2L}=\cos\Big(\frac{(2k+1)\pi x}{2L}+\frac{(2k+1)\pi}{2}\Big)=(-1)^{k+1}\sin\frac{(2k+1)\pi x}{2L}$ (כי $\cos(y+\frac{(2k+1)\pi}{2})=-\sin y\cdot\sin\frac{(2k+1)\pi}{2}$). המכפלה $(-1)^{k+1}\cdot(-1)^{k+1}=1$, ולכן:
+\begin{answerbox}
+\[ \boxed{u(x,t)=e^{t}\left[\frac12+\frac2\pi\sum_{k=0}^{\infty}\frac{1}{2k+1}\,\sin\frac{(2k+1)\pi x}{2L}\;e^{-\left(\frac{(2k+1)\pi}{2L}\right)^2t}\right]} \]
+\end{answerbox}
+(שקול לצורה שבפתרון הרשמי: $u=\frac12e^t+\frac2\pi\sum_{k\ge0}\frac{(-1)^{k+1}}{2k+1}\,e^{(1-(\frac{(2k+1)\pi}{2L})^2)t}\cos\frac{(2k+1)\pi(x+L)}{2L}$.)
+\step{7 — סעיף ב׳} קצב האופן $n$: $\sigma_n=1-\big(\frac{n\pi}{2L}\big)^2$. נתון $L<\frac\pi2$ $\Rightarrow$ $\frac{\pi}{2L}>1$ $\Rightarrow$ לכל $n\ge1$: $\big(\frac{n\pi}{2L}\big)^2>1$ ו־$\sigma_n<0$ — כל האופנים הלא־אחידים \textbf{דועכים}. האופן $n=0$: $\sigma_0=1>0$ — \textbf{גדל}. לכן
+\begin{answerbox}
+\[ \boxed{u(x,t\gg1)\approx\tfrac12\,e^{t}} \]
+\end{answerbox}
+\textbf{תשובה מילולית מוכנה:} בזמנים ארוכים הפתרון הוא פרופיל \textbf{אחיד במרחב} שגדל אקספוננציאלית כמו $e^t$, עם מקדם $\frac12$ = הממוצע המרחבי של תנאי ההתחלה. כל המבנה של המדרגה נמחק: מאחר שהקצוות מבודדים, הריאקציה מגדילה את הכמות הכוללת כמו $e^t$, ובקטע קצר ($L<\pi/2$) הדיפוזיה מחליקה כל אי־אחידות מהר יותר מקצב הצמיחה. התיקון המוביל הוא $\frac2\pi e^{(1-\pi^2/4L^2)t}\sin\frac{\pi x}{2L}$, שיחסית לאיבר הראשי דועך כמו $e^{-\pi^2t/4L^2}$. אילו $L>\pi/2$ — גם האופן $n=1$ היה גדל והפרופיל היה נשאר לא־אחיד; $L=\pi/2$ הוא האורך הקריטי.
+\selfcheck שפות: $\partial_x\sin\frac{(2k+1)\pi x}{2L}\propto\cos\frac{(2k+1)\pi}{2}=0$ ב־$x=\pm L$~\ok{}. \ $t=0$: לפי $\sum_{k\ge0}\frac{\sin(2k+1)y}{2k+1}=\frac\pi4$ עבור $0<y<\pi$ (ו־$-\frac\pi4$ עבור $-\pi<y<0$) מקבלים $\frac12\pm\frac12$, כלומר $1$ ל־$x>0$ ו־$0$ ל־$x<0$~\ok{}. \ ממוצע: $\frac1{2L}\int u\dd x=\frac12e^t$ — גדל כמו $e^{t}$ כנדרש מאינטגרציה של המשוואה~\ok{}. \ ממדים: כאן $D=\alpha=1$ והכול חסר ממדים.
+\end{rexample}
+
+\begin{rexample}{תרגיל אימון (וריאציה על \en{2025B-Q3}, לא ממבחן) — דיריכלה ואורך קריטי}
+\question פתרו $u_t=Du_{xx}+\alpha u$ בקטע $x\in[-L,L]$ עם $u(\pm L,t)=0$ ו־$u(x,0)=u_0$ (קבוע). עבור אילו $L$ הפתרון גדל ב־$t\to\infty$?
+\solution
+\step{1} $x'=x+L$. דיריכלה–דיריכלה על $[0,2L]$: המקרים $\lambda<0$ ($X=A\cosh\kappa x'+B\sinh\kappa x'$: $X(0)=A=0$, $X(2L)=B\sinh2\kappa L=0\Rightarrow B=0$) ו־$\lambda=0$ ($X=A+Bx'$: $A=0$, $2LB=0$) נפסלים; נשאר $X_n=\sin\frac{n\pi(x+L)}{2L}$, $n\ge1$, $\lambda_n=\big(\frac{n\pi}{2L}\big)^2$.
+\step{2} $T_n=b_ne^{\sigma_nt}$, $\sigma_n=\alpha-D\big(\frac{n\pi}{2L}\big)^2$.
+\step{3 — מקדמים} הנורמה $L$:
+\[ b_n=\frac{u_0}{L}\int_{-L}^{L}\sin\frac{n\pi(x+L)}{2L}\dd x=\frac{u_0}{L}\cdot\frac{2L}{n\pi}\Big[-\cos\frac{n\pi(x+L)}{2L}\Big]_{-L}^{L}=\frac{2u_0}{n\pi}\big(1-(-1)^n\big). \]
+זוגיים מתאפסים; $b_{2k+1}=\frac{4u_0}{(2k+1)\pi}$. פישוט: $\sin\frac{(2k+1)\pi(x+L)}{2L}=(-1)^k\cos\frac{(2k+1)\pi x}{2L}$.
+\begin{answerbox}
+\[ \boxed{u(x,t)=\frac{4u_0}{\pi}\sum_{k=0}^{\infty}\frac{(-1)^k}{2k+1}\cos\frac{(2k+1)\pi x}{2L}\;\exp\!\Big[\Big(\alpha-D\frac{(2k+1)^2\pi^2}{4L^2}\Big)t\Big]} \]
+\end{answerbox}
+\step{4 — זמנים ארוכים} הקצב הגדול ביותר הוא של $k=0$: $\sigma_1=\alpha-\frac{D\pi^2}{4L^2}$. לכן: אם $L<L_c=\frac\pi2\sqrt{D/\alpha}$ — כל האופנים דועכים ו־$u\to0$; אם $L>L_c$ — $u\approx\frac{4u_0}{\pi}\cos\frac{\pi x}{2L}\,e^{\sigma_1t}$ גדל (״קשת״ אחת של קוסינוס); אם $L=L_c$ — $u\to\frac{4u_0}{\pi}\cos\frac{\pi x}{2L}$.
+\selfcheck שפות: $\cos\frac{(2k+1)\pi}{2}=0$~\ok{}. \ $t=0$: $\frac4\pi\sum\frac{(-1)^k}{2k+1}\cos(2k+1)y=1$ עבור $|y|<\frac\pi2$~\ok{}. \ ממדים: $[\alpha]=1/\mheb{זמן}$, $[D/L^2]=1/\mheb{זמן}$~\ok{}. \ $\alpha\to0$: חוזרים לחום רגיל~\ok{}.
+\end{rexample}
+
+\textbf{מבחנים נוספים מאותו סוג.}
+\begin{center}\small
+\begin{tabular}{|p{2.3cm}|p{7.2cm}|p{7.2cm}|}\hline
+\thead{שאלה} & \thead{מה שונה} & \thead{תשובה / הפניה}\\\hline
+\en{2025B-Q3} & השאלה היחידה מסוג זה במאגר (אסף) & \eref{19.1}\\\hline
+\en{2024B-Q2} & סימן הפוך ($-\alpha u$) ושפה $u(0)=1$ & מצב עמיד $\sinh$ — \eref{20.1}\\\hline
+\en{2019A-Q3}, \en{2021B-Q4} & קטע $[-L,L]$ מבודד/מחזורי, רק הגבול $t\to\infty$ & שימור הכמות הכוללת — \eref{22.4}\\\hline
+\end{tabular}
+\end{center}
+
+% ------------------------------------------------------------
+\recipe{20}{דיפוזיה–דעיכה $u_t=Du_{xx}-\alpha u$ עם שפות לא־אפסיות (מצב עמיד היפרבולי)}
+% ------------------------------------------------------------
+\begin{rtrigger}
+משוואת דיפוזיה עם איבר \textbf{בליעה/דעיכה} ליניארי $-\alpha u$ ($\alpha>0$; ״בליעה״, ״התפרקות״, ״קליטה״), בקטע סופי $[0,L]$, עם שפה \textbf{קבועה שאינה אפס} (למשל $u(0,t)=1$, $u(L,t)=0$) ו/או מקור קבוע בזמן.
+\begin{itemize}
+\item שפות הומוגניות ואין מקור $\Leftarrow$ אין מצב עמיד לחשב: $u=e^{-\alpha t}w$, $w$ פותר חום רגיל (\rref{15}).
+\item איבר $+\alpha u$ (צמיחה) $\Leftarrow$ \rref{19}. \quad בלי $\alpha u$ בכלל, שפות קבועות $\Leftarrow$ \rref{16} (מצב עמיד = קו ישר).
+\item על הישר האינסופי $\Leftarrow$ \rref{22} עם $u=e^{-\alpha t}w$.
+\end{itemize}
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{1. המצב העמיד אינו קו ישר.} מציבים $u_t=0$:
+\begin{keyformula}
+\[ Dw''-\alpha w=0\iff w''-\kappa^2w=0,\qquad \boxed{\kappa=\sqrt{\frac{\alpha}{D}}}\qquad\Longrightarrow\qquad w=A\cosh\kappa x+B\sinh\kappa x. \]
+$1/\kappa=\sqrt{D/\alpha}$ הוא ״אורך החדירה״: המרחק שחלקיק מספיק לעבור בדיפוזיה לפני שהוא נבלע. ממדים: $[\kappa]=1/\mheb{אורך}$.
+\end{keyformula}
+\textbf{2. צורות מוזזות — כל אחת מקיימת תנאי אחד ״בחינם״} (\tref{forms}):
+\begin{center}\small
+\begin{tabular}{|p{4.4cm}|p{6.2cm}|p{5.4cm}|}\hline
+\thead{תנאי השפה} & \thead{המצב העמיד $w(x)$} & \thead{למה הצורה הזאת}\\\hline
+$w(0)=u_1$, $w(L)=0$ & $u_1\dfrac{\sinh\kappa(L-x)}{\sinh\kappa L}$ & $\sinh\kappa(L-x)$ מתאפס ב־$x=L$\\\hline
+$w(0)=0$, $w(L)=u_2$ & $u_2\dfrac{\sinh\kappa x}{\sinh\kappa L}$ & $\sinh\kappa x$ מתאפס ב־$x=0$\\\hline
+$w(0)=u_1$, $w(L)=u_2$ & $\dfrac{u_1\sinh\kappa(L-x)+u_2\sinh\kappa x}{\sinh\kappa L}$ & סכום שתי השורות הקודמות\\\hline
+$w(0)=u_1$, $w_x(L)=0$ & $u_1\dfrac{\cosh\kappa(L-x)}{\cosh\kappa L}$ & נגזרת $\cosh\kappa(L-x)$ מתאפסת ב־$x=L$\\\hline
+$-Dw_x(0)=J$, $w_x(L)=0$ & $\dfrac{J}{D\kappa}\,\dfrac{\cosh\kappa(L-x)}{\sinh\kappa L}$ & כנ״ל; הקבוע מהשטף ב־$x=0$\\\hline
+מקור קבוע $q$: $Dw''-\alpha w=-q$, $w(0)=w(L)=0$ & $\dfrac{q}{\alpha}\left[1-\dfrac{\cosh\kappa\left(x-\frac L2\right)}{\cosh\frac{\kappa L}{2}}\right]$ & פרטי קבוע $\frac q\alpha$ + הומוגני זוגי סביב האמצע\\\hline
+\end{tabular}
+\end{center}
+\textbf{3. החלק ההומוגני.} $v=u-w$ מקיים $v_t=Dv_{xx}-\alpha v$ עם שפות אפס; $X_n$ כרגיל מהטבלה (\tref{sl}), והזמן:
+\[ \dot T_n=-(Dk_n^2+\alpha)T_n\ \Longrightarrow\ T_n(t)=b_n\,e^{-(Dk_n^2+\alpha)t}. \]
+\textbf{4. אינטגרלי ההטלה} (אינטגרציה בחלקים פעמיים — מוצגת במלואה ב\eref{20.1}); $k_n=\frac{n\pi}{L}$:
+\begin{keyformula}
+\[ \int_0^L\sinh\kappa(L-x)\,\sin k_nx\dd x=\frac{k_n\sinh\kappa L}{\kappa^2+k_n^2},\qquad
+\int_0^L\sinh\kappa x\,\sin k_nx\dd x=\frac{(-1)^{n+1}k_n\sinh\kappa L}{\kappa^2+k_n^2}. \]
+רבע גל, $k_n=\frac{(n+\frac12)\pi}{L}$:\quad $\displaystyle\int_0^L\cosh\kappa(L-x)\,\sin k_nx\dd x=\frac{k_n\cosh\kappa L}{\kappa^2+k_n^2}$.
+\end{keyformula}
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{מצב עמיד.} מציבים $u_t=0$ ופותרים $w''=\kappa^2w$ עם תנאי השפה \textbf{הנתונים}. בוחרים את הצורה המוזזת מהטבלה כך שתנאי אחד מתקיים אוטומטית, והתנאי השני קובע את הקבוע היחיד שנשאר. \why הפתרון הפרטי ״משקף״ את השפה הקבועה: הוא לא תלוי בזמן כי השפה והמשוואה לא תלויות בזמן; האופרטור $D\partial_{xx}-\alpha$ מאפס בדיוק את $e^{\pm\kappa x}$. \assaf ״מחפשים פתרון סטציונרי $w(x)$ כדי להפוך את תנאי השפה להומוגניים; רק אז אפשר להפריד משתנים.״
+\item \textbf{מחסירים מהכול.} $v(x,t)=u(x,t)-w(x)$. בודקים בכתב: (i) $v_t=Dv_{xx}-\alpha v$ (האיבר $-\alpha v$ \textbf{נשאר}); (ii) שפות אפס; (iii) $v(x,0)=u(x,0)-w(x)$.
+\item \textbf{הפרדה.} $v=X(x)T(t)$, מחלקים ב־$DXT$:
+\[ \frac{\dot T+\alpha T}{DT}=\frac{X''}{X}=-\lambda \]
+(שני אגפים במשתנים בלתי תלויים $\Rightarrow$ קבוע). בדיריכלה–דיריכלה: $\lambda=-\mu^2<0$ נותן $X=A\cosh\mu x+B\sinh\mu x$, $X(0)=A=0$, $X(L)=B\sinh\mu L=0\Rightarrow B=0$ — נפסל; $\lambda=0$: $X=A+Bx$, $A=0$, $BL=0$ — נפסל; $\lambda=k^2>0$: $X=\sin kx$, $\sin kL=0\Rightarrow k_n=\frac{n\pi}{L}$, $n\ge1$. הזמן: $T_n=b_ne^{-(Dk_n^2+\alpha)t}$.
+\item \textbf{מקדמים.} $b_n=\dfrac{2}{L}\displaystyle\int_0^L\big[u(x,0)-w(x)\big]\sin k_nx\dd x$ — עם אינטגרלי ההטלה מחומרי הגלם. \tip הגורם $\sinh\kappa L$ מהמכנה של $w$ \textbf{מצטמצם} עם המונה של האינטגרל — אם לא הצטמצם, יש טעות.
+ \tip \textbf{אופן יחיד:} אם המקור הוא פונקציה עצמית (למשל $\sin\frac{\pi x}{L}$) ואין שפות לא־אפסיות — המצב העמיד הוא $C\cdot$ אותה פונקציה עצמית, ו־$v(x,0)$ הוא אופן יחיד; אין טור (ראו \eref{20.2}).
+\item \textbf{מרכיבים חזרה.} $u=w(x)+\sum_nb_ne^{-(Dk_n^2+\alpha)t}X_n(x)$.
+\item \textbf{בדיקות.} $t\to\infty$: $u\to w$. \ $\alpha\to0$: $w\to$ הקו הישר ו־$b_n\to$ המקדמים של בעיית החום הרגילה.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{טעות הקו הישר:} $w=1-\frac xL$ \textbf{אינו} מצב עמיד כאן, כי $Dw''-\alpha w=-\alpha\big(1-\frac xL\big)\ne0$.
+\item \warn \textbf{שוכחים את $\alpha$ במעריך:} קצב הדעיכה הוא $Dk_n^2+\alpha$, לא $Dk_n^2$.
+\item \warn \textbf{לא להציב $u=e^{-\alpha t}\tilde u$ כשהשפה לא־אפסית:} השפה תהפוך ל־$\tilde u(0,t)=e^{\alpha t}$, תלויה בזמן. ההצבה טובה רק לשפות הומוגניות.
+\item \warn הסימן של $b_n$: $v(x,0)=u(x,0)-w$; אם $u(x,0)=0$ אז $v(x,0)=\boldsymbol{-}w$.
+\item \textbf{עם בליעה תמיד קיים מצב עמיד} — גם בנוימן מלא עם מקור קבוע $q$: $w=\frac{q}{\alpha}$ (הבליעה מאזנת את המקור). זה ההבדל מ\rref{17}, שם בלי בליעה אין מצב עמיד.
+\item \textbf{רבע גל:} שפה $u(0)=u_1$, $u_x(L)=0$ $\Rightarrow$ $w\propto\cosh\kappa(L-x)$ ו־$X_n=\sin\frac{(n+\frac12)\pi x}{L}$, $n\ge0$ (\eref{20.3}).
+\item \textbf{משפט מוכן לזמנים ארוכים:} ״הפרופיל מתייצב על $w(x)$: ריכוז שדועך מהקצה המוחזק לאורך אופייני $\sqrt{D/\alpha}$; ההתקרבות למצב העמיד היא בקצב של האופן האיטי ביותר, $\alpha+D\pi^2/L^2$.״
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2024 מועד ב׳, שאלה 2 (אסף) — \en{2024B-Q2}}
+\question פתרו $u_t=Du_{xx}-\alpha u$ בקטע $x\in[0,L]$, עם $u(0,t)=1$, $u(L,t)=0$ ותנאי התחלה $u(x,0)=0$; \ $D,\alpha>0$.
+\solution
+\step{1 — מצב עמיד} $Dw''-\alpha w=0$, $w(0)=1$, $w(L)=0$. נסמן $\kappa=\sqrt{\alpha/D}$. בוחרים $w=C\sinh\kappa(L-x)$ — מתאפס אוטומטית ב־$x=L$ ופותר $w''=\kappa^2w$. התנאי ב־$x=0$: $C\sinh\kappa L=1$, ולכן
+\[ w(x)=\frac{\sinh\kappa(L-x)}{\sinh\kappa L}. \]
+\step{2 — הבעיה ל־$v=u-w$} $v_t=Dv_{xx}-\alpha v$; \ $v(0,t)=1-1=0$, $v(L,t)=0$; \ $v(x,0)=0-w(x)=-\dfrac{\sinh\kappa(L-x)}{\sinh\kappa L}$.
+\step{3 — הפרדה} $v=XT$: $\frac{\dot T+\alpha T}{DT}=\frac{X''}{X}=-\lambda$. דיריכלה–דיריכלה: המקרים $\lambda<0$ ו־$\lambda=0$ נפסלים (שלב 3 באלגוריתם), ונשאר $X_n=\sin k_nx$, $k_n=\frac{n\pi}{L}$, $n\ge1$; \ $T_n=b_ne^{-(Dk_n^2+\alpha)t}$.
+\step{4 — מקדמים}
+\[ b_n=\frac2L\int_0^Lv(x,0)\sin k_nx\dd x=-\frac{2}{L\sinh\kappa L}\underbrace{\int_0^L\sinh\kappa(L-x)\sin k_nx\dd x}_{I}. \]
+אינטגרציה בחלקים ראשונה ($f=\sinh\kappa(L-x)$, $g'=\sin k_nx$, $g=-\frac{\cos k_nx}{k_n}$, $f'=-\kappa\cosh\kappa(L-x)$):
+\[ I=\Big[-\frac{\sinh\kappa(L-x)\cos k_nx}{k_n}\Big]_0^L-\frac{\kappa}{k_n}\int_0^L\cosh\kappa(L-x)\cos k_nx\dd x=\frac{\sinh\kappa L}{k_n}-\frac{\kappa}{k_n}\,J . \]
+(ב־$x=L$: $\sinh0=0$; ב־$x=0$: $-(-\frac{\sinh\kappa L}{k_n})$.) אינטגרציה בחלקים שנייה ל־$J$ ($f=\cosh\kappa(L-x)$, $g=\frac{\sin k_nx}{k_n}$):
+\[ J=\Big[\frac{\cosh\kappa(L-x)\sin k_nx}{k_n}\Big]_0^L+\frac{\kappa}{k_n}\int_0^L\sinh\kappa(L-x)\sin k_nx\dd x=0+\frac{\kappa}{k_n}\,I \]
+(כי $\sin k_nL=\sin0=0$). מציבים: $I=\frac{\sinh\kappa L}{k_n}-\frac{\kappa^2}{k_n^2}I\ \Rightarrow\ I\Big(1+\frac{\kappa^2}{k_n^2}\Big)=\frac{\sinh\kappa L}{k_n}\ \Rightarrow\ I=\dfrac{k_n\sinh\kappa L}{\kappa^2+k_n^2}$. הגורם $\sinh\kappa L$ מצטמצם:
+\[ b_n=-\frac2L\cdot\frac{k_n}{\kappa^2+k_n^2}=-\frac{2n\pi}{n^2\pi^2+\kappa^2L^2}=-\frac{2n\pi}{n^2\pi^2+\alpha L^2/D}. \]
+\step{5 — הרכבה} $u=w+v$:
+\begin{answerbox}
+\[ \boxed{u(x,t)=\frac{\sinh\!\big(\sqrt{\alpha/D}\,(L-x)\big)}{\sinh\!\big(\sqrt{\alpha/D}\,L\big)}-\sum_{n=1}^{\infty}\frac{2n\pi}{n^2\pi^2+\alpha L^2/D}\,\sin\frac{n\pi x}{L}\;e^{-\left(\alpha+\frac{Dn^2\pi^2}{L^2}\right)t}} \]
+\end{answerbox}
+\selfcheck שפות: $x=0$: $\frac{\sinh\kappa L}{\sinh\kappa L}=1$ והטור מתאפס~\ok{}; $x=L$: $0$~\ok{}. \ $\alpha\to0$: $w\to1-\frac xL$, $b_n\to-\frac{2}{n\pi}$ — בדיוק טור פורייה של $-(1-\frac xL)$, התשובה של בעיית החום הרגילה~\ok{}. \ ממדים: $\alpha L^2/D$ חסר ממדים~\ok{}. \ $t\to\infty$: $u\to w$, פרופיל שדועך מהקצה $x=0$ לאורך $\sqrt{D/\alpha}$.
+\end{rexample}
+
+\begin{rexample}{מבחן 2009 מועד א׳, שאלה 2 — \en{2009A-Q2} (בליעה + מקור שהוא פונקציה עצמית)}
+\question פתרו $u_t=Du_{xx}-\beta u+\sin\frac{\pi x}{L}$, $0<x<L$, $D,\beta>0$, עם $u(0,t)=u(L,t)=0$ ו־$u(x,0)=0$.
+\solution
+\step{1 — זיהוי} שפות הומוגניות דיריכלה $\Rightarrow X_n=\sin\frac{n\pi x}{L}$. המקור $\sin\frac{\pi x}{L}$ הוא \textbf{בדיוק} $X_1$ $\Rightarrow$ אופן יחיד, בלי טור.
+\step{2 — מצב עמיד} מנחשים $w=C\sin\frac{\pi x}{L}$. \why $\sin\frac{\pi x}{L}$ היא פונקציה עצמית של $\partial_{xx}$ (נותנת $-\frac{\pi^2}{L^2}\sin$), ולכן האופרטור $D\partial_{xx}-\beta$ משחזר אותה, והיא גם מקיימת את השפות. הצבה ב־$Dw''-\beta w+\sin\frac{\pi x}{L}=0$:
+\[ -C\frac{D\pi^2}{L^2}-\beta C+1=0\ \Longrightarrow\ C=\frac{1}{\beta+D\pi^2/L^2}=\frac{L^2}{\pi^2D+\beta L^2}. \]
+\step{3} $v=u-w$: $v_t=Dv_{xx}-\beta v$, שפות אפס, $v(x,0)=-C\sin\frac{\pi x}{L}=-CX_1$. השוואת מקדמים: $b_1=-C$, $b_{n\ge2}=0$; \ $T_1=-Ce^{-(\beta+D\pi^2/L^2)t}$.
+\begin{answerbox}
+\[ \boxed{u(x,t)=\frac{L^2}{\pi^2D+\beta L^2}\,\sin\frac{\pi x}{L}\left(1-e^{-\left(\beta+\frac{\pi^2D}{L^2}\right)t}\right)} \]
+\end{answerbox}
+(דרך שקולה: $u=T(t)\sin\frac{\pi x}{L}$ ישירות, $\dot T+(\beta+\frac{D\pi^2}{L^2})T=1$, $T(0)=0$.)
+\selfcheck $t=0$: $u=0$~\ok{}. \ שפות: $\sin0=\sin\pi=0$~\ok{}. \ $t\to\infty$: $u\to w$~\ok{}. \ $\beta\to0$: $u\to\frac{L^2}{\pi^2D}\sin\frac{\pi x}{L}(1-e^{-\pi^2Dt/L^2})$ — חום רגיל עם מקור~\ok{}.
+\end{rexample}
+
+\begin{rexample}{תרגיל אימון (וריאציה על \en{2024B-Q2}, לא ממבחן) — קצה מבודד, רבע גל}
+\question פתרו $u_t=Du_{xx}-\alpha u$ ב־$[0,L]$ עם $u(0,t)=u_0$, $u_x(L,t)=0$, $u(x,0)=0$.
+\solution
+\step{1 — מצב עמיד} בוחרים $w=C\cosh\kappa(L-x)$, $\kappa=\sqrt{\alpha/D}$: הנגזרת $-C\kappa\sinh\kappa(L-x)$ מתאפסת ב־$x=L$. $w(0)=C\cosh\kappa L=u_0$, ולכן $w=u_0\dfrac{\cosh\kappa(L-x)}{\cosh\kappa L}$.
+\step{2} $v=u-w$: שפות $v(0)=0$, $v_x(L)=0$ (דיריכלה–נוימן) $\Rightarrow$ $X_n=\sin k_nx$, $k_n=\frac{(n+\frac12)\pi}{L}$, $n=0,1,2,\dots$ (ב־$\lambda>0$: $X(0)=0\Rightarrow\sin$; $X'(L)=k\cos kL=0$); נורמה $\frac L2$. \ $v(x,0)=-w$.
+\step{3 — מקדמים} אותה אינטגרציה בחלקים כמו ב\eref{20.1}, עם $\cos k_nL=0$ ו־$\sin0=0$ באיברי השפה: $\int_0^L\cosh\kappa(L-x)\sin k_nx\dd x=\frac{k_n\cosh\kappa L}{\kappa^2+k_n^2}$. לכן $b_n=-\frac{2u_0}{L}\cdot\frac{k_n}{\kappa^2+k_n^2}$.
+\begin{answerbox}
+\[ \boxed{u(x,t)=u_0\frac{\cosh\kappa(L-x)}{\cosh\kappa L}-\frac{2u_0}{L}\sum_{n=0}^{\infty}\frac{k_n}{\kappa^2+k_n^2}\,\sin k_nx\;e^{-(\alpha+Dk_n^2)t},\qquad k_n=\frac{(n+\frac12)\pi}{L}} \]
+\end{answerbox}
+\selfcheck $\alpha\to0$: $w\to u_0$ ו־$b_n\to-\frac{2u_0}{k_nL}=-\frac{4u_0}{(2n+1)\pi}$ — טור רבע־הגל של הקבוע $-u_0$~\ok{}. \ $x=0$: $u=u_0$~\ok{}; \ $u_x(L)$: $\sinh0=0$ ו־$\cos k_nL=0$~\ok{}.
+\end{rexample}
+
+\textbf{מבחנים נוספים מאותו סוג.}
+\begin{center}\small
+\begin{tabular}{|p{2.3cm}|p{7.2cm}|p{7.2cm}|}\hline
+\thead{שאלה} & \thead{מה שונה} & \thead{תשובה / הפניה}\\\hline
+\en{2024B-Q2} & בליעה + $u(0)=1$, $u(L)=0$ (אסף) & \eref{20.1}\\\hline
+\en{2009A-Q2} & בליעה $-\beta u$ + מקור $\sin\frac{\pi x}{L}$, שפות אפס & \eref{20.2}\\\hline
+\en{2025B-Q3} & סימן הפוך (צמיחה), נוימן על $[-L,L]$ & \eref{19.1}\\\hline
+\end{tabular}
+\end{center}
+
+% ------------------------------------------------------------
+\recipe{21}{דיפוזיה עם מקור תלוי־זמן ($e^{-\Gamma t}$, $\cos(kx-\omega t)$) ודיפוזיה–סחיפה ($-vu_x$)}
+% ------------------------------------------------------------
+\begin{rtrigger}
+\textbf{(א) מקור שתלוי בזמן:} $u_t-Du_{xx}=Ae^{-\Gamma t}$ (אחיד במרחב), $g(t)\cdot X_m(x)$ (פונקציה עצמית כפול פונקציה של הזמן), או גל נע $a\cos(kx-\omega t)$ על הישר.\\
+\textbf{(ב) דיפוזיה–סחיפה (הולכה):} מופיעה נגזרת ראשונה במקום: $u_t=Du_{xx}-vu_x$ (או $+vu_x$); לעיתים תנאי ההתחלה מכיל גורם $e^{ax}$ ״חשוד״.
+\begin{itemize}
+\item מקור \textbf{קבוע} בזמן $\Leftarrow$ מצב עמיד: \rref{16} / \rref{17}. \quad מקור כללי $S(x,t)$ או שפה תלוית־זמן $\Leftarrow$ הפריסה המלאה של \rref{18}.
+\item מקור $g(t)\sin k_0x$ או $\delta''$ על \textbf{הישר האינסופי} עם תנאי התחלה $\delta$ $\Leftarrow$ \rref{22}.
+\item נשאל רק על $u(x,t\to\infty)$ בקטע מבודד עם מקור דועך $\Leftarrow$ קיצור השימור ב\rref{22}.
+\end{itemize}
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{1. ניחושי פתרון פרטי $u_p$ — ״הניחוש משקף את המקור״:}
+\begin{center}\small
+\begin{tabular}{|p{4.2cm}|p{6.4cm}|p{5.4cm}|}\hline
+\thead{המקור והתחום} & \thead{הניחוש והתוצאה} & \thead{למה / תנאי}\\\hline
+$Ae^{-\Gamma t}$, שפות \textbf{נוימן} & $u_p=Be^{-\Gamma t}$, \ $B=-\dfrac{A}{\Gamma}$ & תלוי רק ב־$t$ $\Rightarrow$ $u_{p,xx}=0$ ו־$u_{p,x}=0$ (השפות מתקיימות)\\\hline
+$g(t)X_m(x)$, $X_m$ פונקציה עצמית של השפות & $u_p=T(t)X_m(x)$, \ $\dot T+D\lambda_mT=g(t)$ & $\partial_{xx}X_m=-\lambda_mX_m$ משחזר את $X_m$\\\hline
+$a\cos(kx-\omega t)$ על $\R$ & $u_p=A\cos\varphi+B\sin\varphi$, $\varphi=kx-\omega t$;\ \ $A=\dfrac{aDk^2}{D^2k^4+\omega^2}$, $B=-\dfrac{a\omega}{D^2k^4+\omega^2}$ & $\partial_t$ הופך $\cos\leftrightarrow\sin$, לכן חייבים את שניהם\\\hline
+$Ae^{-\Gamma t}$, שפות \textbf{דיריכלה} & אין ניחוש פשוט: פורסים את $1$ בסינוסים ופותרים לכל אופן & $Be^{-\Gamma t}$ לא מתאפס בשפות — \rref{18}\\\hline
+\end{tabular}
+\end{center}
+\textbf{2. פתרונות מוכנים של $\dot T+\sigma T=f(t)$, $T(0)=c$} (כאן $\sigma=D\lambda_n$; \tref{ode}):
+\begin{keyformula}
+\[ T(t)=c\,e^{-\sigma t}+\int_0^te^{-\sigma(t-s)}f(s)\dd s \]
+\begin{center}\small
+\begin{tabular}{|c|c|c|}\hline
+\thead{$f(t)$} & \thead{$T(t)$} & \thead{תהודה / מקרה מיוחד}\\\hline
+$F$ (קבוע) & $ce^{-\sigma t}+\dfrac{F}{\sigma}\big(1-e^{-\sigma t}\big)$ & $\sigma=0$:\ \ $T=c+Ft$\\\hline
+$Fe^{-\Gamma t}$ & $ce^{-\sigma t}+F\,\dfrac{e^{-\Gamma t}-e^{-\sigma t}}{\sigma-\Gamma}$ & $\sigma=\Gamma$:\ \ $T=ce^{-\sigma t}+Ft\,e^{-\sigma t}$\\\hline
+$F\cos\omega t$ & $\Big(c-\dfrac{F\sigma}{\sigma^2+\omega^2}\Big)e^{-\sigma t}+\dfrac{F(\sigma\cos\omega t+\omega\sin\omega t)}{\sigma^2+\omega^2}$ & אין תהודה (תמיד $\sigma^2+\omega^2>0$)\\\hline
+$Ft$ & $\Big(c+\dfrac{F}{\sigma^2}\Big)e^{-\sigma t}+\dfrac{F}{\sigma}t-\dfrac{F}{\sigma^2}$ & $\sigma=0$:\ \ $T=c+\frac12Ft^2$\\\hline
+\end{tabular}
+\end{center}
+\end{keyformula}
+\textbf{3. הטרנספורמציה שמעלימה את הסחיפה.}
+\begin{keyformula}
+\[ u_t=Du_{xx}-vu_x:\qquad \boxed{u(x,t)=\exp\!\Big(\frac{v}{2D}x-\frac{v^2}{4D}t\Big)\,w(x,t)}\qquad\Longrightarrow\qquad w_t=Dw_{xx}. \]
+אם המשוואה היא $u_t=Du_{xx}+vu_x$ — מחליפים $v\to-v$: $u=\exp\big(-\frac{v}{2D}x-\frac{v^2}{4D}t\big)w$. \ (המעריך של $t$ \textbf{תמיד שלילי}.)
+\end{keyformula}
+תנאי התחלה חדש: $w(x,0)=e^{-\frac{v}{2D}x}u(x,0)$. \ דיריכלה אפס נשאר דיריכלה אפס. \ התוצאה בקטע $[0,L]$ עם דיריכלה:
+\[ u=\sum_{n\ge1}b_n\,e^{\frac{v}{2D}x}\sin\frac{n\pi x}{L}\;e^{-\left(\frac{Dn^2\pi^2}{L^2}+\frac{v^2}{4D}\right)t},\qquad b_n=\frac2L\int_0^Le^{-\frac{v}{2D}x}u(x,0)\sin\frac{n\pi x}{L}\dd x. \]
+על הישר האינסופי פשוט יותר: $u(x,t)=w(x-vt,\,t)$ — כל הפרופיל נסחף ימינה במהירות $v$.
+\end{ringredients}
+
+\begin{ralgo}
+\textbf{מסלול א׳ — מקור תלוי־זמן.}
+\begin{enumerate}
+\item \textbf{מנחשים $u_p$} לפי הטבלה. \why מחפשים פונקציה שהאופרטור $\partial_t-D\partial_{xx}$ מחזיר ממנה את צורת המקור, ושמקיימת את \textbf{השפות} (אחרת הניחוש לא עוזר). מציבים במשוואה ומשווים מקדמים של כל פונקציה בלתי תלויה ($e^{-\Gamma t}$; $\cos\varphi$ ו־$\sin\varphi$ בנפרד).
+\item \textbf{תהודה.} אם המקור הוא $e^{-\Gamma t}X_m$ עם $\Gamma=D\lambda_m$ בדיוק — הניחוש $Be^{-\Gamma t}X_m$ נכשל (פותר את ההומוגנית); מכפילים ב־$t$: $u_p=Ft\,e^{-\Gamma t}X_m$. \ בנוימן עם מקור קבוע ואחיד ($\sigma_0=0$) — אותו דבר: $u_p=Ft$.
+\item \textbf{מחסירים.} $u^H=u-u_p$ פותר את המשוואה \textbf{ההומוגנית} עם אותן שפות, ו־\hl{$u^H(x,0)=u(x,0)-u_p(x,0)$}. \warn $u_p(x,0)$ בדרך כלל \textbf{אינו אפס}.
+\item \textbf{פותרים את $u^H$} בהפרדת משתנים (\rref{15} בקטע; על הישר — כל אופן פורייה $e^{ikx}$ דועך כמו $e^{-Dk^2t}$, \rref{22}). \assaf בהפרדה $\frac{\dot T}{DT}=\frac{X''}{X}=-\lambda$: שני האגפים תלויים במשתנים שונים ולכן קבועים; בנוימן–נוימן $\lambda<0$ נפסל ($X=A\cosh\kappa x+B\sinh\kappa x$, $X'(0)=0\Rightarrow B=0$, $X'(L)=A\kappa\sinh\kappa L=0\Rightarrow A=0$), $\lambda=0$ \textbf{שורד} ($X_0=1$), ו־$\lambda=k^2>0$ נותן $\cos\frac{n\pi x}{L}$.
+\item \textbf{אופן יחיד.} אם $u^H(x,0)$ הוא צירוף של פונקציות עצמיות (קבוע $+$ $\cos\frac{3\pi x}{L}$) — משווים מקדמים בלי אינטגרלים.
+\item \textbf{סוכמים} $u=u_p+u^H$ ובודקים $t=0$.
+\end{enumerate}
+\textbf{מסלול ב׳ — סחיפה.}
+\begin{enumerate}
+\item \textbf{מזהים $D$ ו־$v$} כולל סימן: כותבים את המשוואה בצורה $u_t=Du_{xx}-vu_x$.
+\item \textbf{מציבים $u=e^{ax+bt}w$} וגוזרים: $u_t=e^{ax+bt}(w_t+bw)$, \ $u_x=e^{ax+bt}(w_x+aw)$, \ $u_{xx}=e^{ax+bt}(w_{xx}+2aw_x+a^2w)$. הצבה וחלוקה באקספוננט:
+\[ w_t+bw=Dw_{xx}+(2Da-v)\,w_x+(Da^2-va)\,w . \]
+\item \textbf{בוחרים $a,b$} כך שהמקדמים של $w_x$ ושל $w$ יתאפסו: $2Da-v=0\Rightarrow a=\frac{v}{2D}$; \ $b=Da^2-va=\frac{v^2}{4D}-\frac{v^2}{2D}=-\frac{v^2}{4D}$. \why רוצים להגיע למשוואת חום ״נקייה״ שכבר יודעים לפתור.
+\item \textbf{מתרגמים שפות והתחלה:} $w(0,t)=w(L,t)=0$ (דיריכלה נשאר), \ $w(x,0)=e^{-ax}u(x,0)$. \tip אם ב־$u(x,0)$ מופיע בדיוק $e^{ax}\cdot\sin\frac{m\pi x}{L}$ — האקספוננט מצטמצם ונשאר \textbf{אופן יחיד}.
+\item \textbf{פותרים} $w_t=Dw_{xx}$ (\rref{15}) ו\textbf{כופלים חזרה} ב־$e^{ax+bt}$.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{סימן ב־$u^H(x,0)$:} עבור $u_p=-\frac{A}{\Gamma}e^{-\Gamma t}$ מקבלים $u^H(x,0)=u(x,0)-\big(-\frac A\Gamma\big)=u(x,0)\boldsymbol{+}\frac{A}{\Gamma}$.
+\item \warn \textbf{גל נע:} למקור $a\cos(kx-\omega t)$ אסור לנחש רק $\cos$; $\partial_t$ נותן $\sin$ ו־$\partial_{xx}$ נותן $\cos$. חייבים $A\cos\varphi+B\sin\varphi$ (או בקומפלקסי: $u_p=\mathrm{Re}\big[Ce^{i\varphi}\big]$, $C=\frac{a}{Dk^2-i\omega}$).
+\item \warn \textbf{סימן הסחיפה:} $-vu_x\Rightarrow e^{+\frac{v}{2D}x}$; \ $+vu_x\Rightarrow e^{-\frac{v}{2D}x}$. בשני המקרים הזמן הוא $e^{-\frac{v^2}{4D}t}$ — דעיכה \textbf{נוספת}.
+\item \warn \textbf{סחיפה עם נוימן:} אחרי ההצבה $u_x=0$ הופך ל־$w_x+aw=0$ — תנאי רובין (\rref{24}). אז עדיף להפריד ישירות: $DX''-vX'=-\mu X$, $X=e^{sx}$.
+\item האופרטור $D\partial_{xx}-v\partial_x$ \textbf{אינו צמוד לעצמו}; הפונקציות העצמיות $e^{\frac{v}{2D}x}\sin\frac{n\pi x}{L}$ אורתוגונליות עם המשקל $e^{-vx/D}$ (\rref{24}) — בדיוק מה שהנוסחה ל־$b_n$ עושה.
+\item \textbf{נוימן + מקור אחיד:} רק אופן האפס מרגיש את המקור ($\dot T_0=f_0(t)$, בלי דעיכה). בזמנים ארוכים $u\to$ קבוע $=$ הממוצע ההתחלתי $+$ כל מה שהוזרק ליחידת אורך.
+\item \textbf{משפט מוכן (גל מאולץ):} ״בזמנים ארוכים נשאר רק הגל המאולץ, באמפליטודה $\frac{a}{\sqrt{D^2k^4+\omega^2}}$ ובהפרש פאזה $\arctan\frac{\omega}{Dk^2}$ ביחס למקור; הזיכרון של תנאי ההתחלה דועך כמו $e^{-Dk^2t}$.״
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2022 מועד א׳, שאלה 3 — \en{2022A-Q3} (מקור $Ae^{-\Gamma t}$, נוימן)}
+\question פתרו $u_t-Du_{xx}=Ae^{-\Gamma t}$ בקטע $0<x<L$, $\Gamma>0$, עם $u_x(0,t)=u_x(L,t)=0$ ו־$u(x,0)=u_0+a\cos\frac{3\pi x}{L}$.
+\solution
+\step{1 — פתרון פרטי} המקור אחיד במרחב והשפות נוימן, לכן מנחשים $u_p=Be^{-\Gamma t}$ (תלוי רק ב־$t$: $u_{p,xx}=0$ והשפות מתקיימות אוטומטית). הצבה: $-\Gamma Be^{-\Gamma t}-0=Ae^{-\Gamma t}\Rightarrow B=-\frac{A}{\Gamma}$.
+\step{2 — הבעיה ההומוגנית} $u^H=u-u_p$: $u^H_t=Du^H_{xx}$, נוימן–נוימן, ו־
+\[ u^H(x,0)=u(x,0)-u_p(x,0)=u_0+\frac{A}{\Gamma}+a\cos\frac{3\pi x}{L}. \]
+\step{3 — הפרדה} $u^H=XT$: $\frac{\dot T}{DT}=\frac{X''}{X}=-\lambda$. נוימן–נוימן: $\lambda<0$ נפסל, $\lambda=0$ נותן $X_0=1$, $\lambda>0$ נותן $X_n=\cos\frac{n\pi x}{L}$ (שלב 4 באלגוריתם). לכן $u^H=\sum_{n\ge0}b_n\cos\frac{n\pi x}{L}\,e^{-Dn^2\pi^2t/L^2}$.
+\step{4 — השוואת מקדמים} $u^H(x,0)$ הוא כבר צירוף של $X_0$ ו־$X_3$: \ $b_0=u_0+\frac A\Gamma$, \ $b_3=a$, וכל השאר $0$.
+\begin{answerbox}
+\[ \boxed{u(x,t)=u_0+\frac{A}{\Gamma}\big(1-e^{-\Gamma t}\big)+a\cos\frac{3\pi x}{L}\;e^{-9\pi^2Dt/L^2}} \]
+\end{answerbox}
+(דרך הפריסה: $f_0=Ae^{-\Gamma t}$, $\dot T_0=Ae^{-\Gamma t}$, $T_0(0)=u_0$ — שורה 2 בטבלה עם $\sigma=0$ — אותה תוצאה.)
+\selfcheck $t=0$: $u_0+0+a\cos\frac{3\pi x}{L}$~\ok{}. \ שפות: $\partial_x\cos\frac{3\pi x}{L}\propto\sin\frac{3\pi x}{L}=0$ ב־$x=0,L$~\ok{}. \ $t\to\infty$: $u\to u_0+\frac{A}{\Gamma}$ — כל החום שהוזרק, $\int_0^\infty Ae^{-\Gamma t}\dd t=\frac A\Gamma$ ליחידת אורך, נשאר במוט המבודד~\ok{}. \ ממדים: $[A/\Gamma]=[u]$~\ok{}.
+\end{rexample}
+
+\begin{rexample}{מבחן 2022 מועד ב׳, שאלה 3 — \en{2022B-Q3} (מקור גל נע $a\cos(kx-\omega t)$ על הישר)}
+\question פתרו $u_t=Du_{xx}+a\cos(kx-\omega t)$ על $|x|<\infty$ עם $u(x,0)=0$; \ $a,k,\omega$ ממשיים.
+\solution
+\step{1 — פתרון פרטי} מנחשים $u_p=A\cos\varphi+B\sin\varphi$, $\varphi=kx-\omega t$ (ניחוש $\cos$ לבדו נכשל: הנגזרת בזמן מייצרת $\sin$). גוזרים, עם $\varphi_t=-\omega$, $\varphi_x=k$:
+\[ u_{p,t}=A\omega\sin\varphi-B\omega\cos\varphi,\qquad Du_{p,xx}=-Dk^2\big(A\cos\varphi+B\sin\varphi\big). \]
+מציבים ב־$u_{p,t}-Du_{p,xx}=a\cos\varphi$ ומשווים מקדמים:
+\[ \cos\varphi:\ \ Dk^2A-\omega B=a,\qquad\qquad \sin\varphi:\ \ \omega A+Dk^2B=0 . \]
+מהשנייה $B=-\frac{\omega}{Dk^2}A$; בראשונה: $A\big(Dk^2+\frac{\omega^2}{Dk^2}\big)=a$, ולכן
+\[ A=\frac{aDk^2}{D^2k^4+\omega^2},\qquad B=-\frac{a\omega}{D^2k^4+\omega^2}. \]
+\step{2 — תיקון תנאי ההתחלה} $u^H=u-u_p$ פותר $u^H_t=Du^H_{xx}$ עם $u^H(x,0)=0-u_p(x,0)=-A\cos kx-B\sin kx$. על הישר כל אופן פורייה בודד רק דועך: $\cos kx\to e^{-Dk^2t}\cos kx$ (בדיקה: $\partial_t\to-Dk^2$, $D\partial_{xx}\to-Dk^2$~\ok{}). לכן $u^H=-e^{-Dk^2t}\big(A\cos kx+B\sin kx\big)$.
+\begin{answerbox}
+\[ \boxed{u=\frac{a}{D^2k^4+\omega^2}\Big[Dk^2\cos(kx-\omega t)-\omega\sin(kx-\omega t)-e^{-Dk^2t}\big(Dk^2\cos kx-\omega\sin kx\big)\Big]} \]
+\end{answerbox}
+\textbf{זמנים ארוכים:} נשאר רק הגל המאולץ $u_p=\frac{a}{\sqrt{D^2k^4+\omega^2}}\cos\big(kx-\omega t+\delta\big)$, $\tan\delta=\frac{\omega}{Dk^2}$.
+\selfcheck $t=0$: שני הסוגריים מתבטלים $\Rightarrow u=0$~\ok{}. \ $\omega\to0$: $u\to\frac{a}{Dk^2}\cos kx\,(1-e^{-Dk^2t})$ — מקור קבוע בזמן~\ok{}. \ ממדים: $[Dk^2]=[\omega]=1/\mheb{זמן}$, ו־$[a]/[\omega]=[u]$~\ok{}. (בפתרון הרשמי, משוואה 19, כתוב $v_{tt}$ — שגיאת דפוס; צריך $v_t$.)
+\end{rexample}
+
+\begin{rexample}{מבחן 2015 מועד א׳, שאלה 1 — \en{2015A-Q1} (דיפוזיה–סחיפה)}
+\question מצאו $u(x,t)$: \ $u_t=2u_{xx}-u_x$, $0<x<1$, $t>0$; \ $u(0,t)=u(1,t)=0$; \ $u(x,0)=-2e^{x/4}\sin3\pi x$.
+\solution
+\step{1 — זיהוי} בצורה $u_t=Du_{xx}-vu_x$: $D=2$, $v=1$. הגורם $e^{x/4}$ בתנאי ההתחלה רומז על ההצבה.
+\step{2 — הצבה} $u=e^{ax+bt}w$. לפי שלב 2 במסלול ב׳: $w_t+bw=2w_{xx}+(4a-1)w_x+(2a^2-a)w$.
+\step{3 — בחירת $a,b$} $4a-1=0\Rightarrow a=\frac14$; \ $b=2a^2-a=\frac18-\frac14=-\frac18$. (התאמה לנוסחה: $a=\frac{v}{2D}=\frac14$, $b=-\frac{v^2}{4D}=-\frac18$~\ok{}.) קיבלנו $w_t=2w_{xx}$.
+\step{4 — שפות והתחלה} $w(0,t)=w(1,t)=0$; \ $w(x,0)=e^{-x/4}u(x,0)=-2\sin3\pi x$ — בדיוק האופן $n=3$ של דיריכלה על $[0,1]$ ($X_n=\sin n\pi x$).
+\step{5 — פתרון} אופן יחיד: $w=-2\sin3\pi x\;e^{-2(3\pi)^2t}=-2\sin3\pi x\;e^{-18\pi^2t}$. כופלים חזרה ב־$e^{x/4-t/8}$:
+\begin{answerbox}
+\[ \boxed{u(x,t)=-2\,e^{x/4}\,\sin3\pi x\;e^{-\left(18\pi^2+\frac18\right)t}} \]
+\end{answerbox}
+(הפרדה ישירה נותנת אותו דבר: $2X''-X'=-\mu X$, $X_n=e^{x/4}\sin n\pi x$, $\mu_n=2n^2\pi^2+\frac18$.)
+\selfcheck $t=0$~\ok{}; \ שפות: $\sin0=\sin3\pi=0$~\ok{}. \ הצבה: $u_t=-(18\pi^2+\frac18)u$; ומצד שני, עם $u=e^{x/4}s$, $s=-2\sin3\pi x\cdot e^{\dots}$: $2u_{xx}-u_x=e^{x/4}\big[2s''+(1-1)s'+(\tfrac18-\tfrac14)s\big]=\big(-18\pi^2-\tfrac18\big)u$~\ok{}.
+\end{rexample}
+
+\textbf{מבחנים ודוגמאות נוספים מאותו סוג.}
+\begin{center}\small
+\begin{tabular}{|p{2.3cm}|p{6.6cm}|p{7.8cm}|}\hline
+\thead{שאלה} & \thead{מה שונה} & \thead{תשובה / הפניה}\\\hline
+\en{2014B-Q2} & מקור $f_0\sin(k_0x)e^{-t/\tau}$ על הישר + $M\delta(x)$ & \eref{22.2}\\\hline
+\en{2011A-Q1} & מקור קבוע $\varepsilon\sin k_0x$ על הישר + $A\delta(x-x_0)$ & \eref{22.1}\\\hline
+\en{2019A-Q3}, \en{2021B-Q4} & מקור $e^{-t/\tau}\delta(x)$, רק $t\to\infty$ & שימור — \eref{22.4}\\\hline
+תרגול 11 & $u_t=u_{xx}+2\alpha u_x$ על $[0,\pi]$, דיריכלה, $u(x,0)=u_0\sin x$ & $u=\sum a_ne^{-\alpha x}\sin nx\,e^{-(\alpha^2+n^2)t}$,\newline $a_n=-\dfrac{4\alpha n\,u_0\,\big((-1)^ne^{\alpha\pi}+1\big)}{\pi(\alpha^2+(n-1)^2)(\alpha^2+(n+1)^2)}$\\\hline
+\en{2024A-Q2}, \en{2015B-Q3}, \en{2017A-Q4} & מקור שהוא פונקציה עצמית קבועה בזמן / שפה תלוית־זמן / $\delta(x)$ & \eref{16.3}, \eref{18.1}, \eref{18.2}\\\hline
+\end{tabular}
+\end{center}
+
+% ------------------------------------------------------------
+\recipe{22}{דיפוזיה בישר האינסופי ובחצי־ישר: גרעין גאוסי, שיקופים, פולס $\erf/\erfc$ ושימור מומנטים}
+% ------------------------------------------------------------
+\begin{rtrigger}
+\textbf{(א) הישר כולו:} $-\infty<x<\infty$ (״מוט ארוך מאוד״, ״פתרון חסום״), תנאי התחלה $M\delta(x-x_0)$ / גאוסיאן / מדרגה / ״תיבה״; מקור $g(t)\sin k_0x$ או $\delta''(x)$; שאלות על המסה הכוללת, מרכז המסה או הרוחב $\sim\sqrt{Dt}$.\\
+\textbf{(ב) חצי־ישר:} $x>0$ עם תנאי \textbf{אחד} ב־$x=0$: טמפרטורה קבועה (״קיר חם״ $\Rightarrow\erfc$), קצה מבודד, או שטף נתון.\\
+\textbf{(ג) קיצור דרך:} קטע $[-L,L]$ \textbf{מבודד או מחזורי} עם מקור שדועך בזמן, ומבקשים \textbf{רק} את $u(x,t\to\infty)$.
+\begin{itemize}
+\item קטע סופי ומבקשים את $u(x,t)$ לכל $t$ $\Leftarrow$ \rrefs{15}–\rrefs{18}, \rrefs{21}. \quad גל נע $a\cos(kx-\omega t)$ על הישר $\Leftarrow$ \eref{21.2}.
+\item מישור/מרחב שלם, כדור, חצי כדור $\Leftarrow$ \rref{23}.
+\end{itemize}
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{1. גרעין החום ונוסחת הפתרון.}
+\begin{keyformula}
+\[ G(x,\xi,t)=\frac{1}{\sqrt{4\pi Dt}}\,e^{-\frac{(x-\xi)^2}{4Dt}},\qquad \int_{-\infty}^{\infty}G\dd\xi=1,\qquad G\xrightarrow[t\to0^+]{}\delta(x-\xi) \]
+\[ \boxed{u(x,t)=\int_{-\infty}^{\infty}G(x,\xi,t)\,u_0(\xi)\dd\xi\;+\;\int_0^t\!\!\int_{-\infty}^{\infty}G(x,\xi,t-s)\,S(\xi,s)\dd\xi\dd s} \]
+האיבר הראשון — תנאי ההתחלה $u_0$; השני — המקור $S$ במשוואה $u_t=Du_{xx}+S$ (עקרון דוהמל, \tref{ode}).
+\end{keyformula}
+\textbf{2. פונקציית השגיאה} (הטבלה המתוקנת):
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+\thead{פונקציה} & \thead{הגדרה} & \thead{$z=0$} & \thead{$z\to+\infty$} & \thead{$z\to-\infty$} & \thead{סימטריה}\\\hline
+$\erf(z)$ & $\dfrac{2}{\sqrt\pi}\displaystyle\int_0^ze^{-s^2}\dd s$ & $0$ & $1$ & $-1$ & $\erf(-z)=-\erf(z)$\\\hline
+$\erfc(z)$ & $1-\erf(z)=\dfrac{2}{\sqrt\pi}\displaystyle\int_z^{\infty}e^{-s^2}\dd s$ & $1$ & $0$ & $2$ & $\erfc(-z)=2-\erfc(z)$\\\hline
+\end{tabular}
+\end{center}
+\[ \frac{\dd}{\dd z}\erf(z)=\frac{2}{\sqrt\pi}e^{-z^2},\qquad \int_A^Be^{-s^2}\dd s=\frac{\sqrt\pi}{2}\big[\erf(B)-\erf(A)\big],\qquad \int_{-\infty}^{\infty}e^{-a\xi^2+b\xi}\dd\xi=\sqrt{\frac{\pi}{a}}\,e^{b^2/4a}\ \ (a>0). \]
+קירובים: $\erf(z)\approx\frac{2}{\sqrt\pi}\big(z-\frac{z^3}{3}\big)$ עבור $|z|\ll1$; \ $\erfc(z)\approx\dfrac{e^{-z^2}}{z\sqrt\pi}$ עבור $z\gg1$ (\tref{asym}).
+
+\textbf{3. טבלה מוכנה: תנאי התחלה $\to$ פתרון על הישר} ($u_t=Du_{xx}$, בלי מקור):
+\begin{center}\small
+\begin{tabular}{|p{4.6cm}|p{11.6cm}|}\hline
+\thead{$u(x,0)$} & \thead{$u(x,t)$}\\\hline
+$M\,\delta(x-x_0)$ & $\dfrac{M}{\sqrt{4\pi Dt}}\,e^{-(x-x_0)^2/4Dt}$\\\hline
+$A\,e^{-x^2/\sigma^2}$ (גאוסיאן) & $\dfrac{A\,\sigma}{\sqrt{\sigma^2+4Dt}}\,e^{-x^2/(\sigma^2+4Dt)}$\quad (״הרוחב בריבוע גדל ב־$4Dt$״)\\\hline
+$\theta(x)$ (מדרגה) & $\frac12\Big[1+\erf\Big(\dfrac{x}{\sqrt{4Dt}}\Big)\Big]$\\\hline
+$\sgn(x)$ & $\erf\Big(\dfrac{x}{\sqrt{4Dt}}\Big)$\\\hline
+$u_0$ על $(a,b)$, אפס בחוץ (״תיבה״) & $\dfrac{u_0}{2}\Big[\erf\Big(\dfrac{x-a}{\sqrt{4Dt}}\Big)-\erf\Big(\dfrac{x-b}{\sqrt{4Dt}}\Big)\Big]$\\\hline
+$\sin kx$ או $\cos kx$ & $e^{-Dk^2t}\sin kx$ או $e^{-Dk^2t}\cos kx$\quad (אופן פורייה בודד רק דועך)\\\hline
+\end{tabular}
+\end{center}
+\textbf{4. חצי־ישר $x>0$ — שיטת השיקופים} (במקום אינטגרלים):
+\begin{center}\small
+\begin{tabular}{|p{3.9cm}|p{3.3cm}|p{9.0cm}|}\hline
+\thead{התנאי ב־$x=0$} & \thead{הרחבת תנאי ההתחלה} & \thead{גרעין עם ״דמות״ ($\xi\in(0,\infty)$)}\\\hline
+דיריכלה $u(0,t)=0$ & \textbf{אי־זוגית}: $u_0(-x)=-u_0(x)$ & $G_D=G(x,\xi,t)-G(x,-\xi,t)$\\\hline
+נוימן $u_x(0,t)=0$ & \textbf{זוגית}: $u_0(-x)=u_0(x)$ & $G_N=G(x,\xi,t)+G(x,-\xi,t)$\\\hline
+\end{tabular}
+\end{center}
+\textbf{נוסחאות מוכנות לחצי־ישר} (נבדקו בהצבה):
+\begin{center}\small
+\begin{tabular}{|p{5.4cm}|p{10.8cm}|}\hline
+\thead{הבעיה ($u_t=Du_{xx}$, $x>0$)} & \thead{הפתרון}\\\hline
+$u(0,t)=T_0$, \ $u(x,0)=T_1$ & $u=T_0+(T_1-T_0)\,\erf\Big(\dfrac{x}{\sqrt{4Dt}}\Big)$\\\hline
+״קיר חם״: $u(0,t)=T_0$, \ $u(x,0)=0$ & $u=T_0\,\erfc\Big(\dfrac{x}{\sqrt{4Dt}}\Big)$; \ השטף הנכנס: $-Du_x(0,t)=T_0\sqrt{\dfrac{D}{\pi t}}$\\\hline
+שטף קבוע: $-Du_x(0,t)=J$, \ $u(x,0)=0$ & $u=\dfrac{J}{D}\Big[2\sqrt{\dfrac{Dt}{\pi}}\,e^{-x^2/4Dt}-x\,\erfc\Big(\dfrac{x}{\sqrt{4Dt}}\Big)\Big]$\\\hline
+מבודד: $u_x(0,t)=0$, \ $u(x,0)=A$ על $(0,a)$ & $u=\dfrac{A}{2}\Big[\erf\Big(\dfrac{x+a}{\sqrt{4Dt}}\Big)-\erf\Big(\dfrac{x-a}{\sqrt{4Dt}}\Big)\Big]$\\\hline
+\end{tabular}
+\end{center}
+\textbf{5. חוקי שימור (מומנטים)} — עבור $u_t=Du_{xx}$ על $\R$ עם $u$ שדועך ב־$\pm\infty$:
+\begin{keyformula}
+\[ M=\int_{-\infty}^{\infty}u\dd x=\mheb{קבוע},\qquad P=\int_{-\infty}^{\infty}x\,u\dd x=\mheb{קבוע}\ \Rightarrow\ X_{cm}=\frac{P}{M}=\mheb{קבוע},\qquad \frac{\dd}{\dd t}\int_{-\infty}^{\infty}x^2u\dd x=2DM . \]
+\end{keyformula}
+הוכחה (אינטגרציה בחלקים; איברי השפה מתאפסים): $\dot M=D[u_x]_{-\infty}^{\infty}=0$; \ $\dot P=D\int xu_{xx}\dd x=D[xu_x-u]_{-\infty}^{\infty}=0$; \ $\frac{\dd}{\dd t}\int x^2u=D\int x^2u_{xx}=D[x^2u_x-2xu]+2D\int u=2DM$. לכן השונות גדלה ליניארית: $\langle(x-X_{cm})^2\rangle=\sigma_0^2+2Dt$ (ל־$\delta$ התחלתית: רוחב $\sqrt{2Dt}$).\\
+עם תוספות: מקור $S$ $\Rightarrow\dot M=\int S\dd x$; \ דעיכה $-\gamma u$ $\Rightarrow M=M_0e^{-\gamma t}$; \ סחיפה $-vu_x$ $\Rightarrow X_{cm}=X_{cm}(0)+vt$.
+
+\textbf{6. שימור בקטע מבודד/מחזורי $[-L,L]$} (לשאלות ״מצאו $u(x,t\to\infty)$״):
+\begin{keyformula}
+\[ M(t)=\int_{-L}^{L}u\dd x,\qquad \dot M=D\big[u_x\big]_{-L}^{L}+\int_{-L}^{L}S\dd x=\int_{-L}^{L}S\dd x\qquad\Longrightarrow\qquad \boxed{u_\infty=\frac{M(0)+\int_0^\infty\!\int_{-L}^{L}S\dd x\dd t}{2L}} \]
+\end{keyformula}
+\textbf{7. איברים נוספים על הישר.} דעיכה/צמיחה $u_t=Du_{xx}\mp\gamma u$: $u=e^{\mp\gamma t}w$ ו־$w$ פותר חום רגיל עם אותו תנאי התחלה. \ סחיפה $u_t=Du_{xx}-vu_x$: $u(x,t)=w(x-vt,t)$.\\
+\textbf{8. דרך התמרת פורייה} (המוסכמה הנעולה, \tref{conv}, \tref{ft}): $\hat u_t=-Dk^2\hat u\Rightarrow\hat u(k,t)=\hat u(k,0)e^{-Dk^2t}$, והתמרה הפוכה נותנת בדיוק את הקונבולוציה עם $G$.
+\end{ringredients}
+
+\begin{ralgo}
+\textbf{מסלול א׳ — הישר האינסופי.}
+\begin{enumerate}
+\item \textbf{פיצול בליניאריות.} $u=u_1+u_2$: \ $u_1$ פותר את המשוואה \textbf{ההומוגנית} עם תנאי ההתחלה הנתון; $u_2$ פותר את המשוואה עם המקור ועם תנאי התחלה \textbf{אפס}. \why המשוואה ליניארית, וכל חלק נפתר בכלי אחר. \assaf לכתוב את שתי תת־הבעיות במפורש ולוודא שסכומן מקיים את המשוואה ואת $u(x,0)$.
+\item \textbf{החלק ההומוגני $u_1$.} מחפשים את תנאי ההתחלה בטבלה 3. אם איננו שם: מציבים בקונבולוציה, מחליפים משתנה $s=\frac{\xi-x}{\sqrt{4Dt}}$ ($\dd\xi=\sqrt{4Dt}\dd s$), ומקבלים $\erf$ (לתנאי התחלה קבוע למקוטעין) או משלימים לריבוע (לגאוסיאן/אקספוננט).
+\item \textbf{המקור $u_2$ — לפי צורתו:}
+ \begin{itemize}
+ \item $g(t)\sin k_0x$ (או $\cos$): מנחשים $u_2=T(t)\sin k_0x$. \why $\sin k_0x$ היא פונקציה עצמית של $\partial_{xx}$ על הישר (ערך עצמי $-k_0^2$) והיא חסומה, לכן המשוואה ״נסגרת״ על אופן זה: $\dot T+Dk_0^2T=g(t)$, $T(0)=0$ (פתרונות מוכנים: \rref{21}, טבלה 2).
+ \item תהודה: $g=f_0e^{-t/\tau}$ עם $Dk_0^2=\frac1\tau$ בדיוק $\Rightarrow T=f_0\,t\,e^{-t/\tau}$.
+ \item מקור קבוע בזמן $f(x)$: מצב עמיד $Du_s''=-f$, ושומרים רק פתרון \textbf{חסום} (זורקים $C_1x+C_2$ — או רק $C_1x$, לפי הדרישה באינסוף); ואז $u-u_s$ הומוגני עם תנאי התחלה $u_0-u_s$.
+ \item מקור $\alpha\delta''(x)$ (או $\delta$, $\delta'$): מצב עמיד באינטגרציה ישירה, ואז ההפרש מתפשט כגרעין (\eref{22.3}).
+ \item מקור כללי: נוסחת דוהמל שבחומרי הגלם.
+ \end{itemize}
+\item \textbf{סיכום ובדיקה.} $u=u_1+u_2$; ב־$t\to0^+$ חוזרים לתנאי ההתחלה; $u$ חסום; הארגומנט של $\erf$ ושל האקספוננט חסר ממדים.
+\end{enumerate}
+\textbf{מסלול ב׳ — חצי־ישר $x>0$.}
+\begin{enumerate}
+\item \textbf{סילוק שפה קבועה.} אם $u(0,t)=T_0\ne0$: מגדירים $v=u-T_0$ (קבוע פותר את משוואת החום), ואז $v(0,t)=0$, $v(x,0)=u(x,0)-T_0$. אם נתון שטף קבוע $-Du_x(0,t)=J$: הפונקציה $q=u_x$ פותרת גם היא משוואת חום, עם דיריכלה $q(0,t)=-J/D$; פותרים עבורה ואז $u=-\int_x^\infty q\dd x'$ (או משתמשים בנוסחה המוכנה).
+\item \textbf{הרחבה לכל הישר.} דיריכלה $\Rightarrow$ הרחבה \textbf{אי־זוגית}; נוימן $\Rightarrow$ הרחבה \textbf{זוגית}. \why משוואת החום שומרת זוגיות: תנאי התחלה אי־זוגי נשאר אי־זוגי לכל $t$, ופונקציה אי־זוגית רציפה מתאפסת ב־$x=0$; פונקציה זוגית — נגזרתה מתאפסת ב־$x=0$. כך תנאי השפה מתקיים \textbf{אוטומטית}. \assaf לכתוב משפט זה — הוא ההצדקה לשיטה.
+\item \textbf{פותרים על כל הישר} בעזרת טבלה 3 (ההרחבה האי־זוגית של קבוע היא $\sgn$; ההרחבה הזוגית של תיבה $(0,a)$ היא תיבה $(-a,a)$).
+\item \textbf{מחזירים את ההזזה} $u=v+T_0$ ומגבילים ל־$x\ge0$.
+\end{enumerate}
+\textbf{מסלול ג׳ — קיצור הדרך ל־$t\to\infty$ בקטע מבודד/מחזורי.}
+\begin{enumerate}
+\item \textbf{המצב הסופי אחיד.} כשהמקור דועך, $u_\infty''=0$ עם $u_\infty'(\pm L)=0$ (או מחזוריות) $\Rightarrow u_\infty=A$ קבוע.
+\item \textbf{מאזן.} מגדירים $M(t)=\int_{-L}^Lu\dd x$, גוזרים לפי $t$, מציבים את המשוואה: איבר הדיפוזיה נותן $D[u_x]_{-L}^{L}=0$ (נוימן או מחזוריות), ונשאר $\dot M=\int S\dd x$.
+\item \textbf{אינטגרציה בזמן} מ־$0$ עד $\infty$ וחלוקה באורך הכולל $2L$: $A=\frac{M(\infty)}{2L}$.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{תנאי ההתחלה של החלק הפרטי.} אם מנחשים $u_{2,p}=B\sin(k_0x)e^{-t/\tau}$, הוא \textbf{אינו} אפס ב־$t=0$. חובה להוסיף פתרון הומוגני $-B\sin(k_0x)e^{-Dk_0^2t}$ כדי ש־$u_2(x,0)=0$ — אחרת ה־$\delta$ לא יהיה כל תנאי ההתחלה.
+\item \warn \textbf{חסימות.} ״פתרון חסום״ זורק את $C_1x+C_2$ מהמצב העמיד — לכתוב זאת.
+\item \warn \textbf{פקטור $2L$} בשימור על $[-L,L]$: $u_\infty=\frac{M(\infty)}{2L}$ ולא $\frac{M(\infty)}{L}$.
+\item \warn \textbf{זוגיות ההרחבה:} דיריכלה $\leftrightarrow$ אי־זוגית (סימן מינוס לדמות); נוימן $\leftrightarrow$ זוגית (סימן פלוס). להפוך = טעות קלאסית.
+\item \warn $\erfc$ מול $\erf$: ״קיר חם ומוט קר״ $\Rightarrow T_0\erfc$ (שווה $T_0$ בקיר ו־$0$ רחוק); ״קיר קר ($0$) ומוט חם״ $\Rightarrow T_1\erf$.
+\item \warn הארגומנט הוא $\frac{x}{\sqrt{4Dt}}=\frac{x}{2\sqrt{Dt}}$. במבחן עם $a^2$ במקום $D$: $\frac{x}{2a\sqrt t}$.
+\item \textbf{$\delta$ בתנאי ההתחלה} $\Rightarrow$ התשובה היא פשוט $M\cdot G$; אין מה לחשב.
+\item \textbf{התשובה יכולה להיות התפלגות:} במקור $\delta''$ מופיע $\delta(x)$ בתשובה — זה תקין.
+\item \textbf{משפטים מוכנים:} ״הכמות הכוללת $\int u\dd x$ נשמרת כי אין מקור ואין שטף באינסוף״; \ ״מרכז המסה לא זז, והרוחב גדל כמו $\sqrt{2Dt}$״; \ ״אזור ההשפעה של הקצה גדל כמו $\sqrt{4Dt}$, והשטף דרך הקצה דועך כמו $1/\sqrt t$״; \ ״בקטע מבודד המצב הסופי אחיד, וגובהו נקבע מסך החום שהוזרק חלקי אורך הקטע״.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2011 מועד א׳, שאלה 1 — \en{2011A-Q1} (= חוברת המבחנים עמ׳ 18 שאלה 1; גם תרגול 13)}
+\question מצאו פתרון חסום ל־$u_t=a^2u_{xx}+\varepsilon\sin(k_0x)$ על $-\infty<x<\infty$ עם $u(x,0)=A\,\delta(x-x_0)$.
+\solution
+\step{1 — פיצול} $u=u_1+u_2$: \ $u_{1,t}=a^2u_{1,xx}$, $u_1(x,0)=A\delta(x-x_0)$; \ \ $u_{2,t}=a^2u_{2,xx}+\varepsilon\sin k_0x$, $u_2(x,0)=0$. כאן $D=a^2$.
+\step{2 — החלק ההומוגני} $\delta$ בתנאי ההתחלה $\Rightarrow$ הגרעין עצמו (טבלה 3, שורה 1): $u_1=\dfrac{A}{\sqrt{4\pi a^2t}}\,e^{-(x-x_0)^2/4a^2t}$.
+\step{3 — המקור} המקור הוא אופן פורייה בודד, קבוע בזמן. מנחשים $u_2=T(t)\sin k_0x$, $T(0)=0$. הצבה:
+\[ \dot T\sin k_0x=-a^2k_0^2\,T\sin k_0x+\varepsilon\sin k_0x\ \Longrightarrow\ \dot T+a^2k_0^2T=\varepsilon . \]
+פתרון: פרטי קבוע $T_p=\frac{\varepsilon}{a^2k_0^2}$ ועוד הומוגני $Ce^{-a^2k_0^2t}$; מ־$T(0)=0$: $C=-\frac{\varepsilon}{a^2k_0^2}$. לכן $T=\frac{\varepsilon}{a^2k_0^2}\big(1-e^{-a^2k_0^2t}\big)$.\\
+(דרך שקולה, כמו בתרגול: מצב עמיד חסום $u_s=\frac{\varepsilon}{a^2k_0^2}\sin k_0x$ — מוותרים על $C_1x+C_2$ בגלל החסימות — ואז תנאי ההתחלה של החלק ההומוגני הוא $A\delta-u_s$, והסינוס דועך כמו $e^{-a^2k_0^2t}$.)
+\begin{answerbox}
+\[ \boxed{u(x,t)=\frac{A}{\sqrt{4\pi a^2t}}\,e^{-\frac{(x-x_0)^2}{4a^2t}}+\frac{\varepsilon}{a^2k_0^2}\left(1-e^{-a^2k_0^2t}\right)\sin(k_0x)} \]
+\end{answerbox}
+\selfcheck $t\to0^+$: האיבר הראשון $\to A\delta(x-x_0)$, השני $\to0$~\ok{}. \ חסום~\ok{}. \ $t\to\infty$: הגאוסיאן נמרח לאפס ו־$u\to\frac{\varepsilon}{a^2k_0^2}\sin k_0x$ (המקור נטו על הישר הוא אפס, לכן יש מצב עמיד חסום). \ ממדים: $[a^2k_0^2]=1/\mheb{זמן}$, $[\varepsilon]=[u]/\mheb{זמן}$~\ok{}.
+\end{rexample}
+
+\begin{rexample}{מבחן 2014 מועד ב׳, שאלה 2 — \en{2014B-Q2} (מקור דועך בזמן + $\delta$)}
+\question פתרו $u_t-Du_{xx}=f_0\sin(k_0x)\,e^{-t/\tau}$ על $-\infty<x<\infty$, $t>0$, עם $u(x,0)=M\delta(x)$; \ $D,\tau>0$, $k_0^2D\ne\frac1\tau$.
+\solution
+\step{1 — פיצול} $u=u_1+u_2$ כמו ב\eref{22.1}.
+\step{2} $u_1=M\,G(x,0,t)=\dfrac{M}{\sqrt{4\pi Dt}}e^{-x^2/4Dt}$.
+\step{3 — המקור} $u_2=g(t)\sin k_0x$, $g(0)=0$. הצבה: $\dot g+Dk_0^2\,g=f_0e^{-t/\tau}$. גורם אינטגרציה $e^{Dk_0^2t}$:
+\[ \frac{\dd}{\dd t}\Big(g\,e^{Dk_0^2t}\Big)=f_0\,e^{(Dk_0^2-\frac1\tau)t}\ \Longrightarrow\ g\,e^{Dk_0^2t}=f_0\,\frac{e^{(Dk_0^2-\frac1\tau)t}-1}{Dk_0^2-\frac1\tau}\ \Longrightarrow\ g(t)=f_0\,\frac{e^{-t/\tau}-e^{-Dk_0^2t}}{Dk_0^2-\frac1\tau} \]
+(הקבוע $-1$ במונה בא מ־$g(0)=0$; כאן נדרש $Dk_0^2\ne\frac1\tau$).\\
+\textbf{בדרך הניחוש:} $u_{2,p}=B\sin(k_0x)e^{-t/\tau}$ נותן $\big(-\frac1\tau+Dk_0^2\big)B=f_0$; מאחר ש־$u_{2,p}(x,0)=B\sin k_0x\ne0$, מוסיפים את הפתרון ההומוגני $-B\sin(k_0x)e^{-Dk_0^2t}$ — אותה תוצאה.
+\begin{answerbox}
+\[ \boxed{u(x,t)=\frac{M}{\sqrt{4\pi Dt}}\,e^{-\frac{x^2}{4Dt}}+\frac{f_0}{Dk_0^2-\frac1\tau}\,\Big(e^{-t/\tau}-e^{-Dk_0^2t}\Big)\sin(k_0x)} \]
+\end{answerbox}
+\textbf{מקרה התהודה} $Dk_0^2=\frac1\tau$ (שהשאלה מוציאה): $\frac{\dd}{\dd t}(ge^{t/\tau})=f_0\Rightarrow g=f_0\,t\,e^{-t/\tau}$.
+\selfcheck $t=0$: הסוגריים $=1-1=0$, נשאר $M\delta(x)$~\ok{}. \ $\tau\to\infty$ (מקור קבוע): חוזרים ל\eref{22.1} עם $\varepsilon=f_0$~\ok{}. \ ממדים: $[f_0\tau]=[u]$~\ok{}. \ $t\to\infty$: $u\to0$ (המקור כבה והכול נמרח).
+\end{rexample}
+
+\begin{rexample}{מבחן 2021 מועד א׳, שאלה 3 — \en{2021A-Q3} (מקור $\delta''$)}
+\question פתרו $u_t-Du_{xx}=\alpha\,\delta''(x)$ על $-\infty<x<\infty$ עם $u(x,0)=0$.
+\solution
+\step{1 — מצב עמיד} המקור קבוע בזמן, לכן מחפשים $u_s(x)$: $-Du_s''=\alpha\delta''(x)$. אינטגרציה פעמיים: $u_s=-\frac{\alpha}{D}\delta(x)+C_1x+C_2$; דרישת הדעיכה/חסימות ב־$\pm\infty$ נותנת $C_1=C_2=0$:
+\[ u_s(x)=-\frac{\alpha}{D}\,\delta(x). \]
+\step{2 — ההפרש} $w=u-u_s$ פותר $w_t=Dw_{xx}$ (המקור התבטל) עם $w(x,0)=0-u_s=+\frac{\alpha}{D}\delta(x)$. לפי טבלה 3: $w=\frac{\alpha}{D}G(x,0,t)$.
+\begin{answerbox}
+\[ \boxed{u(x,t)=\frac{\alpha}{D}\left[\frac{1}{\sqrt{4\pi Dt}}\,e^{-x^2/4Dt}-\delta(x)\right]} \]
+\end{answerbox}
+\selfcheck \textbf{בדרך דוהמל:} $u=\alpha\int_0^t\partial_x^2G(x,0,t-s)\dd s$; מאחר ש־$G$ פותר את משוואת החום, $\partial_x^2G=\frac1D\partial_tG$, ולכן $u=\frac{\alpha}{D}\big[G(x,0,t)-G(x,0,0^+)\big]$, ו־$G(x,0,0^+)=\delta(x)$~\ok{}. \ $t\to0^+$: $G\to\delta$ והסוגריים מתאפסים~\ok{}. \ $\int u\dd x=\frac\alpha D(1-1)=0$ לכל $t$ — מתאים ל־$\int\delta''\dd x=0$ (המקור לא מוסיף ״מסה״)~\ok{}.
+\end{rexample}
+
+\begin{rexample}{מבחן 2019 מועד א׳, שאלה 3 — \en{2019A-Q3} (שימור במקום טור)}
+\question נתון $u_t-a^2u_{xx}=\varepsilon e^{-t/\tau}\delta(x)$, $\tau>0$, $|x|<L$, עם $u_x(-L,t)=u_x(L,t)=0$ ו־$u(x,0)=0$. מצאו $u(x,t\to\infty)$.
+\solution
+\step{1 — המצב הסופי} ב־$t\to\infty$ המקור מתאפס, ולכן המצב הסופי פותר $u_\infty''=0$ עם $u_\infty'(\pm L)=0$: $u_\infty=C_1x+C_2$, $C_1=0$ $\Rightarrow$ $u_\infty=A$ קבוע. את $A$ אי אפשר לקבל מהשפות — צריך חוק שימור.
+\step{2 — מאזן} $M(t)=\int_{-L}^{L}u\dd x$. גוזרים ומציבים את המשוואה:
+\[ \frac{\dd M}{\dd t}=\int_{-L}^{L}a^2u_{xx}\dd x+\varepsilon e^{-t/\tau}\int_{-L}^{L}\delta(x)\dd x=a^2\big[u_x\big]_{-L}^{L}+\varepsilon e^{-t/\tau}=\varepsilon e^{-t/\tau} \]
+(איבר השפה מתאפס בגלל נוימן; $x=0$ בתוך הקטע ולכן $\int\delta=1$).
+\step{3 — אינטגרציה בזמן} $M(0)=0$, לכן $M(\infty)=\int_0^\infty\varepsilon e^{-t/\tau}\dd t=\varepsilon\tau$. מצד שני $M(\infty)=2LA$.
+\begin{answerbox}
+\[ \boxed{u(x,t\to\infty)=\frac{\varepsilon\tau}{2L}} \]
+\end{answerbox}
+\textbf{בדרך הארוכה} (לבדיקה): פריסה ב־$\cos\frac{n\pi(x+L)}{2L}$ (\rref{19}, נוימן על $[-L,L]$); לאופן $n=0$: $\dot T_0=\frac{\varepsilon}{2L}e^{-t/\tau}$ בלי דעיכה $\Rightarrow T_0(\infty)=\frac{\varepsilon\tau}{2L}$; כל שאר האופנים דועכים. אותה תוצאה.
+\selfcheck ממדים: $[\varepsilon\delta(x)]=[u]/\mheb{זמן}\Rightarrow[\varepsilon]=[u]\cdot\mheb{אורך}/\mheb{זמן}$, ולכן $[\varepsilon\tau/L]=[u]$~\ok{}. (בקובץ הפתרון הרשמי נשמט $\varepsilon$ בשלבי הביניים ומופיע $\frac{\tau}{2L}$ — להחזיר את $\varepsilon$.)
+\end{rexample}
+
+\begin{rexample}{תרגול 11 — תנאי התחלה ״תיבה״ על הישר}
+\question פתרו $u_t=Du_{xx}$ על $x\in(-\infty,\infty)$ עם $u(x,0)=u_0\big[\theta(x+1)-\theta(x-1)\big]$.
+\solution
+\step{1} אין מקור, נשארת רק הקונבולוציה; תנאי ההתחלה שונה מאפס רק ב־$(-1,1)$: \ $u=\dfrac{1}{\sqrt{4\pi Dt}}\displaystyle\int_{-1}^{1}u_0\,e^{-(x-\xi)^2/4Dt}\dd\xi$.
+\step{2 — החלפת משתנה} $s=\frac{\xi-x}{\sqrt{4Dt}}$, $\dd\xi=\sqrt{4Dt}\dd s$; הגבולות: $\xi=-1\to s=\frac{-1-x}{\sqrt{4Dt}}$, \ $\xi=1\to s=\frac{1-x}{\sqrt{4Dt}}$:
+\[ u=\frac{u_0}{\sqrt\pi}\int_{\frac{-1-x}{\sqrt{4Dt}}}^{\frac{1-x}{\sqrt{4Dt}}}e^{-s^2}\dd s=\frac{u_0}{2}\Big[\erf\Big(\frac{1-x}{\sqrt{4Dt}}\Big)-\erf\Big(\frac{-1-x}{\sqrt{4Dt}}\Big)\Big]. \]
+\step{3 — אי־זוגיות של $\erf$} $\erf\big(\frac{1-x}{\sqrt{4Dt}}\big)=-\erf\big(\frac{x-1}{\sqrt{4Dt}}\big)$ ו־$-\erf\big(\frac{-1-x}{\sqrt{4Dt}}\big)=\erf\big(\frac{x+1}{\sqrt{4Dt}}\big)$.
+\begin{answerbox}
+\[ \boxed{u(x,t)=\frac{u_0}{2}\left[\erf\Big(\frac{x+1}{\sqrt{4Dt}}\Big)-\erf\Big(\frac{x-1}{\sqrt{4Dt}}\Big)\right]} \]
+\end{answerbox}
+\selfcheck $t\to0^+$: עבור $|x|<1$ הארגומנטים $\to+\infty,-\infty$ $\Rightarrow\frac{u_0}{2}(1+1)=u_0$; עבור $|x|>1$ שניהם לאותו צד $\Rightarrow0$~\ok{}. \ שימור: $\int u\dd x=2u_0$ לכל $t$; בזמנים ארוכים $u\approx\frac{2u_0}{\sqrt{4\pi Dt}}e^{-x^2/4Dt}$ — גאוסיאן עם ״מסה״ $2u_0$~\ok{}. \ זוגי ב־$x$~\ok{} (מרכז המסה נשאר ב־$0$).
+\end{rexample}
+
+\begin{rexample}{חצי־ישר, קצה בטמפרטורה קבועה (תרגול 11 / תרגיל בית)}
+\question מוט $x\ge0$ בטמפרטורה התחלתית אחידה $T_1$. מרגע $t=0$ הקצה $x=0$ מוחזק ב־$T_0$. מצאו $u(x,t)$.
+\solution
+\step{1 — סילוק השפה} $v=u-T_0$: $v_t=Dv_{xx}$, $v(0,t)=0$, $v(x,0)=T_1-T_0$ עבור $x>0$.
+\step{2 — הרחבה} דיריכלה $\Rightarrow$ הרחבה אי־זוגית: $v(x,0)=(T_1-T_0)\sgn(x)$ על כל הישר. (הפתרון נשאר אי־זוגי לכל $t$, ולכן $v(0,t)=0$ אוטומטית.)
+\step{3 — פתרון} מהטבלה: $\sgn(x)\to\erf\big(\frac{x}{\sqrt{4Dt}}\big)$. חישוב ישיר, עם $s=\frac{\xi-x}{\sqrt{4Dt}}$ ו־$z=\frac{x}{\sqrt{4Dt}}$:
+\[ \frac{1}{\sqrt{4\pi Dt}}\Big[\int_0^\infty-\int_{-\infty}^0\Big]e^{-\frac{(x-\xi)^2}{4Dt}}\dd\xi=\frac{1}{\sqrt\pi}\Big[\int_{-z}^{\infty}-\int_{-\infty}^{-z}\Big]e^{-s^2}\dd s=\tfrac12\big[1+\erf z\big]-\tfrac12\big[1-\erf z\big]=\erf z . \]
+\begin{answerbox}
+\[ \boxed{u(x,t)=T_0+(T_1-T_0)\,\erf\!\Big(\frac{x}{\sqrt{4Dt}}\Big)}\qquad\Big(T_1=0:\ \ u=T_0\,\erfc\frac{x}{\sqrt{4Dt}}\Big) \]
+\end{answerbox}
+\selfcheck $x=0$: $\erf0=0\Rightarrow u=T_0$~\ok{}. \ $t\to0^+$, $x>0$: $\erf(\infty)=1\Rightarrow u=T_1$~\ok{}. \ $x\to\infty$: $u\to T_1$ (החום עוד לא הגיע)~\ok{}. \ השטף בקצה: $-Du_x(0,t)=-(T_1-T_0)\sqrt{\frac{D}{\pi t}}$ — דועך כמו $1/\sqrt t$.
+\end{rexample}
+
+\begin{rexample}{חצי־ישר, קצה מבודד ותנאי התחלה מקומי (תרגיל בית)}
+\question $u_t=Du_{xx}$ עבור $x>0$, $u_x(0,t)=0$, $u(x,0)=A$ עבור $0<x<a$ ואפס עבור $x>a$.
+\solution
+\step{1 — הרחבה} נוימן $\Rightarrow$ הרחבה זוגית: תנאי ההתחלה המורחב הוא תיבה בגובה $A$ על $(-a,a)$.
+\step{2} בדיוק \eref{22.5} עם $1\to a$ ו־$u_0\to A$:
+\begin{answerbox}
+\[ \boxed{u(x,t)=\frac{A}{2}\left[\erf\Big(\frac{x+a}{\sqrt{4Dt}}\Big)-\erf\Big(\frac{x-a}{\sqrt{4Dt}}\Big)\right],\qquad x\ge0} \]
+\end{answerbox}
+\selfcheck הפונקציה זוגית ב־$x$ $\Rightarrow u_x(0,t)=0$~\ok{}. \ החום הכולל על חצי הישר, $\int_0^\infty u\dd x=Aa$, נשמר (קצה מבודד)~\ok{}. \ $t\to0^+$: $A$ עבור $x<a$, $0$ עבור $x>a$~\ok{}.
+\end{rexample}
+
+\textbf{מבחנים ודוגמאות נוספים מאותו סוג.}
+\begin{center}\small
+\begin{tabular}{|p{2.3cm}|p{6.6cm}|p{7.8cm}|}\hline
+\thead{שאלה} & \thead{מה שונה} & \thead{תשובה / הפניה}\\\hline
+\en{2021B-Q4} & $u_t-\kappa u_{xx}=\alpha e^{-t/\tau}\delta(x)$, $|x|<L$, שפות \textbf{מחזוריות}, $u(x,0)=\beta$; רק $t\to\infty$ & כמו \eref{22.4}: $\dot M=\alpha e^{-t/\tau}$, $M(\infty)=2L\beta+\alpha\tau$, \ $u_\infty=\beta+\dfrac{\alpha\tau}{2L}$\\\hline
+\en{2022B-Q3} & מקור גל נע $a\cos(kx-\omega t)$ על הישר, $u(x,0)=0$ & \eref{21.2}\\\hline
+הרצאה / מדריך & פולס גאוסי $u(x,0)=T_0e^{-x^2/a^2}$ על $\R$ & $u=\dfrac{T_0\,a}{\sqrt{a^2+4Dt}}\exp\Big(-\dfrac{x^2}{a^2+4Dt}\Big)$ (טבלה 3)\\\hline
+הרצאה / מדריך & $u(x,0)=T_0$ על $(0,L)$ ואפס אחרת, על $\R$ & $u=\dfrac{T_0}{2}\Big[\erf\Big(\dfrac{x}{\sqrt{4Dt}}\Big)-\erf\Big(\dfrac{x-L}{\sqrt{4Dt}}\Big)\Big]$\\\hline
+\en{2019B-Q4} & אותו רעיון שיקוף, בחצי כדור & \eref{23.3}\\\hline
+\end{tabular}
+\end{center}
+
+% ------------------------------------------------------------
+\recipe{23}{דיפוזיה בממדים גבוהים: מלבן (טור כפול), דיסק (בסל $J_m$), כדור ($w=rT$), קליפה וחצי כדור}
+% ------------------------------------------------------------
+\begin{rtrigger}
+רואים $u_t=D\lap u$ (או $T_t=\kappa\lap T$, אולי $+Q$) בתחום \textbf{דו־ממדי או תלת־ממדי}: מלבן $[0,a]\times[0,b]$; דיסק $\rho\le R$ (פונקציות בסל); כדור $r\le R$ עם נתונים שתלויים רק ב־$r$; קליפה $R_{in}\le r\le R_{out}$; חצי כדור $z\ge0$ שהבסיס שלו מבודד ($\partial_zu=0$).
+\begin{itemize}
+\item אין $u_t$ (מצב עמיד בלבד, לפלס/פואסון בכדור) $\Leftarrow$ \rref{14}. \quad $u_{tt}$ בכדור $\Leftarrow$ \rref{31}; תוף מעגלי $\Leftarrow$ \rref{30}.
+\item מלבן עם נוימן מלא ומקור (אין מצב עמיד) $\Leftarrow$ השלד של \rref{17}, כאן רק מוסיפים כיוון שני.\quad ממד אחד $\Leftarrow$ \rref{15}.
+\end{itemize}
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{1. מלבן $[0,a]\times[0,b]$.} מפרידים $u=X(x)Y(y)T(t)$; לכל כיוון לוקחים את $X_n$, $Y_m$ מטבלת־האב (\tref{sl}) לפי תנאי השפה \textbf{בכיוון שלו} ועם \textbf{האורך שלו}:
+\begin{keyformula}
+\[ u=\sum_{n,m}c_{nm}\,X_n(x)Y_m(y)\,e^{-D\lambda_{nm}t},\qquad \lambda_{nm}=\mu_n^2+\nu_m^2,\qquad c_{nm}=\frac{\displaystyle\iint u(x,y,0)X_nY_m\dd x\dd y}{\displaystyle\int_0^aX_n^2\dd x\int_0^bY_m^2\dd y}. \]
+\end{keyformula}
+נוימן בכיוון מסוים $\Rightarrow$ כולל $X_0=1$ עם נורמה $a$ (לא $\frac a2$). תנאי התחלה \textbf{מכפלה} $f(x)g(y)$ $\Rightarrow$ $c_{nm}=$ (מקדם חד־ממדי של $f$)$\times$(מקדם חד־ממדי של $g$).\\
+\textbf{2. דיסק $\rho\le R$, דיריכלה.} $\lap u=u_{\rho\rho}+\frac1\rho u_\rho+\frac{1}{\rho^2}u_{\varphi\varphi}$ (\tref{lap}).
+\[ u=\sum_{m\ge0}\sum_{n\ge1}J_m\Big(\frac{\alpha_{mn}\rho}{R}\Big)\big[A_{mn}\cos m\varphi+B_{mn}\sin m\varphi\big]e^{-D\alpha_{mn}^2t/R^2},\qquad J_m(\alpha_{mn})=0, \]
+\[ \int_0^RJ_m^2\Big(\frac{\alpha_{mn}\rho}{R}\Big)\rho\dd\rho=\frac{R^2}{2}J_{m+1}^2(\alpha_{mn}),\qquad
+\mheb{נתון רדיאלי}\ \Rightarrow\ A_{0n}=\frac{2}{R^2J_1^2(\alpha_{0n})}\int_0^Rf(\rho)J_0\Big(\frac{\alpha_{0n}\rho}{R}\Big)\rho\dd\rho . \]
+$\alpha_{01}\approx2.405$, $\alpha_{02}\approx5.520$, $\alpha_{11}\approx3.832$. נוימן $u_\rho(R)=0$ $\Rightarrow$ שורשי $J_m'$ ועוד האופן הקבוע. ($Y_m$ נזרקת: אינסופית ב־$\rho=0$; פרטים ב\tref{bessel}.)\\
+\textbf{3. כדור, סימטריה כדורית $T=T(r,t)$.}
+\begin{keyformula}
+\[ \lap T=\frac{1}{r^2}\big(r^2T_r\big)_r=\frac1r\,\frac{\partial^2(rT)}{\partial r^2}\qquad\Longrightarrow\qquad w(r,t)=r\,T(r,t)\ \mheb{מקיים}\ w_t=\kappa\,w_{rr}. \]
+\end{keyformula}
+תנאים ל־$w$: $w(0,t)=0$ (כדי ש־$T=w/r$ יהיה סופי במרכז); $T(R)=0\Rightarrow w(R)=0$; תנאי ההתחלה $w(r,0)=r\,T(r,0)$. לכן $w=\sum b_n\sin\frac{n\pi r}{R}e^{-\kappa n^2\pi^2t/R^2}$, $b_n=\frac2R\int_0^Rr\,T(r,0)\sin\frac{n\pi r}{R}\dd r$.\\
+\textbf{4. קליפה $R_{in}\le r\le R_{out}$:} $w$ על $[R_{in},R_{out}]$ עם דיריכלה בשני הקצוות: $\ \sin\frac{n\pi(r-R_{in})}{\ell}$, $\ell=R_{out}-R_{in}$. (כאן $r=0$ מחוץ לתחום — אין דרישת סופיות.)\\
+\textbf{5. מצב עמיד רדיאלי עם מקור קבוע $Q$:} $\frac{\kappa}{r^2}(r^2T_s')'=-Q\Rightarrow T_s=C-\frac{Q}{6\kappa}r^2$ (הפתרון $\frac1r$ נזרק — סופיות). עם $T_s(R)=0$: $T_s=\frac{Q}{6\kappa}(R^2-r^2)$ (הגזירה המלאה: \eref{14.5}).\\
+\textbf{6. אינטגרלים} ($k=\frac{n\pi}{R}$; \tref{integrals}):
+\[ \begin{aligned} &\int_0^Rr\sin kr\dd r=\frac{(-1)^{n+1}R^2}{n\pi},\qquad \int_0^Rr^3\sin kr\dd r=(-1)^{n+1}\Big(\frac{R^4}{n\pi}-\frac{6R^4}{n^3\pi^3}\Big),\\ &\int_0^Rr(R-r)\sin kr\dd r=\frac{2R^3\big(1-(-1)^n\big)}{n^3\pi^3}. \end{aligned} \]
+\textbf{7. טור לבדיקה ב־$r\to0$:} $\frac{\sin(n\pi r/R)}{r}\to\frac{n\pi}{R}$; \ $\sum_{n\ge1}\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$, \ $\sum_{k\ge0}\frac{1}{(2k+1)^2}=\frac{\pi^2}{8}$, \ $\sum_{n\ge1}\frac{(-1)^{n+1}}{n}\sin ny=\frac y2$ ($|y|<\pi$).
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{זיהוי הסימטריה.} כותבים: ״תנאי השפה ותנאי ההתחלה אינם תלויים ב־$\theta,\varphi$, ולכן גם הפתרון אינו תלוי בהם (יחידות)״. אז $T=T(r,t)$. בחצי כדור עם $\partial_zT=0$ על $z=0$: \textbf{שיקוף זוגי} דרך המישור נותן כדור שלם עם אותם נתונים רדיאליים; פתרון רדיאלי מקיים אוטומטית $\partial_zT=T'(r)\frac zr=0$ ב־$z=0$. \assaf לכתוב את שני המשפטים האלה — זה הנימוק שהבודק מחפש.
+\item \textbf{מצב עמיד (רק אם יש מקור $Q$ או שפה $T_R\ne0$).} פותרים את המשוואה הרדיאלית $\frac{\kappa}{r^2}(r^2T_s')'=-Q$ באינטגרציה כפולה; זורקים את $\frac{C_1}{r}$ (סופיות במרכז; בקליפה \textbf{לא} זורקים); קובעים את הקבוע מהשפה. \why $T_s$ ״משקף״ את המקור הקבוע ואת השפה הקבועה; בלעדיו השפה של $w$ לא הומוגנית ואי אפשר להפריד. \\ מגדירים $v=T-T_s$ ומחסירים מ\textbf{תנאי ההתחלה}: $v(r,0)=T(r,0)-T_s(r)$.
+\item \textbf{ההצבה $w=rv$.} מראים בכתב: $(rv)_{rr}=2v_r+rv_{rr}=\frac1r(r^2v_r)_r$, ולכן $w_t=\kappa w_{rr}$ — משוואת חום חד־ממדית על $[0,R]$. תנאים: $w(0,t)=0$, $w(R,t)=0$, $w(r,0)=r\,v(r,0)$. \warn מכפילים את תנאי ההתחלה ב־$r$!
+\item \textbf{הפרדת משתנים ל־$w$.} $w=F(r)G(t)$: $\frac{\dot G}{\kappa G}=\frac{F''}{F}=-\lambda$ (כל אגף תלוי במשתנה אחר $\Rightarrow$ קבוע). $\lambda<0$: $F=A\cosh\kappa_1r+B\sinh\kappa_1r$, $F(0)=A=0$, $F(R)=B\sinh\kappa_1R=0\Rightarrow B=0$ — נפסל. $\lambda=0$: $F=A+Br$, $A=0$, $BR=0$ — נפסל. $\lambda=k^2>0$: $F=\sin kr$ (בוחרים $\sin$ כי הוא מתאפס אוטומטית ב־$r=0$), $\sin kR=0\Rightarrow k_n=\frac{n\pi}{R}$. $\ G_n=e^{-\kappa k_n^2t}$.
+\item \textbf{מקדמים.} $b_n=\frac2R\int_0^Rw(r,0)\sin\frac{n\pi r}{R}\dd r$ עם האינטגרלים מסעיף 6. \tip \textbf{אופן יחיד:} אם $r\,v(r,0)$ הוא כבר $\sin\frac{m\pi r}{R}$ (כלומר $T(r,0)\propto\frac{\sin(m\pi r/R)}{r}$) — משווים מקדמים בלי אינטגרל.
+\item \textbf{חזרה.} $T=T_s(r)+\frac{w(r,t)}{r}$. \assaf לבדוק במפורש ש־$\frac wr$ סופי ב־$r\to0$.
+\item \textbf{מלבן / דיסק.} אותו שלד: מפרידים $u=X(x)Y(y)T(t)$, מחלקים ב־$DXYT$: $\frac{\dot T}{DT}=\frac{X''}{X}+\frac{Y''}{Y}$; כל אחד משלושת האיברים תלוי במשתנה אחר, ולכן $\frac{X''}{X}=-\mu^2$, $\frac{Y''}{Y}=-\nu^2$ קבועים, והבדיקה של הסימנים נעשית בכל כיוון בנפרד (כמו בממד אחד). שפה לא־אפסית $\Rightarrow$ קודם מצב עמיד שהוא בעיית לפלס (אשכול א׳), ואז $v=u-u_s$ (ראו הדוגמה בטבלה בסוף).
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{כדור עם נוימן} $T_r(R,t)=0$: ב־$w$ זה \textbf{אינו} $w_r=0$. מ־$T=\frac wr$: $T_r=\frac{w_r}{r}-\frac{w}{r^2}$, ולכן $w_r(R)-\frac{w(R)}{R}=0$ — תנאי רובין (\rref{24}); הערכים העצמיים מ־$\tan kR=kR$, ונוסף האופן הקבוע: $T$ קבוע, כלומר $w=r$.
+\item \warn שוכחים לחלק ב־$r$ בסוף, או שוכחים להכפיל ב־$r$ את תנאי ההתחלה ($w(r,0)=rT(r,0)$, לא $T(r,0)$).
+\item \warn ב־$T_s$ לא שוכחים את $r^2$: $(r^2T_s')'=-\frac Q\kappa r^2\Rightarrow r^2T_s'=-\frac{Q}{3\kappa}r^3+C_1$; ואז חלוקה ב־$r^2$ ואינטגרציה נותנת $\frac{Q}{6\kappa}$ (ולא $\frac Q{2\kappa}$).
+\item \warn מלבן: כל כיוון עם \textbf{האורך שלו} (למשל על $[0,\frac\pi2]$ בנוימן: $\cos2my$). האופן $(0,0)$ בנוימן מלא הוא הממוצע ואינו דועך.
+\item \textbf{קליפה:} $r=0$ לא בתחום, אז אין דרישת $w(0)=0$; התנאים הם בשני הרדיוסים.
+\item \textbf{זמנים ארוכים:} שולט האופן האיטי ביותר, $e^{-\kappa\pi^2t/R^2}$; בדיסק $e^{-D\alpha_{01}^2t/R^2}$ עם $\alpha_{01}\approx2.405$.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2022 מועד א׳, שאלה 4 — \en{2022A-Q4}: כדור, מעטפת באפס}
+\question $T_t=\kappa\lap T$ בכדור $0\le r\le R$; המעטפת במגע עם אמבט בטמפרטורה $0$; $T(r,0)=T_0\big(1-\frac rR\big)$. מצאו את $T$ עבור $t>0$.
+\solution
+\step{1 — סימטריה} השפה ($T=0$) ותנאי ההתחלה תלויים רק ב־$r$, ולכן $T=T(r,t)$. אין מקור והשפה אפס $\Rightarrow$ אין מצב עמיד (הוא $T_s=0$).
+\step{2 — הצבה} $w=rT$: $w_t=\kappa w_{rr}$ על $[0,R]$, $w(0,t)=0$ (סופיות), $w(R,t)=0$, ו־
+\[ w(r,0)=r\cdot T_0\Big(1-\frac rR\Big)=T_0\Big(r-\frac{r^2}{R}\Big)=\frac{T_0}{R}\,r(R-r). \]
+\step{3 — הפרדה} דיריכלה–דיריכלה (המקרים $\lambda\le0$ נפסלים כמו בצעד 4 של האלגוריתם): $w=\sum_{n\ge1}a_n\sin\frac{n\pi r}{R}e^{-\kappa n^2\pi^2t/R^2}$.
+\step{4 — מקדמים} עם $\int_0^Rr(R-r)\sin\frac{n\pi r}{R}\dd r=\frac{2R^3(1-(-1)^n)}{n^3\pi^3}$:
+\[ a_n=\frac2R\cdot\frac{T_0}{R}\cdot\frac{2R^3\big(1-(-1)^n\big)}{n^3\pi^3}=\frac{4RT_0\big(1-(-1)^n\big)}{\pi^3n^3}\ \Rightarrow\ a_{2k}=0,\qquad a_{2k+1}=\frac{8RT_0}{\pi^3(2k+1)^3}. \]
+\step{5 — חזרה} $T=w/r$:
+\begin{answerbox}
+\[ \boxed{T(r,t)=\frac{8RT_0}{\pi^3\,r}\sum_{k=0}^\infty\frac{1}{(2k+1)^3}\sin\frac{(2k+1)\pi r}{R}\;e^{-\kappa\frac{(2k+1)^2\pi^2}{R^2}t}} \]
+\end{answerbox}
+\selfcheck $r=R$: $\sin(2k+1)\pi=0$~\ok{}. \ $r\to0$: $\frac{\sin((2k+1)\pi r/R)}{r}\to\frac{(2k+1)\pi}{R}$, סופי~\ok{}. \ $t=0$, $r\to0$: $T\to\frac{8T_0}{\pi^2}\sum_k\frac{1}{(2k+1)^2}=\frac{8T_0}{\pi^2}\cdot\frac{\pi^2}{8}=T_0=T(0,0)$~\ok{}. \ ממדים: $[\kappa t/R^2]=1$, $[RT_0/r]=[T]$~\ok{}.
+\end{rexample}
+
+\begin{rexample}{מבחן 2016 מועד א׳, שאלה 4 — \en{2016A-Q4}: כדור עם מקור קבוע (החלק התלוי בזמן)}
+\question מצאו את הטמפרטורה בכדור ברדיוס $R$ עם מקור קבוע: $T_t=\kappa\lap T+Q$; על השפה $T=0$; בהתחלה $T=0$.
+\solution
+\step{1 — מצב עמיד} (גזירה מלאה ב\eref{14.5}) $\frac{\kappa}{r^2}(r^2T_s')'=-Q\Rightarrow r^2T_s'=-\frac{Q}{3\kappa}r^3+C_1$; סופיות ב־$0$ $\Rightarrow C_1=0$; $T_s=-\frac{Q}{6\kappa}r^2+C_2$, ו־$T_s(R)=0$ $\Rightarrow$ $T_s=\frac{Q}{6\kappa}(R^2-r^2)$.
+\step{2 — חיסור והצבה} $v=T-T_s$ מקיים $v_t=\kappa\lap v$ (המקור ״נבלע״ ב־$T_s$), $v(R)=0$, $v(r,0)=0-T_s=-\frac{Q}{6\kappa}(R^2-r^2)$. $\ w=rv$: $w_t=\kappa w_{rr}$, $w(0)=w(R)=0$, $w(r,0)=-\frac{Q}{6\kappa}r(R^2-r^2)$. $\ w=\sum b_n\sin\frac{n\pi r}{R}e^{-\kappa n^2\pi^2t/R^2}$.
+\step{3 — האינטגרל} מסעיף 6 בחומרי הגלם:
+\[ \int_0^Rr(R^2-r^2)\sin\frac{n\pi r}{R}\dd r=R^2\cdot\frac{(-1)^{n+1}R^2}{n\pi}-(-1)^{n+1}\Big(\frac{R^4}{n\pi}-\frac{6R^4}{n^3\pi^3}\Big)=(-1)^{n+1}\frac{6R^4}{n^3\pi^3}=-\frac{6R^4(-1)^n}{n^3\pi^3}. \]
+\step{4 — מקדם}
+\[ b_n=\frac2R\Big(-\frac{Q}{6\kappa}\Big)\Big(-\frac{6R^4(-1)^n}{n^3\pi^3}\Big)=\frac{2QR^3(-1)^n}{\kappa\pi^3n^3}. \]
+\begin{answerbox}
+\[ \boxed{T(r,t)=\frac{Q}{6\kappa}(R^2-r^2)+\frac{2QR^3}{\kappa\pi^3\,r}\sum_{n=1}^\infty\frac{(-1)^n}{n^3}\sin\frac{n\pi r}{R}\,e^{-\kappa n^2\pi^2t/R^2}} \]
+\end{answerbox}
+\selfcheck $t=0$, $r\to0$: $\frac{\sin(n\pi r/R)}{r}\to\frac{n\pi}{R}$, הטור $\to\frac{2QR^2}{\kappa\pi^2}\sum\frac{(-1)^n}{n^2}=\frac{2QR^2}{\kappa\pi^2}\big(-\frac{\pi^2}{12}\big)=-\frac{QR^2}{6\kappa}$, ומבטל את $T_s(0)=\frac{QR^2}{6\kappa}$~\ok{}. \ $r=R$: $0$~\ok{}. \ $t\to\infty$: $T\to T_s$~\ok{}. \ ממדים: $[Q]=[T]/\mheb{זמן}$, $[QR^2/\kappa]=[T]$~\ok{}.
+\end{rexample}
+
+\begin{rexample}{מבחן 2019 מועד ב׳, שאלה 4 — \en{2019B-Q4}: חצי כדור, בסיס מבודד (שיקוף)}
+\question $u_t=a^2\lap u$ בחצי הכדור $r\le R$, $z\ge0$. על חצי הספירה $u=u_0$, על הבסיס $z=0$ מתקיים $\partial_zu=0$, ו־$u(\vb r,0)=0$. מצאו את $u$.
+\solution
+\step{1 — שיקוף} מרחיבים את $u$ \textbf{זוגית} דרך המישור: $u(x,y,-z)=u(x,y,z)$. הפונקציה המורחבת פותרת את המשוואה בכדור השלם, עם $u=u_0$ על כל הספירה ו־$u(\vb r,0)=0$. נתונים אלה רדיאליים, ולכן $u=u(r,t)$; ופתרון רדיאלי מקיים $\partial_zu=u_r\frac zr=0$ על $z=0$ — כלומר הוא פותר את הבעיה המקורית.
+\step{2 — מצב עמיד} $\frac{a^2}{r^2}(r^2u_s')'=0$, סופי ב־$0$ ו־$u_s(R)=u_0$ $\Rightarrow u_s=u_0$. \ $v=u-u_0$: $v(R,t)=0$, $v(r,0)=-u_0$.
+\step{3 — הצבה} $\eta=rv$: $\eta_t=a^2\eta_{rr}$, $\eta(0)=\eta(R)=0$, $\eta(r,0)=-u_0r$. $\ \eta=\sum_{n\ge1}a_n\sin\frac{n\pi r}{R}e^{-n^2\pi^2a^2t/R^2}$.
+\step{4 — מקדמים} עם $\int_0^Rr\sin\frac{n\pi r}{R}\dd r=\frac{(-1)^{n+1}R^2}{n\pi}$:
+\[ a_n=\frac2R\int_0^R(-u_0r)\sin\frac{n\pi r}{R}\dd r=-\frac{2u_0}{R}\cdot\frac{(-1)^{n+1}R^2}{n\pi}=\frac{2(-1)^nu_0R}{\pi n}. \]
+\step{5 — חזרה} $u=u_0+\frac\eta r$:
+\begin{answerbox}
+\[ \boxed{u(r,t)=u_0\left[1+\frac{2R}{\pi r}\sum_{n=1}^\infty\frac{(-1)^n}{n}\sin\frac{n\pi r}{R}\,e^{-\frac{n^2\pi^2a^2}{R^2}t}\right]} \]
+\end{answerbox}
+\selfcheck $r=R$: $u=u_0$~\ok{}. \ $t=0$: לפי $\sum_{n\ge1}\frac{(-1)^{n+1}}{n}\sin ny=\frac y2$ עם $y=\frac{\pi r}{R}<\pi$, הטור שווה $-\frac{\pi r}{2R}$, והסוגריים $1-1=0$~\ok{}. \ $\partial_zu=0$ על $z=0$ (פתרון רדיאלי)~\ok{}. \ $t\to\infty$: $u\to u_0$~\ok{}. (אומת בסימפיי: המשוואה הרדיאלית והמקדמים.)
+\end{rexample}
+
+\textbf{מבחנים ודוגמאות נוספים מאותו סוג.}
+\begin{center}\small
+\begin{tabular}{|p{2.3cm}|p{5.6cm}|p{8.8cm}|}\hline
+\thead{שאלה} & \thead{מה שונה} & \thead{תשובה / הפניה}\\\hline
+\en{2020B-Q1} & קליפה $R_{in}<r<R_{out}$, $T(r,0)=\frac{T_0}{r}$, $T=0$ על שתי השפות & $w=rT$, $w(r,0)=T_0$ קבוע על $[R_{in},R_{out}]$, $\ell=R_{out}-R_{in}$, $b_n=\frac{2T_0(1-(-1)^n)}{n\pi}$: \ $T=\dfrac{4T_0}{\pi r}\displaystyle\sum_{n\ \mathrm{odd}}\frac1n\sin\frac{n\pi(r-R_{in})}{\ell}\,e^{-Dn^2\pi^2t/\ell^2}$\\\hline
+\en{2025A-Q2} & מלבן, נוימן מלא + מקור; אין מצב עמיד & \rref{17}\\\hline
+המדריך המאוחד (לא ממבחן) & מלבן $[0,\pi]^2$: $u=0$ על שלוש צלעות, $u(x,\pi)=\sin x$, $u(x,y,0)=0$ & $u_s=\frac{\sinh y}{\sinh\pi}\sin x$; רק $m=1$ ב־$x$; $A_{1n}=\frac{2n(-1)^n}{\pi(1+n^2)}$: \ $u=\dfrac{\sinh y}{\sinh\pi}\sin x+\dfrac{2\sin x}{\pi}\displaystyle\sum_{n\ge1}\frac{n(-1)^n}{1+n^2}\sin ny\,e^{-D(1+n^2)t}$ (אומת)\\\hline
+\end{tabular}
+\end{center}
+
+% ------------------------------------------------------------
+\recipe{24}{שטורם–ליוביל כללי: אופרטור צמוד, הבאה לצורה $(pX')'$, תנאי רובין, סימן $\lambda$ ופרסבל}
+% ------------------------------------------------------------
+\begin{rtrigger}
+מופיע אופרטור דיפרנציאלי כללי $a(x)y''+b(x)y'+c(x)y$ ושואלים: ״הביאו לצורה צמודה לעצמה״, ״מהי פונקציית המשקל״, ״מצאו את האופרטור הצמוד״, ״הראו שהפונקציות העצמיות אורתוגונליות״; או תנאי שפה מסוג \textbf{רובין} $X'(L)+hX(L)=0$ (קצה קורן חום); או ״הראו ש־$\lambda>0$״; או ״חשבו את $\sum\frac{1}{(2k+1)^2}$״ בעזרת \textbf{פרסבל}.
+\begin{itemize}
+\item רק $X''+\lambda X=0$ עם \en{D}/\en{N}/מחזורי $\Leftarrow$ שורה מטבלת־האב (\tref{sl}), בלי המתכון הזה.
+\item מד״ר אי־הומוגנית עם תנאי שפה (פונקציית גרין) $\Leftarrow$ \rref{38}–\rref{40}. \quad פולינומים (הרמיט, לז׳נדר) מטור חזקות $\Leftarrow$ \rref{52}.
+\end{itemize}
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{1. הצורה של ההרצאה} (תרגול 5) — \hl{המוסכמה בספר:}
+\begin{keyformula}
+\[ \big(p(x)y'\big)'+q(x)y+\lambda\,w(x)\,y=0,\qquad a\le x\le b,\qquad p>0,\ w>0,\qquad \alpha_1y(a)+\alpha_2y'(a)=0,\ \ \beta_1y(b)+\beta_2y'(b)=0 . \]
+\end{keyformula}
+\textbf{2. הבאה לצורה הזאת.} עבור $a\,y''+b\,y'+c\,y+\lambda\,d\,y=0$ (לרוב $d=1$):
+\[ \boxed{p=\exp\!\int\frac{b}{a}\dd x},\qquad \mheb{כופלים ב־}\frac pa:\qquad q=\frac{p\,c}{a},\qquad w=\frac{p\,d}{a}. \]
+אם $b=a'$ — כבר צמודה: $p=a$. קבוע האינטגרציה ב־$p$ לא משנה.
+\begin{center}\small
+\begin{tabular}{|p{6.4cm}|c|c|c|}\hline
+\thead{משוואה} & \thead{$p$} & \thead{$q$} & \thead{$w$}\\\hline
+$y''+\gamma y'+\lambda y=0$ & $e^{\gamma x}$ & $0$ & $e^{\gamma x}$\\\hline
+$x^2y''+xy'+\lambda y=0$ (אוילר) & $x$ & $0$ & $1/x$\\\hline
+$x^2y''+2xy'+\lambda y=0$ & $x^2$ & $0$ & $1$\\\hline
+$x^2y''+xy'+(\lambda x^2-n^2)y=0$ (בסל) & $x$ & $-n^2/x$ & $x$\\\hline
+$(1-x^2)y''-2xy'+\lambda y=0$ (לז׳נדר) & $1-x^2$ & $0$ & $1$\\\hline
+$y''-2xy'+\lambda y=0$ (הרמיט) & $e^{-x^2}$ & $0$ & $e^{-x^2}$\\\hline
+$x^2y''+2(x+1)y'+\lambda y=0$ (תרגול 5) & $x^2e^{-2/x}$ & $0$ & $e^{-2/x}$\\\hline
+\end{tabular}
+\end{center}
+\textbf{3. האופרטור הצמוד.} עבור $Lu=p_0u''+p_1u'+p_2u$:
+\[ \bar Lv=(p_0v)''-(p_1v)'+p_2v,\qquad vLu-u\bar Lv=\frac{\dd}{\dd x}\Big[p_0\big(vu'-uv'\big)+\big(p_1-p_0'\big)uv\Big]. \]
+$L$ צמוד לעצמו (פורמלית, $L=\bar L$) $\iff$ $p_0'=p_1$. הרמיטי $\iff$ בנוסף האיבר $\big[p_0(vu'-uv')\big]_a^b=0$ לכל $u,v$ שמקיימות את תנאי השפה.\\
+\textbf{4. מנת ריילי} (כופלים ב־$y$ ומבצעים אינטגרציה בחלקים, $y(py')'=(pyy')'-py'^2$):
+\begin{keyformula}
+\[ \mheb{צורת ההרצאה }(py')'+qy+\lambda wy=0:\qquad \lambda=\frac{\displaystyle\int_a^b\big(p\,y'^2-q\,y^2\big)\dd x-\big[p\,y\,y'\big]_a^b}{\displaystyle\int_a^bw\,y^2\dd x}. \]
+\[ \mheb{הצורה השנייה }-(py')'+qy=\Lambda wy:\qquad \Lambda=\frac{\displaystyle\int_a^b\big(p\,y'^2+q\,y^2\big)\dd x-\big[p\,y\,y'\big]_a^b}{\displaystyle\int_a^bw\,y^2\dd x}. \]
+\end{keyformula}
+(שתי הצורות זהות עם $q\to-q$, $\Lambda=\lambda$. לפני שמציבים — כותבים באיזו צורה עובדים.) \ איבר השפה: \en{D} או \en{N} בקצה $\Rightarrow0$; רובין $X'(0)=h_0X(0)$, $X'(L)=-h_1X(L)$ $\Rightarrow$ $-\big[pXX'\big]_0^L=p(L)h_1X(L)^2+p(0)h_0X(0)^2\ \ge0$ כאשר $h_0,h_1\ge0$.\\
+\textbf{5. אורתוגונליות, פריסה ופרסבל.}
+\[ \int_a^by_ny_m\,w\dd x=0\ (n\ne m),\qquad c_n=\frac{\int_a^bf\,y_n\,w\dd x}{\int_a^by_n^2\,w\dd x},\qquad \boxed{\int_a^bw\,f^2\dd x=\sum_nc_n^2\int_a^bw\,y_n^2\dd x}. \]
+\textbf{6. רובין — שלוש השורות השימושיות} (טבלת־האב, \tref{sl}): $X(0)=0$, $X'(L)+hX(L)=0$: $\ X_n=\sin\mu_nx$, $\tan\mu L=-\frac\mu h$, $\ \|X_n\|^2=\frac L2+\frac{h}{2(h^2+\mu_n^2)}$. \ $X'(0)=0$, $X'(L)+hX(L)=0$: $\ X_n=\cos\mu_nx$, $\mu\tan\mu L=h$. \ $X'(0)=hX(0)$: $\ X=\mu\cos\mu x+h\sin\mu x$.
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{לזהות $a,b,c,d$ ולבדוק אם צמוד.} כותבים את המשוואה כ־$a\,y''+b\,y'+c\,y+\lambda\,d\,y=0$ ובודקים $b\overset?=a'$. \why רק בצורה $(py')'$ האינטגרציה בחלקים ״מעבירה״ את הנגזרות מ־$y_n$ ל־$y_m$ בלי שארית, וזה מה שנותן אורתוגונליות.
+\item \textbf{גורם אינטגרציה.} $p=e^{\int b/a}$; כופלים את \textbf{כל} המשוואה ב־$\frac pa$ וקוראים $q=\frac{pc}{a}$, $w=\frac{pd}{a}$. \assaf בדיקה בכתב: $p'=\frac{pb}{a}$. \\
+ \emph{דוגמה קצרה (תרגול 5):} $x^2y''+2(x+1)y'+\lambda y=0$: $\int\frac{2(x+1)}{x^2}\dd x=2\ln x-\frac2x\Rightarrow p=x^2e^{-2/x}$; כופלים ב־$\frac{p}{a}=e^{-2/x}$; בדיקה: $(x^2e^{-2/x})'=2xe^{-2/x}+x^2\cdot\frac{2}{x^2}e^{-2/x}=2(x+1)e^{-2/x}$~\ok{}. התוצאה: $\big(x^2e^{-2/x}y'\big)'+\lambda e^{-2/x}y=0$, $w=e^{-2/x}$.
+\item \textbf{אם מבקשים את האופרטור הצמוד} — מציבים בנוסחה $\bar Lv=(p_0v)''-(p_1v)'+p_2v$ ופותחים; משווים ל־$L$. \why הפונקציות העצמיות של $L$ אורתוגונליות לאלה של $\bar L$; אם $L\ne\bar L$ צריך משקל (צעד 2) כדי שיהיו אורתוגונליות זו לזו.
+\item \textbf{קצוות סינגולריים.} אם $p$ מתאפס בקצה (בסל $p=x$ ב־$0$, לז׳נדר $p=1-x^2$ ב־$\pm1$, אוילר) — במקום תנאי שפה דורשים \textbf{חסימות}; היא זורקת את $\ln x$, $x^{-n}$, $Y_n$.
+\item \textbf{ערכים עצמיים — שלושת המקרים.} $\lambda=-\kappa^2<0$: $X=A\cosh\kappa x+B\sinh\kappa x$, מציבים את שני התנאים ומקבלים מערכת $2\times2$; אם רק $A=B=0$ — נפסל. $\lambda=0$: $X=A+Bx$ (באוילר $A+B\ln x$) — שורד רק בלי דיריכלה. $\lambda=\mu^2>0$: התנאי השמאלי קובע יחס בין המקדמים, והימני נותן \textbf{משוואה ל־$\mu$}.
+\item \textbf{רובין — משוואה טרנסצנדנטית.} אין פתרון סגור: כותבים ״$\mu_n$ הוא השורש החיובי ה־$n$ של $\tan\mu L=-\mu/h$״, ומשרטטים את $\tan\mu L$ מול הישר $-\mu/h$: חיתוך אחד בכל ענף, $\mu_nL\in\big((n-\frac12)\pi,n\pi\big)$, ו־$\mu_nL\to(n-\frac12)\pi$ עבור $n$ גדול. $\mu=0$ ו־$\mu<0$ לא נספרים (טריוויאלי / אותן פונקציות). \warn עבור $h<0$ ייתכן ערך עצמי \textbf{שלילי} (\eref{24.2}).
+\item \textbf{סימן $\lambda$ בלי חישוב — ריילי.} כותבים את הצורה שבה עובדים, מציבים בנוסחה ומראים שהמונה $\ge0$: $p>0$, ($q\le0$ בצורת ההרצאה), ואיבר השפה $\ge0$. \assaf ״$\lambda=0$ רק אם $y'\equiv0$, כלומר $y$ קבוע, וזה אפשרי רק כשאין תנאי דיריכלה״.
+\item \textbf{פריסה ופרסבל.} $c_n$ \textbf{עם המשקל}. לסכימת טור: בוחרים $f$ פשוטה ($1$ או $x$), מחשבים $c_n$, ומציבים בזהות פרסבל; $\sum c_n^2\|y_n\|^2=\int wf^2$ נותן את הטור. \tip \textbf{אופן יחיד:} אם הנתון הוא כבר $y_m$ (למשל $e^{-\gamma x/2c^2}\sin\frac{3\pi x}{L}$) — אין אינטגרלים, רק השוואת מקדמים.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{שוכחים את המשקל:} ב־$x^2X''+xX'+\lambda X=0$ הפונקציות העצמיות \textbf{אינן} אורתוגונליות בלי $w=\frac1x$.
+\item \warn \textbf{מוסכמות סימן:} בהפרדת משתנים $X''+\lambda X=0$ ו־$\lambda_n=n^2>0$; בהרצאה על גרין ובחלק מהמבחנים $Ly=\lambda y$ עם $L=\frac{\dd^2}{\dd x^2}$, ואז $\lambda_n=-n^2<0$. הפונקציות זהות — לבדוק מה הסימן לפני הצבה.
+\item \warn \textbf{ריילי ברובין:} עבור $X'(L)+hX(L)=0$ איבר השפה $-p(L)X(L)X'(L)=+h\,p(L)X(L)^2$: חיובי עבור $h>0$ (לכן $\lambda>0$), אבל עבור $h<0$ הוא שלילי ויכול להכריע (ערך עצמי שלילי, $X=\sinh\kappa x$).
+\item \warn ב־$p=e^{\int b/a}$ האינטגרל הוא של $\frac ba$, לא של $b$.
+\item \textbf{משפט מוכן:} ״האופרטור צמוד לעצמו עם תנאי שפה הומוגניים מהסוג הנתון, ולכן לפי משפט שטורם–ליוביל הערכים העצמיים ממשיים, הפונקציות העצמיות אורתוגונליות עם המשקל $w$ ומהוות בסיס שלם.״
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2020 מועד ב׳, שאלה 4 — \en{2020B-Q4} (מאירסון): אופרטור לא צמוד לעצמו}
+\question נתון $L=c^2\partial_{xx}+\gamma\partial_x$ והמשוואה $\psi_{tt}=L[\psi]$, $0<x<L$, עם $\psi(0,t)=\psi(L,t)=0$. (א) פתרו בעזרת הפונקציות העצמיות של $L$ (שימו לב: $L$ אינו צמוד לעצמו). (ב) פתרו עבור $\psi(x,0)=e^{-\gamma x/2c^2}\sin\frac{3\pi x}{L}$, $\psi_t(x,0)=0$.
+\solution
+\step{1 — צורה צמודה} $a=c^2$, $b=\gamma$; $b\ne a'=0$ — לא צמוד. $p=e^{\int\gamma/c^2\dd x}=e^{\gamma x/c^2}$, $w=\frac pa=\frac{1}{c^2}e^{\gamma x/c^2}$ (הקבוע $\frac1{c^2}$ לא משנה; נשתמש ב־$w=e^{\gamma x/c^2}$). אחרי הכפלה: $\big(c^2e^{\gamma x/c^2}f'\big)'=\lambda e^{\gamma x/c^2}f$, כלומר בעיית הערכים העצמיים $Lf=\lambda f$: $\ c^2f''+\gamma f'-\lambda f=0$.
+\step{2 — פתרון} $f=e^{kx}$: $c^2k^2+\gamma k-\lambda=0$, $k=\frac{-\gamma\pm\sqrt{\gamma^2+4\lambda c^2}}{2c^2}$. \\
+אם $\gamma^2+4\lambda c^2>0$: $f=A e^{k_1x}+Be^{k_2x}$, $k_1\ne k_2$ ממשיים; $f(0)=A+B=0$, $f(L)=A(e^{k_1L}-e^{k_2L})=0\Rightarrow A=0$ — טריוויאלי. אם $\gamma^2+4\lambda c^2=0$: $f=(A+Bx)e^{-\gamma x/2c^2}$, $A=0$, $BL=0$ — טריוויאלי.\\
+אם $\gamma^2+4\lambda c^2=-4c^4\omega^2<0$: $f=e^{-\gamma x/2c^2}(c_1\cos\omega x+c_2\sin\omega x)$; $f(0)=0\Rightarrow c_1=0$; $f(L)=0\Rightarrow\sin\omega L=0\Rightarrow\omega_n=\frac{n\pi}{L}$. ומ־$\lambda=-\frac{\gamma^2}{4c^2}-c^2\omega^2$:
+\[ f_n=e^{-\gamma x/2c^2}\sin\frac{n\pi x}{L},\qquad \lambda_n=-\Big(\frac{\gamma^2}{4c^2}+\frac{c^2n^2\pi^2}{L^2}\Big)<0 . \]
+\step{3 — אורתוגונליות} $\int_0^Lf_nf_m\,e^{\gamma x/c^2}\dd x=\int_0^L\sin\frac{n\pi x}{L}\sin\frac{m\pi x}{L}\dd x=\frac L2\delta_{nm}$ — המשקל מבטל בדיוק את שני האקספוננטים.
+\step{4 — (א)} $\psi=\sum a_n(t)f_n(x)$; מציבים: $\sum\ddot a_nf_n=\sum a_nLf_n=\sum a_n\lambda_nf_n$ $\Rightarrow\ddot a_n=\lambda_na_n=-\Omega_n^2a_n$:
+\[ \psi=\sum_{n\ge1}\big(A_n\cos\Omega_nt+B_n\sin\Omega_nt\big)e^{-\gamma x/2c^2}\sin\frac{n\pi x}{L},\qquad \Omega_n=\sqrt{\frac{c^2n^2\pi^2}{L^2}+\frac{\gamma^2}{4c^2}}, \]
+$A_n=\frac2L\int_0^L\psi(x,0)e^{\gamma x/2c^2}\sin\frac{n\pi x}{L}\dd x$, $\ B_n\Omega_n=\frac2L\int_0^L\psi_t(x,0)e^{\gamma x/2c^2}\sin\frac{n\pi x}{L}\dd x$ (המשקל כפול $f_n$ נותן $e^{+\gamma x/2c^2}$).
+\step{5 — (ב), אופן יחיד} $\psi(x,0)=f_3$ בדיוק $\Rightarrow A_3=1$, כל שאר $A_n=0$; $\psi_t(x,0)=0\Rightarrow B_n=0$.
+\begin{answerbox}
+\[ \boxed{\psi(x,t)=e^{-\gamma x/2c^2}\sin\frac{3\pi x}{L}\,\cos\!\left(t\sqrt{\frac{9\pi^2c^2}{L^2}+\frac{\gamma^2}{4c^2}}\right)} \]
+\end{answerbox}
+\selfcheck $\psi(0,t)=\psi(L,t)=0$~\ok{}. \ $\psi_t(x,0)=0$~\ok{}. \ $\gamma=0$: חוזרים למיתר רגיל עם $\Omega_3=\frac{3\pi c}{L}$~\ok{}. \ ממדים: $[\gamma]=\mheb{אורך}/\mheb{זמן}^2$ (כמו $c^2/\mheb{אורך}$), ולכן $[\gamma/c^2]=1/\mheb{אורך}$ ו־$[\gamma^2/c^2]=1/\mheb{זמן}^2$~\ok{}.
+\end{rexample}
+
+\begin{rexample}{גזירה מלאה עם תנאי רובין (קצה קורן חום; תרגול 5 / המדריך — לא ממבחן)}
+\question מצאו את הערכים והפונקציות העצמיות של $X''+\lambda X=0$, $0\le x\le L$, עם $X(0)=0$ ו־$X'(L)+hX(L)=0$, $h>0$. מה קורה עבור $h<0$?
+\solution
+\step{1 — $\lambda=-\kappa^2<0$} $X=A\cosh\kappa x+B\sinh\kappa x$. $X(0)=A=0$. אז $X'(L)+hX(L)=B\big(\kappa\cosh\kappa L+h\sinh\kappa L\big)=0$. עבור $h>0$ הסוגריים חיוביים ממש (כל האיברים חיוביים) $\Rightarrow B=0$. אין ערכים עצמיים שליליים.
+\step{2 — $\lambda=0$} $X=A+Bx$. $X(0)=A=0$; $X'(L)+hX(L)=B(1+hL)=0\Rightarrow B=0$ (כי $1+hL>0$). אין.
+\step{3 — $\lambda=\mu^2>0$} $X=A\cos\mu x+B\sin\mu x$; $X(0)=A=0$, כלומר $X=B\sin\mu x$. התנאי הימני:
+\[ B\big(\mu\cos\mu L+h\sin\mu L\big)=0\ \xrightarrow{\ B\ne0\ }\ \boxed{\tan\mu L=-\frac{\mu}{h}} . \]
+\step{4 — פתרון גרפי} מציירים $y=\tan\mu L$ (ענפים בין האסימפטוטות $\mu L=(n-\frac12)\pi$) ואת הישר היורד $y=-\mu/h$. בכל ענף שבו $\tan<0$, כלומר $\mu L\in\big((n-\frac12)\pi,n\pi\big)$, יש חיתוך אחד $\mu_n$, $n=1,2,\dots$; עבור $n$ גדול $\mu_nL\to(n-\frac12)\pi^+$.
+\step{5 — נרמול} $\int_0^L\sin^2\mu_nx\dd x=\frac L2-\frac{\sin2\mu_nL}{4\mu_n}$, ומ־$\tan\mu_nL=-\mu_n/h$: $\ \sin2\mu_nL=\frac{2\tan\mu_nL}{1+\tan^2\mu_nL}=-\frac{2\mu_nh}{h^2+\mu_n^2}$, ולכן $N_n=\frac L2+\frac{h}{2(h^2+\mu_n^2)}$.
+\step{6 — ריילי (בדיקה)} בצורת ההרצאה $p=w=1$, $q=0$: $\lambda=\frac{\int_0^LX'^2\dd x+hX(L)^2}{\int_0^LX^2\dd x}>0$ עבור $h>0$ — מתאים לצעדים 1–2.
+\step{7 — $h<0$ (חימום מהקצה)} במקרה $\lambda<0$ התנאי הוא $\tanh\kappa L=-\kappa/h=\kappa/|h|$. השיפוע של $\tanh\kappa L$ בראשית הוא $L$, ושל הישר $1/|h|$; מאחר ש־$\tanh$ קעורה, יש חיתוך עם $\kappa>0$ אם ורק אם $\frac{1}{|h|}<L$, כלומר $hL<-1$ $\Rightarrow$ \textbf{ערך עצמי שלילי אחד} $\lambda_0=-\kappa_0^2$ עם $X_0=\sinh\kappa_0x$ (בבעיית חום — אופן שגדל בזמן). עבור $hL=-1$: $\lambda=0$ עם $X_0=x$.
+\begin{answerbox}
+\[ \boxed{\lambda_n=\mu_n^2,\quad X_n=\sin\mu_nx,\quad \tan\mu_nL=-\frac{\mu_n}{h},\quad \|X_n\|^2=\frac L2+\frac{h}{2(h^2+\mu_n^2)},\quad n=1,2,\dots} \]
+\end{answerbox}
+\selfcheck $h\to\infty$: $\tan\mu L\to0^-$, $\mu_nL\to n\pi$ — דיריכלה~\ok{}. \ $h\to0$: $\cos\mu L=0$, $\mu_nL=(n-\frac12)\pi$ — \en{D--N}~\ok{}. \ $X_n(0)=0$ ו־$X_n'(L)+hX_n(L)=\mu_n\cos\mu_nL+h\sin\mu_nL=0$~\ok{}.
+\end{rexample}
+
+\begin{rexample}{שטורם–ליוביל מסוג אוילר על $[1,e]$, משקל $\frac1x$, ופרסבל (תרגול 5 / המדריך — לא ממבחן)}
+\question (א) מצאו ערכים ופונקציות עצמיות של $x^2y''+xy'+\lambda y=0$, $y(1)=y(e)=0$, ואת יחס האורתוגונליות. (ב) פרסו את $f(x)=1$ בפונקציות העצמיות, והשתמשו בפרסבל כדי לחשב את $\sum_{k\ge0}\frac{1}{(2k+1)^2}$.
+\solution
+\step{1 — צורה צמודה} $a=x^2$, $b=x$, $b\ne a'=2x$. $p=e^{\int\frac{x}{x^2}\dd x}=e^{\ln x}=x$, $w=\frac pa=\frac1x$: $\ (xy')'+\frac{\lambda}{x}y=0$. בדיקה: $p'=1=\frac{pb}{a}=\frac{x\cdot x}{x^2}$~\ok{}.
+\step{2 — פתרון כללי} $y=x^\alpha$ (אוילר, \tref{euler}): $\alpha(\alpha-1)+\alpha+\lambda=0\Rightarrow\alpha^2=-\lambda$. (שקול: $s=\ln x$ הופך את המשוואה ל־$\frac{\dd^2y}{\dd s^2}+\lambda y=0$ על $s\in[0,1]$ — \en{D--D} מהטבלה.)
+\step{3 — שלושת המקרים} $\lambda=-\kappa^2$: $y=Ax^{\kappa}+Bx^{-\kappa}$; $y(1)=A+B=0$, $y(e)=A(e^\kappa-e^{-\kappa})=0\Rightarrow A=0$ — נפסל. \ $\lambda=0$: $y=A+B\ln x$; $y(1)=A=0$, $y(e)=B=0$ — נפסל. \ $\lambda=\mu^2$: $y=A\cos(\mu\ln x)+B\sin(\mu\ln x)$; $y(1)=A=0$; $y(e)=B\sin\mu=0\Rightarrow\mu=n\pi$.
+\step{4 — נורמה} $\int_1^e\sin^2(n\pi\ln x)\frac{\dd x}{x}\overset{s=\ln x}{=}\int_0^1\sin^2(n\pi s)\dd s=\frac12$.
+\begin{answerbox}
+\[ \boxed{y_n=\sin(n\pi\ln x),\quad \lambda_n=n^2\pi^2,\quad \int_1^e y_ny_m\frac{\dd x}{x}=\frac12\delta_{nm}} \]
+\end{answerbox}
+\step{5 — (ב) פריסה} עם המשקל: $c_n=\dfrac{\int_1^e1\cdot\sin(n\pi\ln x)\frac{\dd x}{x}}{1/2}=2\int_0^1\sin(n\pi s)\dd s=\frac{2\big(1-(-1)^n\big)}{n\pi}$: אפס לזוגי, $\frac{4}{(2k+1)\pi}$ עבור $n=2k+1$.
+\step{6 — פרסבל} $\int_1^e w f^2\dd x=\int_1^e\frac{\dd x}{x}=1$, ומצד שני $\sum c_n^2\|y_n\|^2=\frac12\sum_{k\ge0}\frac{16}{(2k+1)^2\pi^2}$. משווים:
+\begin{answerbox}
+\[ 1=\frac{8}{\pi^2}\sum_{k\ge0}\frac{1}{(2k+1)^2}\ \Longrightarrow\ \boxed{\sum_{k=0}^{\infty}\frac{1}{(2k+1)^2}=\frac{\pi^2}{8}} \]
+\end{answerbox}
+\selfcheck $y_n(1)=\sin0=0$, $y_n(e)=\sin n\pi=0$~\ok{}. \ הצבה: $y=\sin(\mu\ln x)$: $xy'=\mu\cos(\mu\ln x)$, $x^2y''+xy'=x(xy')'=-\mu^2\sin(\mu\ln x)$, ולכן $x^2y''+xy'+\mu^2y=0$~\ok{}. \ הטור (ב) אומת בסימפיי. \ שימוש במבחן: \en{2018A-Q4} — לפלס בסקטור טבעתי, $R_n=\sin\frac{n\pi\ln(r/R_1)}{\ln(R_2/R_1)}$ (\rref{3}).
+\end{rexample}
+
+\textbf{מבחנים נוספים מאותו סוג.}
+\begin{center}\small
+\begin{tabular}{|p{2.3cm}|p{6.6cm}|p{7.8cm}|}\hline
+\thead{שאלה} & \thead{מה שונה} & \thead{תשובה / הפניה}\\\hline
+\en{2020A-Q4} & אופרטור הרמיט: צורה צמודה, נוסחת נסיגה, פולינומים, אורתוגונליות & $p=w=e^{-x^2}$ — \rref{52}\\\hline
+\en{2016B-Q1} & גרין לאופרטור אוילר $-x^2y''-xy'+\lambda^2y$, חסום ב־$0$ & חלוקה ב־$x$ נותנת $p=x$ — \rref{39}\\\hline
+\en{2018A-Q4} & בעיה רדיאלית $r^2R''+rR'+\mu^2R=0$ בטבעת & $\sin(\mu\ln r)$, משקל $\frac1r$ — \rref{3}\\\hline
+\en{2015B-Q4}, \en{2025B-Q5} & ערכים עצמיים מתוך וריאציות עם אילוץ (מנת ריילי) & \rref{37}, \rref{33}\\\hline
+\end{tabular}
+\end{center}

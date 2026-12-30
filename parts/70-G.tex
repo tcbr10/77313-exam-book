@@ -1,0 +1,889 @@
+% ============================================================
+%  Part 70-G — cluster ז׳: recipes 47–51
+% ============================================================
+\providecommand{\ok}{\checkmark}
+\providecommand{\he}{\hat{e}}
+
+\cluster{ז׳}{קואורדינטות עקומות, סיווג, מד״ח מסדר ראשון ופונקציות מוכללות}
+
+\begin{notebox}
+\textbf{מפת האשכול — מה רואים בשאלה ולאן הולכים.}
+\begin{center}\small
+\begin{tabular}{|p{0.70\linewidth}|p{0.22\linewidth}|}\hline
+\thead{מה כתוב בשאלה} & \thead{מתכון}\\\hline
+נתונה מערכת קואורדינטות $x(q_1,q_2,q_3),\dots$; ״הראו אורתוגונליות, מצאו $h_i$, $\dd V$, $\lap\psi$״ & \rref{47}\\\hline
+״סווגו את המשוואה״, ״הביאו לצורה קנונית״, ״מצאו פתרון כללי״ של מד״ח מסדר שני בשני משתנים; ״איזו משוואה קיבלתם?״; נתוני קושי על ישר & \rref{48}\\\hline
+רק נגזרות ראשונות, המקדמים אינם תלויים ב־$u$: $a\,u_x+b\,u_y+\gamma\,u=f$, $u_t+cu_x=0$, שלושה משתנים & \rref{49}\\\hline
+נגזרות ראשונות עם מקדמים שתלויים ב־$u$ עצמה ($u_t+uu_x=0$, $xz\,z_x+yz\,z_y=-xy$), ״זמן שבירה״ & \rref{50}\\\hline
+$\delta(g(x))$, ״גזרו״ פונקציה עם קפיצה, צפיפות מטען של קליפה/דיסקה, ייצוג פורייה של $\delta$ & \rref{51}\\\hline
+\end{tabular}
+\end{center}
+אם המשוואה מסדר שני היא בדיוק גלים/חום/לפלס בתחום \emph{סופי} עם תנאי שפה — זה לא האשכול הזה אלא הפרדת משתנים (אשכולות א׳–ג׳, השלד ב\tref{r0}).
+\end{notebox}
+
+% ============================================================
+\recipe{47}{קואורדינטות עקומות אורתוגונליות: $h_i$, גרדיאנט, דיברגנץ, רוטור ולפלסיאן}
+% ============================================================
+\begin{rtrigger}
+נתונה טרנספורמציה $x=x(q_1,q_2,q_3)$, $y=y(\dots)$, $z=z(\dots)$ (למשל פרבוליות $x=\frac12(u^2-v^2)$, $y=uv$, או אליפטיות $x=a\cosh\mu\cos\nu$, $y=a\sinh\mu\sin\nu$) ומבקשים: ״הראו שהמערכת אורתוגונלית״, ״מצאו גורמי סקאלה / אלמנט נפח״, ״רשמו את $\nabla\psi$, $\nabla\cdot\vb F$, $\nabla\times\vb F$, $\lap\psi$״.
+
+אם המערכת היא קוטבית/גלילית/כדורית רגילה — לא גוזרים מחדש, מעתיקים מהטבלה ב\tref{lap}. אם צריך \emph{לפתור} לפלס/חום/גלים בקואורדינטות האלה — אשכולות א׳–ג׳.
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{1. וקטורי משיק, גורמי סקאלה, וקטורי יחידה.} עם $\vb r=(x,y,z)$:
+\[ \vb e_i=\pd{\vb r}{q_i}=\Big(\pd{x}{q_i},\pd{y}{q_i},\pd{z}{q_i}\Big),\qquad h_i=|\vb e_i|=\sqrt{\Big(\pd{x}{q_i}\Big)^2+\Big(\pd{y}{q_i}\Big)^2+\Big(\pd{z}{q_i}\Big)^2},\qquad \he_i=\frac{\vb e_i}{h_i}. \]
+\textbf{2. אורתוגונליות} פירושה $\vb e_i\cdot\vb e_j=0$ לכל $i\ne j$. אז
+\[ \dd s^2=h_1^2\dd q_1^2+h_2^2\dd q_2^2+h_3^2\dd q_3^2,\qquad \dd V=h_1h_2h_3\dd q_1\dd q_2\dd q_3,\qquad \dd\sigma_{ij}=h_ih_j\dd q_i\dd q_j . \]
+\textbf{3. האופרטורים} (רכיבי השדה הם $F_i=\vb F\cdot\he_i$):
+\begin{keyformula}
+\[ \begin{aligned}
+\nabla\psi&=\sum_{i=1}^{3}\frac{\he_i}{h_i}\pd{\psi}{q_i},\\
+\nabla\cdot\vb F&=\frac{1}{h_1h_2h_3}\Big[\pd{}{q_1}(h_2h_3F_1)+\pd{}{q_2}(h_1h_3F_2)+\pd{}{q_3}(h_1h_2F_3)\Big],\\
+\nabla\times\vb F&=\frac{1}{h_1h_2h_3}\begin{vmatrix}h_1\he_1&h_2\he_2&h_3\he_3\\ \partial_{q_1}&\partial_{q_2}&\partial_{q_3}\\ h_1F_1&h_2F_2&h_3F_3\end{vmatrix},\\
+\lap\psi&=\frac{1}{h_1h_2h_3}\Big[\pd{}{q_1}\Big(\frac{h_2h_3}{h_1}\pd{\psi}{q_1}\Big)+\pd{}{q_2}\Big(\frac{h_1h_3}{h_2}\pd{\psi}{q_2}\Big)+\pd{}{q_3}\Big(\frac{h_1h_2}{h_3}\pd{\psi}{q_3}\Big)\Big].
+\end{aligned} \]
+\end{keyformula}
+הרוטור ברכיבים (פתיחת הדטרמיננטה): $(\nabla\times\vb F)_1=\dfrac{1}{h_2h_3}\Big[\pd{(h_3F_3)}{q_2}-\pd{(h_2F_2)}{q_3}\Big]$, והשאר בתמורה מעגלית $1\to2\to3\to1$.
+
+\textbf{4. קיצור דו־ממדי (״קונפורמי״).} אם $h_1=h_2=h$ ו־$h_3=1$ (כמו בפרבוליות ובאליפטיות):
+$\ \lap\psi=\dfrac{1}{h^2}\big(\psi_{q_1q_1}+\psi_{q_2q_2}\big)+\psi_{zz}$.
+
+\textbf{5. טבלת מערכות נפוצות} (הטבלה המלאה של האופרטורים בקוטביות/גליליות/כדוריות: \tref{lap}).
+\begin{center}\small
+\begin{tabular}{|p{0.17\linewidth}|p{0.40\linewidth}|p{0.33\linewidth}|}\hline
+\thead{מערכת} & \thead{הגדרה} & \thead{$h_1,h_2,h_3$}\\\hline
+גליליות $(\rho,\varphi,z)$ & $x=\rho\cos\varphi,\ y=\rho\sin\varphi,\ z$ & $1,\ \rho,\ 1$\\\hline
+כדוריות $(r,\theta,\varphi)$ & $x=r\sin\theta\cos\varphi,\ y=r\sin\theta\sin\varphi,\ z=r\cos\theta$ & $1,\ r,\ r\sin\theta$\\\hline
+פרבוליות גליליות $(u,v,z)$ & $x=\frac12(u^2-v^2),\ y=uv,\ z$ & $\sqrt{u^2+v^2},\ \sqrt{u^2+v^2},\ 1$\\\hline
+אליפטיות גליליות $(\mu,\nu,z)$ & $x=a\cosh\mu\cos\nu,\ y=a\sinh\mu\sin\nu,\ z$ & $h_\mu=h_\nu=a\sqrt{\sinh^2\mu+\sin^2\nu},\ 1$\\\hline
+\end{tabular}
+\end{center}
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{רשמו את $x,y,z$ כפונקציות של $q_1,q_2,q_3$.} אם נתון ההפך ($q_i$ כפונקציה של $x,y,z$) — הפכו, או השתמשו ב־$h_i=1/|\nabla q_i|$ (תקף רק במערכת אורתוגונלית).
+\item \textbf{גזרו את וקטורי המשיק} $\vb e_i=\pd{\vb r}{q_i}$ — שלוש נגזרות חלקיות לכל $i$. \why $\vb e_i$ הוא הכיוון שבו זזים כשמשנים רק את $q_i$; כל השאר נבנה ממנו.
+\item \textbf{בדקו אורתוגונליות:} חשבו את שלוש המכפלות $\vb e_1\cdot\vb e_2$, $\vb e_1\cdot\vb e_3$, $\vb e_2\cdot\vb e_3$ והראו שכולן אפס. \assaf כותבים במפורש ״$\vb e_i\cdot\vb e_j=0$ לכל $i\ne j$, לכן המערכת אורתוגונלית ומותר להשתמש בנוסחאות עם $h_i$״. בלי השורה הזאת הנוסחאות של חלק (ב) אינן מוצדקות.
+\item \textbf{גורמי סקאלה:} $h_i=\sqrt{\vb e_i\cdot\vb e_i}$. פשטו בעזרת $\cos^2+\sin^2=1$, $\cosh^2-\sinh^2=1$. רשמו $\dd s^2=\sum h_i^2\dd q_i^2$ ו־$\dd V=h_1h_2h_3\dd q_1\dd q_2\dd q_3$.
+\item \textbf{אם יש שדה וקטורי קרטזי} $\vb F=F_x\hat x+F_y\hat y+F_z\hat z$: קודם מחשבים את הרכיבים המקומיים $F_i=\vb F\cdot\he_i=\frac{1}{h_i}\vb F\cdot\vb e_i$, ומבטאים אותם דרך $q_1,q_2,q_3$ בלבד. \why נוסחאות הדיברגנץ והרוטור מנוסחות ברכיבים לאורך $\he_i$, לא ברכיבים הקרטזיים.
+\item \textbf{הציבו בנוסחאות.} חשבו קודם את היחסים $\frac{h_2h_3}{h_1}$ וכו׳ ופשטו אותם \emph{לפני} הגזירה (בדו־ממד קונפורמי הם שווים ל־$1$). גזרו את המכפלה כולה — $h$ תלוי בקואורדינטות.
+\item \textbf{בדיקה (30 שניות).} הפעילו את הלפלסיאן שקיבלתם על $\psi=x^2+y^2$ (מבוטא ב־$q$): צריך לצאת $4$ בדו־ממד ($6$ עם $z^2$). על $\psi=x$ צריך לצאת $0$.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{הטלת שדה וקטורי.} אסור להציב בנוסחת הדיברגנץ/רוטור את $F_x,F_y$. חובה להטיל: $F_i=\vb F\cdot\he_i$ (ראו \eref{47.1}, סעיף ג׳).
+\item \warn \textbf{וקטורי היחידה אינם קבועים.} $\he_i$ משתנים מנקודה לנקודה, ולכן אי אפשר ״לגזור רכיב־רכיב״ כמו בקרטזיות; זו הסיבה לגורמי $h$ בתוך הנגזרות.
+\item \warn \textbf{סדר ימני.} בנוסחת הרוטור הסדר $(q_1,q_2,q_3)$ חייב לקיים $\he_1\times\he_2=\he_3$. בכדוריות הסדר הוא $(r,\theta,\varphi)$ ולא $(r,\varphi,\theta)$.
+\item \warn \textbf{לא לשכוח את $h$ שבתוך הנגזרת.} בכדוריות $\frac{1}{r^2}\partial_r(r^2\psi_r)\ne\psi_{rr}$; ההפרש הוא $\frac2r\psi_r$.
+\item \tip בדו־ממד, אם $x+iy=f(q_1+iq_2)$ עם $f$ אנליטית (פרבוליות: $f(w)=\frac12w^2$; אליפטיות: $f(w)=a\cosh w$), אז אוטומטית $h_1=h_2=|f'(w)|$ והמערכת אורתוגונלית. בדיקה מהירה לתוצאה.
+\item \tip תחומי המשתנים: כדוריות $0\le\theta\le\pi$, $0\le\varphi<2\pi$; אליפטיות $\mu\ge0$, $0\le\nu<2\pi$; פרבוליות $v\ge0$ (כדי שכל נקודה תכוסה פעם אחת).
+\item במבחני 2007–2025 הנושא לא הופיע כשאלה עצמאית; הוא חומר הרצאות 1–2 ותרגול 1, ובמבחן 2015 מועד א׳ צורף דף נוסחאות עם האופרטורים הכלליים. בפועל משתמשים בו כדי לכתוב לפלסיאן (אשכול א׳) ולנרמל $\delta$ בשלושה ממדים (\rref{51}).
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{קואורדינטות פרבוליות גליליות (בסגנון תרגול 1 / הרצאות 1–2)}
+\question נתון $x=\frac12(u^2-v^2)$, $y=uv$, $z=z$. (א) הראו שהמערכת אורתוגונלית ומצאו $h_u,h_v,h_z$ ו־$\dd V$. (ב) רשמו את $\nabla\psi$ ואת $\lap\psi$. (ג) חשבו בקואורדינטות האלה את $\nabla\cdot\vb F$ ואת $\nabla\times\vb F$ עבור $\vb F=x\hat x+y\hat y$.
+\solution
+\step{1} וקטורי משיק ($\vb r=(\frac12(u^2-v^2),\,uv,\,z)$):
+\[ \vb e_u=\pd{\vb r}{u}=(u,\,v,\,0),\qquad \vb e_v=\pd{\vb r}{v}=(-v,\,u,\,0),\qquad \vb e_z=(0,0,1). \]
+\step{2} אורתוגונליות: $\vb e_u\cdot\vb e_v=-uv+vu=0$ $\ok$, $\ \vb e_u\cdot\vb e_z=0$ $\ok$, $\ \vb e_v\cdot\vb e_z=0$ $\ok$. לכן המערכת אורתוגונלית.
+\step{3} גורמי סקאלה: $h_u=\sqrt{u^2+v^2}$, $h_v=\sqrt{v^2+u^2}$, $h_z=1$. נסמן $h=\sqrt{u^2+v^2}$. אז
+\[ \dd s^2=(u^2+v^2)(\dd u^2+\dd v^2)+\dd z^2,\qquad \dd V=(u^2+v^2)\dd u\dd v\dd z . \]
+\step{4} גרדיאנט: $\nabla\psi=\dfrac{1}{\sqrt{u^2+v^2}}\big(\psi_u\,\he_u+\psi_v\,\he_v\big)+\psi_z\hat z$.
+
+לפלסיאן: היחסים הם $\frac{h_vh_z}{h_u}=1$, $\frac{h_uh_z}{h_v}=1$, $\frac{h_uh_v}{h_z}=u^2+v^2$. לכן
+\[ \lap\psi=\frac{1}{u^2+v^2}\Big[\pd{}{u}\Big(1\cdot\pd{\psi}{u}\Big)+\pd{}{v}\Big(1\cdot\pd{\psi}{v}\Big)+\pd{}{z}\Big((u^2+v^2)\pd{\psi}{z}\Big)\Big]=\frac{\psi_{uu}+\psi_{vv}}{u^2+v^2}+\psi_{zz}. \]
+\step{5} סעיף ג׳ — קודם מטילים. $\he_u=\frac{(u,v,0)}{h}$, $\he_v=\frac{(-v,u,0)}{h}$, ולכן
+\[ \begin{aligned}
+F_u&=\vb F\cdot\he_u=\frac{xu+yv}{h}=\frac{\frac12(u^2-v^2)u+uv^2}{h}=\frac{\frac12u(u^2+v^2)}{h}=\tfrac12uh,\\
+F_v&=\vb F\cdot\he_v=\frac{-xv+yu}{h}=\frac{-\frac12(u^2-v^2)v+u^2v}{h}=\frac{\frac12v(u^2+v^2)}{h}=\tfrac12vh,\qquad F_z=0 .
+\end{aligned} \]
+דיברגנץ ($h_vh_zF_u=h\cdot\frac12uh=\frac12u(u^2+v^2)$, ובדומה ל־$v$):
+\[ \nabla\cdot\vb F=\frac{1}{u^2+v^2}\Big[\pd{}{u}\Big(\tfrac12u(u^2+v^2)\Big)+\pd{}{v}\Big(\tfrac12v(u^2+v^2)\Big)\Big]=\frac{\frac12(3u^2+v^2)+\frac12(u^2+3v^2)}{u^2+v^2}=2 . \]
+רוטור — רק רכיב $z$ יכול להיות שונה מאפס (אין תלות ב־$z$ ו־$F_z=0$):
+\[ (\nabla\times\vb F)_z=\frac{1}{h_uh_v}\Big[\pd{(h_vF_v)}{u}-\pd{(h_uF_u)}{v}\Big]=\frac{1}{u^2+v^2}\Big[\pd{}{u}\Big(\tfrac12v(u^2+v^2)\Big)-\pd{}{v}\Big(\tfrac12u(u^2+v^2)\Big)\Big]=\frac{uv-uv}{u^2+v^2}=0 . \]
+\begin{answerbox}\[ \boxed{h_u=h_v=\sqrt{u^2+v^2},\ h_z=1,\qquad \lap\psi=\frac{\psi_{uu}+\psi_{vv}}{u^2+v^2}+\psi_{zz},\qquad \nabla\cdot\vb F=2,\ \ \nabla\times\vb F=0} \]\end{answerbox}
+\selfcheck בקרטזיות $\nabla\cdot(x,y,0)=2$ ו־$\nabla\times(x,y,0)=0$ $\ok$. לפלסיאן על $\psi=x^2+y^2=\frac14(u^2+v^2)^2$: $\psi_{uu}+\psi_{vv}=(3u^2+v^2)+(u^2+3v^2)=4(u^2+v^2)$, ולכן $\lap\psi=4$ $\ok$.
+\end{rexample}
+
+\begin{rexample}{קואורדינטות אליפטיות גליליות (בסגנון תרגול 1 / הרצאות 1–2)}
+\question נתון $x=a\cosh\mu\cos\nu$, $y=a\sinh\mu\sin\nu$, $z=z$ ($\mu\ge0$, $0\le\nu<2\pi$). הראו אורתוגונליות, מצאו את גורמי הסקאלה ורשמו את $\lap\psi$.
+\solution
+\step{1} וקטורי משיק:
+\[ \vb e_\mu=(a\sinh\mu\cos\nu,\ a\cosh\mu\sin\nu,\ 0),\qquad \vb e_\nu=(-a\cosh\mu\sin\nu,\ a\sinh\mu\cos\nu,\ 0),\qquad \vb e_z=(0,0,1). \]
+\step{2} אורתוגונליות:
+$\vb e_\mu\cdot\vb e_\nu=-a^2\sinh\mu\cosh\mu\sin\nu\cos\nu+a^2\cosh\mu\sinh\mu\sin\nu\cos\nu=0$ $\ok$; המכפלות עם $\vb e_z$ אפס $\ok$.
+\step{3} גורמי סקאלה. מציבים $\cosh^2\mu=1+\sinh^2\mu$ ו־$\cos^2\nu=1-\sin^2\nu$:
+\[ \begin{aligned}
+h_\mu^2&=a^2\big(\sinh^2\mu\cos^2\nu+\cosh^2\mu\sin^2\nu\big)=a^2\big(\sinh^2\mu(1-\sin^2\nu)+(1+\sinh^2\mu)\sin^2\nu\big)\\
+&=a^2\big(\sinh^2\mu+\sin^2\nu\big),\\
+h_\nu^2&=a^2\big(\cosh^2\mu\sin^2\nu+\sinh^2\mu\cos^2\nu\big)=h_\mu^2,\qquad h_z=1 .
+\end{aligned} \]
+\step{4} $h_\mu=h_\nu$ ו־$h_z=1$, לכן לפי הקיצור הקונפורמי (חומרי גלם, סעיף 4):
+\begin{answerbox}\[ \boxed{h_\mu=h_\nu=a\sqrt{\sinh^2\mu+\sin^2\nu},\qquad \lap\psi=\frac{\psi_{\mu\mu}+\psi_{\nu\nu}}{a^2(\sinh^2\mu+\sin^2\nu)}+\psi_{zz},\qquad \dd V=a^2(\sinh^2\mu+\sin^2\nu)\dd\mu\dd\nu\dd z} \]\end{answerbox}
+\selfcheck $\psi=x^2+y^2=a^2(\cosh^2\mu\cos^2\nu+\sinh^2\mu\sin^2\nu)$: $\ \psi_{\mu\mu}=2a^2\cosh2\mu$, $\psi_{\nu\nu}=-2a^2\cos2\nu$, והסכום $2a^2(\cosh2\mu-\cos2\nu)=4a^2(\sinh^2\mu+\sin^2\nu)$, כלומר $\lap\psi=4$ $\ok$. משמעות גאומטרית: $\mu=$ קבוע הן אליפסות ו־$\nu=$ קבוע היפרבולות, עם מוקדים משותפים ב־$x=\pm a$.
+\end{rexample}
+
+\begin{rexample}{תרגול 1 — קואורדינטות כדוריות: $h_i$, דיברגנץ ורוטור}
+\question (א) גזרו את גורמי הסקאלה של $x=r\sin\theta\cos\varphi$, $y=r\sin\theta\sin\varphi$, $z=r\cos\theta$. (ב) חשבו $\nabla\cdot(r^n\hat r)$; מה קורה ב־$n=-2$ (שדה של מטען נקודתי)? (ג) חשבו את הרוטור של $\vb V=r\sin\theta\,\hat\varphi$ (סיבוב קשיח סביב ציר $z$).
+\solution
+\step{1} $\vb e_r=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)$, $\ \vb e_\theta=(r\cos\theta\cos\varphi,r\cos\theta\sin\varphi,-r\sin\theta)$, $\ \vb e_\varphi=(-r\sin\theta\sin\varphi,r\sin\theta\cos\varphi,0)$.
+\step{2} אורתוגונליות: $\vb e_r\cdot\vb e_\theta=r\sin\theta\cos\theta(\cos^2\varphi+\sin^2\varphi)-r\sin\theta\cos\theta=0$ $\ok$; $\ \vb e_r\cdot\vb e_\varphi=r\sin^2\theta(-\cos\varphi\sin\varphi+\sin\varphi\cos\varphi)=0$ $\ok$; $\ \vb e_\theta\cdot\vb e_\varphi=r^2\sin\theta\cos\theta(-\cos\varphi\sin\varphi+\sin\varphi\cos\varphi)=0$ $\ok$.
+\step{3} $h_r^2=\sin^2\theta+\cos^2\theta=1$; $\ h_\theta^2=r^2\cos^2\theta+r^2\sin^2\theta=r^2$; $\ h_\varphi^2=r^2\sin^2\theta$. כלומר $h_r=1,\ h_\theta=r,\ h_\varphi=r\sin\theta$, ו־$\dd V=r^2\sin\theta\dd r\dd\theta\dd\varphi$.
+\step{4} (ב) רק $F_r=r^n$ שונה מאפס:
+\[ \nabla\cdot\vb F=\frac{1}{r^2\sin\theta}\pd{}{r}\big(r\cdot r\sin\theta\cdot r^n\big)=\frac{1}{r^2}\pd{}{r}\big(r^{n+2}\big)=(n+2)\,r^{n-1}. \]
+ב־$n=-2$ מקבלים $0$ לכל $r\ne0$; בראשית יש $\delta$: $\ \nabla\cdot\frac{\hat r}{r^2}=4\pi\delta^{(3)}(\vb r)$ (\rref{51}).
+\step{5} (ג) $V_\varphi=r\sin\theta$, כלומר $h_\varphi V_\varphi=r^2\sin^2\theta$, ושאר הרכיבים אפס:
+\[ \begin{aligned}
+(\nabla\times\vb V)_r&=\frac{1}{h_\theta h_\varphi}\pd{(h_\varphi V_\varphi)}{\theta}=\frac{1}{r^2\sin\theta}\cdot2r^2\sin\theta\cos\theta=2\cos\theta,\\
+(\nabla\times\vb V)_\theta&=\frac{1}{h_rh_\varphi}\Big[-\pd{(h_\varphi V_\varphi)}{r}\Big]=-\frac{2r\sin^2\theta}{r\sin\theta}=-2\sin\theta,\qquad (\nabla\times\vb V)_\varphi=0 .
+\end{aligned} \]
+\begin{answerbox}\[ \boxed{h_r=1,\ h_\theta=r,\ h_\varphi=r\sin\theta;\qquad \nabla\cdot(r^n\hat r)=(n+2)r^{n-1};\qquad \nabla\times\vb V=2\cos\theta\,\hat r-2\sin\theta\,\hat\theta=2\hat z} \]\end{answerbox}
+\selfcheck $\vb V=\hat z\times\vb r=(-y,x,0)$ ובקרטזיות $\nabla\times\vb V=(0,0,2)$; ואכן $\hat z=\cos\theta\,\hat r-\sin\theta\,\hat\theta$ $\ok$. עבור $n=1$: $\nabla\cdot\vb r=3$ $\ok$.
+\end{rexample}
+
+\begin{notebox}
+\textbf{מבחנים נוספים מאותו סוג.} אין — במבחני 2007–2025 לא הופיעה שאלה עצמאית על גזירת $h_i$. השימושים בפועל: לפלסיאן קוטבי/כדורי בשאלות לפלס (אשכול א׳), ונרמול $\delta$ בקואורדינטות עקומות (\eref{51.3}).
+\end{notebox}
+
+% ============================================================
+\recipe{48}{סיווג מד״ח מסדר שני, אי־פתירות קושי על קרקטריסטיקה, וצורה קנונית (כולל איברים נמוכים)}
+% ============================================================
+\begin{rtrigger}
+נתונה מד״ח לינארית מסדר שני בשני משתנים, $Au_{xx}+2Bu_{xy}+Cu_{yy}+Du_x+Eu_y+Fu=G$, ומבקשים: ״סווגו״, ״מצאו את הקרקטריסטיקות״, ״הביאו לצורה קנונית״, ״מצאו פתרון כללי״, ״איזו משוואה קיבלתם?״, ״מדוע אי אפשר להציב תנאי קושי על העקום הזה?״, או נתוני קושי $u(x,0)=\varphi$, $u_y(x,0)=\psi$ על כל הישר. אצל אסף זה בדרך כלל סעיף א׳ קצר (\en{2023B-Q1}, \en{2025B-Q2}, \en{2023A-Q3}).
+
+אם המשוואה היא $u_{tt}=c^2u_{xx}$ על כל הישר — ישר לדלמבר, \rref{25}. אם התחום סופי עם תנאי שפה — הפרדת משתנים (אשכולות א׳–ג׳). אם יש רק נגזרות ראשונות — \rref{49}.
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{1. סיווג.}
+\begin{keyformula}
+\[ A\,u_{xx}+\hl{$2B$}\,u_{xy}+C\,u_{yy}+D\,u_x+E\,u_y+F\,u=G,\qquad \Delta=B^2-AC \]
+\[ \Delta>0:\mheb{היפרבולית}\qquad\quad \Delta=0:\mheb{פרבולית}\qquad\quad \Delta<0:\mheb{אליפטית} \]
+(היפרבולית — שתי משפחות קרקטריסטיקות ממשיות; פרבולית — משפחה אחת; אליפטית — קרקטריסטיקות מרוכבות.) משוואת הקרקטריסטיקות:
+\[ A\dd y^2-2B\dd x\dd y+C\dd x^2=0\iff \frac{\dd y}{\dd x}=\lambda_{1,2}=\frac{B\pm\sqrt{B^2-AC}}{A}\ \Rightarrow\ \phi_1(x,y)=C_1,\ \phi_2(x,y)=C_2 \]
+\end{keyformula}
+\begin{warnbox}
+\warn \textbf{המוסכמה $B$ מול $2B$.} בספר הזה (ובדף הנוסחאות של המבחנים: $A\dd y-(B\pm\sqrt{B^2-AC})\dd x=0$) $B$ הוא \textbf{חצי} מהמקדם של $u_{xy}$. ב־$2u_{xx}+6u_{xy}+4u_{yy}$: $A=2$, $B=3$, $C=4$ (ולא $B=6$). אם כותבים $au_{xx}+bu_{xy}+cu_{yy}$ בלי ה־$2$, הדיסקרימיננטה היא $b^2-4ac=4(B^2-AC)$ — אותו סימן — ו־$\frac{\dd y}{\dd x}=\frac{b\pm\sqrt{b^2-4ac}}{2a}$. בחרו מוסכמה אחת וכתבו אותה במחברת. שימו לב גם ל\textbf{מינוס} לפני $2B$ במשוואה האופיינית.
+\end{warnbox}
+האיברים $D,E,F,G$ \emph{אינם} משפיעים על הסוג. דוגמאות יסוד: גלים $u_{tt}-c^2u_{xx}=0$ היפרבולית; חום $u_t-Du_{xx}=0$ פרבולית; לפלס $u_{xx}+u_{yy}=0$ אליפטית ($\Delta=-1$). הסוג אינו משתנה בהחלפת משתנים: $\bar B^2-\bar A\bar C=J^2(B^2-AC)$, $J=\xi_x\eta_y-\xi_y\eta_x$.
+
+\textbf{2. משתנים קנוניים וצורות קנוניות} (כותבים $u(x,y)=u(\xi,\eta)$):
+\begin{center}\small
+\begin{tabular}{|p{0.11\linewidth}|p{0.42\linewidth}|p{0.25\linewidth}|p{0.10\linewidth}|}\hline
+\thead{סוג} & \thead{משתנים חדשים} & \thead{צורה קנונית} & \thead{אב־טיפוס}\\\hline
+היפרבולית & $\xi=\phi_1,\ \eta=\phi_2$ (שתי הקרקטריסטיקות) & $u_{\xi\eta}=\Phi(\xi,\eta,u,u_\xi,u_\eta)$ & גלים\\\hline
+פרבולית & $\xi=\phi$ (היחידה); $\eta$ — כל פונקציה בלתי תלויה, בדרך כלל $x$ או $y$ ($J\ne0$) & $u_{\eta\eta}=\Phi(\dots)$ & חום\\\hline
+אליפטית & $\phi_1=\alpha+i\beta$: $\ \xi=\alpha=\mathrm{Re}\,\phi_1$, $\eta=\beta=\mathrm{Im}\,\phi_1$ & $u_{\xi\xi}+u_{\eta\eta}=\Phi(\dots)$ & לפלס\\\hline
+\end{tabular}
+\end{center}
+
+\textbf{3. כלל השרשרת — כל הנגזרות} (כללי, גם למקדמים משתנים):
+\begin{keyformula}
+\[ \begin{aligned}
+u_x&=u_\xi\,\xi_x+u_\eta\,\eta_x,\qquad u_y=u_\xi\,\xi_y+u_\eta\,\eta_y\\
+u_{xx}&=u_{\xi\xi}\,\xi_x^2+2u_{\xi\eta}\,\xi_x\eta_x+u_{\eta\eta}\,\eta_x^2+u_\xi\,\xi_{xx}+u_\eta\,\eta_{xx}\\
+u_{xy}&=u_{\xi\xi}\,\xi_x\xi_y+u_{\xi\eta}\,(\xi_x\eta_y+\xi_y\eta_x)+u_{\eta\eta}\,\eta_x\eta_y+u_\xi\,\xi_{xy}+u_\eta\,\eta_{xy}\\
+u_{yy}&=u_{\xi\xi}\,\xi_y^2+2u_{\xi\eta}\,\xi_y\eta_y+u_{\eta\eta}\,\eta_y^2+u_\xi\,\xi_{yy}+u_\eta\,\eta_{yy}
+\end{aligned} \]
+\end{keyformula}
+
+\textbf{4. המשוואה המותמרת} $\ \bar Au_{\xi\xi}+2\bar Bu_{\xi\eta}+\bar Cu_{\eta\eta}+\bar Du_\xi+\bar Eu_\eta+Fu=G$:
+\begin{center}\small
+\begin{tabular}{|c|p{0.36\linewidth}||c|p{0.36\linewidth}|}\hline
+\thead{מקדם} & \thead{נוסחה} & \thead{מקדם} & \thead{נוסחה}\\\hline
+$\bar A$ & $A\xi_x^2+2B\xi_x\xi_y+C\xi_y^2$ & $\bar D$ & $A\xi_{xx}+2B\xi_{xy}+C\xi_{yy}+D\xi_x+E\xi_y$\\\hline
+$\bar C$ & $A\eta_x^2+2B\eta_x\eta_y+C\eta_y^2$ & $\bar E$ & $A\eta_{xx}+2B\eta_{xy}+C\eta_{yy}+D\eta_x+E\eta_y$\\\hline
+$\bar B$ & $A\xi_x\eta_x+B(\xi_x\eta_y+\xi_y\eta_x)+C\xi_y\eta_y$ & $F,\ G$ & ללא שינוי (רק לבטא את $x,y$ דרך $\xi,\eta$)\\\hline
+\end{tabular}
+\end{center}
+$\xi$ קרקטריסטיקה $\iff\bar A=0$ (ובדומה $\eta$ ו־$\bar C$). במקדמים קבועים ובמשתנים לינאריים: $\bar D=D\xi_x+E\xi_y$, $\bar E=D\eta_x+E\eta_y$.
+
+\textbf{5. קיצור למקדמים קבועים} (לבדיקת התוצאה; אומת בסימפיי): למה הופכים החלק העיקרי $Au_{xx}+2Bu_{xy}+Cu_{yy}$ והאיברים $Du_x+Eu_y$. כפל של $\xi$ או $\eta$ בקבוע רק מכפיל מקדמים — מותר.
+\begin{center}\small
+\begin{tabular}{|p{0.10\linewidth}|p{0.34\linewidth}|p{0.19\linewidth}|p{0.25\linewidth}|}\hline
+\thead{סוג} & \thead{בחירה} & \thead{החלק העיקרי הופך ל־} & \thead{$Du_x+Eu_y$ הופך ל־}\\\hline
+היפרבולית & $\xi=y-\lambda_1x,\ \eta=y-\lambda_2x$, $\ \lambda_{1,2}=\frac{B\pm\sqrt\Delta}{A}$ & $-\dfrac{4\Delta}{A}\,u_{\xi\eta}$ & $(E-\lambda_1D)u_\xi+(E-\lambda_2D)u_\eta$\\\hline
+פרבולית & $\xi=y-\frac BAx,\ \eta=x$ & $A\,u_{\eta\eta}$ & $(E-\frac BAD)u_\xi+D\,u_\eta$\\\hline
+אליפטית & $\xi=y-\frac BAx,\ \eta=\frac{\sqrt{-\Delta}}{A}x$ & $\dfrac{-\Delta}{A}(u_{\xi\xi}+u_{\eta\eta})$ & $(E-\frac BAD)u_\xi+\frac{\sqrt{-\Delta}}{A}D\,u_\eta$\\\hline
+\end{tabular}
+\end{center}
+
+\textbf{6. אינטגרציה של צורות קנוניות היפרבוליות} ($F,G$ פונקציות שרירותיות):
+\[ \begin{aligned}
+u_{\xi\eta}&=0 &&\Rightarrow\ u=F(\xi)+G(\eta)\\
+u_{\xi\eta}&=h(\xi,\eta) &&\Rightarrow\ u=\textstyle\iint h\dd\eta\dd\xi+F(\xi)+G(\eta)\\
+u_{\xi\eta}+a\,u_\eta&=0 &&\Rightarrow\ \partial_\eta(u_\xi+au)=0\ \Rightarrow\ u=F(\xi)+e^{-a\xi}G(\eta)\\
+u_{\xi\eta}+a\,u_\xi&=0 &&\Rightarrow\ \partial_\xi(u_\eta+au)=0\ \Rightarrow\ u=G(\eta)+e^{-a\eta}F(\xi)
+\end{aligned} \]
+פרבולית בלי $u_\xi$: מד״ר ב־$\eta$ שה״קבועים״ שלה הם פונקציות של $\xi$; למשל $u_{\eta\eta}=0\Rightarrow u=F(\xi)+\eta\,G(\xi)$.
+
+\textbf{7. סילוק איברים מסדר ראשון: $u=e^{\lambda\xi+\mu\eta}v$} (מקדמים קבועים $a,b,c$; אומת בסימפיי):
+\begin{keyformula}
+\begin{center}\small
+\begin{tabular}{|p{0.30\linewidth}|p{0.17\linewidth}|p{0.42\linewidth}|}\hline
+\thead{צורה קנונית} & \thead{הצבה} & \thead{תוצאה וזיהוי}\\\hline
+$u_{\xi\eta}+au_\xi+bu_\eta+cu=0$ & $u=e^{-b\xi-a\eta}v$ & $v_{\xi\eta}+(c-ab)v=0$\newline אם $c=ab$: גלים, $v=F(\xi)+G(\eta)$\newline אם $c\ne ab$: \textbf{קליין–גורדון} (טלגרף)\\\hline
+$u_{\xi\xi}+u_{\eta\eta}+au_\xi+bu_\eta+cu=0$ & $u=e^{-(a\xi+b\eta)/2}v$ & $\lap v+kv=0,\quad k=c-\frac{a^2+b^2}{4}$\newline $k>0$: הלמהולץ\newline $k<0$: \textbf{הלמהולץ מותאמת (יוקאווה)}, $\lap v=\kappa^2v,\ \kappa^2=-k$\newline $k=0$: לפלס\\\hline
+$u_{\eta\eta}+au_\xi+bu_\eta+cu=0$ & $u=e^{-b\eta/2}v$\newline ואז $v=e^{-k\xi/a}w$ & $v_{\eta\eta}+av_\xi+kv=0,\quad k=c-\frac{b^2}{4}$\newline $w_{\eta\eta}+aw_\xi=0$ — \textbf{משוואת חום} ($\xi$ בתפקיד הזמן)\\\hline
+\end{tabular}
+\end{center}
+\end{keyformula}
+נגזרות לשימוש בהצבה: $u_\xi=e^{(\cdot)}(v_\xi+\lambda v)$, $\ u_{\xi\xi}=e^{(\cdot)}(v_{\xi\xi}+2\lambda v_\xi+\lambda^2v)$, $\ u_{\xi\eta}=e^{(\cdot)}(v_{\xi\eta}+\mu v_\xi+\lambda v_\eta+\lambda\mu v)$, ובדומה ל־$\eta$ עם $\mu$.
+קליין–גורדון בצורה מוכרת: עם $s=\xi+\eta$, $\tau=\xi-\eta$ מתקיים $v_{\xi\eta}=v_{ss}-v_{\tau\tau}$, ולכן $v_{\xi\eta}+kv=0\iff v_{ss}-v_{\tau\tau}+kv=0$.
+
+\textbf{8. בעיית קושי היפרבולית עם נתונים על $y=0$} (מקדמים קבועים, הומוגנית, $C\ne0$; אומת בסימפיי):
+\begin{keyformula}
+\[ Au_{xx}+2Bu_{xy}+Cu_{yy}=0,\quad u(x,0)=\varphi(x),\ u_y(x,0)=\psi(x);\qquad \mu_{1,2}=\frac{B\pm\sqrt{B^2-AC}}{C}\ \ (C\mu^2-2B\mu+A=0) \]
+\[ u(x,y)=\frac{\mu_1\,\varphi(x-\mu_2y)-\mu_2\,\varphi(x-\mu_1y)}{\mu_1-\mu_2}+\frac{1}{\mu_1-\mu_2}\int_{x-\mu_1y}^{x-\mu_2y}\psi(s)\dd s \]
+\end{keyformula}
+($\mu=\dd x/\dd y$ לאורך הקרקטריסטיקות $x-\mu_iy=$ קבוע.) עבור $u_{tt}-c^2u_{xx}=0$: $\mu_{1,2}=\pm c$ וזו נוסחת דלמבר (\rref{25}). תחום התלות של $(x_0,y_0)$ הוא הקטע $[x_0-\mu_1y_0,\,x_0-\mu_2y_0]$ על ישר הנתונים.
+
+\textbf{9. מדוע אין פתרון (יחיד) לבעיית קושי על קרקטריסטיקה.} נתונים $u$ ונגזרתה הנורמלית על עקום $\gamma:\ (x(s),y(s))$; מהם יודעים על $\gamma$ את $p=u_x$ ואת $q=u_y$. כדי להתקדם מהעקום צריך את שלוש הנגזרות השניות, והן נקבעות ממערכת לינארית:
+\[ \begin{pmatrix}A&2B&C\\ \dot x&\dot y&0\\ 0&\dot x&\dot y\end{pmatrix}\begin{pmatrix}u_{xx}\\u_{xy}\\u_{yy}\end{pmatrix}=\begin{pmatrix}G-Dp-Eq-Fu\\ \dot p\\ \dot q\end{pmatrix},\qquad \det=A\dot y^2-2B\dot x\dot y+C\dot x^2 . \]
+הדטרמיננטה מתאפסת \emph{בדיוק} כאשר $\gamma$ קרקטריסטיקה. אז הנגזרות השניות אינן נקבעות מהנתונים: או שאין פתרון (הנתונים סותרים את המשוואה) או שיש אינסוף פתרונות.
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{סדרו וקראו מקדמים.} העבירו הכול לאגף אחד וקראו $A$ (מקדם $u_{xx}$), $B$ (\textbf{חצי} ממקדם $u_{xy}$), $C$ (מקדם $u_{yy}$), וגם $D,E,F,G$. אם המשתנים הם $x,t$ — החליטו מי ״$y$״ ושמרו על כך.
+\item \textbf{חשבו $\Delta=B^2-AC$ וקבעו את הסוג.} מקדמים קבועים — סוג אחד בכל המישור. מקדמים משתנים — $\Delta(x,y)$: מצאו את העקום $\Delta=0$ (הקו הפרבולי) וכתבו את הסוג \emph{לפי אזורים}. \assaf לכתוב את $A,B,C$, את ערך $\Delta$ ואת המסקנה במילה: ״$\Delta>0$ ולכן היפרבולית״.
+\item \textbf{קרקטריסטיקות.} פתרו $\frac{\dd y}{\dd x}=\lambda_{1,2}=\frac{B\pm\sqrt\Delta}{A}$ כשתי מד״ר מסדר ראשון (כמעט תמיד פרידות) וכתבו $\phi_i(x,y)=C_i$ — הקבוע לבד בצד אחד. במקדמים קבועים: $\phi_i=y-\lambda_ix$.
+ \begin{itemize}
+ \item אם $A=0$: עבדו עם $\frac{\dd x}{\dd y}=\mu_{1,2}=\frac{B\pm\sqrt\Delta}{C}$; שורש אחד הוא $\mu=0$, כלומר $x=$ קבוע.
+ \item אם $A=C=0$ (רק $u_{xy}$): כבר קנונית, הקרקטריסטיקות הן $x=$ קבוע ו־$y=$ קבוע.
+ \item אליפטית: פותרים $\frac{\dd y}{\dd x}=\lambda$ כאילו $\lambda$ ממשי; מקבלים $\phi=\alpha(x,y)+i\beta(x,y)$.
+ \end{itemize}
+\item \textbf{בחרו $\xi,\eta$} לפי הטבלה (חומרי גלם 2). \why בהיפרבולית שתי הקרקטריסטיקות מאפסות את $\bar A$ ואת $\bar C$ ונשאר רק $u_{\xi\eta}$; בפרבולית הקרקטריסטיקה היחידה מאפסת את $\bar A$, ו־$\bar B$ מתאפס מעצמו; באליפטית החלק הממשי והמדומה נותנים $\bar A=\bar C$, $\bar B=0$. מותר לכפול ב\-קבוע כדי להיפטר משברים ($y+\frac x2\to2y+x$); באליפטית — את \emph{שניהם} באותו קבוע.
+\item \textbf{התמרת הנגזרות.} רשמו $\xi_x,\xi_y,\eta_x,\eta_y$ (ובמקדמים משתנים גם את הנגזרות השניות של $\xi,\eta$). כתבו קודם את $u_x,u_y$ במפורש, ואז $u_{xx}=(u_x)_x$ וכו׳ באותו כלל: $(u_\xi)_x=u_{\xi\xi}\xi_x+u_{\xi\eta}\eta_x$. הציבו במשוואה ואספו מקדמים. \textbf{בדיקה מובנית:} בהיפרבולית מקדמי $u_{\xi\xi},u_{\eta\eta}$ חייבים להתאפס; בפרבולית מקדמי $u_{\xi\xi},u_{\xi\eta}$; באליפטית מקדמי $u_{\xi\xi}$ ו־$u_{\eta\eta}$ שווים ומקדם $u_{\xi\eta}$ אפס. אם לא — טעות בצעד 3 או בגזירה.
+\item \textbf{חלקו במקדם המוביל} ובטאו את כל מה שנשאר (כולל אגף ימין ומקדמים שתלויים ב־$x,y$) דרך $\xi,\eta$. זו \textbf{הצורה הקנונית}.
+\item \textbf{איברים מסדר ראשון.} אם אפשר לאנטגרל ישירות (חומרי גלם 6) — אנטגרלו. אחרת, או אם שואלים ״איזו משוואה קיבלתם?״: הציבו $u=e^{\lambda\xi+\mu\eta}v$, בחרו $\lambda,\mu$ שמאפסים את מקדמי $v_\xi,v_\eta$ (או קראו מהטבלה, חומרי גלם 7), חלקו באקספוננט וזהו: גלים / קליין–גורדון / לפלס / הלמהולץ / הלמהולץ מותאמת (יוקאווה) / חום. \why האקספוננט ״בולע״ את הנגזרות הראשונות, כמו גורם אינטגרציה; בפרבולית אי אפשר לסלק את $u_\xi$ — הוא ״נגזרת הזמן״ של משוואת החום.
+\item \textbf{פתרון כללי וחזרה ל־$x,y$.} הציבו $\xi(x,y),\eta(x,y)$. בפתרון הכללי חייבות להופיע \textbf{שתי} פונקציות שרירותיות.
+\item \textbf{נתוני קושי (אם יש).} (i) חשבו $u_y$ בכלל השרשרת \emph{לפני} שמציבים $y=0$. (ii) הציבו $y=0$: שתי משוואות ל־$F,G$. (iii) גזרו את הראשונה לפי $x$ ופתרו מערכת $2\times2$ ל־$F',G'$. (iv) אנטגרלו (זהירות בארגומנט: אם $G'(2x)=k$ לכל $x$ אז $G'(w)=k$); רק סכום הקבועים נקבע, והוא מצטמצם. (v) הציבו בחזרה. אם יש אגף ימין — הפתרון הפרטי $u_p$ תורם גם ל־$u(x,0)$ וגם ל־$u_y(x,0)$.
+\item \textbf{בדיקה.} הציבו את התשובה במשוואה המקורית; בנתוני קושי — בדקו $u(x,0)$ ו־$u_y(x,0)$.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{$B$ הוא חצי.} ב־\en{2023B-Q1} ($u_{xx}+2u_{xy}+5u_{yy}$): $B=1$, לא $2$. עם $B=2$ מקבלים $\Delta=-1$ במקום $-4$ — אותו סוג, אבל קרקטריסטיקות שגויות.
+\item \warn \textbf{אליפטית — לקחת את החלק המדומה כמו שהוא.} מ־$\frac{\dd y}{\dd x}=1\pm2i$ מקבלים $\phi=(y-x)-2ix$, ולכן $\eta=2x$ (או $-2x$) ולא $\eta=x$. עם $\eta=x$ יוצא $4u_{\xi\xi}+u_{\eta\eta}$ — מקדמים לא שווים, זו לא צורה קנונית.
+\item \warn \textbf{מקדמים משתנים — נגזרות שניות של $\xi,\eta$.} כש־$\xi,\eta$ אינם לינאריים ב־$x,y$ מופיעים $u_\xi\xi_{xx}$ וכו׳, גם אם במשוואה המקורית לא היו איברים מסדר ראשון (\eref{48.5}: $\xi_{yy}\ne0$).
+\item \warn \textbf{הסוג נקבע רק מ־$A,B,C$.} איברים מסדר ראשון ואגף ימין לא משנים את הסיווג ולא את הקרקטריסטיקות — רק את הצורה הקנונית.
+\item \warn \textbf{נתוני קושי:} גזירת $G(2x)$ לפי $x$ נותנת $2G'(2x)$. הקבועים של $F$ ושל $G$ לא נקבעים כל אחד לחוד — רק סכומם — וזה בסדר.
+\item \tip \textbf{אותו חלק עיקרי — אותם משתנים.} \en{2025B-Q2} ו־\en{2010B-Q1} חולקים את $2u_{xx}+6u_{xy}+4u_{yy}$: אותם $\xi,\eta$, ורק האיברים הנמוכים מתווספים.
+\item \tip \textbf{פירוק אופרטורים (מקדמים קבועים) — בדיקה מהירה.} $2\partial_x^2+6\partial_x\partial_y+4\partial_y^2+\partial_x+\partial_y=(\partial_x+\partial_y)(2\partial_x+4\partial_y+1)$. כל גורם הוא מד״ח מסדר ראשון (\rref{49}): $(\partial_x+\partial_y)u=0\Rightarrow F(y-x)$; $\ (2\partial_x+4\partial_y+1)u=0\Rightarrow e^{-x/2}G(y-2x)$. הסכום הוא הפתרון הכללי.
+\item \textbf{תשובות מוכנות ל״הסבירו במילים״:}
+ \begin{itemize}
+ \item ״איזו בעיה מתאימה לכל סוג?״ — היפרבולית: בעיית התחלה (קושי) על עקום לא־קרקטריסטי. אליפטית: בעיית שפה (דיריכלה/נוימן) על עקום סגור. פרבולית: תנאי התחלה אחד ותנאי שפה.
+ \item ״מדוע אי אפשר לתת תנאי קושי על קרקטריסטיקה?״ — כי על קרקטריסטיקה $A\dot y^2-2B\dot x\dot y+C\dot x^2=0$, הדטרמיננטה של המערכת לנגזרות השניות מתאפסת, והנתונים אינם קובעים אותן: אין פתרון או שאין יחידות.
+ \item ״מדוע לא בעיית קושי ללפלס?״ — אינה יציבה (דוגמת הדמר: $u=\frac1n\sin(nx)\sinh(ny)$ — נתונים ששואפים לאפס, פתרון שמתפוצץ).
+ \end{itemize}
+\item \textbf{פרבולית כשאלה נפרדת} לא הופיעה במבחני 2007–2025 (רק בתרגול 8), ובכל זאת היא חלק מהחומר — ראו \eref{48.7}.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2025 מועד ב׳, שאלה 2 סעיף א׳ (אסף) — \en{2025B-Q2}: היפרבולית, מקדמים קבועים}
+\question נתונה $2u_{xx}+6u_{xy}+4u_{yy}=0$. מצאו פתרון כללי על ידי הבאתה לצורה קנונית.
+\solution
+\step{1} $A=2$, $\ 2B=6\Rightarrow B=3$, $\ C=4$. $\ \Delta=B^2-AC=9-8=1>0$, ולכן המשוואה \textbf{היפרבולית} בכל המישור.
+\step{2} קרקטריסטיקות: $2\dd y^2-6\dd x\dd y+4\dd x^2=0$, כלומר $\big(\frac{\dd y}{\dd x}\big)^2-3\frac{\dd y}{\dd x}+2=0$, ולכן $\frac{\dd y}{\dd x}=\frac{3\pm1}{2}=2,\ 1$. אינטגרציה: $y-x=C_1$, $\ y-2x=C_2$.
+\step{3} בוחרים
+\[ \xi=y-x,\qquad \eta=y-2x;\qquad \xi_x=-1,\ \xi_y=1,\ \eta_x=-2,\ \eta_y=1 . \]
+\step{4} נגזרות ראשונות: $u_x=-u_\xi-2u_\eta$, $\ u_y=u_\xi+u_\eta$. נגזרות שניות (גוזרים כל איבר שוב באותו כלל):
+\[ \begin{aligned}
+u_{xx}&=(-u_\xi-2u_\eta)_x=-(-u_{\xi\xi}-2u_{\xi\eta})-2(-u_{\xi\eta}-2u_{\eta\eta})=u_{\xi\xi}+4u_{\xi\eta}+4u_{\eta\eta}\\
+u_{xy}&=(-u_\xi-2u_\eta)_y=-(u_{\xi\xi}+u_{\xi\eta})-2(u_{\xi\eta}+u_{\eta\eta})=-u_{\xi\xi}-3u_{\xi\eta}-2u_{\eta\eta}\\
+u_{yy}&=(u_\xi+u_\eta)_y=u_{\xi\xi}+2u_{\xi\eta}+u_{\eta\eta}
+\end{aligned} \]
+\step{5} הצבה ואיסוף מקדמים:
+\[ 2u_{xx}+6u_{xy}+4u_{yy}=(2-6+4)u_{\xi\xi}+(8-18+8)u_{\xi\eta}+(8-12+4)u_{\eta\eta}=-2u_{\xi\eta}=0 . \]
+מקדמי $u_{\xi\xi}$ ו־$u_{\eta\eta}$ התאפסו $\ok$; מהקיצור: $-4\Delta/A=-4/2=-2$ $\ok$.
+\step{6} צורה קנונית: $u_{\xi\eta}=0$. אינטגרציה לפי $\eta$: $u_\xi=f(\xi)$ (״קבוע״ האינטגרציה הוא פונקציה של $\xi$). אינטגרציה לפי $\xi$: $u=\int f\dd\xi+G(\eta)=F(\xi)+G(\eta)$.
+\begin{answerbox}\[ \boxed{u(x,y)=F(y-x)+G(y-2x)},\qquad F,G\ \mheb{שרירותיות} \]\end{answerbox}
+\selfcheck שתי פונקציות שרירותיות $\ok$. הצבה: עבור $F(y-x)$: $2F''-6F''+4F''=0$ $\ok$; עבור $G(y-2x)$: $2\cdot4G''+6\cdot(-2)G''+4G''=0$ $\ok$. (שקול ל־$f(x-y)+g(2x-y)$, כפי שכתוב בפתרון הרשמי.)
+\end{rexample}
+
+\begin{rexample}{מבחן 2023 מועד ב׳, שאלה 1 סעיף א׳ (אסף) — \en{2023B-Q1}: אליפטית עם איברים נמוכים, יוקאווה}
+\question נתונה $u_{xx}+2u_{xy}+5u_{yy}+2u_x+2u_y=0$. סווגו את המשוואה והביאו אותה לצורה קנונית. איזו משוואה קיבלתם?
+\solution
+\step{1} $A=1$, $\ 2B=2\Rightarrow B=1$ (לא $2$!), $\ C=5$, $\ D=E=2$. $\ \Delta=1-5=-4<0$, ולכן \textbf{אליפטית} בכל המישור.
+\step{2} $\frac{\dd y}{\dd x}=\frac{1\pm\sqrt{-4}}{1}=1\pm2i$, ולכן $\phi=y-(1+2i)x=(y-x)-i\cdot2x$.
+\step{3} חלק ממשי וחלק מדומה (הסימן של $\eta$ לא משנה):
+\[ \xi=y-x,\qquad \eta=2x;\qquad \xi_x=-1,\ \xi_y=1,\ \eta_x=2,\ \eta_y=0 . \]
+\step{4} $u_x=-u_\xi+2u_\eta$, $\ u_y=u_\xi$.
+\[ \begin{aligned}
+u_{xx}&=(-u_\xi+2u_\eta)_x=-(-u_{\xi\xi}+2u_{\xi\eta})+2(-u_{\xi\eta}+2u_{\eta\eta})=u_{\xi\xi}-4u_{\xi\eta}+4u_{\eta\eta}\\
+u_{xy}&=(-u_\xi+2u_\eta)_y=-u_{\xi\xi}+2u_{\xi\eta},\qquad u_{yy}=u_{\xi\xi}
+\end{aligned} \]
+\step{5} חלק עיקרי: $u_{xx}+2u_{xy}+5u_{yy}=(1-2+5)u_{\xi\xi}+(-4+4)u_{\xi\eta}+4u_{\eta\eta}=4(u_{\xi\xi}+u_{\eta\eta})$ — מקדמים שווים ומקדם $u_{\xi\eta}$ אפס $\ok$ (קיצור: $-\Delta/A=4$ $\ok$). סדר ראשון: $2u_x+2u_y=-2u_\xi+4u_\eta+2u_\xi=4u_\eta$.
+\step{6} $4u_{\xi\xi}+4u_{\eta\eta}+4u_\eta=0$; מחלקים ב־$4$:
+\begin{answerbox}\[ \boxed{u_{\xi\xi}+u_{\eta\eta}+u_\eta=0},\qquad \xi=y-x,\ \eta=2x \]\end{answerbox}
+\step{7} ״איזו משוואה קיבלתם?״ — לפלסיאן ועוד איבר מסדר ראשון. מסלקים אותו: בטבלה $a=0$, $b=1$, $c=0$, כלומר $u=e^{-\eta/2}v$. במפורש:
+\[ u_\eta=e^{-\eta/2}\big(v_\eta-\tfrac12v\big),\qquad u_{\eta\eta}=e^{-\eta/2}\big(v_{\eta\eta}-v_\eta+\tfrac14v\big),\qquad u_{\xi\xi}=e^{-\eta/2}v_{\xi\xi}, \]
+\[ u_{\xi\xi}+u_{\eta\eta}+u_\eta=e^{-\eta/2}\Big(v_{\xi\xi}+v_{\eta\eta}-v_\eta+\tfrac14v+v_\eta-\tfrac12v\Big)=e^{-\eta/2}\Big(v_{\xi\xi}+v_{\eta\eta}-\tfrac14v\Big)=0 . \]
+\begin{answerbox}\[ \boxed{u=e^{-\eta/2}v,\qquad \lap_{\xi\eta}v=\tfrac14v} \]\end{answerbox}
+זו \textbf{משוואת הלמהולץ המותאמת} (״יוקאווה״, פואסון מסוכך): $\lap v-\kappa^2v=0$ עם $\kappa=\frac12$ — משוואה אליפטית מסוג לפלס, שפתרונותיה דועכים/גדלים אקספוננציאלית ואינם מתנדנדים.
+\selfcheck $k=c-\frac{a^2+b^2}{4}=0-\frac14=-\frac14<0$ $\ok$. בדיקה בסימפיי: $u=e^{-x}e^{k_1(y-x)+2k_2x}$ עם $k_1^2+k_2^2=\frac14$ פותר את המשוואה המקורית $\ok$. \textbf{הערה:} בפתרון הרשמי השמות הפוכים ($\eta=y-x$, $\zeta=2x$, $u_{\eta\eta}+u_{\zeta\zeta}+u_\zeta=0$) — זו אותה תוצאה.
+\end{rexample}
+
+\begin{rexample}{מבחן 2010 מועד ב׳, שאלה 1 — \en{2010B-Q1}: היפרבולית עם איברים נמוכים, פתרון כללי}
+\question מצאו פתרון כללי $u(x,y)$ למשוואה $2u_{xx}+6u_{xy}+4u_{yy}+u_x+u_y=0$.
+\solution
+\step{1} אותו חלק עיקרי כמו ב\eref{48.1}: $A=2,B=3,C=4$, $\Delta=1>0$, היפרבולית; אותם משתנים $\xi=y-x$, $\eta=y-2x$, והחלק העיקרי הוא $-2u_{\xi\eta}$.
+\step{2} האיברים מסדר ראשון, עם $u_x=-u_\xi-2u_\eta$, $u_y=u_\xi+u_\eta$:
+\[ u_x+u_y=(-u_\xi-2u_\eta)+(u_\xi+u_\eta)=-u_\eta . \]
+(מהקיצור: $E-\lambda_1D=1-1=0$, $E-\lambda_2D=1-2=-1$ $\ok$.)
+\step{3} צורה קנונית: $-2u_{\xi\eta}-u_\eta=0$, כלומר $\ u_{\xi\eta}+\tfrac12u_\eta=0$.
+\step{4} אינטגרציה (חומרי גלם 6): $\partial_\eta\big(u_\xi+\tfrac12u\big)=0$, לכן $u_\xi+\tfrac12u=f(\xi)$. זו מד״ר לינארית מסדר ראשון ב־$\xi$ (כש־$\eta$ פרמטר). פתרון הומוגני: $G(\eta)e^{-\xi/2}$. פתרון פרטי: מאחר ש־$f$ שרירותית, כל פונקציה $F(\xi)$ מתאימה (מגדירים $f=F'+\frac12F$). לכן $u=F(\xi)+e^{-\xi/2}G(\eta)$.
+\begin{answerbox}\[ \boxed{u(x,y)=F(y-x)+e^{-(y-x)/2}\,G(y-2x)} \]\end{answerbox}
+\selfcheck דרך הטבלה (חומרי גלם 7): $a=0$, $b=\frac12$, $c=0=ab$, ולכן $u=e^{-\xi/2}[\tilde F(\xi)+G(\eta)]$ — אותה תשובה (עם $F=e^{-\xi/2}\tilde F$) $\ok$. דרך פירוק האופרטורים (מלכודות): $F(y-x)+e^{-x/2}\tilde G(y-2x)$, ושקול כי $e^{-(y-x)/2}=e^{-x/2}e^{-(y-2x)/2}$ והגורם השני נבלע ב־$G$ $\ok$.
+\end{rexample}
+
+\begin{rexample}{מבחן 2015 מועד א׳, שאלה 3 — \en{2015A-Q3}: צורה קנונית עם אגף ימין ובעיית קושי}
+\question (א) סווגו ומצאו את הצורה הקנונית של $2u_{xx}-5u_{xy}+2u_{yy}+36x+18y=0$, $-\infty<x<\infty$, $y>0$. (ב) מצאו את הפתרון הכללי ואת הפתרון המקיים $u(x,0)=4x^3+3x$, $u_y(x,0)=12x^2+4$.
+\solution
+\step{1} $A=2$, $\ 2B=-5\Rightarrow B=-\tfrac52$, $\ C=2$. $\ \Delta=\tfrac{25}{4}-4=\tfrac94>0$ — \textbf{היפרבולית}.
+\step{2} $\frac{\dd y}{\dd x}=\frac{-\frac52\pm\frac32}{2}=-\tfrac12,\ -2$, ולכן $y+\frac x2=C_1$, $y+2x=C_2$. כופלים את הראשון ב־$2$ כדי להיפטר מהשבר:
+\[ \xi=x+2y,\qquad \eta=2x+y;\qquad \xi_x=1,\ \xi_y=2,\ \eta_x=2,\ \eta_y=1 . \]
+\step{3} התמרה לפי הטבלה (חומרי גלם 4):
+\[ \begin{aligned}
+\bar A&=2\cdot1-5\cdot1\cdot2+2\cdot4=0\ \ok,\qquad \bar C=2\cdot4-5\cdot2\cdot1+2\cdot1=0\ \ok,\\
+\bar B&=2\cdot1\cdot2-\tfrac52(1\cdot1+2\cdot2)+2\cdot2\cdot1=4-\tfrac{25}{2}+4=-\tfrac92\ \Rightarrow\ 2\bar B\,u_{\xi\eta}=-9u_{\xi\eta}.
+\end{aligned} \]
+אגף ימין: $36x+18y=18(2x+y)=18\eta$. לכן $-9u_{\xi\eta}+18\eta=0$:
+\begin{answerbox}\[ \boxed{u_{\xi\eta}=2\eta},\qquad \xi=x+2y,\ \eta=2x+y \]\end{answerbox}
+\step{4} פתרון כללי. לפי $\eta$: $u_\xi=\eta^2+f(\xi)$. לפי $\xi$: $u=\xi\eta^2+F(\xi)+G(\eta)$, כלומר
+\[ u=(x+2y)(2x+y)^2+F(x+2y)+G(2x+y). \]
+\step{5} $u_y$ בכלל השרשרת (לפני הצבת $y=0$):
+\[ u_y=\xi_y\big(\eta^2+F'(\xi)\big)+\eta_y\big(2\xi\eta+G'(\eta)\big)=2\eta^2+2F'(\xi)+2\xi\eta+G'(\eta). \]
+\step{6} ב־$y=0$: $\xi=x$, $\eta=2x$.
+\[ \begin{aligned}
+u(x,0)&=4x^3+F(x)+G(2x)=4x^3+3x &&\Rightarrow\ F(x)+G(2x)=3x\\
+u_y(x,0)&=8x^2+2F'(x)+4x^2+G'(2x)=12x^2+4 &&\Rightarrow\ 2F'(x)+G'(2x)=4
+\end{aligned} \]
+גוזרים את הראשונה לפי $x$: $F'(x)+2G'(2x)=3$. עם $p=F'(x)$, $q=G'(2x)$: $\ 2p+q=4$, $\ p+2q=3$. מהראשונה $q=4-2p$; בשנייה $p+8-4p=3\Rightarrow p=\tfrac53$, $q=\tfrac23$.
+\step{7} $F'=\frac53$ לכל ארגומנט, ולכן $F(z)=\frac53z+k_1$; $\ G'(w)=\frac23$ ולכן $G(w)=\frac23w+k_2$. מהמשוואה הראשונה: $\frac53x+\frac43x+k_1+k_2=3x\Rightarrow k_1+k_2=0$.
+\step{8} $F(\xi)+G(\eta)=\frac53(x+2y)+\frac23(2x+y)=3x+4y$.
+\begin{answerbox}\[ \boxed{u(x,y)=(x+2y)(2x+y)^2+3x+4y} \]\end{answerbox}
+\selfcheck $u(x,0)=x\cdot4x^2+3x$ $\ok$; $\ u_y(x,0)=2\cdot4x^2+x\cdot2\cdot2x+4=12x^2+4$ $\ok$; המד״ח — אומת בסימפיי $\ok$. בדיקה בנוסחה הכללית (חומרי גלם 8): $w=u-\xi\eta^2$ פותרת את ההומוגנית עם $w(x,0)=3x$, $w_y(x,0)=4$. $\ 2\mu^2+5\mu+2=0\Rightarrow\mu_1=-\frac12$, $\mu_2=-2$, $\mu_1-\mu_2=\frac32$:
+$\ w=\dfrac{-\frac12\cdot3(x+2y)+2\cdot3(x+\frac y2)}{3/2}+\dfrac{4\cdot\frac32y}{3/2}=3x+4y$ $\ok$.
+\end{rexample}
+
+\begin{rexample}{מבחן 2011 מועד א׳, שאלה 3 — \en{2011A-Q3}: מקדמים משתנים, סיווג לפי אזורים}
+\question נתונה $u_{xx}-y\,u_{yy}=0$. (א) סווגו אותה. (ב) מצאו את הקרקטריסטיקות. (ג) עבור $y>0$ מצאו את הצורה הקנונית.
+\solution
+\step{1} $A=1$, $B=0$, $C=-y$, ולכן $\Delta=0-1\cdot(-y)=y$. הסוג תלוי באזור:
+\begin{center}\small
+\begin{tabular}{|c|c|c|}\hline
+\thead{אזור} & \thead{$\Delta$} & \thead{סוג}\\\hline
+$y>0$ & חיובי & היפרבולית\\\hline
+$y=0$ (ציר $x$) & $0$ & פרבולית\\\hline
+$y<0$ & שלילי & אליפטית\\\hline
+\end{tabular}
+\end{center}
+\step{2} עבור $y>0$: $\frac{\dd y}{\dd x}=\frac{0\pm\sqrt y}{1}=\pm\sqrt y$. הפרדה: $\frac{\dd y}{\sqrt y}=\pm\dd x\Rightarrow2\sqrt y=\pm x+c$. שתי משפחות:
+\begin{answerbox}\[ \boxed{x+2\sqrt y=C_1,\qquad x-2\sqrt y=C_2}\qquad(y>0) \]\end{answerbox}
+אלה שני הענפים של הפרבולות $y=\frac{(x-C)^2}{4}$.
+\step{3} $\xi=x+2\sqrt y$, $\eta=x-2\sqrt y$. נגזרות: $\xi_x=\eta_x=1$; $\ \xi_y=\frac{1}{\sqrt y}$, $\eta_y=-\frac{1}{\sqrt y}$; $\ \xi_{yy}=-\frac{1}{2y^{3/2}}$, $\eta_{yy}=+\frac{1}{2y^{3/2}}$; כל השאר אפס.
+\step{4} טבלה עם $A=1$, $B=0$, $C=-y$, $D=E=0$:
+\[ \begin{aligned}
+\bar A&=1\cdot1-y\cdot\tfrac1y=0\ \ok,\qquad \bar C=1-y\cdot\tfrac1y=0\ \ok,\\
+\bar B&=1\cdot1\cdot1+(-y)\cdot\tfrac{1}{\sqrt y}\cdot\Big(-\tfrac{1}{\sqrt y}\Big)=2,\\
+\bar D&=C\,\xi_{yy}=(-y)\Big(-\tfrac{1}{2y^{3/2}}\Big)=\tfrac{1}{2\sqrt y},\qquad \bar E=C\,\eta_{yy}=-\tfrac{1}{2\sqrt y}.
+\end{aligned} \]
+לכן $4u_{\xi\eta}+\frac{1}{2\sqrt y}(u_\xi-u_\eta)=0$. הופיעו איברים מסדר ראשון אף שבמשוואה המקורית לא היו — כי ההתמרה אינה לינארית.
+\step{5} מבטאים את $y$ דרך $\xi,\eta$: $\xi-\eta=4\sqrt y$, ולכן $\frac{1}{2\sqrt y}=\frac{2}{\xi-\eta}$. מחלקים ב־$4$:
+\begin{answerbox}\[ \boxed{u_{\xi\eta}+\frac{u_\xi-u_\eta}{2(\xi-\eta)}=0},\qquad \xi=x+2\sqrt y,\ \eta=x-2\sqrt y \]\end{answerbox}
+\selfcheck אומת בסימפיי $\ok$. השלמה לאזור האליפטי $y<0$: $x\pm2i\sqrt{-y}=C$, ועם $\alpha=x$, $\beta=2\sqrt{-y}$ מתקבל $u_{\alpha\alpha}+u_{\beta\beta}-\frac1\beta u_\beta=0$ (אומת) $\ok$. בתרגול 8 מופיעה אותה משוואה עם סימן הפוך, $U_{xx}+yU_{yy}=0$: $\Delta=-y$, אליפטית ל־$y>0$ והיפרבולית ל־$y<0$ עם $x\pm2\sqrt{-y}=C$.
+\end{rexample}
+
+\begin{rexample}{מבחן 2023 מועד א׳, שאלה 3 סעיפים א׳–ב׳ (אסף) — \en{2023A-Q3}: סיווג של משוואת אוילר–לגראנז׳}
+\question (א) קבלו את משוואת אוילר–לגראנז׳ של $I[u]=\iint_\Omega\big[\frac12u_x^2-\frac12u_y^2+f(x)u\big]\dd x\dd y$. (ב) סווגו את המשוואה שקיבלתם. (סעיף ג׳: עבור $f=f_0$ פתרו ב־$0<x<1$, $y\ge0$ עם $u(0,y)=u(1,y)=0$, $u(x,0)=u_y(x,0)=0$.)
+\solution
+\step{1} (א) עם $\mathcal L=\frac12u_x^2-\frac12u_y^2+fu$: $\ \mathcal L_u=f$, $\mathcal L_{u_x}=u_x$, $\mathcal L_{u_y}=-u_y$. משוואת אוילר–לגראנז׳ לשני משתנים (הגזירה המלאה ב\rref{36}):
+\[ \mathcal L_u-\partial_x\mathcal L_{u_x}-\partial_y\mathcal L_{u_y}=f-u_{xx}+u_{yy}=0\ \Rightarrow\ u_{xx}-u_{yy}=f(x). \]
+\step{2} (ב) $A=1$, $B=0$, $C=-1$. $\ \Delta=0-(1)(-1)=1>0$.
+\begin{answerbox}\[ \boxed{u_{xx}-u_{yy}=f(x),\qquad \Delta=1>0\ \Rightarrow\ \mheb{היפרבולית בכל המישור}} \]\end{answerbox}
+זו משוואת גלים עם $y$ בתפקיד הזמן ו־$c=1$; הקרקטריסטיקות: $\frac{\dd y}{\dd x}=\pm1$, כלומר $x\pm y=$ קבוע. האגף הימני $f(x)$ אינו משפיע על הסוג.
+\step{3} (ג) — מיתר סופי עם כוח קבוע ותנאי התחלה אפס; זו הפרדת משתנים עם חיסור מצב עמיד (אשכול ג׳, \rref{26}). התשובה, לצורך התמצאות:
+$\ u=\frac12f_0x(x-1)+\frac{4f_0}{\pi^3}\sum_{k\ge0}\frac{\sin((2k+1)\pi x)\cos((2k+1)\pi y)}{(2k+1)^3}$.
+\selfcheck ב־$y=0$: הטור $\frac{4}{\pi^3}\sum\frac{\sin((2k+1)\pi x)}{(2k+1)^3}=\frac12x(1-x)$ מבטל את האיבר הראשון $\ok$.
+\end{rexample}
+
+\begin{rexample}{פרבולית: תרגול 8, והמחשה של רדוקציה למשוואת חום}
+\question (א) [תרגול 8] הביאו לצורה קנונית ומצאו פתרון כללי: $U_{xx}-2U_{xy}+U_{yy}-5U_x+5U_y+6U=(x+y)^2e^x$. (ב) [המחשה שנבנתה לספר, לא ממבחן] הביאו לצורה קנונית, סלקו איברים נמוכים וזהו: $u_{xx}+2u_{xy}+u_{yy}+2u_x+u_y=0$.
+\solution
+\step{1} (א) $A=1$, $B=-1$, $C=1$: $\ \Delta=1-1=0$ — \textbf{פרבולית}. קרקטריסטיקה יחידה: $\frac{\dd y}{\dd x}=\frac BA=-1\Rightarrow x+y=C$.
+\step{2} $\xi=x+y$; את $\eta$ בוחרים חופשי: $\eta=x$ ($J=\xi_x\eta_y-\xi_y\eta_x=0-1=-1\ne0$ $\ok$). $\ \xi_x=\xi_y=1$, $\eta_x=1$, $\eta_y=0$.
+\step{3} $U_x=U_\xi+U_\eta$, $\ U_y=U_\xi$; $\ U_{xx}=U_{\xi\xi}+2U_{\xi\eta}+U_{\eta\eta}$, $\ U_{xy}=U_{\xi\xi}+U_{\xi\eta}$, $\ U_{yy}=U_{\xi\xi}$.
+\step{4} חלק עיקרי: $(1-2+1)U_{\xi\xi}+(2-2)U_{\xi\eta}+U_{\eta\eta}=U_{\eta\eta}$ $\ok$. סדר ראשון: $-5(U_\xi+U_\eta)+5U_\xi=-5U_\eta$. אגף ימין: $\xi^2e^\eta$. צורה קנונית:
+\[ U_{\eta\eta}-5U_\eta+6U=\xi^2e^{\eta}. \]
+\step{5} אין $U_\xi$, ולכן זו מד״ר ב־$\eta$ עם $\xi$ כפרמטר. הומוגנית: $r^2-5r+6=0\Rightarrow r=2,3$. פרטי: האגף הימני הוא $e^\eta$ כפול ״קבוע״ $\xi^2$, ו־$r=1$ אינו שורש (אין תהודה), לכן מנחשים $K(\xi)e^\eta$: $\ K(1-5+6)=\xi^2\Rightarrow K=\frac{\xi^2}{2}$.
+\begin{answerbox}\[ \boxed{U=\tfrac12(x+y)^2e^{x}+F(x+y)\,e^{2x}+G(x+y)\,e^{3x}} \]\end{answerbox}
+\step{6} (ב) $A=1$, $B=1$, $C=1$: $\Delta=0$, פרבולית; $\frac{\dd y}{\dd x}=1\Rightarrow\xi=y-x$, $\eta=x$. מהקיצור (חומרי גלם 5): חלק עיקרי $\to u_{\eta\eta}$; $\ 2u_x+u_y\to(E-\frac BAD)u_\xi+Du_\eta=(1-2)u_\xi+2u_\eta$. צורה קנונית:
+\[ u_{\eta\eta}-u_\xi+2u_\eta=0 . \]
+\step{7} סילוק: בטבלה $a=-1$, $b=2$, $c=0$. קודם $u=e^{-\eta}v$: $\ v_{\eta\eta}-v_\xi+(0-\tfrac44)v=v_{\eta\eta}-v_\xi-v=0$. ואז $v=e^{-k\xi/a}w$ עם $k=-1$, $a=-1$, כלומר $v=e^{-\xi}w$: $\ v_\xi=e^{-\xi}(w_\xi-w)$, ולכן $w_{\eta\eta}-w_\xi+w-w=0$.
+\begin{answerbox}\[ \boxed{u=e^{-\eta-\xi}\,w=e^{-y}w,\qquad w_\xi=w_{\eta\eta}} \]\end{answerbox}
+זו \textbf{משוואת חום} שבה $\xi=y-x$ משחק את תפקיד הזמן ו־$\eta=x$ את תפקיד המקום.
+\selfcheck (א) בפתרון הכללי שתי פונקציות שרירותיות של $\xi$ $\ok$; אומת בסימפיי $\ok$. (ב) אומת בסימפיי: הצבת $u=e^{-y}W(y-x,x)$ במשוואה המקורית נותנת $e^{-y}(W_{\eta\eta}-W_\xi)$ $\ok$. את $u_\xi$ אי אפשר לסלק — הוא נגזרת ״הזמן״.
+\end{rexample}
+
+\begin{rexample}{היפרבולית עם איברים נמוכים: הרצאה 13.1, וטלגרף $\to$ קליין–גורדון}
+\question (א) [הרצאה 13.1] פתרו $u_{xx}+2u_{xy}-3u_{yy}+2u_x+6u_y=0$. (ב) [המחשה] הראו שמשוואת הטלגרף $u_{tt}+2\beta u_t=c^2u_{xx}$ הופכת בהצבה מתאימה למשוואת קליין–גורדון.
+\solution
+\step{1} (א) $A=1$, $B=1$, $C=-3$: $\ \Delta=1+3=4>0$, היפרבולית. $\frac{\dd y}{\dd x}=\frac{1\pm2}{1}=3,\ -1$, ולכן $\xi=y-3x$, $\eta=y+x$.
+\step{2} $\xi_x=-3$, $\xi_y=1$, $\eta_x=1$, $\eta_y=1$. מהקיצור ($\lambda_1=3$, $\lambda_2=-1$, $D=2$, $E=6$): חלק עיקרי $-\frac{4\Delta}{A}u_{\xi\eta}=-16u_{\xi\eta}$; סדר ראשון $(E-\lambda_1D)u_\xi+(E-\lambda_2D)u_\eta=(6-6)u_\xi+(6+2)u_\eta=8u_\eta$. בדיקה ישירה: $2u_x+6u_y=2(-3u_\xi+u_\eta)+6(u_\xi+u_\eta)=8u_\eta$ $\ok$.
+\step{3} צורה קנונית: $-16u_{\xi\eta}+8u_\eta=0$, כלומר $u_{\xi\eta}-\tfrac12u_\eta=0$.
+\step{4} $\partial_\eta\big(u_\xi-\tfrac12u\big)=0\Rightarrow u_\xi-\tfrac12u=f(\xi)\Rightarrow u=F(\xi)+e^{\xi/2}G(\eta)$ (חומרי גלם 6 עם $a=-\frac12$).
+\begin{answerbox}\[ \boxed{u(x,y)=F(y-3x)+e^{(y-3x)/2}\,G(x+y)} \]\end{answerbox}
+\step{5} (ב) כאן המשוואה כבר ״כמעט קנונית״, ונוח לסלק ישירות את $u_t$: מציבים $u=e^{-\beta t}v$. אז $u_t=e^{-\beta t}(v_t-\beta v)$, $\ u_{tt}=e^{-\beta t}(v_{tt}-2\beta v_t+\beta^2v)$, ולכן
+\[ u_{tt}+2\beta u_t-c^2u_{xx}=e^{-\beta t}\big(v_{tt}-2\beta v_t+\beta^2v+2\beta v_t-2\beta^2v-c^2v_{xx}\big)=e^{-\beta t}\big(v_{tt}-c^2v_{xx}-\beta^2v\big). \]
+\begin{answerbox}\[ \boxed{u=e^{-\beta t}v,\qquad v_{tt}-c^2v_{xx}-\beta^2v=0} \]\end{answerbox}
+זו משוואת \textbf{קליין–גורדון} (עם ״מסה״ מדומה, כי סימן האיבר $\beta^2v$ שלילי); במשתנים הקנוניים $\xi=x+ct$, $\eta=x-ct$ היא $v_{\xi\eta}+kv=0$ עם $k=\frac{\beta^2}{4c^2}$.
+\selfcheck (א) אומת בסימפיי $\ok$; שתי פונקציות שרירותיות $\ok$. (ב) אומת בסימפיי $\ok$. ב־(א) התקיים $c=ab$ (כאן $a=0$) ולכן התקבלו גלים טהורים ב־$v$; ב־(ב) $c\ne ab$ ונשאר איבר $kv$ — זה ההבדל בין ״גלים״ ל״קליין–גורדון״.
+\end{rexample}
+
+\textbf{מבחנים ותרגולים נוספים מאותו סוג.}
+\begin{center}\small
+\begin{tabular}{|p{0.12\linewidth}|p{0.36\linewidth}|p{0.43\linewidth}|}\hline
+\thead{מקור} & \thead{השאלה ומה שונה} & \thead{תשובה סופית}\\\hline
+\en{2011A-Q4} & אוילר–לגראנז׳ של $\frac{1}{8\pi}\iint[(\nabla u)^2+uf]$ וסיווג & $\lap u=\frac12f$ — פואסון, אליפטית ($\Delta=-1$); כבר קנונית\\\hline
+תרגול 8 & $x^2U_{xx}+2xyU_{xy}-3y^2U_{yy}-2xU_x+4yU_y+16x^2U=0$: קרקטריסטיקות, מקדמים משתנים & $\Delta=4x^2y^2>0$ (על הצירים פרבולית); $\frac{\dd y}{\dd x}=\frac{3y}{x},-\frac yx$: $\ y=C_1x^3$, $\ xy=C_2$\\\hline
+תרגול 8 & $U_{xx}-2\sin x\,U_{xy}-\cos^2x\,U_{yy}-\cos x\,U_y=0$ & $\Delta=1$; $\xi=x-y+\cos x$, $\eta=x+y-\cos x$; $\ 4U_{\xi\eta}=0$; $\ U=f(\xi)+g(\eta)$\\\hline
+תרגול 8 & $U_{xx}+4U_{xy}+5U_{yy}=0$ (אליפטית בלי איברים נמוכים) & $\Delta=-1$, $\frac{\dd y}{\dd x}=2\pm i$; $\ \xi=x$, $\eta=y-2x$; $\ U_{\xi\xi}+U_{\eta\eta}=0$ (לפלס)\\\hline
+תרגול 8 & $u_{tt}-c^2u_{xx}=-4c^2$, $u(x,0)=u_t(x,0)=0$ (צורה קנונית + קושי; דלמבר ב\rref{25}) & $\xi=x+ct$, $\eta=x-ct$: $u_{\xi\eta}=1$; $u=\xi\eta+F+G$; $\ \boxed{u=-2c^2t^2}$ (בתרגול נשאר לא מפושט)\\\hline
+הרצאה 13 & $x^2u_{xx}+2xyu_{xy}+y^2u_{yy}=0$, $x>0$ (פרבולית, מקדמים משתנים) & $\Delta=0$, $\xi=\frac yx$, $\eta=x$: $\ x^2u_{\eta\eta}=0$; $\ u=x\,f(\frac yx)+g(\frac yx)$ (אומת)\\\hline
+\end{tabular}
+\end{center}
+במבחני 2016, 2018–2022 ו־2024 לא נמצאו שאלות מסוג זה. אצל אסף (2023, 2025) הנושא מופיע כסעיף קצר: סיווג, צורה קנונית, ולעתים פתרון כללי או ״איזו משוואה קיבלתם״.
+
+% ============================================================
+\recipe{49}{מד״ח לינארית מסדר ראשון: דו־ממד, תלת־ממד, אי־הומוגנית, ומשוואת ההסעה $u_t+cu_x=0$}
+% ============================================================
+\begin{rtrigger}
+במשוואה יש \textbf{רק נגזרות ראשונות}, והמקדמים תלויים במשתנים הבלתי תלויים בלבד (לא ב־$u$): $a(x,y)u_x+b(x,y)u_y+\gamma(x,y)u=f(x,y)$, או שלושה משתנים $a\,u_x+b\,u_y+c\,u_z=0$, או הסעה $u_t+cu_x=0$. מבקשים ״פתרון כללי״, ״פתרון המקיים $u=\dots$ על ישר/עקום״, ״האם הפתרון יחיד?״, ״באיזה תחום הוא נקבע?״.
+
+אם המקדמים תלויים ב־$u$ עצמה ($u_t+uu_x=0$), או שהנעלם מופיע בצורה לא לינארית — \rref{50}. אם יש נגזרות שניות — \rref{48}.
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{1. הרעיון.} $a\,u_x+b\,u_y=\vb a\cdot\nabla u$ עם $\vb a=(a,b)$: זו הנגזרת של $u$ בכיוון $\vb a$. אם היא אפס, \hl{$u$ קבועה לאורך קווי השדה של $\vb a$} — אלה \textbf{הקרקטריסטיקות}. לאורך עקום $(x(s),y(s))$: $\frac{\dd u}{\dd s}=\frac{\dd x}{\dd s}u_x+\frac{\dd y}{\dd s}u_y$, וזה שווה ל־$au_x+bu_y$ בדיוק כאשר $\frac{\dd x}{\dd s}=a$, $\frac{\dd y}{\dd s}=b$.
+\begin{keyformula}
+\[ \begin{aligned}
+a\,u_x+b\,u_y&=0: &&\frac{\dd x}{a}=\frac{\dd y}{b}\ \Rightarrow\ \phi(x,y)=C\ \Rightarrow\ u=F\big(\phi(x,y)\big)\\
+a\,u_x+b\,u_y+\gamma\,u&=f: &&\frac{\dd x}{a}=\frac{\dd y}{b}=\frac{\dd u}{f-\gamma\,u}\ \Rightarrow\ \phi=C_1,\quad u=u_p+F(\phi)\,u_h\\
+a\,u_x+b\,u_y+c\,u_z&=0: &&\frac{\dd x}{a}=\frac{\dd y}{b}=\frac{\dd z}{c}\ \Rightarrow\ \phi_1=C_1,\ \phi_2=C_2\ \Rightarrow\ u=F(\phi_1,\phi_2)
+\end{aligned} \]
+\end{keyformula}
+ב־$n$ משתנים: $n-1$ אינטגרלים ראשונים בלתי תלויים, ו־$u=F(\phi_1,\dots,\phi_{n-1})$.
+
+\textbf{2. מד״ר קרקטריסטיות נפוצות} (כתבו תמיד בצורה $\phi=C$):
+\begin{center}\small
+\begin{tabular}{|p{0.30\linewidth}|p{0.25\linewidth}||p{0.17\linewidth}|p{0.17\linewidth}|}\hline
+\thead{$\dd y/\dd x$} & \thead{$\phi(x,y)$} & \thead{$\dd y/\dd x$} & \thead{$\phi(x,y)$}\\\hline
+$\frac ba$ קבוע & $bx-ay$ (או $y-\frac bax$) & $\frac yx$ & $\frac yx$\\\hline
+$ky$ & $y\,e^{-kx}$ (תקף גם ל־$y\le0$) & $\frac xy$ & $x^2-y^2$\\\hline
+$g(x)$ & $y-\int g\dd x$ & $-\frac xy$ & $x^2+y^2$\\\hline
+\end{tabular}
+\end{center}
+
+\textbf{3. קיצורים למקדמים קבועים:}
+\[ u_t+c\,u_x=0\Rightarrow u=F(x-ct);\qquad u_t+v\,u_x+\gamma\,u=0\Rightarrow u=e^{-\gamma t}F(x-vt);\qquad a\,u_x+b\,u_y=1\Rightarrow u=\frac xa+F\Big(y-\frac bax\Big). \]
+
+\textbf{4. הסעה ברבע מישור} $x>0,\ t>0$, $c>0$, עם $u(x,0)=\varphi(x)$ ו־$u(0,t)=h(t)$: הקרקטריסטיקה $x=ct$ שיוצאת מהראשית מפצלת את התחום,
+\[ u(x,t)=\begin{cases}\varphi(x-ct), & x>ct\quad\mheb{(הקרקטריסטיקה מגיעה מציר $x$)}\\[2pt] h\big(t-\frac xc\big), & x<ct\quad\mheb{(הקרקטריסטיקה מגיעה מציר $t$)}\end{cases} \]
+
+\textbf{5. השיטה הפרמטרית} (נוחה כשהנתון על עקום ״עקום״): $s$ לאורך הקרקטריסטיקה, $\tau$ על עקום הנתונים $(x_0(\tau),y_0(\tau))$ עם $u=h(\tau)$:
+\[ \frac{\dd x}{\dd s}=a,\quad \frac{\dd y}{\dd s}=b,\quad \frac{\dd u}{\dd s}=f-\gamma u,\qquad x(0,\tau)=x_0(\tau),\ y(0,\tau)=y_0(\tau),\ u(0,\tau)=h(\tau), \]
+ואז הופכים $(s,\tau)\to(x,y)$ ומציבים ב־$u(s,\tau)$.
+
+\textbf{6. קיום ויחידות — הגאומטריה} (עקום הנתונים מול הקרקטריסטיקות $\phi=C$):
+\begin{center}\small
+\begin{tabular}{|p{0.42\linewidth}|p{0.50\linewidth}|}\hline
+\thead{מה קורה} & \thead{מסקנה}\\\hline
+כל קרקטריסטיקה חוצה את עקום הנתונים בדיוק פעם אחת & פתרון יחיד בכל התחום\\\hline
+חלק מהקרקטריסטיקות אינן פוגשות את העקום & הפתרון נקבע רק באזור שמכוסה בקרקטריסטיקות שנחתכו; מחוצה לו $F$ שרירותית — אינסוף פתרונות\\\hline
+קרקטריסטיקה נחתכת פעמיים & הנתונים בשתי הנקודות חייבים להתאים (מהפתרון על הקרקטריסטיקה); אם לא — אין פתרון\\\hline
+עקום הנתונים הוא בעצמו קרקטריסטיקה & אם הנתון אינו מתאים למד״ר שלאורכו — אין פתרון; אם מתאים — אינסוף פתרונות\\\hline
+\end{tabular}
+\end{center}
+מבחן מקומי: העקום אינו משיק לקרקטריסטיקה אם $\ b\,x_0'(\tau)-a\,y_0'(\tau)\ne0$.
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{זהו את המקדמים — עם הסימן.} $a$ מקדם $u_x$, $b$ מקדם $u_y$, $\gamma$ מקדם $u$, $f$ האגף הימני. ב־$u_x-yu_y=0$: $a=1$, $b=-y$. ב־$u_x+u_y-(x+y)u=0$: $\gamma=-(x+y)$, $f=0$. ב־$u_t+\dots$: $t$ משחק את תפקיד $x$.
+\item \textbf{כתבו את מערכת הקרקטריסטיקות} $\frac{\dd x}{a}=\frac{\dd y}{b}=\frac{\dd u}{f-\gamma u}$. \why לאורך קו השדה של $(a,b)$ המד״ח הופכת למד״ר רגילה: $\frac{\dd u}{\dd s}=f-\gamma u$. \assaf כותבים ״לאורך הקרקטריסטיקות $\frac{\dd y}{\dd x}=\frac ba$ המשוואה היא מד״ר ל־$u$; בהומוגנית $u$ קבועה עליהן״.
+\item \textbf{פתרו את הזוג הראשון} $\frac{\dd y}{\dd x}=\frac ba$ (כמעט תמיד פרידה: כל משתנה לצד שלו). כתבו $\phi(x,y)=C_1$ כשהקבוע לבד. אם $a$ מתאפס — עבדו עם $\frac{\dd x}{\dd y}=\frac ab$.
+\item \textbf{אם $\gamma=f=0$:} $u=F(\phi(x,y))$ עם $F$ \emph{פונקציה} שרירותית של משתנה אחד. \textbf{בדיקה:} $a\phi_x+b\phi_y=0$.
+\item \textbf{אם $\gamma\ne0$ או $f\ne0$:} פותרים $\frac{\dd u}{\dd x}=\frac{f-\gamma u}{a}$ \emph{לאורך הקרקטריסטיקה}. \hl{לפני האינטגרציה מבטאים את $y$ דרך $x$ ו־$C_1$} (למשל $y=x-C_1$), כדי שיישאר משתנה אחד. זו מד״ר לינארית מסדר ראשון, $u'+\frac\gamma au=\frac fa$ — גורם אינטגרציה (\tref{ode}). מתקבל $u=u_p+C_2u_h$. \why $C_2$ קבוע רק \emph{לאורך} קרקטריסטיקה, ולכן מקרקטריסטיקה לקרקטריסטיקה הוא יכול להשתנות: $C_2=F(C_1)$. מציבים חזרה $C_1=\phi(x,y)$ ומפשטים.
+\item \textbf{שלושה משתנים:} מוצאים שני אינטגרלים ראשונים. אחרי הראשון — \emph{משתמשים בו} כדי לפשט את השני (מציבים $x=C_1y$ וכדומה, ובסוף מחזירים). $u=F(\phi_1,\phi_2)$.
+\item \textbf{תנאי על עקום.} (i) מציבים את העקום בפתרון הכללי: $F\big(\phi|_{\mheb{עקום}}\big)\cdot(\dots)=h$. (ii) מסמנים $z=\phi|_{\mheb{עקום}}$ ומבטאים את פרמטר העקום דרך $z$. (iii) מקבלים $F(z)$ כפונקציה של משתנה דמה, \emph{וגם את תחום ה־$z$ שבו היא נקבעה}. (iv) מציבים $z=\phi(x,y)$.
+\item \textbf{גאומטריה.} שרטטו כמה קרקטריסטיקות ואת עקום הנתונים וקבעו לפי הטבלה (חומרי גלם 6): יחיד / נקבע רק באזור / אין פתרון. כתבו את אזור הקביעות באי־שוויון.
+\item \textbf{בדיקה.} הציבו את התשובה במד״ח (כולל האיבר $\gamma u$) ובתנאי.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{המכנה השלישי.} לפני שקוראים את $\frac{\dd u}{f-\gamma u}$ מעבירים את $\gamma u$ לאגף ימין. ב־$u_t+2u_x+3u=0$: $\frac{\dd u}{-3u}$.
+\item \warn \textbf{אינטגרציה לאורך קרקטריסטיקה עם שני משתנים.} ב־$\frac{\dd u}{u}=(x+y)\dd x$ אסור לאנטגרל כאילו $y$ קבוע; מציבים $y=x-C_1$ (\eref{49.3}).
+\item \warn \textbf{$F$ נקבעת רק על טווח הערכים של $\phi$ על עקום הנתונים.} ב־\en{2017B-Q1}: $F(z)=\cos z$ רק ל־$z\le0$. לכתוב את האזור הוא חלק מהתשובה הנדרשת.
+\item \warn \textbf{$\ln$ מול אקספוננט.} עדיף $\phi=ye^{x}$ על $x+\ln y$: הראשון תקף גם ל־$y\le0$.
+\item \warn \textbf{הסעה: כיוון המהירות.} ב־$u_t+cu_x=0$ עם $c>0$ הפרופיל זז \emph{ימינה}, $u=F(x-ct)$. ברבע מישור עם $c<0$ הקרקטריסטיקות \emph{יוצאות} דרך $x=0$, ואסור לתת שם תנאי שפה.
+\item \tip \textbf{צירופים אינטגרביליים.} אם יחס אחד אינו נפתר ישירות: מ־$\frac{\dd x}{a}=\frac{\dd y}{b}=\frac{\dd u}{g}=\dd k$ נובע $\lambda\dd x+\mu\dd y+\nu\dd u=(\lambda a+\mu b+\nu g)\dd k$. בוחרים $\lambda,\mu,\nu$ שמאפסים את הסוגריים ומקבלים דיפרנציאל שלם.
+\item \tip כל פונקציה של $\phi$ טובה באותה מידה ($e^\phi$, $\phi^2$) — זה רק שינוי שם של $F$. לכן תשובה שנראית שונה מהפתרון הרשמי יכולה להיות שקולה.
+\item \textbf{״הסבירו במילים״:} ״הפתרון קבוע (או מקיים מד״ר) לאורך כל קרקטריסטיקה; ערכו נקבע בנקודה שבה הקרקטריסטיקה חוצה את עקום הנתונים. היכן שקרקטריסטיקה אינה פוגשת את העקום — הפתרון אינו נקבע.״
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2009 מועד א׳, שאלה 1 — \en{2009A-Q1}: הומוגנית, נתון על $x=0$}
+\question נתונה $u_x-y\,u_y=0$. (א) מצאו את הפתרון הכללי. (ב) מצאו פתרון המקיים $u(0,y)=\cos y$.
+\solution
+\step{1} $a=1$, $b=-y$, $\gamma=f=0$.
+\step{2} $\frac{\dd y}{\dd x}=-y\Rightarrow\frac{\dd y}{y}=-\dd x\Rightarrow\ln|y|=-x+c\Rightarrow y=Ke^{-x}$. בצורה $\phi=C$: $\ \phi=y\,e^{x}$.
+\step{3} $u=F(ye^{x})$. בדיקה: $u_x=F'\cdot ye^x$, $u_y=F'\cdot e^x$, ולכן $u_x-yu_y=F'(ye^x-ye^x)=0$ $\ok$.
+\step{4} (ב) על $x=0$: $\phi=y$, ולכן $F(y)=\cos y$ לכל $y$ ממשי, כלומר $F=\cos$ על כל הישר.
+\step{5} גאומטריה: הישר $x=0$ חוצה כל קרקטריסטיקה $y=Ce^{-x}$ בדיוק פעם אחת (בנקודה $y=C$), ולכן הפתרון \textbf{יחיד} בכל המישור.
+\begin{answerbox}\[ \boxed{u=F(ye^{x});\qquad u(x,y)=\cos\big(ye^{x}\big)} \]\end{answerbox}
+\selfcheck $u(0,y)=\cos y$ $\ok$. הפתרון הרשמי כותב $u=\phi(x+\ln y)$ — שקול עבור $y>0$ (כי $x+\ln y=\ln(ye^x)$), אבל הצורה $ye^x$ תקפה לכל $y$.
+\end{rexample}
+
+\begin{rexample}{מבחן 2017 מועד ב׳, שאלה 1 — \en{2017B-Q1}: תחום קביעות}
+\question נתונה $y\,u_x+x\,u_y=0$. (א) מצאו את הפתרון הכללי. (ב) מצאו פתרון המקיים $u(0,y)=\cos(y^2)$.
+\solution
+\step{1} $a=y$, $b=x$: $\ \frac{\dd y}{\dd x}=\frac xy\Rightarrow y\dd y=x\dd x\Rightarrow\phi=x^2-y^2=C$. בדיקה: $a\phi_x+b\phi_y=y\cdot2x+x\cdot(-2y)=0$ $\ok$. לכן $u=F(x^2-y^2)$.
+\step{2} (ב) על $x=0$: $\phi=-y^2$, ולכן $F(-y^2)=\cos(y^2)$. מסמנים $z=-y^2\le0$: $\ F(z)=\cos(-z)=\cos z$ — \textbf{רק עבור $z\le0$}.
+\step{3} גאומטריה: הקרקטריסטיקות הן ההיפרבולות $x^2-y^2=C$. הישר $x=0$ פוגש רק את אלה עם $C\le0$ (האזור $|y|\ge|x|$), וכל אחת מהן פעמיים — בנקודות $(0,\pm y)$, שבהן הנתון $\cos(y^2)$ זהה, כך שאין סתירה. ההיפרבולות עם $C>0$ (האזור $|x|>|y|$) אינן פוגשות את $x=0$ כלל, ושם $u$ אינה נקבעת.
+\begin{answerbox}\[ \boxed{u=F(x^2-y^2);\qquad u=\begin{cases}\cos(x^2-y^2), & |y|\ge|x|\\ G(x^2-y^2), & |x|>|y|\qquad (G\ \mheb{שרירותית})\end{cases}} \]\end{answerbox}
+\selfcheck $u(0,y)=\cos(-y^2)=\cos(y^2)$ $\ok$. הבחירה הטבעית $u=\cos(x^2-y^2)$ בכל המישור היא פתרון, אבל לא היחיד (רציפות דורשת רק $G(0)=1$). בפתרון הרשמי האזור $|y|\ge|x|$ משורטט במפורש — ציון האזור הוא חלק מהתשובה.
+\end{rexample}
+
+\begin{rexample}{מבחן 2015 מועד א׳, שאלה 2 — \en{2015A-Q2}: איבר $\gamma u$ ונתון על ישר נטוי}
+\question נתונה $u_x+u_y-(x+y)u=0$, $-\infty<x,y<\infty$. (א) מצאו את הפתרון הכללי. (ב) מצאו פתרון המקיים $u(x,y)=x+1$ על הישר $x+y=1$.
+\solution
+\step{1} $a=b=1$, $\gamma=-(x+y)$, $f=0$: $\ \dfrac{\dd x}{1}=\dfrac{\dd y}{1}=\dfrac{\dd u}{(x+y)u}$.
+\step{2} $\dd x=\dd y\Rightarrow x-y=C_1$.
+\step{3} $\frac{\dd u}{u}=(x+y)\dd x$. על הקרקטריסטיקה $y=x-C_1$, לכן
+\[ \frac{\dd u}{u}=(2x-C_1)\dd x\ \Rightarrow\ \ln u=x^2-C_1x+\tilde C_2 . \]
+מחזירים $C_1=x-y$: $\ x^2-(x-y)x=xy$. לכן $u=C_2\,e^{xy}$.
+\step{4} $C_2=F(C_1)$: $\ u=F(x-y)\,e^{xy}$. בדיקה: $u_x+u_y=F'e^{xy}-F'e^{xy}+F\cdot(y+x)e^{xy}=(x+y)u$ $\ok$.
+\step{5} (ב) על $y=1-x$: $\ x-y=2x-1$, $\ xy=x-x^2$. התנאי: $F(2x-1)\,e^{x-x^2}=x+1$. מסמנים $z=2x-1$, כלומר $x=\frac{z+1}{2}$:
+\[ x+1=\frac{z+3}{2},\qquad x-x^2=x(1-x)=\frac{z+1}{2}\cdot\frac{1-z}{2}=\frac{1-z^2}{4}\ \Rightarrow\ F(z)=\frac{z+3}{2}\,e^{(z^2-1)/4}. \]
+\step{6} $u=\frac{x-y+3}{2}\exp\Big[\frac{(x-y)^2-1}{4}+xy\Big]$, ומאחר ש־$(x-y)^2+4xy=(x+y)^2$ המעריך הוא $\frac{(x+y)^2-1}{4}$.
+\begin{answerbox}\[ \boxed{u=F(x-y)\,e^{xy};\qquad u(x,y)=\frac{x-y+3}{2}\,\exp\Big[\frac{(x+y)^2-1}{4}\Big]} \]\end{answerbox}
+\step{7} אותו דבר בשיטה הפרמטרית: $x_0=\tau$, $y_0=1-\tau$, $h=\tau+1$. $\ x=\tau+s$, $y=1-\tau+s$, ולכן $x+y=1+2s$ ו־$\frac{\dd u}{\dd s}=(1+2s)u\Rightarrow u=(\tau+1)e^{s+s^2}$. היפוך: $s=\frac{x+y-1}{2}$, $\tau=\frac{x-y+1}{2}$; $\ s+s^2=s(1+s)=\frac{(x+y)^2-1}{4}$ — אותה תוצאה $\ok$.
+\selfcheck על $x+y=1$: המעריך $0$ ו־$\frac{x-(1-x)+3}{2}=x+1$ $\ok$. הישר $x+y=1$ חוצה כל קרקטריסטיקה $x-y=C_1$ בדיוק פעם אחת, ולכן הפתרון יחיד.
+\end{rexample}
+
+\begin{rexample}{מבחן 2013 מועד א׳, שאלה 2 — \en{2013A-Q2}: הסעה עם דעיכה}
+\question פתרו $u_t+2u_x+3u=0$, $-\infty<x<\infty$, עם $u(x,0)=e^{-x^2/l^2}$.
+\solution
+\step{1} מקדם $u_t$: $1$; מקדם $u_x$: $2$; $\gamma=3$; $f=0$. המערכת: $\dfrac{\dd t}{1}=\dfrac{\dd x}{2}=\dfrac{\dd u}{-3u}$.
+\step{2} מהזוג הראשון: $\dd x=2\dd t\Rightarrow x-2t=C_1$.
+\step{3} מהזוג $\frac{\dd u}{\dd t}=-3u$: $\ u=C_2e^{-3t}$, ועם $C_2=F(C_1)$: $\ u=e^{-3t}F(x-2t)$.
+\step{4} ב־$t=0$: $F(x)=e^{-x^2/l^2}$.
+\begin{answerbox}\[ \boxed{u(x,t)=e^{-3t}\exp\Big[-\frac{(x-2t)^2}{l^2}\Big]} \]\end{answerbox}
+\selfcheck $t=0$ $\ok$. הצבה: $u_t=\big(-3+\frac{4(x-2t)}{l^2}\big)u$, $\ 2u_x=-\frac{4(x-2t)}{l^2}u$, ולכן $u_t+2u_x+3u=0$ $\ok$. משמעות: פולס גאוסי שנע ימינה במהירות $2$ ודועך בקצב $3$. הישר $t=0$ חוצה כל קרקטריסטיקה פעם אחת — יחיד.
+\end{rexample}
+
+\begin{rexample}{שלושה משתנים: הרצאה 10 (״משוואת סיבוב״) ותרגול 7}
+\question (א) [הרצאה 10] פתרו $y\,u_x-x\,u_y=0$ עבור $u(x,y,z)$ עם $u(0,y,z)=y^2+z^2$. (ב) [תרגול 7] פתרון כללי של $yz\,u_x+xz\,u_y+xy\,u_z=0$. (ג) [תרגול 7] פתרון כללי של $zx\,u_x+zy\,u_y-(x^2+y^2)u_z=0$.
+\solution
+\step{1} (א) $\dfrac{\dd x}{y}=\dfrac{\dd y}{-x}=\dfrac{\dd z}{0}$. מהזוג הראשון: $x\dd x+y\dd y=0\Rightarrow x^2+y^2=C_1$. המכנה $0$ פירושו $\dd z=0$, כלומר $z=C_2$. לכן $u=F(x^2+y^2,\,z)$.
+\step{2} על $x=0$: $F(y^2,z)=y^2+z^2$, כלומר $F(p,q)=p+q^2$ לכל $p\ge0$ — וזה כל טווח הערכים של $x^2+y^2$. לכן
+\[ u=x^2+y^2+z^2 . \]
+גאומטריה: הקרקטריסטיקות הן מעגלים סביב ציר $z$; כל מעגל חוצה את המישור $x=0$ בשתי נקודות $(0,\pm y,z)$ שבהן הנתון זהה — אין סתירה, והפתרון יחיד.
+\step{3} (ב) $\frac{\dd x}{yz}=\frac{\dd y}{xz}\Rightarrow x\dd x=y\dd y\Rightarrow x^2-y^2=C_1$; $\ \frac{\dd x}{yz}=\frac{\dd z}{xy}\Rightarrow x\dd x=z\dd z\Rightarrow x^2-z^2=C_2$. לכן $u=F(x^2-y^2,\ x^2-z^2)$.
+\step{4} (ג) $\frac{\dd x}{zx}=\frac{\dd y}{zy}\Rightarrow\frac{\dd x}{x}=\frac{\dd y}{y}\Rightarrow\frac xy=C_1$. משתמשים בו בזוג השני: $x^2+y^2=(C_1^2+1)y^2$, ולכן
+\[ \frac{\dd y}{zy}=-\frac{\dd z}{(C_1^2+1)y^2}\ \Rightarrow\ (C_1^2+1)\,y\dd y=-z\dd z\ \Rightarrow\ (C_1^2+1)y^2+z^2=C_2 . \]
+מחזירים $C_1=\frac xy$: $\ x^2+y^2+z^2=C_2$.
+\begin{answerbox}\[ \boxed{\mheb{(א)}\ u=x^2+y^2+z^2;\qquad \mheb{(ב)}\ u=F(x^2-y^2,\,x^2-z^2);\qquad \mheb{(ג)}\ u=F\Big(x^2+y^2+z^2,\ \frac xy\Big)} \]\end{answerbox}
+\selfcheck (ב) $\phi_1=x^2-y^2$: $yz\cdot2x+xz\cdot(-2y)+0=0$ $\ok$; $\ \phi_2=x^2-z^2$: $yz\cdot2x+xy\cdot(-2z)=0$ $\ok$. (ג) $\phi=r^2$: $2zx^2+2zy^2-2z(x^2+y^2)=0$ $\ok$; $\ \phi=\frac xy$: $zx\cdot\frac1y+zy\cdot(-\frac{x}{y^2})=0$ $\ok$. בקואורדינטות כדוריות (ג) היא $\pd{u}{\theta}=0$: פתרון כללי $F(r,\varphi)$ — שיטת הקרקטריסטיקות ״מגלה״ את הקואורדינטות המתאימות.
+\end{rexample}
+
+\begin{rexample}{משוואת ההסעה ברבע מישור ופיצול תחומים (הרצאה 10, מחברת הכיתה)}
+\question פתרו $u_t+cu_x=0$ ($c>0$) ברביע $x>0$, $t>0$, עם $u(x,0)=0$ ועם קצה מונע $u(0,t)=b\sin\omega t$.
+\solution
+\step{1} $\frac{\dd t}{1}=\frac{\dd x}{c}\Rightarrow x-ct=C$, ולכן $u=f(x-ct)$.
+\step{2} גאומטריה: הקרקטריסטיקות הן ישרים $x=ct+C$ בשיפוע חיובי. אלה עם $C>0$ מתחילות על ציר $x$ ($t=0$) ומכסות את האזור $x>ct$; אלה עם $C<0$ מתחילות על ציר $t$ ($x=0$) ומכסות את $x<ct$. לכן צריך \emph{שני} נתונים, אחד לכל אזור, והישר $x=ct$ מפריד ביניהם.
+\step{3} אזור $x>ct$ (ארגומנט חיובי): מ־$t=0$, $f(x)=0$ לכל $x>0$, ולכן $u=0$.
+\step{4} אזור $x<ct$ (ארגומנט שלילי): מ־$x=0$, $f(-ct)=b\sin\omega t$ לכל $t>0$. מסמנים $z=-ct<0$, כלומר $t=-\frac zc$: $\ f(z)=b\sin\big(-\frac{\omega z}{c}\big)=-b\sin\frac{\omega z}{c}$. מציבים $z=x-ct$:
+\[ u=-b\sin\frac{\omega(x-ct)}{c}=b\sin\Big(\omega\Big(t-\frac xc\Big)\Big). \]
+\begin{answerbox}\[ \boxed{u(x,t)=\begin{cases}0, & x>ct\\[2pt] b\sin\big(\omega\big(t-\frac xc\big)\big), & 0<x<ct\end{cases}} \]\end{answerbox}
+\selfcheck $x=0$: $b\sin\omega t$ $\ok$; $\ t=0$: כל $x>0$ מקיים $x>ct$ ולכן $u=0$ $\ok$; רציפות על $x=ct$: $b\sin0=0$ $\ok$. משמעות: האות מהקצה מתקדם ימינה במהירות $c$ ומגיע לנקודה $x$ באיחור $x/c$.
+\end{rexample}
+
+\begin{rexample}{אי־הומוגנית עם אגף ימין: $xu_x+yu_y=2u+x^2$ (דוגמת המדריך המאוחד; אומתה בסימפיי)}
+\question מצאו את הפתרון הכללי של $x\,u_x+y\,u_y=2u+x^2$ ב־$x>0$, ואת הפתרון המקיים $u(1,y)=e^{y}$.
+\solution
+\step{1} $a=x$, $b=y$; מעבירים את $2u$: $\gamma=-2$, $f=x^2$. המערכת: $\dfrac{\dd x}{x}=\dfrac{\dd y}{y}=\dfrac{\dd u}{2u+x^2}$.
+\step{2} $\frac{\dd y}{y}=\frac{\dd x}{x}\Rightarrow\frac yx=C_1$.
+\step{3} $\frac{\dd u}{\dd x}=\frac{2u+x^2}{x}$, כלומר $u'-\frac2xu=x$ (כאן $y$ אינו מופיע, אין מה להציב). גורם אינטגרציה $e^{-\int\frac2x\dd x}=x^{-2}$:
+\[ \big(x^{-2}u\big)'=x^{-2}\cdot x=\frac1x\ \Rightarrow\ x^{-2}u=\ln x+C_2\ \Rightarrow\ u=x^2\ln x+C_2x^2 . \]
+\why הפתרון הפרטי $x^2\ln x$ מכיל $\ln$ כי האגף הימני $x^2$ הוא בעצמו פתרון של ההומוגנית $u'=\frac2xu$ — תהודה, בדיוק כמו במשוואת אוילר (\tref{euler}).
+\step{4} $C_2=F(C_1)$: $\ u=x^2\ln x+x^2F\big(\frac yx\big)$.
+\step{5} על $x=1$: $\ln1=0$, ולכן $F(y)=e^y$ לכל $y$.
+\begin{answerbox}\[ \boxed{u=x^2\ln x+x^2F\Big(\frac yx\Big);\qquad u(x,y)=x^2\ln x+x^2e^{y/x}} \]\end{answerbox}
+\selfcheck $u(1,y)=e^y$ $\ok$. הצבה: $xu_x=2x^2\ln x+x^2+2x^2F-xyF'$, $\ yu_y=xyF'$; הסכום $2u+x^2$ $\ok$. הישר $x=1$ חוצה כל קרן $y=C_1x$ ($x>0$) פעם אחת — יחיד.
+\end{rexample}
+
+\begin{rexample}{תרגול 7 — אותה משוואה, שלושה תנאים: אין פתרון / אינסוף / יחיד}
+\question $u_x+2x\,u_y=0$ עם (i) $u(x,0)=x$; (ii) $u(x,0)=|x|$; (iii) $u(0,y)=3y+1$.
+\solution
+\step{1} $\frac{\dd y}{\dd x}=2x\Rightarrow y-x^2=C$. נבחר $\phi=x^2-y$; הקרקטריסטיקות הן הפרבולות $y=x^2-C$, ו־$u=F(x^2-y)$.
+\step{2} (i) על $y=0$: $F(x^2)=x$. אבל $x$ ו־$-x$ נותנים אותו ארגומנט $x^2$ וערכים שונים: כל פרבולה עם $C>0$ חוצה את $y=0$ פעמיים, בנקודות $\pm\sqrt C$, והנתון שם סותר. \textbf{אין פתרון.}
+\step{3} (ii) $F(x^2)=|x|\Rightarrow F(z)=\sqrt z$ עבור $z\ge0$; הערכים בשתי נקודות החיתוך שווים, ולכן יש פתרון. אבל פרבולות עם $x^2-y<0$ (האזור שמעל $y=x^2$) אינן חוצות את $y=0$, ושם $F$ שרירותית: \textbf{אינסוף פתרונות}.
+\step{4} (iii) הישר $x=0$ חוצה כל פרבולה בדיוק פעם אחת (בנקודה $y=-C$): $F(-y)=3y+1\Rightarrow F(z)=1-3z$ לכל $z$. \textbf{פתרון יחיד.}
+\begin{answerbox}\[ \boxed{\mheb{(i) אין פתרון}\qquad \mheb{(ii)}\ u=\begin{cases}\sqrt{x^2-y}, & x^2\ge y\\ G(x^2-y), & x^2<y\end{cases}\qquad \mheb{(iii)}\ u=1+3y-3x^2} \]\end{answerbox}
+\selfcheck (iii): $u_x+2xu_y=-6x+2x\cdot3=0$ $\ok$, $u(0,y)=1+3y$ $\ok$. (ii): $u(x,0)=\sqrt{x^2}=|x|$ $\ok$.
+\end{rexample}
+
+\textbf{מבחנים ותרגולים נוספים מאותו סוג.}
+\begin{center}\small
+\begin{tabular}{|p{0.12\linewidth}|p{0.40\linewidth}|p{0.39\linewidth}|}\hline
+\thead{מקור} & \thead{השאלה ומה שונה} & \thead{תשובה סופית}\\\hline
+\en{2014B-Q4} & $u_t+xu_x=0$, $u(x,0)=\sin x$ (מהירות תלוית מקום) & $\frac{\dd x}{\dd t}=x\Rightarrow\phi=xe^{-t}$; $\ \boxed{u=\sin(xe^{-t})}$\\\hline
+תרגול 7 & $xy\,u_x+\frac{y^3}{x}u_y=0$, פתרון כללי & $\frac{\dd y}{y^2}=\frac{\dd x}{x^2}$; $\ u=F\big(\frac1y-\frac1x\big)$\\\hline
+תרגול 7 & $u_t-\sin t\,u_x=0$, $u(x,0)=x^2$ & $\phi=x-\cos t$; $f(x-1)=x^2$; $\ u=(x-\cos t+1)^2$\\\hline
+מחברת הכיתה & $xu_x+yu_y=0$, $u(1,y)=y^2$ & $\phi=\frac yx$; $\ u=\big(\frac yx\big)^2$\\\hline
+\end{tabular}
+\end{center}
+
+
+% ============================================================
+\recipe{50}{מד״ח קוואזי־לינארית ואי־הומוגנית מסדר ראשון: מערכת קרקטריסטית, שיטת המשטח הסתום, הופף $u_t+uu_x=0$ וזמן שבירה}
+% ============================================================
+\begin{rtrigger}
+רק נגזרות ראשונות, אבל \textbf{המקדמים תלויים בנעלם עצמו}: $a(x,y,u)\,u_x+b(x,y,u)\,u_y=c(x,y,u)$. דוגמאות: משוואת הופף (ברגרס בלי צמיגות) $u_t+u\,u_x=0$; $xz\,z_x+yz\,z_y=-xy$ עם עקום התחלה מרחבי ״$z=0$, $xy=a^2$״; ״מתי הפתרון נשבר?״ / ״זמן שבירה״.
+\begin{itemize}
+\item המקדמים $a,b$ אינם תלויים ב־$u$ (גם אם יש $\gamma u$ ואגף ימין) $\Leftarrow$ \rref{49}.\quad נגזרות שניות $\Leftarrow$ \rref{48}.
+\end{itemize}
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{1. שיטת המשטח הסתום} (הרצאה 11.2.1). מחפשים את הפתרון בצורה סתומה $\omega(x,y,u)=C$. גזירה סתומה: $u_x=-\frac{\omega_x}{\omega_u}$, $u_y=-\frac{\omega_y}{\omega_u}$ (כש־$\omega_u\ne0$). הצבה במשוואה וכפל ב־$-\omega_u$:
+\begin{keyformula}
+\[ a\,\omega_x+b\,\omega_y+c\,\omega_u=0\qquad\Longrightarrow\qquad \frac{\dd x}{a(x,y,u)}=\frac{\dd y}{b(x,y,u)}=\frac{\dd u}{c(x,y,u)} . \]
+\end{keyformula}
+זו משוואה \textbf{לינארית הומוגנית} ב־$3$ משתנים (\rref{49}): מוצאים שני אינטגרלים ראשונים בלתי תלויים $\phi_1(x,y,u)=C_1$, $\phi_2(x,y,u)=C_2$, והפתרון הכללי הוא
+\[ \boxed{F\big(\phi_1,\phi_2\big)=0}\qquad\mheb{או, אם }u\mheb{ מופיע רק ב־}\phi_2:\quad \phi_2=G(\phi_1). \]
+\textbf{2. תכונת הפרופורציות} (לאינטגרל השני): אם $\frac{A_1}{B_1}=\frac{A_2}{B_2}=\frac{A_3}{B_3}$ אז הם שווים גם ל־$\frac{\alpha A_1+\beta A_2+\gamma A_3}{\alpha B_1+\beta B_2+\gamma B_3}$ לכל $\alpha,\beta,\gamma$. בוחרים מכפילים שיהפכו את המונה לדיפרנציאל שלם, למשל $y\dd x+x\dd y=\dd(xy)$, $x\dd x+y\dd y=\frac12\dd(x^2+y^2)$.\\
+\textbf{3. משוואת הופף.}
+\begin{keyformula}
+\[ \begin{aligned}
+&u_t+u\,u_x=0,\quad u(x,0)=f_0(x):\qquad \frac{\dd t}{1}=\frac{\dd x}{u}=\frac{\dd u}{0}\ \Rightarrow\ u=C_1,\ \ x-ut=C_2\ \Rightarrow\ \boxed{u=f_0(x-ut)}\ \ (\mheb{סתום}),\\
+&x=x_0+f_0(x_0)\,t\ \ (\mheb{קרקטריסטיקות ישרות}),\qquad u_x=\frac{f_0'(x_0)}{1+t\,f_0'(x_0)},\\
+&\boxed{t^*=-\frac{1}{\min_{x_0}f_0'(x_0)}}\ \ (\mheb{אם }f_0'<0\mheb{ במקום כלשהו}).
+\end{aligned} \]
+\end{keyformula}
+\textbf{4. נתוני קושי על עקום מרחבי.} העקום נתון בפרמטר $s$: $\big(x(s),y(s),u(s)\big)$, או כשתי משוואות. מציבים בו את $\phi_1,\phi_2$ ומסלקים את $s$ כדי לקבל קשר $\Phi(C_1,C_2)=0$; הפתרון הוא $\Phi(\phi_1,\phi_2)=0$.
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{לזהות $a,b,c$.} מעבירים את כל מה שאינו נגזרת לאגף ימין: $c$ כולל גם איברים כמו $-xy$ או $-u$. \why המכנה של $\dd u$ במערכת הוא בדיוק האגף הימני.
+\item \textbf{לכתוב את המערכת עם $\dd u$:} $\frac{\dd x}{a}=\frac{\dd y}{b}=\frac{\dd u}{c}$. \assaf לכתוב משפט אחד: ״מחפשים את הפתרון כמשטח סתום $\omega(x,y,u)=C$; אז $a\omega_x+b\omega_y+c\omega_u=0$, משוואה לינארית שהקרקטריסטיקות שלה הן המערכת הזאת״.
+\item \textbf{אינטגרל ראשון.} בוחרים זוג שבו $u$ (או הגורם המשותף) \textbf{מצטמצם}: למשל $\frac{\dd x}{xz}=\frac{\dd y}{yz}\Rightarrow\frac{\dd x}{x}=\frac{\dd y}{y}\Rightarrow\frac yx=C_1$. \warn לפני צמצום לבדוק שהגורם אינו אפס (אחרת מפסידים קרקטריסטיקות מיוחדות).
+\item \textbf{אינטגרל שני.} או זוג אחר שמכיל את $\dd u$ — ואז מציבים בו את $C_1$ (למשל $y=C_1x$) כדי להישאר עם שני משתנים, ובסוף מחזירים; או צירוף לפי תכונת הפרופורציות שנותן דיפרנציאל שלם. \why אחרי ההצבה זו מד״ר רגילה מסדר ראשון.
+\item \textbf{פתרון כללי.} $F(\phi_1,\phi_2)=0$; אם אפשר — $\phi_2=G(\phi_1)$ ומחלצים את $u$.
+\item \textbf{תנאי ההתחלה.} מציבים את העקום (בפרמטר) ב־$\phi_1,\phi_2$, מסלקים את הפרמטר, ומקבלים את $G$. אם על העקום $\phi_2$ קבוע לכל $\phi_1$ — $G$ קבועה.
+\item \textbf{בחירת ענף ובדיקה.} אם חילוץ $u$ דורש שורש — בוחרים סימן לפי הנתון (למשל לפי סימן $u$ על העקום) ומציינים את תחום ההגדרה ($a^2-xy\ge0$). מציבים חזרה במד״ח ובתנאי.
+\item \textbf{הופף / זמן שבירה.} כותבים $u=f_0(x-ut)$, וכאשר $f_0$ לינארית — מחלצים במפורש. לשבירה: מחשבים $f_0'$, מוצאים את המינימום שלו (נגזרת $f_0''=0$), ו־$t^*=-1/\min f_0'$; מקום השבירה: $x^*=x_0+f_0(x_0)t^*$. \assaf ״הקרקטריסטיקות הן ישרים עם שיפוע $\frac{\dd x}{\dd t}=f_0(x_0)$; כשנקודות מאחור מהירות יותר ($f_0'<0$) ישרים נחתכים, $u_x\to\infty$ והפתרון החלק מפסיק להתקיים״.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{לא לשכוח את $\dd u$:} במשוואה לינארית (\rref{49}) מספיק $\frac{\dd x}{a}=\frac{\dd y}{b}$; כאן $a,b$ תלויים ב־$u$ ולכן חייבים את המערכת המלאה בשלושה משתנים.
+\item \warn \textbf{תנאי שבירה:} אם $f_0'\ge0$ בכל מקום (פרופיל עולה) — הקרקטריסטיקות מתרחקות (מניפה) ואין שבירה, $t^*=\infty$.
+\item \warn \textbf{הפתרון הסתום תקף רק עד $t^*$.} אחרי $t^*$ ״הפתרון״ $u=f_0(x-ut)$ רב־ערכי; מתאר גל הלם — מחוץ לחומר המבחן.
+\item \textbf{סימן השורש:} $z^2+xy=a^2$ נותן שני ענפים $z=\pm\sqrt{a^2-xy}$; שניהם מכילים את העקום $z=0$. אם אין נתון נוסף — כותבים את שניהם.
+\item \textbf{עקום התחלה משיק לקרקטריסטיקה} — אין יחידות, בדיוק כמו ב\rref{49}.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{תרגול 7 — משוואת הופף עם תנאי התחלה לינארי}
+\question פתרו $u_t+uu_x=0$ עם $u(x,0)=ax$. מתי הפתרון מתפוצץ?
+\solution
+\step{1 — המערכת} מקדם $u_t$ הוא $1$, מקדם $u_x$ הוא $u$ והאגף הימני $0$: $\ \frac{\dd t}{1}=\frac{\dd x}{u}=\frac{\dd u}{0}$.
+\step{2 — אינטגרל ראשון} $\frac{\dd u}{\dd t}=0\Rightarrow u=C_1$ — $u$ קבוע לאורך כל קרקטריסטיקה.
+\step{3 — אינטגרל שני} $\dd x=u\dd t=C_1\dd t\Rightarrow x-C_1t=C_2$, כלומר $x-ut=C_2$.
+\step{4 — פתרון כללי} $u=f(x-ut)$. מ־$t=0$: $f(x)=ax$.
+\step{5 — חילוץ} $u=a(x-ut)\Rightarrow u+aut=ax\Rightarrow u(1+at)=ax$.
+\begin{answerbox}
+\[ \boxed{u(x,t)=\frac{ax}{1+at}} \]
+\end{answerbox}
+\step{6 — שבירה} $f_0'=a$ קבוע. עבור $a<0$: $t^*=-\frac1a$, ואכן המכנה $1+at$ מתאפס שם. הקרקטריסטיקות $x=x_0+ax_0t=x_0(1+at)$ נפגשות כולן בנקודה $x=0$ ב־$t^*$. עבור $a>0$ אין שבירה (המניפה מתרחבת, $u\to\frac xt$).
+\selfcheck $u_t=-\frac{a^2x}{(1+at)^2}$, $uu_x=\frac{ax}{1+at}\cdot\frac{a}{1+at}$; הסכום $0$~\ok{}. \ $u(x,0)=ax$~\ok{}. \ תואם $t^*=-1/\min f_0'$~\ok{}.
+\end{rexample}
+
+\begin{rexample}{הרצאה 11.2.1 / תרגול 7 — $xz\,z_x+yz\,z_y=-xy$ דרך העקום $z=0$, $xy=a^2$}
+\question מצאו פתרון $z(x,y)$ של $xz\,z_x+yz\,z_y=-xy$ המכיל את העקום המרחבי $\{z=0,\ xy=a^2\}$.
+\solution
+\step{1 — המערכת} כאן $z$ הוא הנעלם: $a=xz$, $b=yz$, $c=-xy$. מחפשים משטח סתום $\omega(x,y,z)=C$ עם $xz\,\omega_x+yz\,\omega_y-xy\,\omega_z=0$:
+\[ \frac{\dd x}{xz}=\frac{\dd y}{yz}=\frac{\dd z}{-xy} . \]
+\step{2 — אינטגרל ראשון} מהשניים הראשונים $z$ מצטמצם: $\frac{\dd x}{x}=\frac{\dd y}{y}\Rightarrow\ln|y|-\ln|x|=$ קבוע $\Rightarrow\frac yx=C_1$.
+\step{3 — אינטגרל שני (פרופורציות)} כופלים את השבר הראשון ב־$y$ ואת השני ב־$x$ ומחברים מונים ומכנים:
+\[ \frac{y\dd x+x\dd y}{y\cdot xz+x\cdot yz}=\frac{\dd(xy)}{2xyz}=\frac{\dd z}{-xy} . \]
+כפל צולב: $-xy\dd(xy)=2xyz\dd z$; מחלקים ב־$xy$ (מחוץ לצירים): $-\dd(xy)=2z\dd z=\dd(z^2)\Rightarrow\dd(xy+z^2)=0\Rightarrow xy+z^2=C_2$.
+\step{4 — פתרון כללי} $\mathcal F\big(\frac yx,\ xy+z^2\big)=0$.
+\step{5 — העקום} על העקום $z=0$, $xy=a^2$: $C_2=a^2+0=a^2$, לכל ערך של $C_1$ (העקום עובר דרך כל הקרניים $y=C_1x$ עם $C_1>0$). לכן הקשר הוא פשוט $C_2=a^2$.
+\begin{answerbox}
+\[ \boxed{z^2+xy=a^2\ \Longrightarrow\ z(x,y)=\pm\sqrt{a^2-xy}},\qquad xy\le a^2 . \]
+\end{answerbox}
+\selfcheck מ־$z^2=a^2-xy$: $2zz_x=-y$, $2zz_y=-x$, ולכן $xz\,z_x+yz\,z_y=-\frac{xy}{2}-\frac{xy}{2}=-xy$~\ok{}. \ ב־$xy=a^2$: $z=0$~\ok{}. (אומת בסימפיי.)
+\end{rexample}
+
+\begin{rexample}{תרגיל אימון (לא ממבחן; בסגנון תרגול 7) — הופף עם פרופיל פעמון וזמן שבירה}
+\question $u_t+uu_x=0$, $u(x,0)=\dfrac{1}{1+x^2}$. (א) כתבו את הפתרון בצורה סתומה. (ב) מצאו את זמן השבירה ואת מקום השבירה.
+\solution
+\step{1 — פתרון סתום} מהמתכון: $u$ קבוע על הישרים $x=x_0+f_0(x_0)t$, ולכן
+\[ u=f_0(x-ut)=\frac{1}{1+(x-ut)^2} . \]
+(משוואה ממעלה שלישית ב־$u$ — משאירים סתום.)
+\step{2 — $f_0'$} $f_0'(x)=-\frac{2x}{(1+x^2)^2}$. שלילי עבור $x>0$ — החזית הימנית של הפעמון ״נדרסת״ על ידי השיא המהיר.
+\step{3 — המינימום של $f_0'$} $f_0''(x)=\frac{-2(1+x^2)+8x^2}{(1+x^2)^3}=\frac{2(3x^2-1)}{(1+x^2)^3}=0\Rightarrow x_0=\frac{1}{\sqrt3}$ (ב־$x>0$). ערך:
+\[ f_0'\Big(\tfrac{1}{\sqrt3}\Big)=-\frac{2/\sqrt3}{(4/3)^2}=-\frac{2}{\sqrt3}\cdot\frac{9}{16}=-\frac{9}{8\sqrt3}=-\frac{3\sqrt3}{8}. \]
+\step{4 — זמן ומקום} $t^*=-\frac{1}{\min f_0'}=\frac{8}{3\sqrt3}$. הקרקטריסטיקה היוצאת מ־$x_0=\frac1{\sqrt3}$ נעה במהירות $f_0(x_0)=\frac34$, ולכן $x^*=\frac{1}{\sqrt3}+\frac34\cdot\frac{8}{3\sqrt3}=\frac{1}{\sqrt3}+\frac{2}{\sqrt3}=\sqrt3$.
+\begin{answerbox}
+\[ \boxed{u=\frac{1}{1+(x-ut)^2};\qquad t^*=\frac{8}{3\sqrt3}\approx1.54,\qquad x^*=\sqrt3} \]
+\end{answerbox}
+\selfcheck גזירה סתומה של $u=F(x-ut)$: $u_x=\frac{F'}{1+tF'}$, $u_t=-\frac{uF'}{1+tF'}$, ולכן $u_t+uu_x=0$ לכל $F$~\ok{}; המכנה $1+tF'$ מתאפס לראשונה ב־$t=-1/\min F'$~\ok{}. \ ממדים: אם $[u]=\mheb{אורך}/\mheb{זמן}$ אז $[1/f_0']=\mheb{זמן}$~\ok{}. (אומת בסימפיי.)
+\end{rexample}
+
+\begin{notebox}
+\textbf{מבחנים נוספים מאותו סוג.} אין — במבחני 2007–2025 שבידינו לא הופיעה מד״ח קוואזי־לינארית; כל שאלות הסדר הראשון היו לינאריות (\rref{49}). החומר מופיע בהרצאה 11 ובתרגול 7, ולכן הדוגמאות כאן מהתרגול ומההרצאה.
+\end{notebox}
+
+% ============================================================
+\recipe{51}{פונקציות מוכללות: הרכבת דלתא $\delta(g(x))$, גזירת קפיצות, דלתא בתלת־ממד ובקואורדינטות עקומות, ייצוג פורייה}
+% ============================================================
+\begin{rtrigger}
+(א) אינטגרל שבתוכו $\delta$ של פונקציה: $\int\delta\big(g(x)\big)h(x)\dd x$ (למשל $\delta(e^{|x|}\sin x)$, $\delta(x^2-4)$). (ב) ״גזרו עבור $|x|<\infty$״ / ״מצאו את הנגזרת ה־$m$״ של פונקציה עם קפיצה או של פונקציה מחזורית קופצת. (ג) ״כתבו את צפיפות המטען״ של נקודה / טבעת / קליפה / דיסקה בקואורדינטות כדוריות או גליליות. (ד) ייצוג פורייה של $\delta$, ״הראו ש־$\int e^{ikx}\dd k=2\pi\delta(x)$״.
+\begin{itemize}
+\item מקור $\delta$ או $\delta'$ בתוך מד״ח/מד״ח חלקית — שם פותרים את המשוואה: גרין (\rref{38}), חום (\rref{18}, \rref{22}), מיתר (\rref{28}). כאן רק הכלים.
+\end{itemize}
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{1. הגדרה ותכונות יסוד} (הרשימה המלאה: \tref{delta}):
+\[ \int f(x)\delta(x-a)\dd x=f(a),\qquad \delta(ax)=\frac{1}{|a|}\delta(x),\qquad g(x)\delta(x-x_0)=g(x_0)\delta(x-x_0),\qquad x\,\delta(x)=0, \]
+\[ \int f\,\delta'(x-a)\dd x=-f'(a),\qquad x\,\delta'(x)=-\delta(x),\qquad \theta'(x)=\delta(x),\qquad |x|'=\sgn x,\quad |x|''=2\delta(x). \]
+\textbf{2. הרכבה} (שורשים פשוטים: $g(x_n)=0$, $g'(x_n)\ne0$):
+\begin{keyformula}
+\[ \delta\big(g(x)\big)=\sum_n\frac{\delta(x-x_n)}{|g'(x_n)|},\qquad \int_{-\infty}^{\infty}h(x)\,\delta\big(g(x)\big)\dd x=\sum_{x_n\in\mheb{תחום}}\frac{h(x_n)}{|g'(x_n)|} . \]
+\end{keyformula}
+\textbf{3. נגזרת של פונקציה עם קפיצות} בנקודות $x_k$:
+\begin{keyformula}
+\[ f'(x)=\big\{f'(x)\big\}_{\mheb{רגיל}}+\sum_k\big[f(x_k^+)-f(x_k^-)\big]\,\delta(x-x_k) . \]
+\end{keyformula}
+קפיצה \textbf{כלפי מטה} $\Rightarrow$ מקדם שלילי. נגזרת שנייה של קפיצה: $\big[f(x_k^+)-f(x_k^-)\big]\delta'(x-x_k)$.\\
+\textbf{4. ממדים גבוהים וקואורדינטות עקומות} ($h_i$ — גורמי הסקאלה, \rref{47}):
+\[ \delta^{(3)}(\vb r-\vb r_0)=\frac{\delta(q_1-q_1^0)\,\delta(q_2-q_2^0)\,\delta(q_3-q_3^0)}{h_1h_2h_3}; \]
+\[ \mheb{כדורי: }\frac{\delta(r-r_0)\delta(\theta-\theta_0)\delta(\varphi-\varphi_0)}{r^2\sin\theta};\qquad \mheb{גלילי: }\frac{\delta(s-s_0)\delta(\varphi-\varphi_0)\delta(z-z_0)}{s}. \]
+\begin{center}\small
+\begin{tabular}{|p{4.2cm}|p{5.2cm}|p{6.6cm}|}\hline
+\thead{גוף טעון (מטען כולל $Q$)} & \thead{$\rho$} & \thead{בדיקה $\int\rho\dd V=Q$}\\\hline
+קליפה כדורית ברדיוס $R$ & $\dfrac{Q}{4\pi R^2}\,\delta(r-R)$ & $\int_0^\infty4\pi r^2\rho\dd r=Q$\\\hline
+טבעת ברדיוס $a$ במישור $z=0$ (גלילי) & $\dfrac{Q}{2\pi a}\,\delta(s-a)\,\delta(z)$ & $\int s\dd s\dd\varphi\dd z$: $a\cdot2\pi\cdot\frac{Q}{2\pi a}=Q$\\\hline
+אותה טבעת (כדורי) & $\dfrac{Q}{2\pi a^2}\,\delta(r-a)\,\delta\big(\theta-\tfrac\pi2\big)$ & $\int r^2\sin\theta\dd r\dd\theta\dd\varphi$: $a^2\cdot1\cdot2\pi\cdot\frac{Q}{2\pi a^2}=Q$\\\hline
+דיסקה ברדיוס $R$, צפיפות משטחית $\sigma_0$ & $\sigma_0\,\delta(z)\,\theta(R-s)$ \ (כדורי: $\frac{\sigma_0}{r}\delta(\theta-\frac\pi2)\theta(R-r)$) & $\sigma_0\pi R^2$\\\hline
+מטען נקודתי בראשית & $\dfrac{Q\,\delta(r)}{4\pi r^2}$ \ (עם $\int_0^\infty\delta(r)\dd r=1$) & $\lap\frac1r=-4\pi\delta^{(3)}(\vb r)$; בדו־ממד $\lap\ln s=2\pi\delta^{(2)}$\\\hline
+\end{tabular}
+\end{center}
+\textbf{5. ייצוג פורייה וייצוגים כגבול.}
+\[ \int_{-\infty}^{\infty}e^{ikx}\dd k=2\pi\delta(x),\qquad \mathcal F[\delta](k)=\frac{1}{\sqrt{2\pi}}\ \ (\mheb{המוסכמה הסימטרית}),\qquad \delta(x)=\lim_{\varepsilon\to0}\frac1\pi\frac{\varepsilon}{x^2+\varepsilon^2}=\lim_{t\to0^+}\frac{e^{-x^2/4Dt}}{\sqrt{4\pi Dt}} . \]
+(במוסכמה של התרגול $\hat f=\int fe^{ikx}\dd x$: $\hat\delta=1$.) פריסה בפונקציות עצמיות: $\delta(x-x_0)=\sum_n\frac{X_n(x_0)X_n(x)}{\|X_n\|^2}$ (עם משקל: כפול $w(x_0)$).
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{$\delta(g(x))$ — שורשים.} מוצאים את \textbf{כל} השורשים של $g$ בתחום האינטגרציה (לפעמים אינסוף, גם שליליים: $\sin x=0\iff x=n\pi$, $n\in\mathbb Z$). גורם חיובי תמיד (כמו $e^{|x|}$) לא תורם שורשים. \\
+ \emph{תרגיל קצר (תרגול 2):} $g=x^3-3x^2+2x=x(x-1)(x-2)$, $g'=3x^2-6x+2$: $g'(0)=2$, $g'(1)=-1$, $g'(2)=2$ $\Rightarrow$ $\delta(g)=\frac12\delta(x)+\delta(x-1)+\frac12\delta(x-2)$.
+\item \textbf{$|g'(x_n)|$.} גוזרים ומציבים בכל שורש; \textbf{ערך מוחלט}. אם $g$ מכילה $|x|$ — גוזרים בנפרד ל־$x>0$ ול־$x<0$, ובודקים בשורש $x=0$ ששתי הנגזרות החד־צדדיות שוות (אחרת הנוסחה לא חלה). \assaf לכתוב במפורש ש־$g'(x_n)\neq0$ (שורש פשוט).
+\item \textbf{סכימה.} $\int h\,\delta(g)=\sum h(x_n)/|g'(x_n)|$; לרוב טור גאומטרי $\sum_{n\ge1}q^n=\frac{q}{1-q}$. האיבר $n=0$ נספר פעם אחת, $\pm n$ פעמיים.
+\item \textbf{גזירת פונקציה עם קפיצה.} (א) נגזרת רגילה בכל מקום שבו $f$ חלקה. (ב) נקודות חשודות: מכנה מתאפס, $e^{1/x}$, $|x|$, הגדרה למקוטעין, קצה מחזור. (ג) גבולות חד־צדדיים $f(x_k^\pm)$. (ד) מוסיפים $\big[f(x_k^+)-f(x_k^-)\big]\delta(x-x_k)$. \why $f=g+\big[\mheb{קפיצה}\big]\theta(x-x_k)$ עם $g$ רציפה, ו־$\theta'=\delta$. \\
+ \emph{תרגיל קצר (תרגול 2):} $f=x^2\theta(x)$: $f'=2x\theta+x^2\delta=2x\theta$; $f''=2\theta+2x\delta=2\theta$; $\boxed{f'''=2\delta(x)}$ — הקפיצה הראשונה (בגובה $2$) מופיעה ב־$f''$.
+\item \textbf{פונקציה מחזורית.} קפיצה בכל מחזור $\Rightarrow$ ״מסרק״ $\sum_k\delta(x-x_k)$. נגזרות גבוהות: גוזרים את הדלתאות ($\delta^{(m-1)}$); החלק הרגיל נעלם כשהוא פולינום.
+\item \textbf{צפיפות בממדים גבוהים.} כותבים מכפלת דלתאות בקואורדינטות ה״דקות״ (שבהן הגוף מרוכז) כפול פונקציות מדרגה בקואורדינטות ה״רחבות״, ומחלקים בגורמי הסקאלה של הכיוונים הדקים — או פשוט קובעים את הקבוע מ־$\int\rho\dd V=Q$ עם יעקוביאן $r^2\sin\theta$ (כדורי) או $s$ (גלילי). \assaf לכתוב את בדיקת הנרמול.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{שורש כפול:} $\delta(x^2)$ אינו מוגדר (שם $g'=0$). הנוסחה דורשת $g'(x_n)\ne0$.
+\item \warn \textbf{ערך מוחלט:} בלי $|\cdot|$ ב־$g'(x_n)$ מקבלים תרומות שליליות. ב־$e^{|x|}\sin x$: $g'(n\pi)=(-1)^ne^{\pi|n|}$, והסימן מתבטל רק בזכות הערך המוחלט.
+\item \warn \textbf{כיוון הקפיצה:} תמיד ימין פחות שמאל, $f(x_0^+)-f(x_0^-)$. דוגמה: $(|x|)'=\sgn x$ קופץ מ־$-1$ ל־$+1$, ולכן $|x|''=2\delta(x)$. \ $\frac{\dd}{\dd x}\theta(-x)=-\delta(x)$.
+\item \warn $x\delta(x)=0$ אבל $x\delta'(x)=-\delta(x)\ne0$.
+\item \warn \textbf{ממדים:} $[\delta(x)]=1/[x]$; $[\delta^{(3)}]=1/\mheb{אורך}^3$; $\delta(\theta-\theta_0)$ חסרת ממדים — לכן בכדורי מופיע $r^2$ במכנה.
+\item \warn ״גזרו עבור $|x|<\infty$״ = נגזרת \textbf{מוכללת}: חייבים את איבר ה־$\delta$ מהקפיצה. בדיקה: $\int_{-\infty}^\infty f'\dd x=f(\infty)-f(-\infty)$.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2022 מועד א׳, שאלה 1 — \en{2022A-Q1} (מאירסון): $\delta(g(x))$ עם אינסוף שורשים, ונגזרת מוכללת}
+\question א. חשבו את האינטגרל $\displaystyle\int_{-\infty}^{\infty}\delta\big(e^{|x|}\sin x\big)\dd x$. \ ב. גזרו את הפונקציה $f(x)=\big(1+e^{1/x}\big)^{-2}$ כאשר $|x|<\infty$.
+\solution
+\step{א1 — שורשים} $g(x)=e^{|x|}\sin x$. תמיד $e^{|x|}>0$, ולכן $g=0\iff\sin x=0\iff x_n=n\pi$, $n=0,\pm1,\pm2,\dots$ (אינסוף שורשים, גם שליליים).
+\step{א2 — $|g'(x_n)|$} עבור $x>0$: $g'=e^{x}(\sin x+\cos x)$; עבור $x<0$: $g'=e^{-x}(\cos x-\sin x)$. בשורש $\sin n\pi=0$, ולכן בשני המקרים $|g'(x_n)|=e^{\pi|n|}|\cos n\pi|=e^{\pi|n|}$. (ב־$x=0$: $g'(0^+)=g'(0^-)=1$, כלומר $g$ גזירה שם למרות ה־$|x|$, ו־$|g'(0)|=1=e^0$~\ok{}.)
+\step{א3 — הצבה} $\delta(g(x))=\sum_{n\in\mathbb Z}e^{-\pi|n|}\,\delta(x-n\pi)$, וכל $\delta(x-n\pi)$ תורמת $1$:
+\[ \int_{-\infty}^{\infty}\delta(g)\dd x=\sum_{n=-\infty}^{\infty}e^{-\pi|n|}=1+2\sum_{n\ge1}e^{-\pi n}=1+\frac{2e^{-\pi}}{1-e^{-\pi}}=\frac{1+e^{-\pi}}{1-e^{-\pi}} . \]
+(טור גאומטרי עם $q=e^{-\pi}$; כפל מונה ומכנה ב־$e^{\pi/2}$ נותן $\coth\frac\pi2$.)
+\begin{answerbox}
+\[ \boxed{\int_{-\infty}^{\infty}\delta\big(e^{|x|}\sin x\big)\dd x=\frac{e^{\pi}+1}{e^{\pi}-1}=\coth\frac{\pi}{2}\approx1.090} \]
+\end{answerbox}
+\step{ב1 — נגזרת רגילה ($x\neq0$)} כלל השרשרת:
+\[ f'=-2\big(1+e^{1/x}\big)^{-3}\cdot e^{1/x}\cdot\Big(-\frac{1}{x^2}\Big)=\frac{2e^{1/x}}{x^2\big(1+e^{1/x}\big)^3} . \]
+\step{ב2 — גבולות חד־צדדיים ב־$x=0$} $x\to0^+$: $\frac1x\to+\infty$, $e^{1/x}\to\infty$ $\Rightarrow f\to0$. \ $x\to0^-$: $\frac1x\to-\infty$, $e^{1/x}\to0$ $\Rightarrow f\to1$. גודל הקפיצה: $f(0^+)-f(0^-)=0-1=-1$. (הנגזרת הרגילה שואפת ל־$0$ משני הצדדים, כך שאין סינגולריות נוספת.)
+\step{ב3 — כתיבה עם $\theta$} נגדיר $g=f-1$ עבור $x<0$ ו־$g=f$ עבור $x>0$; $g$ רציפה ב־$0$ ו־$f=g+\theta(-x)$. מאחר ש־$\frac{\dd}{\dd x}\theta(-x)=-\delta(x)$ ו־$g'$ היא הנגזרת הרגילה:
+\begin{answerbox}
+\[ \boxed{f'(x)=\frac{2e^{1/x}}{x^2\big(1+e^{1/x}\big)^3}-\delta(x)} \]
+\end{answerbox}
+\selfcheck $\int_{-\infty}^{\infty}f'\dd x=f(+\infty)-f(-\infty)=\frac14-\frac14=0$. אכן, האינטגרל של החלק הרגיל הוא $\big[f\big]_{-\infty}^{0^-}+\big[f\big]_{0^+}^{\infty}=(1-\tfrac14)+(\tfrac14-0)=1$, וה־$-\delta(x)$ תורם $-1$~\ok{}.
+\end{rexample}
+
+\begin{rexample}{מבחן 2007 מועד א׳, שאלה 4 — \en{2007A-Q4}: נגזרות של פונקציית שן־מסור מחזורית}
+\question $f(x)=x$ על $-1<x<1$, מחזורית עם מחזור $2$. חשבו את הנגזרת ה־$m$ של $f$, $m=1,2,\dots$
+\solution
+\step{1 — קפיצות} השיפוע $1$ בכל מקום. בכל $x=2k+1$ ($k\in\mathbb Z$) הפונקציה יורדת מ־$f(x^-)=1$ ל־$f(x^+)=-1$: קפיצה $-1-1=-2$.
+\step{2 — נגזרת ראשונה} לפי הנוסחה: $f'=1+\sum_k(-2)\,\delta(x-2k-1)$.
+\step{3 — נגזרות גבוהות} הקבוע $1$ נעלם בגזירה, וכל דלתא נגזרת:
+\begin{answerbox}
+\[ \boxed{f'(x)=1-2\sum_{k\in\mathbb Z}\delta(x-2k-1),\qquad f^{(m)}(x)=-2\sum_{k\in\mathbb Z}\delta^{(m-1)}(x-2k-1)\ \ (m\ge2)} \]
+\end{answerbox}
+\step{4 — שיטה ב׳ (פורייה)} $f$ אי־זוגית $\Rightarrow$ $b_n=\int_{-1}^1x\sin n\pi x\dd x=\frac{2(-1)^{n+1}}{n\pi}$, כלומר $f=\sum_{n\ge1}\frac{2(-1)^{n+1}}{n\pi}\sin n\pi x$. גזירה איבר־איבר (במובן המוכלל): $f'=\sum_n2(-1)^{n+1}\cos n\pi x$, ובכלל $f^{(m)}=\sum_n\frac{2(-1)^{n+1}}{n\pi}(n\pi)^m\sin\big(n\pi x+\frac{m\pi}{2}\big)$.
+\selfcheck \textbf{התאמה בין השיטות:} מסרק הדלתא $\sum_k\delta(x-2k-1)=\frac12+\sum_{n\ge1}(-1)^n\cos n\pi x$ (מקדמי פורייה של דלתא ב־$x=1$), ולכן $1-2\sum_k\delta=-2\sum(-1)^n\cos n\pi x$ — זהה לשיטה ב׳~\ok{}. \ $\int_{-1}^{1}f'\dd x=2-2=0$ (פונקציה מחזורית)~\ok{}.
+\end{rexample}
+
+\begin{rexample}{תרגיל אימון (לא ממבחן; בסגנון תרגול 2 והרצאות 4–5) — דלתא בקואורדינטות עקומות וייצוג פורייה}
+\question (א) כתבו את צפיפות המטען $\rho$ של טבעת דקה ברדיוס $a$ במישור $z=0$ עם מטען כולל $Q$, בקואורדינטות גליליות ובכדוריות. (ב) אותו דבר לדיסקה ברדיוס $R$ עם צפיפות משטחית $\sigma_0$. (ג) הראו ש־$\int_{-\infty}^{\infty}e^{ikx}\dd k=2\pi\delta(x)$.
+\solution
+\step{א — גלילי} הטבעת מרוכזת ב־$s=a$ וב־$z=0$ (שני כיוונים ״דקים״) ומפוזרת אחיד ב־$\varphi$. ניחוש: $\rho=C\,\delta(s-a)\delta(z)$. נרמול עם $\dd V=s\dd s\dd\varphi\dd z$:
+\[ Q=\int_0^{2\pi}\!\!\int_{-\infty}^{\infty}\!\int_0^\infty C\delta(s-a)\delta(z)\,s\dd s\dd z\dd\varphi=C\cdot a\cdot1\cdot2\pi\ \Rightarrow\ C=\frac{Q}{2\pi a} . \]
+\step{א — כדורי} כאן הכיוונים הדקים הם $r=a$ ו־$\theta=\frac\pi2$: $\rho=C'\delta(r-a)\delta(\theta-\frac\pi2)$. עם $\dd V=r^2\sin\theta\dd r\dd\theta\dd\varphi$: $Q=C'\cdot a^2\cdot\sin\frac\pi2\cdot2\pi\Rightarrow C'=\frac{Q}{2\pi a^2}$.
+\step{ב — דיסקה} גלילי: $\rho=\sigma_0\delta(z)\theta(R-s)$ (הכיוון הדק היחיד הוא $z$, ו־$h_z=1$). כדורי: המישור $z=r\cos\theta=0$ הוא $\theta=\frac\pi2$; לפי נוסחת ההרכבה עם $g(\theta)=r\cos\theta$, $|g'(\frac\pi2)|=r$: $\ \delta(z)=\frac{\delta(\theta-\frac\pi2)}{r}$. לכן $\rho=\frac{\sigma_0}{r}\delta(\theta-\frac\pi2)\theta(R-r)$. בדיקה: $\int\rho\dd V=\sigma_0\cdot2\pi\int_0^Rr\dd r=\sigma_0\pi R^2$~\ok{}.
+\step{ג — ייצוג פורייה} האינטגרל לא מתכנס במובן הרגיל; מכפילים בגורם מרסן $e^{-\varepsilon|k|}$ ושולחים $\varepsilon\to0^+$:
+\[ \int_{-\infty}^{\infty}e^{ikx-\varepsilon|k|}\dd k=\int_0^\infty e^{-(\varepsilon-ix)k}\dd k+\int_0^\infty e^{-(\varepsilon+ix)k}\dd k=\frac{1}{\varepsilon-ix}+\frac{1}{\varepsilon+ix}=\frac{2\varepsilon}{x^2+\varepsilon^2} . \]
+זו פונקציה שגובהה $\frac2\varepsilon\to\infty$ ב־$x=0$, שואפת ל־$0$ לכל $x\ne0$, ושטחה $\int\frac{2\varepsilon}{x^2+\varepsilon^2}\dd x=2\big[\arctan\frac x\varepsilon\big]_{-\infty}^{\infty}=2\pi$ לכל $\varepsilon$. לכן הגבול הוא $2\pi\delta(x)$.
+\begin{answerbox}
+\[ \boxed{\begin{aligned}&\rho_{\mheb{טבעת}}=\frac{Q}{2\pi a}\delta(s-a)\delta(z)=\frac{Q}{2\pi a^2}\delta(r-a)\delta\big(\theta-\tfrac\pi2\big),\\ &\rho_{\mheb{דיסקה}}=\sigma_0\delta(z)\theta(R-s)=\frac{\sigma_0}{r}\delta\big(\theta-\tfrac\pi2\big)\theta(R-r),\qquad \int_{-\infty}^{\infty} e^{ikx}\dd k=2\pi\delta(x)\end{aligned}} \]
+\end{answerbox}
+\selfcheck ממדים: $[Q\delta(s-a)\delta(z)/a]=\mheb{מטען}/\mheb{אורך}^3$~\ok{}; בכדורי $\delta(\theta)$ חסרת ממדים ו־$\frac{1}{a^2}\delta(r-a)$ נותן $1/\mheb{אורך}^3$~\ok{}. \ כל הנרמולים ואינטגרל הלורנציאן אומתו בסימפיי. \ שימוש: גורמי הסקאלה — \rref{47}, פוטנציאל טבעת/דיסקה על הציר — \rref{12}.
+\end{rexample}
+
+\textbf{מבחנים נוספים מאותו סוג.}
+\begin{center}\small
+\begin{tabular}{|p{0.25\linewidth}|p{0.36\linewidth}|p{0.30\linewidth}|}\hline
+\thead{שאלה} & \thead{מה שונה} & \thead{תשובה / הפניה}\\\hline
+המדריך המאוחד & $\int_{-\infty}^\infty e^{-x}\delta(x^2-4)\dd x$ & שורשים $\pm2$, $|g'|=4$: $\ \frac{e^{-2}+e^{2}}{4}=\frac12\cosh2$\\\hline
+\en{2021B-Q3} & נתון שפה $\delta'(x-L)-\delta'(x+L)$ בחצי מישור & \rref{11}\\\hline
+\en{2017B-Q4}, \en{2021A-Q3} & מקור $\delta'(x)$, $\delta''(x)$ במשוואת החום & \rref{18}, \eref{22.3}\\\hline
+\en{2019A-Q3}, \en{2021B-Q4}, \en{2017A-Q4} & מקור $\delta(x)$ בקטע סופי & \eref{22.4}, \rref{18}\\\hline
+\en{2016A-Q3}, \en{2018A-Q3} & מיתר עם עומס נקודתי $\delta$ & \rref{28}\\\hline
+\en{2010B-Q2}, \en{2018B-Q1} & גרין על הישר ($\delta$ באגף ימין) & \rref{39}\\\hline
+\end{tabular}
+\end{center}

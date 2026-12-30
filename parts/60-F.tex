@@ -1,0 +1,698 @@
+% ============================================================
+%  60-F — אשכול ו׳: משוואות אינטגרליות (מתכונים 42–46)
+% ============================================================
+\providecommand{\Lap}{\mathcal{L}}
+\cluster{ו׳}{משוואות אינטגרליות}
+
+משוואה שבה הפונקציה הנעלמת מופיעה \textbf{מתחת לסימן האינטגרל}. אצל אסף זה כמעט תמיד סעיף ב׳ של השאלה האחרונה (\en{2023A}, \en{2023B}, \en{2025A}, \en{2025B}), ותמיד אחד משלושה סוגים: (1) \textbf{פרדהולם עם גרעין מנוון (פריק)} — הופכים למערכת אלגברית; (2) \textbf{טור נוימן} עד סדר $\lambda^2$ והשוואה לפיתוח טיילור של הפתרון המדויק; (3) \textbf{וולטרה} (גבול עליון $x$) — גוזרים ומקבלים מד״ר מסדר ראשון. אלה שאלות קצרות וטכניות ששוות הרבה נקודות: כל העבודה היא לא לטעות באלגברה.
+
+\subsubsection*{סיווג בארבע שאלות (עושים בתחילת כל שאלה)}
+הצורה הכללית (סימוני התרגול): $\ \lambda\int_a^b K(x,y)f(y)\dd y+g(x)=h(x)f(x)$. כאן $K$ הוא ה\textbf{גרעין}, $g$ האיבר החופשי, $f$ הנעלמת, $\lambda$ פרמטר.
+\begin{enumerate}
+\item \textbf{גבולות.} שני גבולות קבועים ($a,b$, גם $\pm\infty$) — \textbf{פרדהולם}. גבול עליון משתנה $x$ — \textbf{וולטרה}.
+\item \textbf{סוג.} $f$ מופיעה \emph{רק} מתחת לאינטגרל ($h=0$) — \textbf{סוג ראשון}. $f$ מופיעה גם בחוץ ($h\ne0$) — \textbf{סוג שני}; אז מחלקים ב־$h(x)$ ומגיעים לצורה התקנית $f(x)=g(x)+\lambda\int_a^bK(x,y)f(y)\dd y$ (עם $g\to g/h$, $K\to K/h$).
+\item \textbf{הומוגנית?} $g\equiv0$ — הומוגנית: תמיד יש $f=0$, ושואלים לאילו $\lambda$ יש פתרון לא טריוויאלי. $g\ne0$ — אי־הומוגנית.
+\item \textbf{האם הגרעין מנוון?} כלומר סכום \emph{סופי} $K(x,y)=\sum_{i=1}^N\varphi_i(x)\psi_i(y)$. המספר $N$ הוא מספר הנעלמים במערכת האלגברית.
+\end{enumerate}
+
+\begin{tipbox}
+\textbf{עץ החלטה מהיר.}
+הגבול העליון הוא $x$ והגרעין מכפלה $p(x)q(y)$ (למשל $(x/y)^n$)? $\Rightarrow$ \rref{44}.\quad
+הגבול העליון $x$ והגרעין תלוי רק בהפרש $x-t$ (כולל $\frac{1}{\sqrt{x-t}}$)? $\Rightarrow$ \rref{46}.\quad
+גבולות קבועים, גרעין מנוון, $g\ne0$ (״פתרו״, ״האם קיים פתרון לכל $\lambda$״, ״טור נוימן״, ״$\lambda\ll1$״)? $\Rightarrow$ \rref{42}.\quad
+אותו דבר עם $g=0$ (״ערכים עצמיים״)? $\Rightarrow$ \rref{43}.\quad
+אינטגרל על כל הישר $\int_{-\infty}^{\infty}$ וגרעין $K(x-y)$? $\Rightarrow$ \rref{45}.
+\end{tipbox}
+
+\subsubsection*{טבלת פירוק גרעינים (איך מזהים גרעין מנוון)}
+\begin{center}\small
+\begin{tabular}{|c|c|c|}\hline
+\thead{הגרעין} & \thead{הפירוק $\sum\varphi_i(x)\psi_i(y)$} & \thead{$N$}\\\hline
+$xy^2,\quad x^{3/2}\sqrt y,\quad \frac{x^2}{y^2}$ & כבר מכפלה: $\varphi=x,\ \psi=y^2$ וכו׳ & 1\\\hline
+$e^{x+y},\quad e^{x^2-t^2}$ & $e^x\cdot e^y,\quad e^{x^2}\cdot e^{-t^2}$ & 1\\\hline
+$\frac{1+3r'}{1+3r}$ & $\frac{1}{1+3r}\cdot(1+3r')$ & 1\\\hline
+$1+xy,\quad x^{1/3}+y^{1/3}$ & $1\cdot1+x\cdot y,\quad x^{1/3}\cdot1+1\cdot y^{1/3}$ & 2\\\hline
+$\cos(x-y)$ & $\cos x\cos y+\sin x\sin y$ & 2\\\hline
+$\cos(x+y)$ & $\cos x\cos y-\sin x\sin y$ & 2\\\hline
+$\sin(x-y)$ & $\sin x\cos y-\cos x\sin y$ & 2\\\hline
+$\sin(x+y)$ & $\sin x\cos y+\cos x\sin y$ & 2\\\hline
+$(x+y)^2,\quad (x-y)^2$ & $x^2\cdot1\pm2x\cdot y+1\cdot y^2$ & 3\\\hline
+$\cos^2(x-y)$ & $\frac12+\frac12\cos2x\cos2y+\frac12\sin2x\sin2y$ & 3\\\hline
+$e^{xy},\ \sin(xy),\ \frac{1}{1+(x-y)^2},\ e^{-|x-y|},\ \min(x,y)$ & \textbf{לא מנוון} (טור אינסופי או גרעין ״שבור״) & $\infty$\\\hline
+\end{tabular}
+\end{center}
+\warn \textbf{טרמינולוגיה.} במשוואות אינטגרליות ״ערך עצמי״ הוא ה־$\lambda$ שעבורו $f=\lambda\int Kf$ פתירה לא טריוויאלית. זה \emph{ההופכי} של הערך העצמי $\mu$ של האופרטור ($\int Kf=\mu f$): $\lambda=1/\mu$. לכן $\lambda=0$ לעולם אינו ערך עצמי, ולגרעין מנוון מדרגה $N$ יש לכל היותר $N$ ערכים עצמיים.
+
+\subsubsection*{מפת האשכול: כל שאלות המבחן}
+\begin{center}\small
+\begin{tabular}{|c|p{62mm}|c|p{58mm}|}\hline
+\thead{מבחן} & \thead{המשוואה (בקיצור)} & \thead{מתכון} & \thead{תשובה סופית}\\\hline
+\en{2025A-Q5} (אסף) & $f=x+\lambda\int_0^1xy^2f\dd y$: נוימן עד $\lambda^2$, מדויק, השוואה & \rrefs{42} & $f=\frac{4x}{4-\lambda}\approx x\left(1+\frac\lambda4+\frac{\lambda^2}{16}\right)$\\\hline
+\en{2023A-Q4b} (אסף) & $\frac{f}{\sqrt x}=\frac{1}{\sqrt x}+\lambda\int_0^1x\sqrt y\,f\dd y$: מדויק ואז נוימן & \rrefs{42} & $f=1+\frac{2\lambda x^{3/2}}{3-\lambda}$; אין פתרון ב־$\lambda=3$\\\hline
+\en{2021B-Q1} & $\varphi=f(x)+\lambda\int_0^1e^{x^2-t^2}\varphi\dd t$ & \rrefs{42} & $\varphi=f+\frac{\lambda e^{x^2}}{1-\lambda}\int_0^1e^{-t^2}f\dd t$\\\hline
+\en{2018A-Q2} & $\varphi=1+\lambda\int_0^\pi\cos(x+t)\varphi\dd t$ & \rrefs{42} & $\varphi=1-\frac{4\lambda\sin x}{2+\pi\lambda}$; מקרי $\lambda=\pm\frac2\pi$\\\hline
+\en{2020B-Q2} & $f=\lambda\int_{-1}^1(x-y)^2f\dd y$ & \rrefs{43} & $\lambda_1=-\frac34$: $x$;\ \ $\lambda_{2,3}=\frac38(-5\pm3\sqrt5)$: $1\pm\sqrt5x^2$\\\hline
+\en{2022B-Q1} & $f(\vb x)=\lambda\iint_{|\vb x'|<R}\frac{1+3|\vb x'|}{1+3|\vb x|}f(\vb x')\dd^2x'$ & \rrefs{43} & $\lambda=\frac{1}{\pi R^2}$, $f=\frac{C}{1+3r}$\\\hline
+\en{2025B-Q5b} (אסף) & $u=x^2+\int_0^x\left(\frac xy\right)^2u\dd y$ & \rrefs{44} & $u=x^2e^x$\\\hline
+\en{2023B-Q4b} (אסף) & $u=x+\int_0^x\frac xy\,u\dd y$ & \rrefs{44} & $u=xe^x$\\\hline
+\en{2020A-Q3} & $Cf=\frac{1}{1+(x/\sigma_1)^2}+\int_{-\infty}^{\infty}\frac{f(y)\dd y}{1+((y-x)/\sigma_2)^2}$ & \rrefs{45} & ב־$C=0$: $f=-\frac{\sigma_1}{\sigma_2}\frac{(\sigma_1-\sigma_2)/\pi}{x^2+(\sigma_1-\sigma_2)^2}$\\\hline
+\end{tabular}
+\end{center}
+
+% ============================================================
+\recipe{42}{פרדהולם אי־הומוגנית עם גרעין מנוון: $\Delta(\lambda)$, קרמר ואלטרנטיבת פרדהולם + טור נוימן}
+% ============================================================
+\begin{rtrigger}
+רואים $f(x)=g(x)+\lambda\int_a^bK(x,y)f(y)\dd y$ עם \textbf{גבולות קבועים}, איבר חופשי $g\not\equiv0$, וגרעין שהוא סכום סופי של מכפלות $\varphi_i(x)\psi_i(y)$ (אולי רק אחרי פתיחת סוגריים או זהות טריגונומטרית). הניסוח: ״פתרו במדויק״, ״האם קיים פתרון לכל $\lambda$?״, ״פתרו בשיטת טור נוימן עד סדר שני ב־$\lambda\ll1$״, ״הראו שמתלכד עם פיתוח טיילור״.
+
+אם אין איבר חופשי ($g=0$, ״ערכים עצמיים״) $\Rightarrow$ \rref{43}. אם הגבול העליון הוא $x$ $\Rightarrow$ \rref{44} או \rref{46}. אם $\int_{-\infty}^\infty K(x-y)\dots$ $\Rightarrow$ \rref{45}.
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{1. גרעין מנוון $\Rightarrow$ צורת הפתרון ידועה עד כדי $N$ מספרים.} עם $K=\sum_{i=1}^N\varphi_i(x)\psi_i(y)$:
+\begin{keyformula}
+\[ A_i\equiv\int_a^b\psi_i(y)f(y)\dd y\ \ (\mheb{מספרים}),\qquad f(x)=g(x)+\lambda\sum_{i=1}^NA_i\varphi_i(x). \]
+\[ (I-\lambda M)\vec A=\vec c,\qquad M_{ij}=\int_a^b\psi_i(x)\varphi_j(x)\dd x,\quad c_i=\int_a^b\psi_i(x)g(x)\dd x,\qquad \Delta(\lambda)=\det(I-\lambda M). \]
+\end{keyformula}
+\textbf{2. המקרה $N=1$ (הנפוץ ביותר), $K=\varphi(x)\psi(y)$:}
+\begin{keyformula}
+\[ M=\int_a^b\psi\varphi\dd x,\qquad c=\int_a^b\psi g\dd x,\qquad A=\frac{c}{1-\lambda M},\qquad f(x)=g(x)+\frac{\lambda c}{1-\lambda M}\,\varphi(x). \]
+ערך עצמי יחיד $\lambda_1=1/M$. ב־$\lambda=\lambda_1$: אם $c\ne0$ — אין פתרון; אם $c=0$ — $f=g+C\varphi$ לכל $C$.
+\end{keyformula}
+\textbf{3. המקרה $N=2$ — כלל קרמר.} המערכת היא
+$(1-\lambda M_{11})A_1-\lambda M_{12}A_2=c_1$,\ \ $-\lambda M_{21}A_1+(1-\lambda M_{22})A_2=c_2$, ולכן
+\[ \begin{aligned}\Delta&=(1-\lambda M_{11})(1-\lambda M_{22})-\lambda^2M_{12}M_{21},\\
+A_1&=\frac{\Delta_1}{\Delta}=\frac{c_1(1-\lambda M_{22})+\lambda M_{12}c_2}{\Delta},\qquad
+A_2=\frac{\Delta_2}{\Delta}=\frac{c_2(1-\lambda M_{11})+\lambda M_{21}c_1}{\Delta}.\end{aligned} \]
+($\Delta_i$ היא הדטרמיננטה שבה העמודה ה־$i$ הוחלפה ב־$\vec c$.)
+
+\textbf{4. אלטרנטיבת פרדהולם.}
+\begin{itemize}
+\item $\Delta(\lambda)\ne0$: פתרון \textbf{יחיד} (לכל $g$).
+\item $\Delta(\lambda)=0$ (אלה הערכים העצמיים $\lambda_k$ של המשוואה ההומוגנית): מציבים את $\lambda_k$ במערכת. יצאה \textbf{סתירה} (כמו $0\cdot A=\frac23$) — \textbf{אין פתרון}. יצא $0=0$ — \textbf{אינסוף פתרונות}: פתרון פרטי ועוד קבוע שרירותי כפול הפונקציה העצמית.
+\item הניסוח הכללי: ב־$\lambda=\lambda_k$ יש פתרון אם ורק אם $\int_a^bg(x)\tilde\psi(x)\dd x=0$ לכל פונקציה עצמית $\tilde\psi$ של המשוואה \emph{המשוחלפת} $\tilde\psi(x)=\lambda\int_a^bK(y,x)\tilde\psi(y)\dd y$. לגרעין סימטרי $\tilde\psi$ היא הפונקציה העצמית עצמה. ב־$N=1$: $\tilde\psi=\psi$, והתנאי הוא $c=0$.
+\end{itemize}
+
+\textbf{5. טור נוימן (פתרון בחזקות של $\lambda$).} עובד לכל גרעין, לא רק מנוון:
+\begin{keyformula}
+\[ f^{(0)}=g,\qquad f^{(n+1)}(x)=g(x)+\lambda\int_a^bK(x,y)f^{(n)}(y)\dd y \qquad(f^{(2)}\ \mheb{היא התשובה ״עד סדר שני״}) \]
+\[ f(x)=g(x)+\lambda\int_a^bK(x,y)g(y)\dd y+\lambda^2\int_a^b\!\!\int_a^bK(x,y)K(y,z)g(z)\dd z\dd y+O(\lambda^3). \]
+\end{keyformula}
+שקול: $f=\sum_n\lambda^nf_n$ עם $f_0=g$, $f_n(x)=\int_a^bK(x,y)f_{n-1}(y)\dd y$ (זה הסימון בדף הנוסחאות).
+
+\textbf{6. התכנסות.} הטור מתכנס בוודאות אם $|\lambda|\,\|K\|<1$, כאשר $\|K\|^2=\int_a^b\!\int_a^b|K(x,y)|^2\dd x\dd y$; או (חסם גס יותר) אם $|\lambda|M_0(b-a)<1$ כאשר $|K|\le M_0$. רדיוס ההתכנסות \emph{המדויק} הוא $|\lambda_1|$ — הערך העצמי הקטן ביותר בערכו המוחלט (שם הפתרון המדויק מתפוצץ). ל־$N=1$: $|\lambda|<1/|M|$.
+
+\textbf{7. טור הנדסי להשוואה:} $\dfrac{1}{1-q}=1+q+q^2+O(q^3)$ עבור $|q|<1$. למשל $\dfrac{\lambda}{4-\lambda}=\dfrac\lambda4\cdot\dfrac{1}{1-\lambda/4}=\dfrac\lambda4+\dfrac{\lambda^2}{16}+\dots$ (עוד פיתוחים: \tref{series}).
+
+\textbf{8. אינטגרלים שחוזרים כל הזמן:} $\int_0^1y^n\dd y=\frac{1}{n+1}$ (גם ל־$n$ לא שלם: $\int_0^1\sqrt y\dd y=\frac23$).\ \ $\int_0^\pi\sin=2$, $\int_0^\pi\cos=0$, $\int_0^\pi\sin^2=\int_0^\pi\cos^2=\frac\pi2$, $\int_0^\pi\sin\cos=0$. על קטע סימטרי $[-1,1]$: אינטגרל של חזקה אי־זוגית מתאפס, ו־$\int_{-1}^1y^{2m}\dd y=\frac{2}{2m+1}$.
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{צורה תקנית.} אם $f$ מוכפלת בפונקציה $h(x)$ (כמו $\frac{f(x)}{\sqrt x}$) — מחלקים בה את \emph{כל} המשוואה, ורק אז קוראים מי $g$ ומי $K$. \why כל הנוסחאות (וגם טור נוימן) מנוסחות עבור $f=g+\lambda\int Kf$.
+\item \textbf{פירוק הגרעין.} כותבים $K=\sum\varphi_i(x)\psi_i(y)$ (טבלת הפירוקים בפתיחת האשכול). מאחדים איברים עם אותה $\varphi_i$ כדי ש־$N$ יהיה מינימלי.
+\item \textbf{הגדרת הקבועים.} מוציאים את $\varphi_i(x)$ מחוץ לאינטגרל ומסמנים את מה שנשאר באות: $A_i=\int_a^b\psi_i(y)f(y)\dd y$. כותבים $f(x)=g(x)+\lambda\sum A_i\varphi_i(x)$. \why האינטגרל הוא על $y$, ולכן כל פונקציה של $x$ בלבד יוצאת החוצה; מה שנשאר הוא אינטגרל מסוים — \emph{מספר} שאינו תלוי ב־$x$. \assaf לכתוב במפורש ״$A$ הוא קבוע שאינו תלוי ב־$x$״.
+\item \textbf{הצבה בהגדרה.} מציבים את צורת הפתרון (עם $y$ במקום $x$!) בתוך ההגדרה של כל $A_i$, ומחשבים את האינטגרלים. מתקבלות $N$ משוואות לינאריות ב־$A_1,\dots,A_N$.
+\item \textbf{פתרון המערכת.} ל־$N=1$: משוואה אחת, $A(1-\lambda M)=c$. ל־$N=2$: מחשבים $\Delta(\lambda)$ ופותרים בקרמר (חומרי גלם 3) או בהצבה. מציבים את $A_i$ חזרה בצורת הפתרון.
+\item \textbf{הערכים הבעייתיים.} פותרים $\Delta(\lambda)=0$. לכל שורש $\lambda_k$ מציבים אותו במערכת משלב 4 ורואים: סתירה (אין פתרון) או $0=0$ (אינסוף פתרונות, קבוע שרירותי). \assaf זו התשובה ל״האם קיים פתרון לכל $\lambda$?״ — לכתוב אותה במפורש, עם הנימוק ($0\cdot A=c\ne0$).
+\item \textbf{טור נוימן (אם נשאל).} $f^{(0)}=g$; מציבים באגף ימין ומקבלים $f^{(1)}$; מציבים שוב ומקבלים $f^{(2)}$. עוצרים בסדר המבוקש. \why כל הצבה מוסיפה חזקה אחת של $\lambda$, כי האינטגרל מוכפל ב־$\lambda$.
+\item \textbf{השוואה לטיילור (אם נשאל).} מפתחים את הפתרון המדויק בחזקות $\lambda$ בעזרת הטור ההנדסי, ומראים שהמקדמים של $\lambda^0,\lambda^1,\lambda^2$ זהים לאלה של נוימן. \assaf לכתוב את שני הפיתוחים זה מתחת לזה ולציין ״מתלכדים עד הסדר הנדרש״.
+\item \textbf{תחום התכנסות (אם נשאל).} $|\lambda|<|\lambda_1|$; או התנאי המספיק $|\lambda|\,\|K\|<1$.
+\item \textbf{בדיקה.} מציבים את $f$ באגף ימין, מחשבים את האינטגרל, ומוודאים שחוזר $f$. ב־$\lambda=0$ חייב לצאת $f=g$.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{לשכוח לבודד את $f$} (\en{2023A}): ב־$\frac{f}{\sqrt x}=\frac{1}{\sqrt x}+\dots$ אסור לקחת $g=\frac{1}{\sqrt x}$ ו־$K=x\sqrt y$. כופלים ב־$\sqrt x$: $g=1$, $K=x^{3/2}\sqrt y$.
+\item \warn בתוך האינטגרל המשתנה הוא $y$: מציבים $f(y)=g(y)+\lambda\sum A_i\varphi_i(y)$, לא $f(x)$.
+\item \warn הפתרון הוא תמיד $g$ ועוד צירוף של ה־$\varphi_i(x)$. אם הופיעה פונקציה אחרת של $x$ — יש טעות.
+\item \warn סימן בפירוק: $\cos(x+y)$ עם מינוס, $\cos(x-y)$ עם פלוס.
+\item \warn לא לשכוח לענות על ״האם קיים פתרון לכל $\lambda$״. התשובה כמעט תמיד: לא — בערך העצמי. אבל לבדוק: ייתכן ערך עצמי שבו יש \emph{אינסוף} פתרונות (\en{2018A}: $\lambda=\frac2\pi$).
+\item \warn ״עד סדר שני״ פירושו כולל האיבר $\lambda^2$. ״עד סדר ראשון״ (\en{2023A}) — מספיק $f^{(1)}$, אבל חישוב $f^{(2)}$ הוא שורה אחת נוספת ומראה שליטה.
+\item \tip בגרעין מדרגה 1 היחס בין איברים עוקבים בטור נוימן קבוע ושווה $\lambda M$: הטור הנדסי, וסכומו הוא בדיוק הפתרון המדויק. זו בדיקה מיידית של שני הסעיפים.
+\item \tip \textbf{גרעין לא מנוון} (למשל $e^{xy}$ על $[0,1]$, $g=1$): אין פתרון מדויק פשוט, אבל נוימן עובד: $f^{(1)}=1+\lambda\int_0^1e^{xy}\dd y=1+\lambda\frac{e^x-1}{x}$. זו התשובה ״עד $O(\lambda)$״.
+\item \textbf{משפט מוכן להעתקה (התכנסות):} ״טור נוימן הוא פיתוח טיילור של הפתרון המדויק סביב $\lambda=0$. הפתרון המדויק סינגולרי ב־$\lambda=\lambda_1$ (הערך העצמי), ולכן הטור מתכנס רק עבור $|\lambda|<|\lambda_1|$; בפרט עבור $\lambda\ll1$.״
+\item \textbf{וולטרה:} שם טור נוימן מתכנס \emph{לכל} $\lambda$ (אין ערכים עצמיים), כי הגרעינים החוזרים חסומים ב־$\frac{M_0^n(x-a)^{n-1}}{(n-1)!}$. ראו \rref{44}.
+\item \textbf{רזולבנטה (אם יופיע המונח):} $K_1=K$, $K_n(x,y)=\int_a^bK(x,z)K_{n-1}(z,y)\dd z$, $R(x,y;\lambda)=\sum_{n\ge1}\lambda^{n-1}K_n$, ואז $f=g+\lambda\int_a^bR\,g\dd y$. לגרעין מדרגה 1: $K_n=M^{n-1}K$ ולכן $R=\frac{K}{1-\lambda M}$.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2025 מועד א׳, שאלה 5 (אסף) — \en{2025A-Q5}}
+\question (א) פתרו את המשוואה האינטגרלית $f(x)=x+\lambda\int_0^1xy^2f(y)\dd y$ בשיטת טור נוימן, עד סדר שני ב־$\lambda\ll1$.\ \ (ב) פתרו את המשוואה באופן מדויק, פתחו בחזקות של $\lambda\ll1$ עד סדר שני, והראו התאמה ל־(א).
+\solution
+\step{0 (זיהוי)} גבולות קבועים $\Rightarrow$ פרדהולם; $f$ גם בחוץ $\Rightarrow$ סוג שני, וכבר בצורה תקנית. $g(x)=x$, $K=xy^2$ מנוון מדרגה 1: $\varphi(x)=x$, $\psi(y)=y^2$.
+
+\textbf{סעיף (א): טור נוימן.}
+\step{1} $f^{(0)}(x)=g(x)=x$.
+\step{2} מציבים $f^{(0)}(y)=y$ באגף ימין, ומוציאים את $x$ מהאינטגרל (הוא לא תלוי ב־$y$):
+\[ f^{(1)}(x)=x+\lambda x\int_0^1y^2\cdot y\dd y=x+\lambda x\cdot\frac14=x\left(1+\frac\lambda4\right). \]
+\step{3} מציבים $f^{(1)}(y)=y\left(1+\frac\lambda4\right)$; הסוגריים הם מספר ויוצאים מהאינטגרל:
+\[ f^{(2)}(x)=x+\lambda x\left(1+\frac\lambda4\right)\int_0^1y^3\dd y=x+\frac{\lambda x}{4}\left(1+\frac\lambda4\right)=x\left(1+\frac\lambda4+\frac{\lambda^2}{16}\right). \]
+\begin{answerbox}\[ \boxed{f(x)\approx x\left(1+\frac{\lambda}{4}+\frac{\lambda^2}{16}\right)+O(\lambda^3)} \]\end{answerbox}
+
+\textbf{סעיף (ב): פתרון מדויק.}
+\step{4} מסמנים $A=\int_0^1y^2f(y)\dd y$ (מספר שאינו תלוי ב־$x$). אז $f(x)=x+\lambda Ax=x(1+\lambda A)$.
+\step{5} מציבים $f(y)=y(1+\lambda A)$ בהגדרת $A$:
+\[ A=\int_0^1y^2\cdot y(1+\lambda A)\dd y=\frac{1+\lambda A}{4}\ \Longrightarrow\ 4A=1+\lambda A\ \Longrightarrow\ A(4-\lambda)=1\ \Longrightarrow\ A=\frac{1}{4-\lambda}\quad(\lambda\ne4). \]
+\step{6} מציבים חזרה:
+\[ f(x)=x\left(1+\frac{\lambda}{4-\lambda}\right)=x\cdot\frac{4-\lambda+\lambda}{4-\lambda}=\frac{4x}{4-\lambda}=\frac{x}{1-\lambda/4}. \]
+\step{7 (פיתוח והשוואה)} עם $q=\frac\lambda4$ בטור ההנדסי: $\frac{1}{1-\lambda/4}=1+\frac\lambda4+\frac{\lambda^2}{16}+O(\lambda^3)$, ולכן
+\[ f(x)=x\left(1+\frac\lambda4+\frac{\lambda^2}{16}\right)+O(\lambda^3). \]
+המקדמים של $\lambda^0,\lambda^1,\lambda^2$ זהים לאלה של סעיף (א) — הפתרונות מתלכדים עד סדר שני.
+\begin{answerbox}\[ \boxed{f(x)=\frac{4x}{4-\lambda}}\qquad(\lambda\ne4) \]\end{answerbox}
+\step{8 (הערות לניקוד מלא)} ב־$\lambda=4$ המשוואה לקבוע היא $0\cdot A=1$ — סתירה, אין פתרון. במונחי חומרי גלם 2: $M=\int_0^1y^2\cdot y\dd y=\frac14$, $\lambda_1=1/M=4$, $c=\int_0^1y^2\cdot y\dd y=\frac14\ne0$. טור נוימן מתכנס רק עבור $|\lambda|<4$. התנאי המספיק: $\|K\|=\left(\int_0^1x^2\dd x\int_0^1y^4\dd y\right)^{1/2}=\frac{1}{\sqrt{15}}$, כלומר $|\lambda|<\sqrt{15}\approx3.87$ — מעט חלש מהרדיוס האמיתי 4.
+\selfcheck הצבה: $x+\lambda x\int_0^1y^2\frac{4y}{4-\lambda}\dd y=x+\frac{\lambda x}{4-\lambda}=\frac{4x}{4-\lambda}$ \checkmark.\ \ $\lambda=0$: $f=x=g$ \checkmark.\ \ יחס איברים עוקבים בנוימן $=\frac\lambda4=\lambda M$ \checkmark.
+\end{rexample}
+
+\begin{rexample}{מבחן 2023 מועד א׳, שאלה 4ב (אסף) — \en{2023A-Q4b}}
+\question נתונה המשוואה האינטגרלית $\dfrac{f(x)}{\sqrt x}=\dfrac{1}{\sqrt x}+\lambda\displaystyle\int_0^1x\sqrt y\,f(y)\dd y$.\ \ (i) פתרו את המשוואה ומצאו את $f(x)$. האם קיים פתרון לכל $\lambda$?\ \ (ii) פתרו בגבול $\lambda\ll1$ באמצעות טור נוימן, והראו שהטור מתלכד עם פיתוח טיילור של התוצאה ב־(i) עד סדר ראשון ב־$\lambda$.
+\solution
+\step{0 (זיהוי)} גבולות קבועים $\Rightarrow$ פרדהולם. $f$ גם מחוץ לאינטגרל, מוכפלת ב־$h(x)=\frac{1}{\sqrt x}$ $\Rightarrow$ סוג שני שאינו בצורה תקנית.
+\step{1 (צורה תקנית)} כופלים את שני האגפים ב־$\sqrt x$:
+\[ f(x)=1+\lambda\,x^{3/2}\int_0^1\sqrt y\,f(y)\dd y. \]
+כעת $g=1$ והגרעין $K=x^{3/2}\sqrt y$ מנוון מדרגה 1: $\varphi(x)=x^{3/2}$, $\psi(y)=\sqrt y$.
+
+\textbf{סעיף (i).}
+\step{2} מסמנים $A=\int_0^1\sqrt y\,f(y)\dd y$ (קבוע). אז $f(x)=1+\lambda Ax^{3/2}$.
+\step{3} מציבים $f(y)=1+\lambda Ay^{3/2}$ בהגדרת $A$:
+\[ A=\int_0^1\sqrt y\left(1+\lambda Ay^{3/2}\right)\dd y=\int_0^1y^{1/2}\dd y+\lambda A\int_0^1y^{2}\dd y=\frac23+\frac{\lambda A}{3}. \]
+\step{4} $A\left(1-\frac\lambda3\right)=\frac23$; כופלים ב־3: $A(3-\lambda)=2$, ולכן $A=\frac{2}{3-\lambda}$ בתנאי ש־$\lambda\ne3$. מציבים:
+\[ f(x)=1+\frac{2\lambda}{3-\lambda}\,x^{3/2}. \]
+\step{5 (האם יש פתרון לכל $\lambda$?)} לא. ב־$\lambda=3$ המשוואה לקבוע היא $0\cdot A=2$: סתירה, ולכן \textbf{אין פתרון}. במונחי אלטרנטיבת פרדהולם: $M=\int_0^1\psi\varphi\dd y=\int_0^1y^2\dd y=\frac13$, ולכן $\lambda_1=1/M=3$ הוא הערך העצמי של ההומוגנית (פונקציה עצמית $x^{3/2}$); תנאי הפתירות $c=\int_0^1\sqrt y\cdot1\dd y=\frac23=0$ אינו מתקיים.
+\begin{answerbox}\[ \boxed{f(x)=1+\frac{2\lambda\,x^{3/2}}{3-\lambda}}\qquad(\lambda\ne3) \]
+עבור $\lambda=3$ אין פתרון.\end{answerbox}
+
+\textbf{סעיף (ii): טור נוימן} (על הצורה התקנית של צעד 1!).
+\step{6} $f^{(0)}=g=1$.\quad $f^{(1)}(x)=1+\lambda x^{3/2}\int_0^1\sqrt y\cdot1\dd y=1+\frac{2\lambda}{3}x^{3/2}$.
+\step{7 (סדר שני, מעבר לנדרש)} $f^{(2)}(x)=1+\lambda x^{3/2}\int_0^1\sqrt y\left(1+\frac{2\lambda}{3}y^{3/2}\right)\dd y=1+\lambda x^{3/2}\left(\frac23+\frac{2\lambda}{3}\cdot\frac13\right)=1+\frac{2\lambda}{3}x^{3/2}+\frac{2\lambda^2}{9}x^{3/2}$.
+\step{8 (השוואה)} מהפתרון המדויק: $\frac{2\lambda}{3-\lambda}=\frac{2\lambda}{3}\cdot\frac{1}{1-\lambda/3}=\frac{2\lambda}{3}\left(1+\frac\lambda3+\dots\right)=\frac{2\lambda}{3}+\frac{2\lambda^2}{9}+O(\lambda^3)$. לכן
+\[ f=1+\frac{2\lambda}{3}x^{3/2}+\frac{2\lambda^2}{9}x^{3/2}+O(\lambda^3), \]
+וזה מתלכד עם טור נוימן (נדרש רק עד סדר ראשון; ההתאמה מתקיימת גם בסדר שני).
+\begin{answerbox}\[ \boxed{f(x)\approx1+\frac{2\lambda}{3}x^{3/2}+O(\lambda^2)}\qquad\left(\mheb{האיבר הבא:}+\tfrac{2\lambda^2}{9}x^{3/2}\right) \]
+הטור מתכנס עבור $|\lambda|<3$.\end{answerbox}
+\selfcheck הצבה במשוואה המקורית: $\lambda\int_0^1x\sqrt y\,f(y)\dd y=\lambda x\left(\frac23+\frac{2\lambda}{3-\lambda}\cdot\frac13\right)=\lambda x\cdot\frac{2(3-\lambda)+2\lambda}{3(3-\lambda)}=\frac{2\lambda x}{3-\lambda}$, ואכן $\frac{1}{\sqrt x}+\frac{2\lambda x}{3-\lambda}=\frac{f(x)}{\sqrt x}$ \checkmark.\ \ $\lambda=0$: $f=1$ \checkmark.
+\end{rexample}
+
+\begin{rexample}{מבחן 2018 מועד א׳, שאלה 2 — \en{2018A-Q2} (גרעין מדרגה 2, שלושת המקרים של האלטרנטיבה)}
+\question פתרו את המשוואה האינטגרלית $\varphi(x)=1+\lambda\int_0^\pi\cos(x+t)\,\varphi(t)\dd t$, $0<x<\pi$, כאשר $\lambda$ פרמטר ממשי.
+\solution
+\step{0 (זיהוי)} פרדהולם, סוג שני, אי־הומוגנית ($g=1$). הגרעין נראה לא מנוון, אבל $\cos(x+t)=\cos x\cos t-\sin x\sin t$: דרגה 2.
+\step{1} מוציאים את הפונקציות של $x$ מהאינטגרל:
+\[ \varphi(x)=1+\lambda\left(A\cos x-B\sin x\right),\qquad A=\int_0^\pi\cos t\,\varphi(t)\dd t,\quad B=\int_0^\pi\sin t\,\varphi(t)\dd t. \]
+\step{2} מציבים $\varphi(t)=1+\lambda A\cos t-\lambda B\sin t$ בהגדרות, עם האינטגרלים מחומרי גלם 8:
+\[ \begin{aligned}
+A&=\int_0^\pi\cos t\dd t+\lambda A\int_0^\pi\cos^2t\dd t-\lambda B\int_0^\pi\sin t\cos t\dd t=0+\frac{\lambda\pi}{2}A-0,\\
+B&=\int_0^\pi\sin t\dd t+\lambda A\int_0^\pi\sin t\cos t\dd t-\lambda B\int_0^\pi\sin^2t\dd t=2+0-\frac{\lambda\pi}{2}B.
+\end{aligned} \]
+כלומר $\left(1-\frac{\lambda\pi}{2}\right)A=0$ ו־$\left(1+\frac{\lambda\pi}{2}\right)B=2$. המערכת יצאה אלכסונית כי $\cos$ ו־$\sin$ אורתוגונליות על $[0,\pi]$.
+\step{3} $\Delta(\lambda)=\left(1-\frac{\lambda\pi}{2}\right)\left(1+\frac{\lambda\pi}{2}\right)$, והערכים העצמיים הם $\lambda=\pm\frac2\pi$.
+\step{4 — מקרה (א): $\lambda\ne\pm\frac2\pi$} $A=0$ ו־$B=\frac{2}{1+\lambda\pi/2}=\frac{4}{2+\pi\lambda}$, ולכן $\varphi=1-\frac{4\lambda}{2+\pi\lambda}\sin x$ — פתרון יחיד.
+\step{5 — מקרה (ב): $\lambda=\frac2\pi$} המשוואה הראשונה היא $0\cdot A=0$: $A$ \textbf{שרירותי}. מהשנייה $2B=2$, כלומר $B=1$. לכן $\varphi=1+\frac2\pi(A\cos x-\sin x)$ לכל $A$: \textbf{אינסוף פתרונות}. בדיקת האלטרנטיבה: הפונקציה העצמית היא $\cos x$, הגרעין סימטרי, ו־$\int_0^\pi1\cdot\cos x\dd x=0$ — התנאי מתקיים.
+\step{6 — מקרה (ג): $\lambda=-\frac2\pi$} המשוואה השנייה היא $0\cdot B=2$: סתירה, \textbf{אין פתרון}. (הפונקציה העצמית היא $\sin x$, ו־$\int_0^\pi1\cdot\sin x\dd x=2\ne0$.)
+\begin{answerbox}
+\[ \boxed{\varphi(x)=1-\frac{4\lambda\sin x}{2+\pi\lambda}}\quad\left(\lambda\ne\pm\tfrac2\pi\right);\qquad \boxed{\varphi(x)=1+\tfrac{2}{\pi}\left(A\cos x-\sin x\right)}\quad\left(\lambda=\tfrac2\pi,\ A\ \mheb{שרירותי}\right) \]
+עבור $\lambda=-\frac2\pi$ אין פתרון.
+\end{answerbox}
+\selfcheck $\lambda=0$: $\varphi=1$ \checkmark. המכנה $2+\pi\lambda$ מתאפס בדיוק ב־$\lambda=-\frac2\pi$ (שם אין פתרון) \checkmark. ב־$\lambda=\frac2\pi$ הנוסחה הכללית נותנת $1-\frac2\pi\sin x$, שהוא המקרה $A=0$ של המשפחה \checkmark. (הפתרון הרשמי כותב $1-\frac{2\lambda\sin x}{1+\pi\lambda/2}$ — אותו ביטוי.)
+\end{rexample}
+
+\begin{rexample}{מבחן 2021 מועד ב׳, שאלה 1 — \en{2021B-Q1} (וגם תרגול 14, דוגמה 4): איבר חופשי כללי}
+\question פתרו את המשוואה $\varphi(x)=f(x)+\lambda\int_0^1e^{x^2-t^2}\varphi(t)\dd t$, כאשר $f(x)$ פונקציה נתונה ו־$\lambda$ פרמטר. איך הפתרון תלוי ב־$\lambda$?
+\solution
+\step{1} כאן $\varphi$ היא הנעלמת ו־$f$ היא האיבר החופשי. $e^{x^2-t^2}=e^{x^2}\cdot e^{-t^2}$: מנוון מדרגה 1.
+\step{2} מסמנים $A=\int_0^1e^{-t^2}\varphi(t)\dd t$, ולכן $\varphi(x)=f(x)+\lambda Ae^{x^2}$.
+\step{3} מציבים בהגדרת $A$:
+\[ A=\int_0^1e^{-t^2}f(t)\dd t+\lambda A\int_0^1e^{-t^2}e^{t^2}\dd t=F+\lambda A,\qquad F\equiv\int_0^1e^{-t^2}f(t)\dd t. \]
+\step{4} $(1-\lambda)A=F$. עבור $\lambda\ne1$: $A=\frac{F}{1-\lambda}$, פתרון יחיד. עבור $\lambda=1$ (הערך העצמי, כי $M=\int_0^1e^{-t^2}e^{t^2}\dd t=1$): המשוואה היא $0\cdot A=F$. אם $F\ne0$ — אין פתרון; אם $F=0$ — $A$ שרירותי ויש אינסוף פתרונות $\varphi=f+Ce^{x^2}$.
+\begin{answerbox}\[ \boxed{\varphi(x)=f(x)+\frac{\lambda\,e^{x^2}}{1-\lambda}\int_0^1e^{-t^2}f(t)\dd t}\qquad(\lambda\ne1) \]
+עבור $\lambda=1$: אם $\int_0^1e^{-t^2}f\dd t=0$ אז $\varphi=f+Ce^{x^2}$ ($C$ שרירותי); אחרת אין פתרון.\end{answerbox}
+\selfcheck $\lambda=0$: $\varphi=f$ \checkmark. הצבה: $\lambda e^{x^2}\left(F+\frac{\lambda F}{1-\lambda}\right)=\frac{\lambda e^{x^2}F}{1-\lambda}$ \checkmark. \warn בנוסחה (45) של תרגול 14 חסר הגורם $\lambda$ במונה — טעות הקלדה שם.
+\end{rexample}
+
+\textbf{דוגמאות נוספות מאותו סוג} (כל שאלות המבחן של המתכון פתורות למעלה; אלה דוגמאות מההרצאה):
+\begin{center}\small
+\begin{tabular}{|p{30mm}|p{62mm}|p{72mm}|}\hline
+\thead{מקור} & \thead{המשוואה ומה שונה} & \thead{תשובה סופית}\\\hline
+סיכום ההרצאות (תמר 2018) & $f=1-6x^2+\lambda\int_{-1}^1(x^{1/3}+y^{1/3})f\dd y$; דרגה 2, קרמר. $A=\int f$, $B=\int y^{1/3}f$: $\ A-2\lambda B=-2$, $\ B=\frac{6\lambda}{5}A$, $\ \Delta=1-\frac{12}{5}\lambda^2$ & $f=1-6x^2+\frac{10\lambda x^{1/3}+12\lambda^2}{12\lambda^2-5}$; ב־$\lambda=\pm\sqrt{5/12}$ אין פתרון ($\Delta=0$ אבל $\Delta_A=-2\ne0$)\\\hline
+הרצאה (גרעין לא מנוון) & $f=1+\lambda\int_0^1e^{xy}f\dd y$, נוימן עד $O(\lambda)$ & $f\approx1+\lambda\frac{e^x-1}{x}$\\\hline
+\end{tabular}
+\end{center}
+
+% ============================================================
+\recipe{43}{פרדהולם הומוגנית — ערכים עצמיים ופונקציות עצמיות אינטגרליות}
+% ============================================================
+\begin{rtrigger}
+רואים $f(x)=\lambda\int_a^bK(x,y)f(y)\dd y$ \textbf{בלי איבר חופשי} (או אינטגרל כפול על עיגול), והשאלה: ״מצאו את הערכים העצמיים והפונקציות העצמיות״, ״מצאו את הערכים המותרים של $\lambda$״, ״הראו שהפונקציות העצמיות אורתוגונליות״.
+
+אם יש איבר חופשי $g\ne0$ $\Rightarrow$ \rref{42}. אם הגבול העליון $x$ (או התחתון $-\infty$ והעליון $x$) $\Rightarrow$ \rref{44}.
+\end{rtrigger}
+
+\begin{ringredients}
+\begin{itemize}
+\item \textbf{צורת הפתרון:} עם $K=\sum_{i=1}^N\varphi_i(x)\psi_i(y)$ ו־$A_i=\int_a^b\psi_i(y)f(y)\dd y$: $\ f(x)=\lambda\sum A_i\varphi_i(x)$. (מותר גם לבלוע את $\lambda$ במקדמים ולכתוב $f=\sum\alpha_i\varphi_i(x)$, כמו ב\eref{43.1}.)
+\item \textbf{מערכת הומוגנית:} $(I-\lambda M)\vec A=\vec0$, $M_{ij}=\int_a^b\psi_i\varphi_j\dd x$.
+\begin{keyformula}
+\[ \mheb{פתרון לא טריוויאלי קיים אם ורק אם}\quad \Delta(\lambda)=\det(I-\lambda M)=0. \]
+השורשים הם הערכים העצמיים $\lambda_k$ (לכל היותר $N$). לכל $\lambda$ אחר יש רק $f\equiv0$. ל־$N=1$: $\lambda_1=\dfrac{1}{\int_a^b\psi\varphi\dd x}$, $f_1=C\varphi(x)$.
+\end{keyformula}
+\item \textbf{גרעין סימטרי ממשי $K(x,y)=K(y,x)$ (הילברט–שמידט):} הערכים העצמיים \textbf{ממשיים}, ופונקציות עצמיות של ערכים עצמיים שונים \textbf{אורתוגונליות}: $\int_a^bf_mf_n\dd x=0$. הוכחה בשורה (מוכנה להעתקה): נסמן $\hat Kf=\int_a^bK(x,y)f(y)\dd y$ ו־$\langle u,v\rangle=\int_a^buv\dd x$. אם $f_m=\lambda_m\hat Kf_m$, $f_n=\lambda_n\hat Kf_n$, אז מסימטריית הגרעין
+$\frac{1}{\lambda_m}\langle f_m,f_n\rangle=\langle\hat Kf_m,f_n\rangle=\langle f_m,\hat Kf_n\rangle=\frac{1}{\lambda_n}\langle f_m,f_n\rangle$, ומכיוון ש־$\lambda_m\ne\lambda_n$ חייב להתקיים $\langle f_m,f_n\rangle=0$.
+\item גרעין \textbf{לא} סימטרי יכול לתת ערכים עצמיים מרוכבים (\eref{43.3}) או אף ערך עצמי.
+\item \textbf{דיסק דו־ממדי:} $\dd^2x'=r'\dd r'\dd\theta'$; אם האינטגרנד תלוי רק ב־$r'$, האינטגרל הזוויתי נותן $2\pi$: $\ \iint_{|\vb x'|<R}F(r')\dd^2x'=2\pi\int_0^RF(r')\,r'\dd r'$.
+\item אינטגרלים על $[-1,1]$: חזקה אי־זוגית $\to0$; $\ \int_{-1}^1y^{2m}\dd y=\frac{2}{2m+1}$ (כלומר $2,\frac23,\frac25$ עבור $m=0,1,2$).
+\end{itemize}
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{פירוק הגרעין.} פותחים סוגריים / זהות טריגונומטרית / קואורדינטות פולריות, ומוציאים את הפונקציות של $x$ מחוץ לאינטגרל. \why האינטגרל הוא על $y$; מה שנשאר בפנים הוא מספר.
+\item \textbf{הגדרת המקדמים.} $f(x)=\sum\alpha_i\varphi_i(x)$ (למשל $f=ax^2+bx+c$), כאשר כל מקדם מוגדר כ־$\lambda$ כפול אינטגרל של $\psi_i f$.
+\item \textbf{הצבה.} מציבים את צורת $f$ (במשתנה $y$) בהגדרת כל מקדם. מתקבלת מערכת לינארית \emph{הומוגנית} במקדמים.
+\item \textbf{פיצול לבלוקים.} אם משוואה אחת מנותקת מהאחרות (כמו $b\left(1+\frac43\lambda\right)=0$) — מטפלים בכל בלוק לחוד: \emph{מקרה א׳} — המקדם המנותק שונה מאפס, זה קובע את $\lambda$, ושאר המקדמים חייבים להתאפס (מציבים את $\lambda$ הזה בשאר המשוואות ומוודאים). \emph{מקרה ב׳} — המקדם המנותק אפס, ונשארת מערכת קטנה יותר. \why בקטע סימטרי פונקציות זוגיות ואי־זוגיות לא מתערבבות.
+\item \textbf{דטרמיננטה.} לכל בלוק דורשים $\det(I-\lambda M)=0$ ומוצאים את \emph{כל} השורשים $\lambda_k$. \assaf ״מערכת הומוגנית: פתרון לא טריוויאלי קיים רק כשהדטרמיננטה מתאפסת״.
+\item \textbf{פונקציות עצמיות.} לכל $\lambda_k$ מציבים במערכת (משוואה אחת תלויה בשאר), מקבלים את \emph{היחס} בין המקדמים, וכותבים $f_k$ עד כדי קבוע כפלי שרירותי.
+\item \textbf{אורתוגונליות (אם נשאל).} מציינים שהגרעין סימטרי (ולכן מובטח), ומחשבים ישירות את $\int f_mf_n\dd x$.
+\item \textbf{בדיקה.} מציבים כל $f_k$ באגף ימין עם $\lambda_k$ שלו ומוודאים שחוזר $f_k$.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{הפרדת ענפים:} כשמשוואה מנותקת ($b=-\frac43\lambda b$ ב־\en{2020B}) חובה לחקור את שני המקרים $b\ne0$ ו־$b=0$. מי ששוכח את המקרה $b\ne0$ מאבד ערך עצמי שלם.
+\item \warn \textbf{יעקוביאן בדו־ממד:} $\dd^2x'=r'\dd r'\dd\theta'$ — גם $r'$ וגם $2\pi$ (\en{2022B}).
+\item \warn מספר הערכים העצמיים $\le N$. אם יצאו יותר — טעות. $\lambda=0$ לעולם אינו ערך עצמי.
+\item \warn הפונקציה העצמית מוגדרת עד כדי קבוע: לכתוב ״$C$ שרירותי״ ולא לנסות ״לקבוע״ אותו.
+\item \tip ״הערכים המותרים של $\lambda$״ = הערכים העצמיים. לכל $\lambda$ אחר הפתרון היחיד הוא $f\equiv0$ — לכתוב זאת.
+\item \tip גרעין אנטי־סימטרי ($K(y,x)=-K(x,y)$, כמו $\sin(x-y)$): ערכים עצמיים מדומים טהורים.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2020 מועד ב׳, שאלה 2 — \en{2020B-Q2} (דרגה 3, פיצול לפי זוגיות)}
+\question הפונקציה $f$ מקיימת $f(x)=\lambda\int_{-1}^1(x-y)^2f(y)\dd y$. פתרו עבור $f$ ומצאו את הערכים המותרים של $\lambda$. הראו שהפונקציות העצמיות שקיבלתם אורתוגונליות.
+\solution
+\step{1 (פירוק)} $(x-y)^2=x^2-2xy+y^2$, ולכן
+\[ f(x)=\lambda x^2\!\int_{-1}^1\!f\dd y-2\lambda x\!\int_{-1}^1\!yf\dd y+\lambda\!\int_{-1}^1\!y^2f\dd y\equiv ax^2+bx+c, \]
+כלומר $f$ היא פולינום ממעלה 2 לכל היותר, עם $a=\lambda\int f$, $b=-2\lambda\int yf$, $c=\lambda\int y^2f$.
+\step{2 (הצבה)} מציבים $f(y)=ay^2+by+c$ בשלוש ההגדרות. אינטגרלים של חזקות אי־זוגיות על $[-1,1]$ מתאפסים; $\int_{-1}^1 1=2$, $\int_{-1}^1y^2=\frac23$, $\int_{-1}^1y^4=\frac25$:
+\[ \begin{aligned}
+a&=\lambda\int_{-1}^1(ay^2+by+c)\dd y=\lambda\left(\tfrac23a+2c\right),\\
+b&=-2\lambda\int_{-1}^1(ay^3+by^2+cy)\dd y=-2\lambda\cdot\tfrac23b=-\tfrac43\lambda b,\\
+c&=\lambda\int_{-1}^1(ay^4+by^3+cy^2)\dd y=\lambda\left(\tfrac25a+\tfrac23c\right).
+\end{aligned} \]
+\step{3 (מקרה א׳, $b\ne0$)} מהמשוואה השנייה $b\left(1+\frac43\lambda\right)=0$, ולכן $\lambda=-\frac34$. מציבים $\lambda=-\frac34$ בשתי האחרות: $a=-\frac34\left(\frac23a+2c\right)=-\frac12a-\frac32c$, כלומר $\frac32(a+c)=0$; ו־$c=-\frac34\left(\frac25a+\frac23c\right)=-\frac{3}{10}a-\frac12c$, כלומר $\frac{3}{10}(a+5c)=0$. משתי המשוואות $a=-c$ וגם $a=-5c$, ולכן $a=c=0$. התוצאה: $f_1=bx$.
+\step{4 (מקרה ב׳, $b=0$)} נשארת מערכת $2\times2$ ל־$a,c$:
+\[ \begin{pmatrix}1-\frac23\lambda & -2\lambda\\[2pt] -\frac25\lambda & 1-\frac23\lambda\end{pmatrix}\begin{pmatrix}a\\ c\end{pmatrix}=0,\qquad \det=\left(1-\tfrac23\lambda\right)^2-\tfrac45\lambda^2=1-\tfrac43\lambda+\tfrac49\lambda^2-\tfrac45\lambda^2=1-\tfrac43\lambda-\tfrac{16}{45}\lambda^2=0. \]
+כופלים ב־$-45$: $16\lambda^2+60\lambda-45=0$, ולכן
+\[ \lambda=\frac{-60\pm\sqrt{3600+2880}}{32}=\frac{-60\pm\sqrt{6480}}{32}=\frac{-60\pm36\sqrt5}{32}=\frac38\left(-5\pm3\sqrt5\right). \]
+\step{5 (היחס $a/c$)} מהשורה הראשונה: $a\left(1-\frac23\lambda\right)=2\lambda c$. עבור $\lambda_\pm=\frac38(-5\pm3\sqrt5)$: $\ 2\lambda_\pm=\frac34(-5\pm3\sqrt5)$ ו־$1-\frac23\lambda_\pm=1-\frac{-5\pm3\sqrt5}{4}=\frac{9\mp3\sqrt5}{4}$. לכן
+\[ \frac ac=\frac{3(-5\pm3\sqrt5)}{9\mp3\sqrt5}=\frac{-5\pm3\sqrt5}{3\mp\sqrt5}\cdot\frac{3\pm\sqrt5}{3\pm\sqrt5}=\frac{-15\mp5\sqrt5\pm9\sqrt5+15}{9-5}=\frac{\pm4\sqrt5}{4}=\pm\sqrt5, \]
+כלומר $f_\pm=c\left(1\pm\sqrt5\,x^2\right)$.
+\begin{answerbox}\[ \boxed{\lambda_1=-\tfrac34:\ f_1=x;\qquad \lambda_{2,3}=\tfrac38\left(-5\pm3\sqrt5\right):\ f_{2,3}=1\pm\sqrt5\,x^2} \]
+(כל פונקציה עד כדי קבוע כפלי; לכל $\lambda$ אחר רק $f\equiv0$.)\end{answerbox}
+\step{6 (אורתוגונליות)} הגרעין $(x-y)^2$ סימטרי, ולכן האורתוגונליות מובטחת. ישירות: $\int_{-1}^1x\left(1\pm\sqrt5x^2\right)\dd x=0$ (אינטגרנד אי־זוגי), ו־
+\[ \int_{-1}^1\left(1+\sqrt5x^2\right)\left(1-\sqrt5x^2\right)\dd x=\int_{-1}^1\left(1-5x^4\right)\dd x=2-5\cdot\tfrac25=0. \]
+\selfcheck שלושה ערכים עצמיים לגרעין מדרגה 3 \checkmark. בדיקת $f_1$: $-\frac34\int_{-1}^1(x-y)^2y\dd y=-\frac34\cdot(-2x)\cdot\frac23=x$ \checkmark. נומרית: $\lambda_2\approx0.64$, $\lambda_3\approx-4.39$ (ממשיים, כמצופה מגרעין סימטרי).
+\end{rexample}
+
+\begin{rexample}{מבחן 2022 מועד ב׳, שאלה 1 — \en{2022B-Q1} (וגם תרגול 14, דוגמה 5): דיסק דו־ממדי}
+\question מצאו את הערך העצמי $\lambda$ ואת הפונקציה העצמית $f(\vb x)$ של המשוואה $f(\vb x)=\lambda\displaystyle\iint_{|\vb x'|<R}\dd^2x'\,f(\vb x')\,\frac{1+3|\vb x'|}{1+3|\vb x|}$, כאשר תחום האינטגרציה הוא עיגול ברדיוס $R$.
+\solution
+\step{1 (זיהוי)} נסמן $r=|\vb x|$. אגף ימין הוא מספר כפול $\frac{1}{1+3r}$, ולכן $f=f(r)$ בלבד, בלי תלות בזווית. הגרעין מנוון מדרגה 1: $\varphi(r)=\frac{1}{1+3r}$, $\psi(r')=1+3r'$.
+\step{2 (קואורדינטות פולריות)} $\dd^2x'=r'\dd r'\dd\theta'$, והאינטגרל הזוויתי נותן $2\pi$:
+\[ f(r)=\frac{\lambda}{1+3r}\cdot A,\qquad A\equiv2\pi\int_0^Rr'(1+3r')f(r')\dd r'. \]
+\step{3 (הצבה)} מציבים $f(r')=\frac{\lambda A}{1+3r'}$ בהגדרת $A$; הגורם $(1+3r')$ מצטמצם:
+\[ A=2\pi\int_0^Rr'(1+3r')\frac{\lambda A}{1+3r'}\dd r'=2\pi\lambda A\int_0^Rr'\dd r'=2\pi\lambda A\cdot\frac{R^2}{2}=\pi R^2\lambda A. \]
+\step{4} $A\left(1-\pi R^2\lambda\right)=0$. פתרון לא טריוויאלי ($A\ne0$) קיים רק עבור $\lambda=\frac{1}{\pi R^2}$.
+\begin{answerbox}\[ \boxed{\lambda=\frac{1}{\pi R^2},\qquad f(r)=\frac{C}{1+3r}}\qquad(C\ \mheb{שרירותי}) \]\end{answerbox}
+\selfcheck ממדים: $\lambda\cdot\mheb{שטח}$ חסר ממד, ואכן $\lambda=1/\mheb{שטח העיגול}$ \checkmark. גרעין מדרגה 1 $\Rightarrow$ ערך עצמי יחיד \checkmark.
+\end{rexample}
+
+\begin{rexample}{תרגול 14, דוגמה 1: גרעין לא סימטרי — ערכים עצמיים מרוכבים}
+\question פתרו את בעיית הערכים העצמיים $f(x)=\lambda\int_0^\pi\sin(x-y)f(y)\dd y$.
+\solution
+\step{1} $\sin(x-y)=\sin x\cos y-\cos x\sin y$, ולכן $f(x)=\lambda\left(a_1\sin x-a_2\cos x\right)$ עם $a_1=\int_0^\pi\cos y\,f(y)\dd y$ ו־$a_2=\int_0^\pi\sin y\,f(y)\dd y$.
+\step{2} מציבים, עם $\int_0^\pi\sin y\cos y\dd y=0$, $\int_0^\pi\cos^2y\dd y=\int_0^\pi\sin^2y\dd y=\frac\pi2$:
+\[ a_1=\lambda\int_0^\pi(a_1\sin y-a_2\cos y)\cos y\dd y=-\frac{\lambda\pi}{2}a_2,\qquad a_2=\lambda\int_0^\pi(a_1\sin y-a_2\cos y)\sin y\dd y=\frac{\lambda\pi}{2}a_1. \]
+\step{3} מציבים את השנייה בראשונה: $a_1=-\left(\frac{\lambda\pi}{2}\right)^2a_1$, כלומר $1+\frac{\lambda^2\pi^2}{4}=0$ ולכן $\lambda_\pm=\pm\frac{2i}{\pi}$. אין ערכים עצמיים ממשיים (הגרעין אנטי־סימטרי).
+\step{4} עבור $\lambda_\pm$: $a_2=\frac{\lambda_\pm\pi}{2}a_1=\pm ia_1$, ולכן $f_\pm\propto\sin x\mp i\cos x=\mp i\left(\cos x\pm i\sin x\right)\propto e^{\pm ix}$.
+\begin{answerbox}\[ \boxed{\lambda_\pm=\pm\frac{2i}{\pi},\qquad f_\pm=C\,e^{\pm ix}} \]\end{answerbox}
+\selfcheck $\int_0^\pi\sin(x-y)e^{iy}\dd y=\frac{\pi}{2i}e^{ix}$, ולכן $\lambda_+\cdot\frac{\pi}{2i}=1$ \checkmark.
+\end{rexample}
+
+\begin{notebox}
+\textbf{רקע (לא הופיע במבחנים): בעיית שפה $\leftrightarrow$ משוואת פרדהולם.} עבור $u''+\lambda u=0$, $u(0)=u(1)=0$, כותבים $-u''=\lambda u$ ומשתמשים בפונקציית הגרין של $-\frac{\dd^2}{\dd x^2}$ עם תנאי דיריכלה (\rref{38}):
+\[ u(x)=\lambda\int_0^1G(x,y)u(y)\dd y,\qquad G(x,y)=\begin{cases}x(1-y), & x<y\\ y(1-x), & x>y\end{cases} \]
+הגרעין סימטרי אבל לא מנוון. הערכים העצמיים הם $\lambda_n=n^2\pi^2$ — בדיוק ערכי שטורם–ליוביל — עם $\sin n\pi x$, ומתקיים פיתוח הילברט–שמידט $G=\sum_n\frac{2\sin n\pi x\sin n\pi y}{n^2\pi^2}$ (השוו לגרין הספקטרלית ב\rref{40}).
+\end{notebox}
+
+\textbf{מבחנים נוספים מאותו סוג:} שתי שאלות המבחן של המתכון (\en{2020B-Q2}, \en{2022B-Q1}) פתורות במלואן למעלה. בעיית ערכים עצמיים של וולטרה עם גבול תחתון $-\infty$ (תרגול 14, דוגמה 3) — ב\eref{44.3}.
+
+% ============================================================
+\recipe{44}{וולטרה בגזירה: שיטת $a(x)=\int_0^x q(y)u(y)\dd y$, גרעינים $(x/y)^n$}
+% ============================================================
+\begin{rtrigger}
+רואים $u(x)=g(x)+\lambda\int_a^{\,x}K(x,y)u(y)\dd y$ — \textbf{הגבול העליון הוא $x$}. אצל אסף הגרעין הוא תמיד מכפלה $p(x)q(y)$: $\frac xy$, $\left(\frac xy\right)^2$, $xy$ (\en{2023B}, \en{2025B}).
+
+אם הגרעין תלוי רק בהפרש, $K(x-y)$ (כמו $x-y$, $e^{x-y}$, $\cos(x-y)$, $\frac{1}{\sqrt{x-y}}$) $\Rightarrow$ עדיף \rref{46} (לפלס), או מסלול ב׳ כאן (גזירה חוזרת). אם שני הגבולות קבועים $\Rightarrow$ \rref{42}/\rref{43}.
+\end{rtrigger}
+
+\begin{ringredients}
+\begin{itemize}
+\item \textbf{המשפט היסודי:} $\dfrac{\dd}{\dd x}\displaystyle\int_a^xF(y)\dd y=F(x)$ — מותר רק כשהאינטגרנד \emph{אינו תלוי ב־$x$}.
+\item \textbf{כלל לייבניץ} (כשהאינטגרנד כן תלוי ב־$x$):
+\[ \frac{\dd}{\dd x}\int_a^{x}K(x,y)u(y)\dd y=K(x,x)\,u(x)+\int_a^x\pd{K}{x}(x,y)\,u(y)\dd y. \]
+\item \textbf{שיטת $a(x)$ לגרעין $K=p(x)q(y)$:}
+\begin{keyformula}
+\[ a(x)\equiv\int_{x_0}^xq(y)u(y)\dd y\ \Longrightarrow\ u(x)=g(x)+\lambda p(x)a(x),\qquad a'(x)=q(x)u(x),\qquad \hl{$a(x_0)=0$} \]
+\[ a'(x)=q(x)\big[g(x)+\lambda p(x)a(x)\big]\qquad(\mheb{מד״ר לינארית מסדר ראשון ל־}a) \]
+\end{keyformula}
+\item \textbf{פתרון המד״ר} $a'-\lambda p q\,a=qg$: אם היא מהצורה $a'=\alpha(x)(1+a)$ — הפרדת משתנים: $\frac{\dd a}{1+a}=\alpha\dd x\Rightarrow1+a=Ce^{\int\alpha\dd x}$. באופן כללי — גורם אינטגרציה $\mu=e^{-\lambda\int pq\dd x}$ (\tref{ode}).
+\item \textbf{הנוסחה הסגורה} (גורם אינטגרציה + $a(x_0)=0$), לגרעין $K=p(x)q(y)$:
+\begin{keyformula}
+\[ u(x)=g(x)+\lambda\,p(x)\int_{x_0}^{x}q(s)\,g(s)\,e^{\lambda\int_s^xp(t)q(t)\dd t}\dd s. \]
+מקרה פרטי של אסף, $p=g$:\quad $u(x)=g(x)\,e^{\lambda\int_{x_0}^xg(t)q(t)\dd t}$.\quad בפרט $\ u=x^n+\lambda\int_0^x\left(\frac xy\right)^nu\dd y\ \Rightarrow\ u=x^ne^{\lambda x}$.
+\end{keyformula}
+\item \textbf{תיאוריה:} לוולטרה מסוג שני עם גרעין רציף על קטע סופי יש פתרון \textbf{יחיד לכל $\lambda$} — אין ערכים עצמיים, ההומוגנית נותנת רק $u\equiv0$, וטור נוימן מתכנס תמיד. ערכים עצמיים יכולים להופיע רק כשהגבול התחתון $-\infty$ (\eref{44.3}).
+\end{itemize}
+\end{ringredients}
+
+\begin{ralgo}
+\textbf{מסלול א׳ — גרעין מכפלה $K=p(x)q(y)$ (השיטה של אסף):}
+\begin{enumerate}
+\item \textbf{בדיקה בנקודת הבסיס.} מציבים $x=x_0$ (הגבול התחתון) במשוואה: האינטגרל $\int_{x_0}^{x_0}$ מתאפס ולכן $u(x_0)=g(x_0)$. רושמים בצד — זו בדיקה לסוף.
+\item \textbf{מוציאים את $p(x)$ החוצה ומגדירים $a(x)$.} $u(x)=g(x)+\lambda p(x)a(x)$ עם $a(x)=\int_{x_0}^xq(y)u(y)\dd y$. \why אסור לגזור כשיש $x$ בתוך האינטגרנד בלי כלל לייבניץ; אחרי ההוצאה האינטגרנד תלוי רק ב־$y$, והגזירה היא המשפט היסודי.
+\item \textbf{גוזרים את ההגדרה.} $a'(x)=q(x)u(x)$.
+\item \textbf{מד״ר ל־$a$.} מציבים $u=g+\lambda pa$ משלב 2: $\ a'=q\,(g+\lambda pa)$.
+\item \textbf{תנאי התחלה.} מההגדרה: $a(x_0)=\int_{x_0}^{x_0}\dots=0$. \assaf ״הגזירה הוסיפה קבוע אינטגרציה שרירותי; ההגדרה המקורית של $a$ קובעת אותו דרך $a(x_0)=0$״. בלי התנאי הזה ה״פתרון״ אינו פותר את המשוואה האינטגרלית.
+\item \textbf{פותרים את המד״ר} (הפרדת משתנים / גורם אינטגרציה) וקובעים את הקבוע מ־$a(x_0)=0$.
+\item \textbf{חוזרים ל־$u$.} $u=g+\lambda pa$ (או $u=a'/q$ — שתי הדרכים חייבות להסכים).
+\item \textbf{בדיקה בהצבה חוזרת} במשוואה המקורית. (הפתרון הרשמי של אסף קובע את הקבוע בדיוק כך: מציב את $u$ עם הקבוע $c$ בהגדרת $a$ ודורש עקביות — שקול ל־$a(0)=0$.)
+\end{enumerate}
+\textbf{מסלול ב׳ — גרעין שאינו מכפלה (למשל $x-y$): גזירה חוזרת בכלל לייבניץ.}
+\begin{enumerate}
+\item גוזרים את \emph{כל} המשוואה לפי $x$ בכלל לייבניץ. אם $K(x,x)=0$ האיבר הראשון נעלם; גוזרים שוב עד שהאינטגרל נעלם או מתבטא דרך $u$.
+\item מקבלים מד״ר ל־$u$ (מסדר 1 או 2).
+\item \textbf{תנאי התחלה:} מציבים $x=x_0$ במשוואה המקורית ($\Rightarrow u(x_0)$) ובכל אחת מהנגזרות שלה ($\Rightarrow u'(x_0)$,…); כל אינטגרל $\int_{x_0}^{x_0}$ מתאפס.
+\item פותרים. דוגמה מלאה בשתי הדרכים (גזירה ולפלס): \eref{46.3}.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{איבוד הקבוע:} אם רק בודקים במד״ר הגזורה, \emph{כל} $c$ ייראה תקין. הקבוע נקבע אך ורק מ־$a(x_0)=0$ (או מהצבה חוזרת בהגדרת $a$).
+\item \warn \textbf{לגזור לפני שמוציאים את $p(x)$:} $\frac{\dd}{\dd x}\int_0^x\frac{x^2}{y^2}u\dd y\ne\frac{x^2}{x^2}u(x)$. קודם $x^2$ החוצה.
+\item \warn \textbf{התכנסות ליד $y=0$} כשיש $\frac{1}{y^n}$ בגרעין: צריך ש־$\frac{u(y)}{y^n}$ יהיה אינטגרבילי ב־$0$. ב־\en{2025B}: $u=x^2e^x$, $\frac{u}{y^2}=e^y$ \checkmark.
+\item \warn הגבול התחתון אינו תמיד $0$: התנאי הוא $a(\mheb{גבול תחתון})=0$. עם גבול תחתון $-\infty$: $a(x\to-\infty)\to0$.
+\item \tip \textbf{הדפוס של אסף:} $g=p$ (האיבר החופשי שווה לחלק ה־$x$ של הגרעין). אז $u=g(1+a)$, $a'=\alpha(x)(1+a)$ עם $\alpha=gq$, ולכן $u=g\,e^{\int_0^x\alpha}$. ב־\en{2023B}, \en{2025B}: $\alpha=1$, $u=ge^x$.
+\item \tip בדיקה מהירה ב־5 שניות: $u(x_0)=g(x_0)$.
+\item \textbf{אם שואלים ״האם יש פתרון לכל $\lambda$?״ בוולטרה:} כן, ויחיד (אין ערכים עצמיים) — בניגוד לפרדהולם.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2025 מועד ב׳, שאלה 5ב (אסף) — \en{2025B-Q5b}}
+\question פתרו את המשוואה האינטגרלית $u(x)=x^2+\displaystyle\int_0^x\left(\frac xy\right)^2u(y)\dd y$.
+\solution
+\step{0 (זיהוי)} גבול עליון $x$ $\Rightarrow$ וולטרה מסוג שני, $\lambda=1$. $K=x^2\cdot\frac{1}{y^2}$: מכפלה, $p(x)=x^2$, $q(y)=y^{-2}$, $g=x^2$. בנקודת הבסיס: $u(0)=0$.
+\step{1} מוציאים את $x^2$ מהאינטגרל ומגדירים $a(x)=\int_0^x\frac{u(y)}{y^2}\dd y$:
+\[ u(x)=x^2+x^2a(x)=x^2\big(1+a(x)\big). \]
+\step{2} גוזרים את ההגדרה (משפט יסודי): $a'(x)=\frac{u(x)}{x^2}$.
+\step{3} מציבים את $u$ מצעד 1: $\ a'=\frac{x^2(1+a)}{x^2}=1+a$.
+\step{4} תנאי התחלה מההגדרה: $a(0)=\int_0^0\dots=0$.
+\step{5} הפרדת משתנים: $\frac{\dd a}{1+a}=\dd x\Rightarrow\ln|1+a|=x+\mathrm{const}\Rightarrow1+a=Ce^x$, כלומר $a=Ce^x-1$. מ־$a(0)=0$: $C-1=0$, $C=1$. לכן $a(x)=e^x-1$.
+\step{6} $u=x^2(1+a)=x^2e^x$. (בדרך השנייה: $u=x^2a'=x^2e^x$ — מסכים.)
+\begin{answerbox}\[ \boxed{u(x)=x^2e^x} \]\end{answerbox}
+\selfcheck הצבה: $\int_0^x\frac{x^2}{y^2}\,y^2e^y\dd y=x^2\int_0^xe^y\dd y=x^2(e^x-1)$, ולכן $x^2+x^2(e^x-1)=x^2e^x$ \checkmark.\ \ $u(0)=0$ \checkmark.\ \ הנוסחה הסגורה: $g\,e^{\int_0^xgq}=x^2e^{\int_0^x1\dd t}=x^2e^x$ \checkmark. (בפתרון הרשמי הקבוע נמצא בהצבה חוזרת: $ce^x-1=c(e^x-1)\Rightarrow c=1$ — אותה תוצאה.)
+\end{rexample}
+
+\begin{rexample}{מבחן 2023 מועד ב׳, שאלה 4ב (אסף) — \en{2023B-Q4b}}
+\question פתרו את המשוואה האינטגרלית $u(x)=x+\displaystyle\int_0^x\frac xy\,u(y)\dd y$.
+\solution
+\step{0 (זיהוי)} וולטרה מסוג שני, $K=x\cdot\frac1y$: $p=x$, $q=\frac1y$, $g=x$, $\lambda=1$. בנקודת הבסיס: $u(0)=0$.
+\step{1} $u(x)=x+x\,a(x)=x(1+a)$, עם $a(x)=\int_0^x\frac{u(y)}{y}\dd y$.
+\step{2} $a'(x)=\frac{u(x)}{x}=\frac{x(1+a)}{x}=1+a$.
+\step{3} $a(0)=0$.
+\step{4} כמו ב\eref{44.1}: $1+a=Ce^x$, ומ־$a(0)=0$ יוצא $C=1$, כלומר $a=e^x-1$.
+\step{5} $u=x(1+a)=x\left(1+e^x-1\right)=xe^x$.
+\begin{answerbox}\[ \boxed{u(x)=xe^x} \]\end{answerbox}
+\selfcheck הצבה: $\int_0^x\frac xy\,ye^y\dd y=x(e^x-1)$, ולכן $x+x(e^x-1)=xe^x$ \checkmark.\ \ $u(0)=0$ \checkmark.\ \ האינטגרנד $\frac{u}{y}=e^y$ רגולרי ב־$0$ \checkmark.
+\end{rexample}
+
+\begin{rexample}{תרגול 14, דוגמה 3: וולטרה הומוגנית עם גבול תחתון $-\infty$ — ספקטרום רציף}
+\question מצאו ערכים עצמיים ופונקציות עצמיות עבור $u(x)=\lambda\displaystyle\int_{-\infty}^xxy^2u(y)\dd y$.
+\solution
+\step{1} $K=x\cdot y^2$. מגדירים $a(x)=\int_{-\infty}^xy^2u(y)\dd y$, ואז $u(x)=\lambda x\,a(x)$. התנאי מההגדרה: $a(x)\to0$ כאשר $x\to-\infty$.
+\step{2} $a'(x)=x^2u(x)=x^2\cdot\lambda xa=\lambda x^3a$.
+\step{3} הפרדת משתנים: $\frac{\dd a}{a}=\lambda x^3\dd x\Rightarrow a=Ae^{\lambda x^4/4}$.
+\step{4} התנאי $a\to0$ ב־$x\to-\infty$: $x^4\to+\infty$, ולכן נדרש $\lambda<0$; אז התנאי מתקיים לכל $A$. עבור $\lambda\ge0$ רק $A=0$ (פתרון טריוויאלי). מסקנה: \textbf{כל $\lambda<0$ הוא ערך עצמי} (ספקטרום רציף).
+\step{5} $u=\lambda xa=\lambda Ax\,e^{\lambda x^4/4}$.
+\begin{answerbox}\[ \boxed{\lambda<0\ \ (\mheb{כל ערך שלילי}),\qquad u(x)=\lambda A\,x\,e^{\lambda x^4/4}} \]\end{answerbox}
+\selfcheck הצבה: $\lambda x\int_{-\infty}^xy^2\cdot\lambda Ay\,e^{\lambda y^4/4}\dd y=\lambda xA\left[e^{\lambda y^4/4}\right]_{-\infty}^x=\lambda Ax\,e^{\lambda x^4/4}$ \checkmark (הגבול התחתון מתאפס רק כי $\lambda<0$).
+\end{rexample}
+
+\textbf{דוגמאות נוספות מאותו סוג} (שתי שאלות המבחן פתורות למעלה):
+\begin{center}\small
+\begin{tabular}{|p{30mm}|p{60mm}|p{74mm}|}\hline
+\thead{מקור} & \thead{המשוואה ומה שונה} & \thead{תשובה סופית}\\\hline
+הרצאה & $u=x+\int_0^xxy\,u(y)\dd y$; $a=\int_0^xyu\dd y$, $a'=xu=x^2(1+a)$, $a(0)=0$ & $1+a=e^{x^3/3}\ \Rightarrow\ u=x\,e^{x^3/3}$\\\hline
+הכללה & $u=x^n+\lambda\int_0^x\left(\frac xy\right)^nu\dd y$; $a'=1+\lambda a$ & $u=x^ne^{\lambda x}$\\\hline
+גרעין $x-y$ (לייבניץ) & $u=x+\int_0^x(x-y)u\dd y$; $u''=u$, $u(0)=0$, $u'(0)=1$ & $u=\sinh x$ — פתור ב\eref{46.3}\\\hline
+\end{tabular}
+\end{center}
+
+% ============================================================
+\recipe{45}{משוואה אינטגרלית קונבולוציונית על $\R$ בהתמרת פורייה}
+% ============================================================
+\begin{rtrigger}
+רואים אינטגרל על \textbf{כל הישר} וגרעין שתלוי רק ב\textbf{הפרש}: $\ f(x)=g(x)+\lambda\int_{-\infty}^{\infty}K(x-y)f(y)\dd y$ (או $Cf=g+\int K(x-y)f$). גרעינים טיפוסיים: לורנציאן $\frac{1}{1+((x-y)/\sigma)^2}$, גאוסיאן $e^{-a(x-y)^2}$, $e^{-|x-y|}$. לרוב כתוב ״מותר להשאיר את התשובה כאינטגרל״ או שנתונה התמרת פורייה כרמז.
+
+אם הגבולות $0$ עד $x$ $\Rightarrow$ \rref{46} (לפלס). אם הגבולות סופיים וקבועים והגרעין מנוון $\Rightarrow$ \rref{42}.
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{מוסכמת הספר (סימטרית, \tref{conv}):}
+\begin{keyformula}
+\[ F_f(k)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}f(x)e^{ikx}\dd x,\qquad f(x)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}F_f(k)e^{-ikx}\dd k \]
+\[ \mheb{משפט הקונבולוציה:}\qquad \mathcal F\left[\int_{-\infty}^{\infty}K(x-y)f(y)\dd y\right]=\hl{$\sqrt{2\pi}$}\,F_K(k)\,F_f(k) \]
+\[ f=g+\lambda\int_{-\infty}^\infty K(x-y)f(y)\dd y\quad\Longrightarrow\quad F_f(k)=\frac{F_g(k)}{1-\lambda\sqrt{2\pi}\,F_K(k)},\qquad f(x)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\frac{F_g(k)\,e^{-ikx}}{1-\lambda\sqrt{2\pi}F_K(k)}\dd k \]
+\end{keyformula}
+\textbf{מאיפה ה־$\sqrt{2\pi}$?} כותבים $e^{ikx}=e^{ik(x-y)}e^{iky}$ ומחליפים משתנה $z=x-y$:
+\[ \frac{1}{\sqrt{2\pi}}\iint K(x-y)f(y)e^{ikx}\dd y\dd x=\frac{1}{\sqrt{2\pi}}\int K(z)e^{ikz}\dd z\int f(y)e^{iky}\dd y=\frac{1}{\sqrt{2\pi}}\cdot\sqrt{2\pi}F_K\cdot\sqrt{2\pi}F_f. \]
+\begin{warnbox}
+\textbf{שורת תרגום למוסכמת התרגול (תרגול 14, לא סימטרית):} שם $\hat f(k)=\int f(x)e^{ikx}\dd x$, $f(x)=\frac{1}{2\pi}\int\hat f(k)e^{-ikx}\dd k$, והקונבולוציה עוברת למכפלה \emph{בלי} פקטור: $\hat f=\dfrac{\hat g}{1-\lambda\hat K}$. המעבר: $\hat h=\sqrt{2\pi}\,F_h$ לכל פונקציה. המכנה זהה בשתי המוסכמות ($1-\lambda\hat K=1-\lambda\sqrt{2\pi}F_K$), וכך גם $f(x)$ הסופי. בוחרים מוסכמה אחת, כותבים אותה בראש התשובה, ולא מערבבים. אם המבחן נותן התמרה כרמז — משתמשים במוסכמה של הרמז (ב־\en{2020A} הרמז סימטרי).
+\end{warnbox}
+\textbf{טבלת התמרות} (מורחבת: \tref{ft}). העמודה האמצעית — מוסכמת הספר; השמאלית — מוסכמת התרגול ($=\sqrt{2\pi}\times$ האמצעית):
+\begin{center}\small
+\begin{tabular}{|c|c|c|}\hline
+\thead{$h(x)$} & \thead{$F_h(k)=\frac{1}{\sqrt{2\pi}}\int h\,e^{ikx}\dd x$ \ (הספר)} & \thead{$\hat h(k)=\int h\,e^{ikx}\dd x$ \ (תרגול 14)}\\\hline
+$e^{-ax^2}$ & $\frac{1}{\sqrt{2a}}\,e^{-k^2/4a}$ & $\sqrt{\frac{\pi}{a}}\,e^{-k^2/4a}$\\\hline
+$xe^{-x^2}$ & $\frac{ik}{2\sqrt2}\,e^{-k^2/4}$ & $\frac{ik}{2}\sqrt\pi\,e^{-k^2/4}$\\\hline
+$\dfrac{1}{1+(x/\sigma)^2}$ & $\sqrt{\frac\pi2}\,\sigma\,e^{-\sigma|k|}$ & $\pi\sigma\,e^{-\sigma|k|}$\\\hline
+$e^{-a|x|}$ & $\sqrt{\frac2\pi}\,\dfrac{a}{a^2+k^2}$ & $\dfrac{2a}{a^2+k^2}$\\\hline
+$\dfrac{s/\pi}{x^2+s^2}$ (לורנציאן מנורמל) & $\frac{1}{\sqrt{2\pi}}\,e^{-s|k|}$ & $e^{-s|k|}$\\\hline
+$\delta(x)$ & $\frac{1}{\sqrt{2\pi}}$ & $1$\\\hline
+\end{tabular}
+\end{center}
+\textbf{קריאה הפוכה שימושית:} $\ \frac{1}{\sqrt{2\pi}}\int e^{-s|k|}e^{-ikx}\dd k=\sqrt{\frac2\pi}\,\frac{s}{x^2+s^2}$ (עבור $s>0$);\quad לורנציאן מנורמל $\frac{s/\pi}{x^2+s^2}\xrightarrow{s\to0^+}\delta(x)$ (\tref{delta}).
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{זיהוי הקונבולוציה.} מוודאים: גבולות $\pm\infty$, והגרעין תלוי רק ב־$x-y$. אם כתוב $K(y-x)$ והגרעין \emph{זוגי} — אין הבדל ($K(y-x)=K(x-y)$). \assaf לציין ״הגרעין זוגי ולכן האינטגרל הוא הקונבולוציה $(K*f)(x)$״.
+\item \textbf{כותבים את המוסכמה} (הגדרת $F$ וההפוכה) בראש התשובה.
+\item \textbf{מתמירים את שני האגפים.} לינאריות + משפט הקונבולוציה: $F_f=F_g+\lambda\sqrt{2\pi}F_KF_f$. \why ההתמרה הופכת קונבולוציה למכפלה, ולכן משוואה אינטגרלית למשוואה אלגברית עבור $F_f(k)$, לכל $k$ בנפרד.
+\item \textbf{מבודדים:} $F_f=\dfrac{F_g}{1-\lambda\sqrt{2\pi}F_K}$. מחשבים את $F_g$, $F_K$ מהטבלה (או מהרמז).
+\item \textbf{תנאי קיום.} בודקים שהמכנה אינו מתאפס לאף $k$ ממשי, וש־$F_f(k)\to0$ כאשר $|k|\to\infty$ (אחרת אין התמרה הפוכה רגילה). רושמים את התנאי על הפרמטרים.
+\item \textbf{התמרה הפוכה.} $f(x)=\frac{1}{\sqrt{2\pi}}\int F_fe^{-ikx}\dd k$. אם $F_f$ היא התמרה מוכרת (גאוסיאן, $e^{-s|k|}$, $\frac{1}{k^2+\alpha^2}$) — קוראים מהטבלה; אחרת משאירים כאינטגרל (מותר אם כתוב כך בשאלה).
+\item \textbf{בדיקה:} $\lambda\to0$ נותן $f=g$; ממדים; מקרה גבולי.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{לשכוח את $\sqrt{2\pi}$} במשפט הקונבולוציה במוסכמה הסימטרית — הטעות הנפוצה ביותר. בדיקה: המכנה חייב להיות $1-\lambda\int_{-\infty}^\infty K(x)e^{ikx}\dd x$ (האינטגרל ה״עירום״ של הגרעין), בכל מוסכמה.
+\item \warn \textbf{לערבב מוסכמות:} לקחת $F_g$ מטבלה סימטרית ו־$\hat K$ מטבלה לא סימטרית, או להפוך עם $\frac{1}{2\pi}$ אחרי התמרה עם $\frac{1}{\sqrt{2\pi}}$.
+\item \warn \textbf{דעיכה באינסוף} (\en{2020A}, $C=0$): $F_f\propto e^{-(\sigma_1-\sigma_2)|k|}$ ניתנת להיפוך רק אם $\sigma_1>\sigma_2$. לכתוב את התנאי.
+\item \warn \textbf{מכנה מתאפס:} אם $1-\lambda\sqrt{2\pi}F_K(k_0)=0$ עבור $k_0$ ממשי, האינטגרל ההפוך סינגולרי — אין פתרון רגיל. למשל עם $K=e^{-|x|}$: $\sqrt{2\pi}F_K=\frac{2}{1+k^2}\le2$, ולכן נדרש $\lambda<\frac12$.
+\item \tip הגרעין הזה \emph{אינו} מנוון — אל תנסו את \rref{42}. הסימן המזהה הוא $\int_{-\infty}^{\infty}$ יחד עם $x-y$.
+\item \tip מכפלת אקספוננטים $e^{-\sigma_1|k|}/e^{-\sigma_2|k|}=e^{-(\sigma_1-\sigma_2)|k|}$: ״חצאי־רוחב״ של לורנציאנים מתחברים בקונבולוציה ומתחסרים בדה־קונבולוציה.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2020 מועד א׳, שאלה 3 — \en{2020A-Q3}}
+\question לפונקציה $f$ יש התמרת פורייה, והיא מקיימת $Cf(x)=\dfrac{1}{1+(x/\sigma_1)^2}+\displaystyle\int_{-\infty}^\infty\frac{f(y)}{1+\left(\frac{y-x}{\sigma_2}\right)^2}\dd y$.\ \ (1) פתרו עבור $C$ כללי (מותר להשאיר בצורת אינטגרל), בעזרת הנתון $\frac{1}{\sqrt{2\pi}}\int\frac{e^{ikx}}{1+(x/\sigma)^2}\dd x=\sqrt{\frac\pi2}\,\sigma e^{-\sigma|k|}$.\ \ (2) פתרו במפורש עבור $C=0$, ופרשו את המקרה $\sigma_1-\sigma_2\to0$.\ \ (3) הוכיחו את נוסחת ההתמרה הנתונה.
+\solution
+\step{0 (זיהוי ומוסכמה)} אינטגרל על כל הישר, גרעין $K(y-x)$ עם $K(z)=\frac{1}{1+(z/\sigma_2)^2}$ זוגי, ולכן $K(y-x)=K(x-y)$ והאינטגרל הוא קונבולוציה. הרמז נתון במוסכמה הסימטרית — מוסכמת הספר. $g(x)=\frac{1}{1+(x/\sigma_1)^2}$.
+\step{1 (התמרות מהרמז)} $F_g=\sqrt{\frac\pi2}\,\sigma_1e^{-\sigma_1|k|}$,\quad $F_K=\sqrt{\frac\pi2}\,\sigma_2e^{-\sigma_2|k|}$, ולכן $\sqrt{2\pi}F_K=\pi\sigma_2e^{-\sigma_2|k|}$.
+\step{2 (סעיף 1: מתמירים את המשוואה)} $CF_f=F_g+\sqrt{2\pi}F_KF_f$, ומכאן $F_f\left(C-\sqrt{2\pi}F_K\right)=F_g$:
+\[ F_f(k)=\frac{\sqrt{\frac\pi2}\,\sigma_1e^{-\sigma_1|k|}}{C-\pi\sigma_2e^{-\sigma_2|k|}},\qquad f(x)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty\frac{\sqrt{\frac\pi2}\,\sigma_1e^{-\sigma_1|k|}}{C-\pi\sigma_2e^{-\sigma_2|k|}}\,e^{-ikx}\dd k. \]
+תנאי קיום: המכנה מקבל ערכים בין $C-\pi\sigma_2$ (ב־$k=0$) ל־$C$ (ב־$|k|\to\infty$). לכן עבור $C<0$ או $C>\pi\sigma_2$ הוא אינו מתאפס והאינטגרל מתכנס; המקרה $C=0$ מטופל בנפרד.
+\step{3 (סעיף 2: $C=0$)}
+\[ F_f(k)=-\frac{\sqrt{\frac\pi2}\,\sigma_1e^{-\sigma_1|k|}}{\pi\sigma_2e^{-\sigma_2|k|}}=-\frac{\sigma_1}{\sqrt{2\pi}\,\sigma_2}\,e^{-(\sigma_1-\sigma_2)|k|}. \]
+כדי שתהיה התמרה הפוכה נדרש $\sigma_1>\sigma_2$ (דעיכה ב־$|k|\to\infty$). עם $s=\sigma_1-\sigma_2>0$ והקריאה ההפוכה מחומרי הגלם ($\frac{1}{\sqrt{2\pi}}\int e^{-s|k|}e^{-ikx}\dd k=\sqrt{\frac2\pi}\frac{s}{x^2+s^2}$):
+\[ f(x)=-\frac{\sigma_1}{\sqrt{2\pi}\,\sigma_2}\cdot\sqrt{\frac2\pi}\,\frac{s}{x^2+s^2}=-\frac{\sigma_1}{\pi\sigma_2}\cdot\frac{\sigma_1-\sigma_2}{x^2+(\sigma_1-\sigma_2)^2}. \]
+\step{4 (הגבול $\sigma_1-\sigma_2\to0$)} $f=-\frac{\sigma_1}{\sigma_2}\cdot\frac{s/\pi}{x^2+s^2}$, והלורנציאן המנורמל שואף ל־$\delta(x)$ כאשר $s\to0^+$; גם $\frac{\sigma_1}{\sigma_2}\to1$. לכן $f\to-\delta(x)$. פירוש: כש־$\sigma_1=\sigma_2$ המשוואה היא $0=g(x)+\int K(y-x)f(y)\dd y$ עם $g=K$, ו־$f=-\delta$ נותן $g(x)-K(x)=0$ \checkmark.
+\begin{answerbox}\[ \boxed{C=0:\quad f(x)=-\frac{\sigma_1(\sigma_1-\sigma_2)}{\pi\sigma_2\left[x^2+(\sigma_1-\sigma_2)^2\right]}\ \xrightarrow{\ \sigma_1\to\sigma_2\ }\ -\delta(x)}\qquad(\sigma_1>\sigma_2) \]\end{answerbox}
+\step{5 (סעיף 3: הוכחת ההתמרה)} \emph{דרך א׳ (ההתמרה ההפוכה, אינטגרל אלמנטרי):} מחשבים את ההתמרה ההפוכה של אגף ימין ומפצלים ל־$k>0$ ו־$k<0$:
+\[ \begin{aligned}\frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty\sqrt{\tfrac\pi2}\,\sigma e^{-\sigma|k|}e^{-ikx}\dd k&=\frac\sigma2\left[\int_0^\infty e^{-(\sigma+ix)k}\dd k+\int_{-\infty}^0e^{(\sigma-ix)k}\dd k\right]\\&=\frac\sigma2\left[\frac{1}{\sigma+ix}+\frac{1}{\sigma-ix}\right]=\frac{\sigma^2}{\sigma^2+x^2}=\frac{1}{1+(x/\sigma)^2}.\end{aligned} \]
+לפי משפט ההיפוך של פורייה, ההתמרה של $\frac{1}{1+(x/\sigma)^2}$ היא אכן $\sqrt{\frac\pi2}\sigma e^{-\sigma|k|}$.\\
+\emph{דרך ב׳ (הפתרון הרשמי):} $g(x)\left(1+\frac{x^2}{\sigma^2}\right)=1$. מתמירים, עם $x^2g\to-F_g''$ ו־$\mathcal F[1]=\sqrt{2\pi}\,\delta(k)$: $\ F_g''-\sigma^2F_g=-\sigma^2\sqrt{2\pi}\,\delta(k)$. זו בעיית גרין: פתרון דועך $F_g=Be^{-\sigma|k|}$, רציף ב־$k=0$, עם קפיצה בנגזרת $-2\sigma B=-\sigma^2\sqrt{2\pi}$, כלומר $B=\sigma\sqrt{\frac\pi2}$ \checkmark.\\
+\emph{דרך ג׳ (שאריות):} עבור $k>0$ סוגרים בחצי המישור העליון, קוטב ב־$x=i\sigma$: $\int\frac{e^{ikx}}{1+x^2/\sigma^2}\dd x=2\pi i\cdot\frac{\sigma^2e^{-k\sigma}}{2i\sigma}=\pi\sigma e^{-\sigma k}$; חלוקה ב־$\sqrt{2\pi}$ נותנת $\sqrt{\frac\pi2}\sigma e^{-\sigma k}$.
+\selfcheck ממדים: $f$ מוכפלת ב־$\dd y$ (אורך) ולכן $[f]=1/\mheb{אורך}$; ואכן $\frac{s}{x^2+s^2}$ הוא $1/\mheb{אורך}$ \checkmark. אותה תשובה במוסכמת התרגול: $\hat f=-\frac{\pi\sigma_1e^{-\sigma_1|k|}}{\pi\sigma_2e^{-\sigma_2|k|}}=-\frac{\sigma_1}{\sigma_2}e^{-s|k|}$, שהיא $-\frac{\sigma_1}{\sigma_2}\times$ התמרת הלורנציאן המנורמל \checkmark. הצבה נומרית במשוואה המקורית (עם $\sigma_1=2$, $\sigma_2=0.7$) מאשרת.
+\end{rexample}
+
+\begin{rexample}{תרגול 14, דוגמה 2: גרעין גאוסי — תשובה בצורת אינטגרל}
+\question פתרו $f(x)=xe^{-x^2}+\lambda\displaystyle\int_{-\infty}^{\infty}e^{-a(x-y)^2}f(y)\dd y$, כאשר $a>0$ ו־$\lambda$ נתונים. מותר להשאיר את הפתרון בצורה אינטגרלית.
+\solution
+\step{1 (זיהוי)} כל הישר, גרעין $K(z)=e^{-az^2}$ תלוי בהפרש $\Rightarrow$ פורייה. $g=xe^{-x^2}$.
+\step{2 (התמרת הגרעין)} מהטבלה: $F_K=\frac{1}{\sqrt{2a}}e^{-k^2/4a}$, ולכן $\sqrt{2\pi}F_K=\sqrt{\frac\pi a}\,e^{-k^2/4a}$.
+\step{3 (התמרת $g$)} $xe^{ikx}=-i\frac{\dd}{\dd k}e^{ikx}$, ולכן $F_g=-i\frac{\dd}{\dd k}F\left[e^{-x^2}\right]=-i\frac{\dd}{\dd k}\left(\frac{1}{\sqrt2}e^{-k^2/4}\right)=-i\cdot\frac{1}{\sqrt2}\cdot\left(-\frac k2\right)e^{-k^2/4}=\frac{ik}{2\sqrt2}\,e^{-k^2/4}$.
+\step{4 (בידוד)}
+\[ F_f(k)=\frac{F_g}{1-\lambda\sqrt{2\pi}F_K}=\frac{\frac{ik}{2\sqrt2}\,e^{-k^2/4}}{1-\lambda\sqrt{\frac\pi a}\,e^{-k^2/4a}}. \]
+תנאי קיום: $\sqrt{\frac\pi a}e^{-k^2/4a}\le\sqrt{\frac\pi a}$, ולכן המכנה אינו מתאפס אם $\lambda<\sqrt{a/\pi}$ (בפרט לכל $\lambda\le0$).
+\begin{answerbox}\[ \boxed{f(x)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\frac{\frac{ik}{2\sqrt2}\,e^{-k^2/4}}{1-\lambda\sqrt{\frac\pi a}\,e^{-k^2/4a}}\,e^{-ikx}\dd k}\qquad\left(\lambda<\sqrt{a/\pi}\right) \]\end{answerbox}
+\selfcheck $\lambda=0$: $F_f=F_g$, $f=g$ \checkmark. במוסכמת התרגול (כך כתוב בתרגול 14): $\hat f=\frac{\frac{ik}{2}\sqrt\pi e^{-k^2/4}}{1-\lambda\sqrt{\pi/a}\,e^{-k^2/4a}}$ ו־$f=\frac{1}{2\pi}\int\hat fe^{-ikx}\dd k$ — אותו $f$, כי $\hat f=\sqrt{2\pi}F_f$ ו־$\frac{1}{2\pi}\sqrt{2\pi}=\frac{1}{\sqrt{2\pi}}$ \checkmark. $f$ אי־זוגית (כמו $g$) \checkmark.
+\end{rexample}
+
+\begin{rexample}{דוגמת תרגול (מהמדריך המאוחד, לא ממבחן): גרעין $e^{-|x-t|}$ — היפוך מפורש}
+\question פתרו $\varphi(x)=e^{-|x|}+\lambda\displaystyle\int_{-\infty}^{\infty}e^{-|x-t|}\varphi(t)\dd t$ עבור $\lambda<\frac12$.
+\solution
+\step{1} כל הישר, גרעין זוגי $K(z)=e^{-|z|}$ התלוי בהפרש; $g=K=e^{-|x|}$.
+\step{2} מהטבלה עם $a=1$: $F_g=F_K=\sqrt{\frac2\pi}\frac{1}{1+k^2}$, ולכן $\sqrt{2\pi}F_K=\frac{2}{1+k^2}$.
+\step{3} מתמירים: $F_\varphi=F_g+\lambda\cdot\frac{2}{1+k^2}F_\varphi$, ולכן
+\[ F_\varphi\left(1-\frac{2\lambda}{1+k^2}\right)=\sqrt{\frac2\pi}\frac{1}{1+k^2}\ \Longrightarrow\ F_\varphi\cdot\frac{k^2+1-2\lambda}{1+k^2}=\sqrt{\frac2\pi}\frac{1}{1+k^2}\ \Longrightarrow\ F_\varphi=\sqrt{\frac2\pi}\,\frac{1}{k^2+(1-2\lambda)}. \]
+\step{4 (תנאי קיום)} המכנה $k^2+1-2\lambda$ אינו מתאפס לאף $k$ ממשי אם ורק אם $1-2\lambda>0$, כלומר $\lambda<\frac12$. מסמנים $\alpha=\sqrt{1-2\lambda}>0$.
+\step{5 (היפוך)} כותבים $F_\varphi=\frac1\alpha\cdot\sqrt{\frac2\pi}\frac{\alpha}{k^2+\alpha^2}$, ומזהים בשורת הטבלה של $e^{-a|x|}$ עם $a=\alpha$:
+\begin{answerbox}\[ \boxed{\varphi(x)=\frac{1}{\sqrt{1-2\lambda}}\,e^{-\sqrt{1-2\lambda}\,|x|}}\qquad\left(\lambda<\tfrac12\right) \]\end{answerbox}
+\selfcheck $\lambda=0$: $\varphi=e^{-|x|}=g$ \checkmark. $\lambda\to\frac12^-$: הפתרון מתפוצץ (המכנה מתאפס ב־$k=0$) \checkmark. הצבה נומרית במשוואה (עם $\lambda=0.3$) מאשרת. במוסכמת התרגול: $\hat\varphi=\frac{2}{1+k^2}+\lambda\frac{2}{1+k^2}\hat\varphi\Rightarrow\hat\varphi=\frac{2}{k^2+\alpha^2}$ — אותה תשובה.
+\end{rexample}
+
+\textbf{מבחנים נוספים מאותו סוג:} \en{2020A-Q3} היא שאלת המבחן היחידה מסוג זה (2007–2025), והיא פתורה במלואה למעלה. שימושים אחרים של התמרת פורייה (משוואת החום על הישר, חצי מישור) — \rref{22}, \rref{9}.
+
+% ============================================================
+\recipe{46}{וולטרה ואבל עם גרעין קונבולוציה $K(x-t)$ ב־$[0,\infty)$ — התמרת לפלס}
+% ============================================================
+\begin{rtrigger}
+רואים אינטגרל \textbf{מ־$0$ עד $x$} עם גרעין שתלוי רק ב\textbf{הפרש} $x-t$:\ \ $\varphi(x)=f(x)+\lambda\int_0^xK(x-t)\varphi(t)\dd t$ (סוג שני; $K=x-t$, $e^{x-t}$, $\cos(x-t)$…), או \textbf{משוואת אבל} — סוג ראשון, בלי $\varphi$ בחוץ: $\int_0^x\frac{\varphi(t)}{\sqrt{x-t}}\dd t=g(x)$.
+
+אם הגרעין מכפלה $p(x)q(t)$ (כמו $(x/t)^n$) $\Rightarrow$ \rref{44}. אם האינטגרל על כל הישר $\Rightarrow$ \rref{45} (פורייה). \textbf{הערה:} סוג זה לא הופיע עד כה במבחנים (2007–2025) ולפלס לא נלמד בתרגול; המתכון כאן כהכנה וככלי בדיקה מהיר לוולטרה.
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{התמרת לפלס ומשפט הקונבולוציה:}
+\begin{keyformula}
+\[ \tilde f(s)=\Lap[f](s)=\int_0^\infty f(x)e^{-sx}\dd x,\qquad \Lap\left[\int_0^xK(x-t)\varphi(t)\dd t\right]=\tilde K(s)\,\tilde\varphi(s)\quad(\mheb{בלי שום פקטור}) \]
+\[ \mheb{סוג שני:}\ \ \varphi=f+\lambda K*\varphi\ \Rightarrow\ \tilde\varphi(s)=\frac{\tilde f(s)}{1-\lambda\tilde K(s)};\qquad\qquad \mheb{סוג ראשון:}\ \ K*\varphi=g\ \Rightarrow\ \tilde\varphi(s)=\frac{\tilde g(s)}{\tilde K(s)} \]
+\end{keyformula}
+\textbf{טבלת התמרות לפלס} (מורחבת: \tref{lt}):
+\begin{center}\small
+\begin{tabular}{|c|c||c|c||c|c|}\hline
+\thead{$f(x)$} & \thead{$\tilde f(s)$} & \thead{$f(x)$} & \thead{$\tilde f(s)$} & \thead{$f(x)$} & \thead{$\tilde f(s)$}\\\hline
+$1$ & $\frac1s$ & $\sin ax$ & $\frac{a}{s^2+a^2}$ & $x^{-1/2}$ & $\sqrt{\frac{\pi}{s}}$\\\hline
+$x^n$ & $\frac{n!}{s^{n+1}}$ & $\cos ax$ & $\frac{s}{s^2+a^2}$ & $x^{1/2}$ & $\frac{\sqrt\pi}{2s^{3/2}}$\\\hline
+$e^{ax}$ & $\frac{1}{s-a}$ & $\sinh ax$ & $\frac{a}{s^2-a^2}$ & $x^{\nu}\ (\nu>-1)$ & $\frac{\Gamma(\nu+1)}{s^{\nu+1}}$\\\hline
+$x^ne^{ax}$ & $\frac{n!}{(s-a)^{n+1}}$ & $\cosh ax$ & $\frac{s}{s^2-a^2}$ & $e^{ax}f(x)$ & $\tilde f(s-a)$\\\hline
+$f'(x)$ & $s\tilde f-f(0)$ & $f''(x)$ & $s^2\tilde f-sf(0)-f'(0)$ & $\int_0^xf(t)\dd t$ & $\frac{\tilde f(s)}{s}$\\\hline
+\end{tabular}
+\end{center}
+קריאות הפוכות נפוצות: $\Lap^{-1}\left[\frac{1}{(s-a)^2}\right]=xe^{ax}$,\quad $\Lap^{-1}\left[s^{-3/2}\right]=\frac{2\sqrt x}{\sqrt\pi}$,\quad $\Lap^{-1}\left[s^{-1/2}\right]=\frac{1}{\sqrt{\pi x}}$.
+
+\textbf{משוואת אבל ופתרונה:}
+\begin{keyformula}
+\[ \int_0^x\frac{f(t)}{\sqrt{x-t}}\dd t=g(x)\qquad\Longrightarrow\qquad f(x)=\frac1\pi\,\frac{\dd}{\dd x}\int_0^x\frac{g(t)}{\sqrt{x-t}}\dd t\ =\ \frac1\pi\left[\frac{g(0)}{\sqrt x}+\int_0^x\frac{g'(t)}{\sqrt{x-t}}\dd t\right] \]
+לחזקות: $\ g(x)=x^\mu\ \Rightarrow\ f(x)=\dfrac{\Gamma(\mu+1)}{\sqrt\pi\,\Gamma(\mu+\frac12)}\,x^{\mu-\frac12}$.\quad ($g=1\Rightarrow f=\frac{1}{\pi\sqrt x}$;\ \ $g=\sqrt x\Rightarrow f=\frac12$;\ \ $g=x\Rightarrow f=\frac{2\sqrt x}{\pi}$;\ \ $g=x^2\Rightarrow f=\frac{8x^{3/2}}{3\pi}$.)
+\end{keyformula}
+\textbf{גזירת הנוסחה (דרך לפלס):} הגרעין הוא $K(x)=x^{-1/2}$ עם $\tilde K=\sqrt{\pi/s}$. מהמשוואה $\sqrt{\frac\pi s}\,\tilde f=\tilde g$, ולכן
+\[ \tilde f(s)=\sqrt{\frac s\pi}\,\tilde g(s)=\frac1\pi\cdot s\cdot\underbrace{\sqrt{\frac\pi s}\,\tilde g(s)}_{=\ \tilde h(s)},\qquad h(x)\equiv\int_0^x\frac{g(t)}{\sqrt{x-t}}\dd t\quad(\mheb{שוב משפט הקונבולוציה}). \]
+לפי $\Lap[h']=s\tilde h-h(0)$ ומכיוון ש־$h(0)=\int_0^0\dots=0$ (עבור $g$ חסומה): $\ s\tilde h=\Lap[h']$, כלומר $f=\frac1\pi h'(x)$. \why לא מחלקים ״סתם״ ב־$\tilde K$ כי $\sqrt s\,\tilde g$ אינה התמרה מהטבלה; הטריק הוא לכתוב $\sqrt s=s\cdot\frac{1}{\sqrt s}$: הגורם $\frac{1}{\sqrt s}$ הוא שוב קונבולוציה עם $x^{-1/2}$, והגורם $s$ הוא גזירה.
+
+\textbf{פירוק לשברים חלקיים} (להיפוך): $\frac{1}{s^2-1}=\frac12\left(\frac{1}{s-1}-\frac{1}{s+1}\right)$,\quad $\frac{s-1}{s^2}=\frac1s-\frac{1}{s^2}$,\quad $\frac{1}{s(s-b)}=\frac1b\left(\frac{1}{s-b}-\frac1s\right)$.
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{זיהוי.} מוודאים שהגבולות הם \emph{בדיוק} $0$ ו־$x$ ושהגרעין תלוי רק ב־$x-t$. קוראים את $K(z)$: מחליפים $x-t\to z$ (למשל $\cos(x-t)\to K(z)=\cos z$; $\frac{1}{\sqrt{x-t}}\to K(z)=z^{-1/2}$).
+\item \textbf{מתמירים את שני האגפים} בעזרת הטבלה ומשפט הקונבולוציה. \why קונבולוציה על $[0,x]$ הופכת למכפלה בלפלס, ולכן המשוואה נעשית אלגברית ב־$\tilde\varphi(s)$.
+\item \textbf{מבודדים את $\tilde\varphi(s)$:} סוג שני — $\tilde\varphi=\frac{\tilde f}{1-\lambda\tilde K}$; סוג ראשון/אבל — $\tilde\varphi=\frac{\tilde g}{\tilde K}$. מכנים מכנה משותף ומצמצמים.
+\item \textbf{מפרקים} לשברים חלקיים או משלימים לריבוע, עד שכל איבר מופיע בטבלה.
+\item \textbf{היפוך} לפי הטבלה. במשוואת אבל אפשר לדלג ישר לנוסחה הסגורה.
+\item \textbf{בדיקה.} סוג שני: $\varphi(0)=f(0)$ (האינטגרל מתאפס ב־$x=0$). ואז הצבה במשוואה המקורית. באבל: ההצבה $t=x\sin^2\theta$ הופכת $\int_0^x\frac{t^{\mu}}{\sqrt{x-t}}\dd t$ ל־$2x^{\mu+\frac12}\int_0^{\pi/2}\sin^{2\mu+1}\theta\dd\theta$.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{$\Lap[x^{-1/2}]=\sqrt{\pi/s}$, אבל $\Lap[\sqrt x]=\frac{\sqrt\pi}{2s^{3/2}}$} — לא להתבלבל ביניהן. שתיהן מקרים של $\frac{\Gamma(\nu+1)}{s^{\nu+1}}$ עם $\Gamma\left(\frac12\right)=\sqrt\pi$, $\Gamma\left(\frac32\right)=\frac{\sqrt\pi}{2}$.
+\item \warn \textbf{בלפלס אין $\sqrt{2\pi}$} במשפט הקונבולוציה (בניגוד לפורייה הסימטרית, \rref{45}).
+\item \warn \textbf{הגבולות חייבים להיות $0$ עד $x$.} $\int_{-\infty}^\infty e^{-|x-t|}\varphi\dd t$ הוא פורייה; $\int_0^xe^{-(x-t)}\varphi\dd t$ הוא לפלס. גבול תחתון $a\ne0$: מזיזים $x'=x-a$, $t'=t-a$.
+\item \warn \textbf{$s\tilde h$ היא התמרת $h'$ רק אם $h(0)=0$.} בגזירת אבל זה מתקיים כי $h$ הוא אינטגרל מ־$0$ עד $x$.
+\item \warn \textbf{אבל עם $g(0)\ne0$:} הפתרון כולל $\frac{g(0)}{\pi\sqrt x}$ — מתבדר ב־$x=0$ אבל אינטגרבילי, והוא פתרון תקין. (במדריך המאוחד כתוב שנדרש $g(0)=0$; זה נכון רק אם דורשים $f$ חסומה.)
+\item \warn \textbf{סוג ראשון עם גרעין רגולרי} ($K(0)\ne0$ סופי, למשל $e^{x-t}$): מ־$x=0$ נובע $g(0)=0$ — אם זה לא מתקיים אין פתרון רגיל.
+\item \tip לוולטרה מסוג שני עם גרעין $x-t$ אפשר גם לגזור פעמיים (\rref{44}, מסלול ב׳) — שתי הדרכים חייבות להסכים; לפלס היא בדיקה של 3 שורות.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{דוגמת תרגול (מהמדריך המאוחד, לא ממבחן): וולטרה מסוג שני עם $\cos(x-t)$}
+\question פתרו $\varphi(x)=\sin x+2\displaystyle\int_0^x\cos(x-t)\,\varphi(t)\dd t$.
+\solution
+\step{1 (זיהוי)} גבולות $0$ עד $x$, גרעין $K(z)=\cos z$ התלוי בהפרש, $\varphi$ גם בחוץ $\Rightarrow$ וולטרה סוג שני קונבולוציונית, $\lambda=2$, $f=\sin x$. בנקודת הבסיס: $\varphi(0)=\sin0=0$.
+\step{2 (התמרה)} $\Lap[\sin x]=\frac{1}{s^2+1}$, $\Lap[\cos x]=\frac{s}{s^2+1}$. לפי משפט הקונבולוציה:
+\[ \tilde\varphi(s)=\frac{1}{s^2+1}+\frac{2s}{s^2+1}\,\tilde\varphi(s). \]
+\step{3 (בידוד)} מעבירים אגף: $\tilde\varphi\left(1-\frac{2s}{s^2+1}\right)=\frac{1}{s^2+1}$, כלומר $\tilde\varphi\cdot\frac{s^2-2s+1}{s^2+1}=\frac{1}{s^2+1}$. כופלים ב־$(s^2+1)$:
+\[ \tilde\varphi(s)=\frac{1}{s^2-2s+1}=\frac{1}{(s-1)^2}. \]
+\step{4 (היפוך)} מהטבלה, $x^ne^{ax}\leftrightarrow\frac{n!}{(s-a)^{n+1}}$ עם $n=1$, $a=1$:
+\begin{answerbox}\[ \boxed{\varphi(x)=x\,e^{x}} \]\end{answerbox}
+\selfcheck $\varphi(0)=0$ \checkmark. פיתוח ל־$x$ קטן: אגף שמאל $xe^x=x+x^2+\dots$; אגף ימין $\sin x+2\int_0^x\cos(x-t)\,t\dd t\approx x+2\cdot\frac{x^2}{2}=x+x^2$ \checkmark. הצבה מלאה (נבדקה ב־\en{sympy}): $\sin x+2\int_0^x\cos(x-t)\,te^t\dd t=xe^x$ \checkmark.
+\end{rexample}
+
+\begin{rexample}{דוגמת תרגול (מהמדריך המאוחד, לא ממבחן): משוואת אבל}
+\question פתרו $\displaystyle\int_0^x\frac{\varphi(t)}{\sqrt{x-t}}\dd t=x$ עבור $x\ge0$.
+\solution
+\step{1 (זיהוי)} $\varphi$ מופיעה רק מתחת לאינטגרל $\Rightarrow$ סוג ראשון; גרעין $K(z)=z^{-1/2}$ $\Rightarrow$ משוואת אבל עם $g(x)=x$.
+
+\textbf{דרך א׳ — לפלס ישיר.}
+\step{2} $\tilde K=\Lap[x^{-1/2}]=\sqrt{\frac\pi s}$,\quad $\tilde g=\Lap[x]=\frac{1}{s^2}$. המשוואה המותמרת: $\sqrt{\frac\pi s}\,\tilde\varphi=\frac{1}{s^2}$.
+\step{3} מחלקים: $\ \tilde\varphi(s)=\frac{1}{s^2}\cdot\sqrt{\frac s\pi}=\frac{1}{\sqrt\pi\,s^{3/2}}$.
+\step{4} מהטבלה $\Lap[\sqrt x]=\frac{\sqrt\pi}{2s^{3/2}}$, כלומר $\frac{1}{s^{3/2}}=\frac{2}{\sqrt\pi}\Lap[\sqrt x]$. לכן $\tilde\varphi=\frac{1}{\sqrt\pi}\cdot\frac{2}{\sqrt\pi}\Lap[\sqrt x]=\frac2\pi\Lap[\sqrt x]$.
+
+\textbf{דרך ב׳ — הנוסחה הסגורה.}
+\step{5} מחשבים $h(x)=\int_0^x\frac{t}{\sqrt{x-t}}\dd t$ בהצבה $w=x-t$:
+\[ h(x)=\int_0^x\frac{x-w}{\sqrt w}\dd w=x\cdot2\sqrt x-\frac23x^{3/2}=\frac43x^{3/2},\qquad \varphi=\frac1\pi h'(x)=\frac1\pi\cdot\frac43\cdot\frac32\sqrt x=\frac{2\sqrt x}{\pi}. \]
+\begin{answerbox}\[ \boxed{\varphi(x)=\frac{2}{\pi}\sqrt x} \]\end{answerbox}
+\selfcheck הצבה עם $t=x\sin^2\theta$ ($\dd t=2x\sin\theta\cos\theta\dd\theta$, $\sqrt{x-t}=\sqrt x\cos\theta$, $\sqrt t=\sqrt x\sin\theta$):
+$\ \frac2\pi\int_0^{\pi/2}\frac{\sqrt x\sin\theta}{\sqrt x\cos\theta}\,2x\sin\theta\cos\theta\dd\theta=\frac{4x}{\pi}\int_0^{\pi/2}\sin^2\theta\dd\theta=\frac{4x}{\pi}\cdot\frac\pi4=x$ \checkmark. נוסחת החזקות עם $\mu=1$: $\frac{\Gamma(2)}{\sqrt\pi\,\Gamma(3/2)}=\frac{1}{\sqrt\pi\cdot\sqrt\pi/2}=\frac2\pi$ \checkmark.
+\end{rexample}
+
+\begin{rexample}{דוגמה (לא ממבחן): גרעין $x-y$ — לפלס מול גזירה כפולה}
+\question פתרו $u(x)=x+\displaystyle\int_0^x(x-y)\,u(y)\dd y$.
+\solution
+\textbf{דרך א׳ — לפלס.}
+\step{1} $K(z)=z$, $\tilde K=\frac{1}{s^2}$; $f=x$, $\tilde f=\frac{1}{s^2}$; $\lambda=1$. המשוואה המותמרת: $\tilde u=\frac{1}{s^2}+\frac{1}{s^2}\tilde u$.
+\step{2} $\tilde u\left(1-\frac{1}{s^2}\right)=\frac{1}{s^2}$; כופלים ב־$s^2$: $\tilde u\,(s^2-1)=1$, ולכן $\tilde u=\frac{1}{s^2-1}$.
+\step{3} מהטבלה ($\sinh ax\leftrightarrow\frac{a}{s^2-a^2}$, $a=1$): $u=\sinh x$.
+
+\textbf{דרך ב׳ — גזירה כפולה (\rref{44}, מסלול ב׳).}
+\step{4} כלל לייבניץ עם $K(x,y)=x-y$: $K(x,x)=0$ ו־$\pd{K}{x}=1$, ולכן $u'(x)=1+\int_0^xu(y)\dd y$. גוזרים שוב (משפט יסודי): $u''=u$.
+\step{5} תנאי התחלה: מהמשוואה ב־$x=0$: $u(0)=0$. מהנגזרת ב־$x=0$: $u'(0)=1$.
+\step{6} $u''=u\Rightarrow u=\alpha\cosh x+\beta\sinh x$. $u(0)=\alpha=0$; $u'(0)=\beta=1$.
+\begin{answerbox}\[ \boxed{u(x)=\sinh x} \]\end{answerbox}
+\selfcheck שתי הדרכים מסכימות \checkmark. הצבה: $\int_0^x(x-y)\sinh y\dd y=\big[(x-y)\cosh y\big]_0^x+\int_0^x\cosh y\dd y=-x+\sinh x$, ולכן $x+(-x+\sinh x)=\sinh x$ \checkmark.
+\end{rexample}
+
+\begin{notebox}
+\textbf{רקע (לא הופיע במבחנים): בעיית התחלה $\leftrightarrow$ משוואת וולטרה.} עבור $u''=F(x,u)$, $u(0)=u_0$, $u'(0)=v_0$, מבצעים אינטגרציה פעמיים ומשתמשים ב־$\int_0^x\!\int_0^sF\dd y\dd s=\int_0^x(x-y)F(y)\dd y$:
+\[ u(x)=u_0+v_0x+\int_0^x(x-y)\,F\big(y,u(y)\big)\dd y. \]
+דוגמה: $u''+u=0$, $u(0)=0$, $u'(0)=1$ נותן $u=x-\int_0^x(x-y)u\dd y$, ובלפלס $\tilde u\left(1+\frac{1}{s^2}\right)=\frac{1}{s^2}\Rightarrow\tilde u=\frac{1}{s^2+1}\Rightarrow u=\sin x$. בדיקה הפוכה: גוזרים את המשוואה האינטגרלית פעמיים (לייבניץ) ומוודאים שחוזרת המד״ר עם תנאי ההתחלה.
+\end{notebox}
+
+\textbf{תרגילים נוספים מאותו סוג} (לא ממבחנים — הסוג לא הופיע עד כה; כל התשובות נבדקו בהצבה):
+\begin{center}\small
+\begin{tabular}{|p{56mm}|p{56mm}|p{50mm}|}\hline
+\thead{המשוואה} & \thead{במרחב $s$} & \thead{תשובה}\\\hline
+$\varphi=1+\int_0^x(x-t)\varphi\dd t$ & $\tilde\varphi=\frac{1/s}{1-1/s^2}=\frac{s}{s^2-1}$ & $\varphi=\cosh x$\\\hline
+$\varphi=1+\lambda\int_0^xe^{x-t}\varphi\dd t$ & $\tilde\varphi=\frac{s-1}{s(s-1-\lambda)}$ & $\varphi=\frac{1+\lambda e^{(1+\lambda)x}}{1+\lambda}$\quad($\lambda\ne-1$)\\\hline
+$\int_0^xe^{x-t}\varphi\dd t=x$ (סוג ראשון) & $\tilde\varphi=\frac{1/s^2}{1/(s-1)}=\frac1s-\frac{1}{s^2}$ & $\varphi=1-x$\\\hline
+$\int_0^x\frac{\varphi(t)}{\sqrt{x-t}}\dd t=1+x$ (אבל, $g(0)\ne0$) & $\tilde\varphi=\sqrt{\frac s\pi}\left(\frac1s+\frac{1}{s^2}\right)$ & $\varphi=\frac{1}{\pi\sqrt x}+\frac{2\sqrt x}{\pi}$\\\hline
+$\int_0^x\frac{\varphi(t)}{\sqrt{x-t}}\dd t=x^2$ (אבל) & $\tilde\varphi=\frac{2}{\sqrt\pi\,s^{5/2}}$ & $\varphi=\frac{8}{3\pi}x^{3/2}$\\\hline
+\end{tabular}
+\end{center}

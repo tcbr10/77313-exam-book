@@ -1,0 +1,690 @@
+% ============================================================
+%  10-A1 : אשכול א׳, מתכונים 1–5 (לפלס/פואסון בקואורדינטות קוטביות)
+% ============================================================
+\providecommand{\ok}{\ensuremath{\checkmark}}
+\cluster{א׳}{משוואת לפלס ופואסון}
+
+\begin{notebox}
+\textbf{מפת האשכול — החלק הקוטבי (מתכונים 1–5).} בכל שאלה קוטבית שואלים שלוש שאלות, לפי הסדר:
+\textbf{(1) יש מקור?} ($\lap u=S\neq0$) — אם המקור תלוי בזווית בתוך גזרה או שיש גם ערכים לא־אפסיים על הקרניים: \rref{4}; אם זה דיסק מלא (או חוץ של עיגול) עם מקור קרטזי/רדיאלי: \rref{5}.
+\textbf{(2) אין מקור — איפה הנתון הלא־אפסי?} על הקשת(ות) בלבד, והקרניים הומוגניות (או דיסק/טבעת מלאים): \rref{1} אם הראשית בתחום, \rref{2} אם זו טבעת, גזרת טבעת או חוץ של עיגול.
+\textbf{(3) הנתון הלא־אפסי על הקרניים} (קבועים, $V_0 r/R$, או פונקציה של $r$ כשהקשתות מאופסות): \rref{3}.
+\end{notebox}
+
+% ------------------------------------------------------------------
+\recipe{1}{לפלס בגזרת מעגל או בדיסק מלא (שפות זוויתיות הומוגניות)}
+% ------------------------------------------------------------------
+\begin{rtrigger}
+רואים $\lap u=0$ בתחום שמכיל את הראשית: גזרה $0\le r\le R$, $0\le\theta\le\alpha$ (רבע עיגול $\alpha=\frac\pi2$, שישית $\alpha=\frac\pi3$, חצי עיגול $\alpha=\pi$) או דיסק מלא. על שתי הקרניים $\theta=0$, $\theta=\alpha$ התנאי \textbf{אפס} ($u=0$ או $\pd{u}{\theta}=0$), והנתון הלא־אפסי יושב על הקשת $r=R$: $u(R,\theta)=f(\theta)$ או $u_r(R,\theta)=g(\theta)$.
+
+אם במקום זה רואים: שני רדיוסים $R_1,R_2$ או ״מחוץ לעיגול״ $\Rightarrow$ \rref{2}. ערך לא־אפסי על קרן (קבוע, $V_0r/R$) או קשתות מאופסות $\Rightarrow$ \rref{3}. אגף ימין לא אפס $\Rightarrow$ \rref{4} (גזרה) או \rref{5} (דיסק מלא). ״טמפרטורה סטציונרית בדיסק״ = לפלס עם תנאי השפה בלבד (תנאי ההתחלה הוא מסיח דעת).
+\end{rtrigger}
+
+\begin{ringredients}
+\begin{itemize}
+\item \textbf{לפלסיאן קוטבי} (\tref{lap}): $\displaystyle \lap u=u_{rr}+\frac1r u_r+\frac1{r^2}u_{\theta\theta}=\frac1r\pd{}{r}\!\left(r\pd{u}{r}\right)+\frac1{r^2}\pdd{u}{\theta}$.
+\item \textbf{הפרדה} $u=R(r)\Theta(\theta)$: $\ \Theta''+\lambda\Theta=0$, $\ r^2R''+rR'-\lambda R=0$, עם $\lambda=\nu^2\ge0$.
+\item \textbf{המשוואה הרדיאלית היא אוילר} (\tref{euler}): מציבים $R=r^p$ ומקבלים $p(p-1)+p-\nu^2=p^2-\nu^2=0$, לכן
+\[ R(r)=A\,r^{\nu}+B\,r^{-\nu}\quad(\nu>0),\qquad R(r)=A_0+B_0\ln r\quad(\nu=0). \]
+\textbf{כשהראשית בתחום:} $r^{-\nu}\to\infty$ ו־$\ln r\to-\infty$ ב־$r\to0$ $\Rightarrow$ \hl{זורקים את $r^{-\nu}$ ואת $\ln r$}.
+\item \textbf{הפונקציות העצמיות הזוויתיות} על $[0,\alpha]$ (הטבלה המלאה: \tref{sl}):
+\end{itemize}
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|c|}\hline
+\thead{תנאי ב־$\theta=0$ / ב־$\theta=\alpha$} & \thead{$\Theta_n(\theta)$} & \thead{$\nu_n$} & \thead{$n$} & \thead{$\int_0^\alpha\Theta_n^2\dd\theta$}\\\hline
+\en{D--D}: $u=0$ / $u=0$ & $\sin\nu_n\theta$ & $\dfrac{n\pi}{\alpha}$ & $n\ge1$ & $\dfrac\alpha2$\\\hline
+\en{N--N}: $u_\theta=0$ / $u_\theta=0$ & $\cos\nu_n\theta$ & $\dfrac{n\pi}{\alpha}$ & $n\ge0$ & $\dfrac\alpha2$ \ ($n=0$: $\alpha$)\\\hline
+\en{D--N}: $u=0$ / $u_\theta=0$ & $\sin\nu_n\theta$ & $\dfrac{(n+\frac12)\pi}{\alpha}$ & $n\ge0$ & $\dfrac\alpha2$\\\hline
+\en{N--D}: $u_\theta=0$ / $u=0$ & $\cos\nu_n\theta$ & $\dfrac{(n+\frac12)\pi}{\alpha}$ & $n\ge0$ & $\dfrac\alpha2$\\\hline
+דיסק מלא (מחזוריות $2\pi$) & $1,\ \cos n\theta,\ \sin n\theta$ & $n$ & $n\ge0$ & $\pi$ \ ($n=0$: $2\pi$)\\\hline
+\end{tabular}
+\end{center}
+דוגמאות מוכנות: $\alpha=\frac\pi2$, \en{D--D} $\Rightarrow\sin 2n\theta$; $\ \alpha=\frac\pi6$, \en{D--D} $\Rightarrow\sin 6n\theta$; $\ \alpha=\frac\pi2$, \en{D--N} $\Rightarrow\sin(2n+1)\theta$; $\ \alpha=\frac\pi3$, \en{N--D} $\Rightarrow\cos 3(n+\tfrac12)\theta$; $\ \alpha=\pi$, \en{D--D} $\Rightarrow\sin n\theta$.
+\begin{keyformula}
+\textbf{גזרה (הראשית בתחום):}
+\[ u(r,\theta)=\sum_n A_n\,r^{\nu_n}\,\Theta_n(\theta),\qquad A_nR^{\nu_n}=\frac{\int_0^\alpha f(\theta)\Theta_n(\theta)\dd\theta}{\int_0^\alpha\Theta_n^2\dd\theta}=\frac2\alpha\int_0^\alpha f(\theta)\,\Theta_n(\theta)\dd\theta . \]
+\textbf{דיסק מלא, דיריכלה $u(R,\theta)=f(\theta)$:}
+\[ u=a_0+\sum_{n\ge1}\Big(\frac rR\Big)^{n}\big(a_n\cos n\theta+b_n\sin n\theta\big),\quad a_0=\frac1{2\pi}\int_0^{2\pi}\! f\dd\theta,\quad \begin{Bmatrix}a_n\\ b_n\end{Bmatrix}=\frac1\pi\int_0^{2\pi}\! f(\theta)\begin{Bmatrix}\cos n\theta\\ \sin n\theta\end{Bmatrix}\dd\theta . \]
+\textbf{נוימן על הקשת} $u_r(R,\theta)=g(\theta)$: גוזרים איבר־איבר, $\ \nu_nA_nR^{\nu_n-1}=\frac2\alpha\int_0^\alpha g\,\Theta_n\dd\theta$.
+\end{keyformula}
+\begin{itemize}
+\item \textbf{זהויות להפיכת נתון לטור פורייה סופי} (\tref{trig}): $\cos^2\theta=\frac{1+\cos2\theta}2$, $\ \sin^2\theta=\frac{1-\cos2\theta}2$, $\ \sin\theta\cos\theta=\frac{\sin2\theta}2$, $\ \cos^3\theta=\frac{3\cos\theta+\cos3\theta}4$, $\ \sin^3\theta=\frac{3\sin\theta-\sin3\theta}4$. על המעגל: $x=R\cos\theta$, $y=R\sin\theta$.
+\item \textbf{אינטגרלים שחוזרים} (בחלקים; \tref{integrals}):
+\[ \int\theta\cos\nu\theta\dd\theta=\frac{\theta\sin\nu\theta}{\nu}+\frac{\cos\nu\theta}{\nu^2},\qquad \int\theta\sin\nu\theta\dd\theta=-\frac{\theta\cos\nu\theta}{\nu}+\frac{\sin\nu\theta}{\nu^2}. \]
+\item \textbf{פולינומים הרמוניים} (קיצור): $r^n\cos n\theta=\mathrm{Re}\,(x+iy)^n$, $r^n\sin n\theta=\mathrm{Im}\,(x+iy)^n$: $\ x,\ y,\ x^2-y^2,\ 2xy,\ x^3-3xy^2,\ 3x^2y-y^3$.
+\end{itemize}
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{כותבים הכול בקוטביות.} נתון קרטזי על המעגל ($ax^2$, $x^4-y^4$, $y^3$) הופכים ל־$\theta$ בעזרת $x=R\cos\theta$, $y=R\sin\theta$ והזהויות שבחומרי הגלם, עד שמקבלים סכום סופי של $\cos n\theta,\sin n\theta$. זוויות במעלות הופכים לרדיאנים ($60^\circ=\frac\pi3$).
+\item \textbf{הפרדת משתנים.} מציבים $u=R(r)\Theta(\theta)$ בלפלסיאן, מחלקים ב־$R\Theta$ ומכפילים ב־$r^2$:
+\[ \frac{r^2R''+rR'}{R}=-\frac{\Theta''}{\Theta}=\lambda . \]
+\assaf אגף שמאל תלוי רק ב־$r$ ואגף ימין רק ב־$\theta$; שני משתנים בלתי תלויים — לכן שני האגפים שווים לאותו קבוע $\lambda$.
+\item \textbf{הכיוון העצמי הוא $\theta$, וסימן הקבוע.} \why לשתי הקרניים יש תנאים הומוגניים, ולכן בכיוון $\theta$ יש בעיית שטורם–ליוביל: $\Theta''+\lambda\Theta=0$ עם שני תנאי שפה אפסיים. \assaf בודקים את שלושת הסימנים (כותבים זאת במבחן בשתי שורות):
+\begin{itemize}
+\item $\lambda=-\kappa^2<0$: $\Theta=A\cosh\kappa\theta+B\sinh\kappa\theta$. התנאי ב־$\theta=0$ מוחק אחד מהם, והנותר ($\sinh$ או $\cosh$, או הנגזרת שלו) לא מתאפס שוב ב־$\theta=\alpha>0$ $\Rightarrow$ רק הפתרון הטריוויאלי.
+\item $\lambda=0$: $\Theta=c_1\theta+c_2$. ב־\en{D--D}, \en{D--N}, \en{N--D} יוצא $c_1=c_2=0$. \textbf{רק ב־\en{N--N} (ובדיסק מלא)} שורד $\Theta_0=1$ — זהו המוד $n=0$, לא לשכוח אותו.
+\item $\lambda=\nu^2>0$: $\Theta=A\cos\nu\theta+B\sin\nu\theta$ — התנאים בוחרים $\sin$ או $\cos$ ואת $\nu_n$ (הטבלה). בדיסק מלא אין קרניים; דורשים $\Theta(\theta+2\pi)=\Theta(\theta)$ ולכן $\nu=n$ שלם, ושומרים גם $\cos n\theta$ וגם $\sin n\theta$.
+\end{itemize}
+\item \textbf{המשוואה הרדיאלית.} $r^2R''+rR'-\nu_n^2R=0$; מציבים $R=r^p$: $p^2=\nu_n^2$, $p=\pm\nu_n$. \assaf הראשית $r=0$ בתחום והפתרון חייב להיות חסום שם, לכן המקדם של $r^{-\nu_n}$ (ושל $\ln r$ במוד $\nu=0$) הוא אפס. נשאר $R_n=r^{\nu_n}$ (ובמוד $0$: קבוע).
+\item \textbf{סופרפוזיציה.} המשוואה לינארית והומוגנית, לכן $u=\sum_nA_nr^{\nu_n}\Theta_n(\theta)$ (בדיסק מלא: הנוסחה שבחומרי הגלם).
+\item \textbf{מטילים על הקשת $r=R$.} קודם \textbf{מסתכלים על הנתון}:
+\begin{itemize}
+\item \textbf{טריק המוד היחיד:} אם $f(\theta)$ הוא כבר סכום סופי של פונקציות עצמיות — משווים מקדמים ואין אף אינטגרל. חובה לוודא שהתדר ברשימה: מחפשים $n$ כך ש־$\nu_n$ שווה לתדר שבנתון. לדוגמה ברבע עיגול \en{D--D} ($\nu_n=2n$) הנתון $\sin4\theta$ הוא המוד $n=2$; בגזרת $\frac\pi6$ ($\nu_n=6n$) הנתון $\sin12\theta$ הוא $n=2$; ברבע עיגול \en{D--N} ($\nu_n=2n+1$) הנתון $\sin3\theta$ הוא $n=1$.
+\item אחרת — מכפילים ב־$\Theta_m$, מבצעים אינטגרל על $[0,\alpha]$ ומשתמשים באורתוגונליות: $A_nR^{\nu_n}=\frac2\alpha\int_0^\alpha f\Theta_n\dd\theta$. \assaf הפונקציות $\Theta_n$ הן פונקציות עצמיות של בעיית שטורם–ליוביל ולכן אורתוגונליות ומהוות מערכת שלמה.
+\end{itemize}
+\item \textbf{נוימן על הקשת.} אם נתון $u_r(R,\theta)=g(\theta)$: גוזרים את הטור לפי $r$, $u_r(R,\theta)=\sum\nu_nA_nR^{\nu_n-1}\Theta_n$, ומשווים. בדיסק מלא (ובגזרה \en{N--N}) המוד $n=0$ נעלם בגזירה, לכן: (i) \textbf{תנאי תאימות} $\int_0^{2\pi}g\dd\theta=0$ — אם אינו מתקיים, אין פתרון; (ii) הקבוע $A_0$ נשאר שרירותי — כותבים ״$+C$״.
+\item \textbf{בדיקה.} מציבים $r=R$ (מתקבל הנתון), מציבים את שתי הקרניים, ובודקים שהתשובה סופית ב־$r=0$.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn החזקה הרדיאלית היא $r^{\nu_n}$ עם $\nu_n=\frac{n\pi}{\alpha}$ — \textbf{לא} $r^n$. בגזרת $\frac\pi6$: $r^{6n}$. חזקה לא שלמה ($r^{3/2}$) תקינה לחלוטין בגזרה.
+\item \warn הנרמול על $[0,\alpha]$ הוא $\frac\alpha2$ (לכן המקדם $\frac2\alpha$), לא $\frac\pi2$ ולא $\pi$. רק בדיסק מלא הנרמול הוא $\pi$, ולמוד $n=0$: $2\pi$.
+\item \warn המוד $n=0$: קיים רק ב־\en{N--N} ובדיסק מלא. הקבוע $a_0$ הוא \textbf{הממוצע} של הנתון: $a_0=\frac1{2\pi}\int_0^{2\pi}f$ (בגזרה \en{N--N}: $\frac1\alpha\int_0^\alpha f$). זו גם ״תכונת הממוצע״: $u(0)=a_0$.
+\item \warn התנאי $\pd{u}{\theta}=0$ על קרן הוא תנאי נוימן (הנגזרת בכיוון הנורמל לקרן היא $\frac1r\pd{u}{\theta}$). קרן אחת דיריכלה ואחת נוימן $\Rightarrow$ ״רבע גל״: $\nu_n=\frac{(n+\frac12)\pi}{\alpha}$, $n\ge0$ — יש מוד $n=0$ והוא \textbf{אינו} קבוע.
+\item \tip \textbf{מוד יחיד בעין:} אם הנתון על השפה של דיסק מלא הוא פולינום הרמוני (למשל $x^2-y^2$, $xy$) — הוא עצמו הפתרון הפנימי. בסוף אפשר לחזור לקרטזי: $r^2\cos2\theta=x^2-y^2$, $r^2\sin2\theta=2xy$.
+\item \tip \textbf{בדיקות מהירות ללפלס:} עקרון המקסימום — המקסימום והמינימום של $u$ על השפה; ובמרכז הדיסק $u$ שווה לממוצע הנתון.
+\item \textbf{אם שואלים ״מה קורה ליד הקודקוד״:} האיבר המוביל הוא $u\sim r^{\nu_{\min}}$ (ב־\en{D--D}: $r^{\pi/\alpha}$). השדה $|\nabla u|\sim r^{\nu_{\min}-1}$; אם $\alpha>\pi$ (פינה ״נכנסת״) החזקה שלילית והשדה מתבדר בקודקוד, אף ש־$u$ עצמו חסום.
+\item \textbf{נוסחת פואסון לדיסק} (רק אם מבקשים צורה סגורה): $u(r,\theta)=\frac1{2\pi}\int_0^{2\pi}\frac{(R^2-r^2)f(\varphi)}{R^2-2Rr\cos(\theta-\varphi)+r^2}\dd\varphi$.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2024 מועד א׳, שאלה 1 (אסף) — \en{2024A-Q1}: גזרת $60^\circ$, נוימן/דיריכלה (רבע גל)}
+\question פתרו $\lap u=0$ בתוך גזרת מעגל בזווית $60^\circ$ וברדיוס $R$, עם תנאי השפה
+\[ \pd{u}{\theta}(r,\theta=0)=0,\qquad u(r,\theta=60^\circ)=0,\qquad u(R,\theta)=\theta . \]
+\solution
+\step{0 — זיהוי} הראשית בתחום, שתי הקרניים הומוגניות (נוימן ב־$\theta=0$, דיריכלה ב־$\theta=\alpha=\frac\pi3$), הנתון על הקשת $\Rightarrow$ מתכון 1, שורת \en{N--D} בטבלה.
+\step{1 — הפרדה} $u=R(r)\Theta(\theta)$:
+\[ \frac{r^2R''+rR'}{R}=-\frac{\Theta''}{\Theta}=\lambda . \]
+אגף שמאל תלוי רק ב־$r$ וימין רק ב־$\theta$, לכן שניהם קבוע.
+\step{2 — הבעיה הזוויתית} $\Theta''+\lambda\Theta=0$, $\ \Theta'(0)=0$, $\ \Theta(\frac\pi3)=0$.
+\begin{itemize}
+\item $\lambda=-\kappa^2<0$: $\Theta=A\cosh\kappa\theta+B\sinh\kappa\theta$; $\Theta'(0)=B\kappa=0\Rightarrow B=0$; $\Theta(\frac\pi3)=A\cosh\frac{\kappa\pi}3=0\Rightarrow A=0$ (כי $\cosh>0$). טריוויאלי.
+\item $\lambda=0$: $\Theta=c_1\theta+c_2$; $\Theta'(0)=c_1=0$; $\Theta(\frac\pi3)=c_2=0$. טריוויאלי.
+\item $\lambda=\nu^2>0$: $\Theta=A\cos\nu\theta+B\sin\nu\theta$; $\Theta'(0)=B\nu=0\Rightarrow B=0$; $\Theta(\frac\pi3)=A\cos\frac{\nu\pi}3=0$, ולכן
+\[ \frac{\nu\pi}{3}=\Big(n+\frac12\Big)\pi\ \Longrightarrow\ \nu_n=3\Big(n+\frac12\Big),\qquad \Theta_n=\cos\nu_n\theta,\qquad n=0,1,2,\dots \]
+\end{itemize}
+\step{3 — הבעיה הרדיאלית} $r^2R''+rR'-\nu_n^2R=0$. מציבים $R=r^p$: $p^2-\nu_n^2=0$, $R_n=A_nr^{\nu_n}+B_nr^{-\nu_n}$. הראשית בתחום ו־$u$ חסום שם $\Rightarrow B_n=0$.
+\step{4 — סופרפוזיציה}
+\[ u(r,\theta)=\sum_{n=0}^\infty A_n\,r^{\nu_n}\cos\nu_n\theta,\qquad \nu_n=3\big(n+\tfrac12\big)=\tfrac32,\ \tfrac92,\ \tfrac{15}2,\dots \]
+\step{5 — הנתון על הקשת} $u(R,\theta)=\theta$ אינו פונקציה עצמית $\Rightarrow$ צריך אינטגרלים. הנרמול:
+\[ \int_0^{\pi/3}\cos^2\nu_n\theta\dd\theta=\frac12\int_0^{\pi/3}\big(1+\cos2\nu_n\theta\big)\dd\theta=\frac\pi6+\frac{\sin\frac{2\nu_n\pi}{3}}{4\nu_n}=\frac\pi6 , \]
+כי $\frac{2\nu_n\pi}3=(2n+1)\pi$ ו־$\sin(2n+1)\pi=0$. המונה, בחלקים (הנוסחה מחומרי הגלם):
+\[ \begin{aligned}\int_0^{\pi/3}\theta\cos\nu_n\theta\dd\theta&=\Big[\frac{\theta\sin\nu_n\theta}{\nu_n}+\frac{\cos\nu_n\theta}{\nu_n^2}\Big]_0^{\pi/3}=\frac{\pi}{3\nu_n}\underbrace{\sin\frac{\nu_n\pi}{3}}_{(-1)^n}+\frac{1}{\nu_n^2}\Big(\underbrace{\cos\frac{\nu_n\pi}{3}}_{0}-1\Big)\\ &=\frac{\pi(-1)^n}{3\nu_n}-\frac1{\nu_n^2},\end{aligned} \]
+כאשר $\sin\frac{\nu_n\pi}3=\sin(n+\frac12)\pi=(-1)^n$. לכן
+\[ A_nR^{\nu_n}=\frac6\pi\left[\frac{\pi(-1)^n}{3\nu_n}-\frac1{\nu_n^2}\right]=\frac{2(-1)^n}{\nu_n}-\frac{6}{\pi\nu_n^2}=\frac{2}{3(n+\frac12)}\left[(-1)^n-\frac{1}{\pi(n+\frac12)}\right]. \]
+\begin{answerbox}
+\[ \boxed{u(r,\theta)=\sum_{n=0}^{\infty}\frac{2}{3(n+\frac12)}\left[(-1)^n-\frac{1}{\pi(n+\frac12)}\right]\left(\frac rR\right)^{3(n+\frac12)}\cos\!\Big(3\big(n+\tfrac12\big)\theta\Big)} \]
+\end{answerbox}
+\selfcheck (1) $\theta=\frac\pi3$: $\cos\big((n+\frac12)\pi\big)=0$ לכל $n$ \ok{}. (2) $\theta=0$: $\pd{}{\theta}\cos\nu_n\theta=-\nu_n\sin0=0$ \ok{}. (3) $r=0$: כל האיברים מתאפסים, סופי \ok{}. (4) הנתון בנקודה $r=R$, $\theta=0$ (שם צריך לצאת $0$): הטור הוא $\frac23\Big[\sum\frac{(-1)^n}{n+\frac12}-\frac1\pi\sum\frac1{(n+\frac12)^2}\Big]=\frac23\Big[\frac\pi2-\frac1\pi\cdot\frac{\pi^2}{2}\Big]=0$ \ok{} (השתמשנו ב־$\sum_{n\ge0}\frac{(-1)^n}{2n+1}=\frac\pi4$, $\sum_{n\ge0}\frac1{(2n+1)^2}=\frac{\pi^2}8$). בדיקה מספרית ב־$r=R$, $\theta=\frac\pi6$: סכום הטור $\approx0.5236=\frac\pi6$ \ok{}. (5) ממדים: $\frac rR$ חסר ממד, כמו הנתון $\theta$ \ok{}.
+\end{rexample}
+
+\begin{rexample}{מבחן 2021 מועד א׳, שאלה 1 — \en{2021A-Q1}: רבע עיגול, דיריכלה/נוימן, שני מודים}
+\question מצאו פונקציה הרמונית $u(r,\theta)$ בגזרה $0\le\theta\le\frac\pi2$, $0\le r\le R$, עם $u(r,0)=0$, $\pd{u}{\theta}(r,\frac\pi2)=0$, $u(R,\theta)=2\sin\theta+4\sin3\theta$.
+\solution
+\step{1 — הבעיה הזוויתית} $\Theta''+\lambda\Theta=0$, $\Theta(0)=0$, $\Theta'(\frac\pi2)=0$ (\en{D--N}). $\lambda<0$: $\Theta=B\sinh\kappa\theta$ ו־$\Theta'(\frac\pi2)=B\kappa\cosh\frac{\kappa\pi}2\ne0$ — נפסל. $\lambda=0$: $\Theta=c_1\theta$, $\Theta'=c_1=0$ — נפסל. $\lambda=\nu^2$: $\Theta=B\sin\nu\theta$, $\Theta'(\frac\pi2)=B\nu\cos\frac{\nu\pi}2=0\Rightarrow\frac{\nu\pi}2=(n+\frac12)\pi$:
+\[ \nu_n=2n+1,\qquad \Theta_n=\sin(2n+1)\theta,\qquad n=0,1,2,\dots \]
+\step{2 — רדיאלי} $R_n=r^{\pm(2n+1)}$; חסימות בראשית $\Rightarrow r^{2n+1}$. $\ u=\sum_{n\ge0}A_nr^{2n+1}\sin(2n+1)\theta$.
+\step{3 — מוד יחיד (כאן שניים)} הנתון $2\sin\theta+4\sin3\theta$ בנוי בדיוק מ־$\Theta_0=\sin\theta$ ($n=0$) ומ־$\Theta_1=\sin3\theta$ ($n=1$). משווים מקדמים: $A_0R=2$, $A_1R^3=4$, וכל שאר $A_n=0$.
+\begin{answerbox}
+\[ \boxed{u(r,\theta)=2\,\frac rR\,\sin\theta+4\Big(\frac rR\Big)^{3}\sin3\theta} \]
+\end{answerbox}
+\selfcheck $r=R$: הנתון \ok{}. $\theta=0$: $\sin0=0$ \ok{}. $\theta=\frac\pi2$: $u_\theta\propto 2\frac rR\cos\frac\pi2+12(\frac rR)^3\cos\frac{3\pi}2=0$ \ok{}. בקרטזי: $u=\frac{2y}{R}+\frac{4(3x^2y-y^3)}{R^3}$ — פולינום הרמוני \ok{}. \warn $\sin2\theta$ \textbf{אינו} מוד מותר כאן ($\cos\pi\ne0$); אילו הופיע בנתון, היה צריך לפרק אותו בטור של $\sin(2n+1)\theta$.
+\end{rexample}
+
+\begin{rexample}{מבחן 2007 מועד א׳, שאלה 3 — \en{2007A-Q3}: בעיית נוימן בדיסק מלא}
+\question פתרו את בעיית נוימן ל־$u(x,y)$ הרמונית בתוך עיגול ברדיוס $R$ סביב הראשית, כאשר על המעגל $\pd{u}{n}=A(x^4-y^4)$.
+\solution
+\step{1 — הנתון בקוטביות} על $r=R$ הנורמל החיצוני הוא $\hat r$, כלומר $\pd{u}{n}=u_r$. מפרקים:
+\[ x^4-y^4=(x^2-y^2)(x^2+y^2)=\big(R^2\cos^2\theta-R^2\sin^2\theta\big)\cdot R^2=R^4\cos2\theta . \]
+לכן $u_r(R,\theta)=AR^4\cos2\theta$ — מוד יחיד, $n=2$.
+\step{2 — תאימות} $\int_0^{2\pi}AR^4\cos2\theta\dd\theta=0$ \ok{} — קיים פתרון, והוא יחיד עד כדי קבוע.
+\step{3 — הפתרון הכללי בדיסק מלא} מחזוריות $2\pi\Rightarrow\nu=n$ שלם; חסימות בראשית $\Rightarrow$ רק $r^n$:
+\[ u=a_0+\sum_{n\ge1}r^n(a_n\cos n\theta+b_n\sin n\theta),\qquad u_r(R,\theta)=\sum_{n\ge1}nR^{n-1}(a_n\cos n\theta+b_n\sin n\theta). \]
+\step{4 — השוואת מקדמים} רק $\cos2\theta$ מופיע: $2R\,a_2=AR^4\Rightarrow a_2=\frac{AR^3}{2}$. כל השאר אפס; $a_0=C$ שרירותי.
+\begin{answerbox}
+\[ \boxed{u=C+\frac{AR^3}{2}\,r^2\cos2\theta=C+\frac{AR^3}{2}\,(x^2-y^2)} \]
+\end{answerbox}
+\selfcheck $u_r=AR^3r\cos2\theta$, וב־$r=R$: $AR^4\cos2\theta$ \ok{}. $x^2-y^2$ הרמונית ($2-2=0$) \ok{}. ממדים: $[A]=[u]/\mheb{אורך}^5$, ואכן $AR^3r^2$ נותן $[u]$ \ok{}.
+\end{rexample}
+
+\textbf{מבחנים נוספים מאותו סוג (מתכון 1):}
+\begin{center}\small
+\begin{tabular}{|c|p{56mm}|p{80mm}|}\hline
+\thead{מבחן} & \thead{מה שונה} & \thead{תשובה סופית}\\\hline
+\en{2017A-Q1} & גזרה $\alpha=\frac\pi6$, \en{D--D} ($\nu_n=6n$), $u(R,\theta)=3\sin12\theta$ — מוד יחיד $n=2$ & $u=3\big(\frac rR\big)^{12}\sin12\theta$\\\hline
+\en{2013A-Q3} & ״טמפרטורה סטציונרית״ בדיסק מלא, $T(R,\theta)=T_0\sin^22\theta=\frac{T_0}2(1-\cos4\theta)$; תנאי ההתחלה מסיח דעת & $T_s=\frac{T_0}{2}\Big[1-\big(\frac rR\big)^4\cos4\theta\Big]$\\\hline
+\en{2009A-Q4} & מינימום של $\frac12\iint|\nabla u|^2$ בדיסק $\Rightarrow\lap u=0$; על השפה $u=ax^2=\frac{aR^2}2(1+\cos2\theta)$ (החלק הווריאציוני: \rref{37}) & $u=\frac a2(R^2+x^2-y^2)$, $\ \min I=\frac{\pi a^2R^4}{4}$\\\hline
+\en{2021B-Q2}, \en{2018B-Q2} & אותו דיסק אבל עם מקור (פואסון) & \rref{5}\\\hline
+\end{tabular}
+\end{center}
+
+% ------------------------------------------------------------------
+\recipe{2}{לפלס בטבעת / גזרה טבעתית ($R_1\le r\le R_2$) או בתחום חיצוני ($r\ge R$)}
+% ------------------------------------------------------------------
+\begin{rtrigger}
+רואים $\lap u=0$ בתחום ש\textbf{אינו מכיל את הראשית}: (1) טבעת שלמה או גזרת טבעת $R_1\le r\le R_2$ — ״בין שני גלילים קואקסיאליים״, נתונים על שתי הקשתות $r=R_1$, $r=R_2$ (והקרניים, אם יש, הומוגניות); (2) ״מחוץ לעיגול״ $r\ge R$ ($x^2+y^2>R^2$) עם דרישת חסימות באינסוף.
+
+אם הקשתות מאופסות והנתון על קרן $\Rightarrow$ \rref{3}. אם הראשית בתחום $\Rightarrow$ \rref{1}. אם יש מקור (למשל $\lap u=\frac{\alpha}{r^3}$ מחוץ לעיגול) $\Rightarrow$ \rref{5}.
+\end{rtrigger}
+
+\begin{ringredients}
+\begin{itemize}
+\item הכיוון הזוויתי \textbf{זהה למתכון 1}: בגזרת טבעת — הטבלה של $\Theta_n,\nu_n$ לפי תנאי הקרניים; בטבעת שלמה / בחוץ — $1,\cos n\theta,\sin n\theta$.
+\item \textbf{מה שומרים בכיוון הרדיאלי} — זה כל ההבדל ממתכון 1:
+\end{itemize}
+\begin{center}\small
+\begin{tabular}{|p{52mm}|c|c|p{58mm}|}\hline
+\thead{התחום} & \thead{מוד $\nu=0$} & \thead{מוד $\nu_n>0$} & \thead{למה}\\\hline
+פנים, $0\le r\le R$ & $a_0$ & $a_nr^{\nu_n}$ & חסימות ב־$r=0$ מוחקת $\ln r$, $r^{-\nu}$\\\hline
+טבעת / גזרת טבעת & $a_0+b_0\ln r$ & $a_nr^{\nu_n}+b_nr^{-\nu_n}$ & $r=0$ ו־$r=\infty$ לא בתחום — אין מה למחוק\\\hline
+חוץ, $r\ge R$, \ $u$ חסום & $a_0$ & $b_nr^{-\nu_n}$ & חסימות ב־$r\to\infty$ מוחקת $\ln r$, $r^{\nu}$\\\hline
+חוץ, רק $\nabla u$ חסום / $\nabla u\to0$ & $a_0+b_0\ln r$ & $b_nr^{-\nu_n}$ & $(\ln r)'=\frac1r\to0$ — $\ln r$ מותר!\\\hline
+\end{tabular}
+\end{center}
+\begin{keyformula}
+\textbf{טבעת שלמה:}
+$\displaystyle\ u=a_0+b_0\ln r+\sum_{n\ge1}\Big[\big(a_nr^n+b_nr^{-n}\big)\cos n\theta+\big(c_nr^n+d_nr^{-n}\big)\sin n\theta\Big].$
+
+\textbf{לכל מוד — מערכת $2\times2$} (משוואה מכל קשת). אם מקדמי הנתון של המוד הם $c^{(1)}$ ב־$R_1$ ו־$c^{(2)}$ ב־$R_2$:
+\[ \begin{aligned} a R_1^{\nu}+b R_1^{-\nu}&=c^{(1)}\\ a R_2^{\nu}+b R_2^{-\nu}&=c^{(2)}\end{aligned}\ \ \Longrightarrow\ \ a=\frac{c^{(2)}R_2^{\nu}-c^{(1)}R_1^{\nu}}{R_2^{2\nu}-R_1^{2\nu}},\quad b=\frac{R_1^{\nu}R_2^{\nu}\big(c^{(1)}R_2^{\nu}-c^{(2)}R_1^{\nu}\big)}{R_2^{2\nu}-R_1^{2\nu}} . \]
+\textbf{המוד $n=0$ בטבעת:}
+$\displaystyle\ u_0(r)=c_0^{(1)}+\big(c_0^{(2)}-c_0^{(1)}\big)\frac{\ln(r/R_1)}{\ln(R_2/R_1)}$ \quad (שווה $c_0^{(1)}$ ב־$R_1$ ו־$c_0^{(2)}$ ב־$R_2$).
+
+\textbf{צירופים מוכנים:} מתאפס ב־$r=a$: $\ r^{\nu}-\dfrac{a^{2\nu}}{r^{\nu}}$ ; \quad נגזרת מתאפסת ב־$r=a$: $\ r^{\nu}+\dfrac{a^{2\nu}}{r^{\nu}}$ .
+
+\textbf{חוץ של עיגול, $u$ חסום:} $\displaystyle\ u=a_0+\sum_{n\ge1}\Big(\frac Rr\Big)^{n}\big(a_n\cos n\theta+b_n\sin n\theta\big)$, עם $a_0,a_n,b_n$ מקדמי פורייה של $u(R,\theta)$.
+\end{keyformula}
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{הפרדה והכיוון הזוויתי — בדיוק כמו במתכון 1} (צעדים 2–3 שם, כולל הנימוק ״כל אגף תלוי במשתנה אחר״ ובדיקת שלושת הסימנים של $\lambda$). בגזרת טבעת עם קרניים \en{D--D}: $\Theta_n=\sin\frac{n\pi\theta}{\alpha}$, ואין מוד $n=0$. בטבעת שלמה / בחוץ: מחזוריות $\Rightarrow\nu=n$ שלם, ויש מוד $n=0$.
+\item \textbf{המשוואה הרדיאלית.} אוילר: $R=r^{\pm\nu_n}$, ובמוד $0$: $(rR')'=0\Rightarrow rR'=b_0\Rightarrow R=a_0+b_0\ln r$.
+\item \textbf{מחליטים מה שומרים} (הטבלה). \assaf בטבעת: ״התחום $R_1\le r\le R_2$ אינו מכיל את $r=0$ ואת $r\to\infty$, לכן אין דרישת חסימות ושני הפתרונות הרדיאליים נשארים״. בחוץ: ״$u$ חסום ב־$r\to\infty$, לכן המקדמים של $r^{n}$ ושל $\ln r$ מתאפסים״.
+\item \textbf{מפרקים את הנתונים למודים.} כל נתון קשת הופכים לסכום פונקציות עצמיות (זהויות טריגונומטריות, או אינטגרל $\frac2\alpha\int f\Theta_n$). רושמים לכל מוד את המקדם שלו בכל קשת: $c_n^{(1)}$ ב־$R_1$, $c_n^{(2)}$ ב־$R_2$. \tip מוד שלא מופיע בקשת מסוימת מקבל שם $c=0$.
+\item \textbf{המוד $n=0$} (אם קיים): $a_0+b_0\ln R_1=c_0^{(1)}$, $\ a_0+b_0\ln R_2=c_0^{(2)}$ — או ישר הנוסחה $u_0(r)$ שבחומרי הגלם.
+\item \textbf{כל מוד $n\ge1$ שמופיע בנתונים:} מערכת $2\times2$. הדרך הקצרה: מהמשוואה עם אגף ימין $0$ מבטאים $b$ בעזרת $a$, ומציבים בשנייה.
+\item \textbf{מודים שלא מופיעים באף קשת:} \assaf שתי משוואות הומוגניות $aR_1^{\nu}+bR_1^{-\nu}=0$, $aR_2^{\nu}+bR_2^{-\nu}=0$ עם דטרמיננטה $R_1^{\nu}R_2^{-\nu}-R_1^{-\nu}R_2^{\nu}\ne0$ (כי $R_1\ne R_2$) $\Rightarrow a=b=0$.
+\item \textbf{נוימן על קשת:} גוזרים לפי $r$ לפני ההצבה: $(r^{\pm\nu})'=\pm\nu r^{\pm\nu-1}$, $(\ln r)'=\frac1r$. נוימן על \emph{שתי} הקשתות (או בחוץ): הפתרון עד כדי קבוע.
+\item \textbf{בדיקה:} מציבים $r=R_1$ ואז $r=R_2$ — בכל אחד חייב לצאת הנתון במלואו.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{מלכודת הטבעת:} לא זורקים $r^{-\nu}$ ולא זורקים $\ln r$. הזריקה חוקית אך ורק כש־$r=0$ (או $r=\infty$) בתוך התחום.
+\item \warn \textbf{כל קשת מזינה מוד אחר, אבל כל מוד צריך את שתי הקשתות.} ב־\en{2025A-Q1} הנתון $\sin2\theta$ יושב על $R_2$ ו־$\sin4\theta$ על $R_1$; ועדיין לכל אחד מהם פותרים מערכת $2\times2$ (עם $0$ בקשת השנייה).
+\item \warn \textbf{נתון קרטזי על קשת:} מציבים את הרדיוס של אותה קשת. ב־$r=2$: $y^3=8\sin^3\theta=6\sin\theta-2\sin3\theta$ (\en{2014B-Q1}).
+\item \warn \textbf{נתון עם ממוצע לא אפס} ($\sin^2\theta=\frac12-\frac12\cos2\theta$) מפעיל את המוד $n=0$, ובטבעת זה אומר $a_0+b_0\ln r$ — לא רק קבוע.
+\item \warn \textbf{חוץ + נוימן / ״$\nabla u\to0$ באינסוף״:} האיבר $b_0\ln r$ \textbf{נשאר} ונושא את השטף הכולל. דוגמה קצרה (מהמדריך המאוחד, לא ממבחן): $\lap u=0$ ב־$r>R$, $u_r(R,\theta)=q_0(1+\cos\theta)$, $\nabla u\to0$. כותבים $u=a_0+b_0\ln r+\sum r^{-n}(\dots)$, גוזרים: $u_r(R)=\frac{b_0}{R}-\frac{a_1}{R^2}\cos\theta-\dots$ $\Rightarrow b_0=q_0R$, $a_1=-q_0R^2$:
+$\ u=a_0+q_0R\ln r-\frac{q_0R^2}{r}\cos\theta$ ($a_0$ שרירותי). בבעיה חיצונית \textbf{אין} תנאי תאימות — השטף ״בורח״ לאינסוף. דוגמה מלאה עם מקור: \eref{5.3}.
+\item \tip \textbf{אם קשת אחת מאופסת} — כותבים מראש את הצירוף שמתאפס שם, $E\big(r^\nu-\frac{a^{2\nu}}{r^\nu}\big)$, ונשאר נעלם אחד (כך ב\eref{2.2}).
+\item \tip ״בין שני גלילים אינסופיים״ / ״בתוך גליל אינסופי״ בלי תלות ב־$z$ = בעיה דו־ממדית בקוטביות ($\rho$ במקום $r$).
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2025 מועד א׳, שאלה 1 (אסף) — \en{2025A-Q1}: גזרת טבעת $90^\circ$, $R_1=\frac12$, $R_2=1$}
+\question פתרו $\lap u=0$ בתוך גזרת טבעת בעלת זווית $90^\circ$ ורדיוסים $R_1=\frac12$ (פנימי) ו־$R_2=1$ (חיצוני). על הצלעות הישרות $u(r,0)=0$, $u(r,90^\circ)=0$; על הקשתות $u(R_1,\theta)=a\sin4\theta$, $u(R_2,\theta)=b\sin2\theta$ ($a,b$ קבועים).
+\solution
+\step{0 — זיהוי} קרניים הומוגניות (\en{D--D}, $\alpha=\frac\pi2$) $\Rightarrow$ הכיוון העצמי הוא $\theta$. הראשית לא בתחום $\Rightarrow$ שומרים $r^{\nu}$ וגם $r^{-\nu}$.
+\step{1 — הפרדה} $u=R(r)\Theta(\theta)$:
+\[ \frac{r}{R}\big(rR'\big)'=-\frac{\Theta''}{\Theta}=\lambda \]
+(שמאל תלוי רק ב־$r$, ימין רק ב־$\theta$ $\Rightarrow$ קבוע).
+\step{2 — זוויתי} $\Theta''+\lambda\Theta=0$, $\Theta(0)=\Theta(\frac\pi2)=0$. $\ \lambda<0$: $\Theta=B\sinh\kappa\theta$ (אחרי $\Theta(0)=0$), ו־$\sinh\frac{\kappa\pi}2\ne0\Rightarrow B=0$. $\ \lambda=0$: $\Theta=c_1\theta+c_2$, $c_2=0$, $c_1\frac\pi2=0$ — טריוויאלי. $\ \lambda=\nu^2>0$: $\Theta=B\sin\nu\theta$, $\sin\frac{\nu\pi}2=0\Rightarrow$
+\[ \nu_n=2n,\qquad\Theta_n=\sin2n\theta,\qquad n=1,2,3,\dots \]
+\step{3 — רדיאלי} $r^2R''+rR'-4n^2R=0$; $R=r^p$: $p(p-1)+p-4n^2=0\Rightarrow p=\pm2n$. התחום $\frac12\le r\le1$ אינו מכיל את $r=0$ $\Rightarrow$ שני הפתרונות נשארים:
+\[ u(r,\theta)=\sum_{n=1}^\infty\big(a_nr^{-2n}+b_nr^{2n}\big)\sin2n\theta . \]
+\step{4 — זיהוי המודים בנתונים} $\sin2\theta$ הוא המוד $n=1$; $\sin4\theta$ הוא המוד $n=2$. מציבים $r=\frac12$ ($r^{-2n}=2^{2n}$, $r^{2n}=2^{-2n}$) ו־$r=1$:
+\[ \begin{aligned} u(\tfrac12,\theta)&=\sum\big(a_n2^{2n}+b_n2^{-2n}\big)\sin2n\theta=a\sin4\theta,\\ u(1,\theta)&=\sum\big(a_n+b_n\big)\sin2n\theta=b\sin2\theta . \end{aligned} \]
+\step{5 — המוד $n=1$} (נתון $0$ ב־$r=\frac12$, נתון $b$ ב־$r=1$):
+\[ 4a_1+\frac{b_1}{4}=0,\qquad a_1+b_1=b . \]
+מהראשונה $b_1=-16a_1$; בשנייה: $a_1-16a_1=b\Rightarrow a_1=-\frac{b}{15}$, $\ b_1=\frac{16b}{15}$.
+\step{6 — המוד $n=2$} (נתון $a$ ב־$r=\frac12$, נתון $0$ ב־$r=1$):
+\[ 16a_2+\frac{b_2}{16}=a,\qquad a_2+b_2=0 . \]
+מהשנייה $b_2=-a_2$; בראשונה: $a_2\big(16-\frac1{16}\big)=a_2\cdot\frac{255}{16}=a\Rightarrow a_2=\frac{16a}{255}$, $\ b_2=-\frac{16a}{255}$.
+\step{7 — שאר המודים} לכל $n\ge3$: $a_n2^{2n}+b_n2^{-2n}=0$, $a_n+b_n=0$ $\Rightarrow a_n(2^{2n}-2^{-2n})=0\Rightarrow a_n=b_n=0$.
+\begin{answerbox}
+\[ \boxed{u(r,\theta)=\frac{b}{15}\left(16r^2-\frac1{r^2}\right)\sin2\theta+\frac{16a}{255}\left(\frac1{r^4}-r^4\right)\sin4\theta} \]
+\end{answerbox}
+\selfcheck $r=\frac12$: $16\cdot\frac14-4=0$ ו־$\frac{16a}{255}\big(16-\frac1{16}\big)=a$ $\Rightarrow a\sin4\theta$ \ok{}. $r=1$: $\frac b{15}\cdot15=b$ ו־$1-1=0$ $\Rightarrow b\sin2\theta$ \ok{}. קרניים: $\sin0=0$, $\sin(2\cdot\frac\pi2)=\sin(4\cdot\frac\pi2)=0$ \ok{}. מקרה קצה $a=b=0$: $u\equiv0$ \ok{}.
+\end{rexample}
+
+\begin{rexample}{מבחן 2010 מועד ב׳, שאלה 3 — \en{2010B-Q3}: טבעת שלמה עם המוד $\ln r$}
+\question מצאו את הפונקציה ההרמונית $u(\rho,\theta)$ בין שני משטחים גליליים קואקסיאליים ברדיוסים $a<b$, כאשר $u=0$ על $\rho=a$ ו־$u=\frac{Ab^2}{2}\sin^2\theta$ על $\rho=b$.
+\solution
+\step{0 — זיהוי} טבעת שלמה $a\le\rho\le b$: מחזוריות ב־$\theta$ $\Rightarrow\nu=n$ שלם, כולל $n=0$; הראשית לא בתחום $\Rightarrow$ שומרים הכול:
+\[ u=a_0+b_0\ln\rho+\sum_{n\ge1}\Big[\big(a_n\rho^n+b_n\rho^{-n}\big)\cos n\theta+\big(c_n\rho^n+d_n\rho^{-n}\big)\sin n\theta\Big]. \]
+\step{1 — הנתון כטור סופי} $\frac{Ab^2}2\sin^2\theta=\frac{Ab^2}{2}\cdot\frac{1-\cos2\theta}{2}=\frac{Ab^2}{4}-\frac{Ab^2}{4}\cos2\theta$. מופיעים רק המוד $n=0$ והמוד $\cos2\theta$.
+\step{2 — המוד $n=0$} $a_0+b_0\ln a=0$, $\ a_0+b_0\ln b=\frac{Ab^2}4$. חיסור: $b_0\ln\frac ba=\frac{Ab^2}{4}\Rightarrow b_0=\frac{Ab^2}{4\ln(b/a)}$, $a_0=-b_0\ln a$:
+\[ u_0=b_0(\ln\rho-\ln a)=\frac{Ab^2}{4}\,\frac{\ln(\rho/a)}{\ln(b/a)} . \]
+\step{3 — המוד $\cos2\theta$} מתאפס ב־$\rho=a$, לכן כותבים ישר $E\big(\rho^2-\frac{a^4}{\rho^2}\big)\cos2\theta$ (בדיקה: ב־$\rho=a$: $a^2-a^2=0$). ב־$\rho=b$:
+\[ E\Big(b^2-\frac{a^4}{b^2}\Big)=E\,\frac{b^4-a^4}{b^2}=-\frac{Ab^2}{4}\ \Longrightarrow\ E=-\frac{Ab^4}{4(b^4-a^4)} . \]
+\step{4} כל שאר המודים: נתון $0$ בשתי הקשתות $\Rightarrow$ מקדמים אפס.
+\begin{answerbox}
+\[ \boxed{u(\rho,\theta)=\frac{Ab^2}{4}\,\frac{\ln(\rho/a)}{\ln(b/a)}-\frac{Ab^4}{4(b^4-a^4)}\left(\rho^2-\frac{a^4}{\rho^2}\right)\cos2\theta} \]
+\end{answerbox}
+\selfcheck $\rho=a$: $\ln1=0$ והסוגריים מתאפסים $\Rightarrow0$ \ok{}. $\rho=b$: $\frac{Ab^2}4-\frac{Ab^4}{4(b^4-a^4)}\cdot\frac{b^4-a^4}{b^2}\cos2\theta=\frac{Ab^2}{4}(1-\cos2\theta)=\frac{Ab^2}2\sin^2\theta$ \ok{}. ממדים: $[A b^2]=[u]$ בכל האיברים \ok{}.
+\end{rexample}
+
+\begin{rexample}{מבחן 2010 מועד א׳, שאלה 3 — \en{2010A-Q3}: מחוץ לעיגול היחידה}
+\question מצאו פונקציה הרמונית $u(x,y)$ מחוץ למעגל היחידה, $x^2+y^2>1$, עם $u=\cos^2\theta-\sin^2\theta-1$ על $x^2+y^2=1$.
+\solution
+\step{1 — הנתון} $\cos^2\theta-\sin^2\theta=\cos2\theta$, לכן $u(1,\theta)=-1+\cos2\theta$: המוד $n=0$ (מקדם $-1$) והמוד $\cos2\theta$ (מקדם $1$).
+\step{2 — הפתרון הכללי בחוץ} מחזוריות $\Rightarrow n$ שלם. הפתרון נדרש חסום ב־$r\to\infty$ (בלי זה אין יחידות), לכן מוחקים $r^n$ ו־$\ln r$:
+\[ u=a_0+\sum_{n\ge1}r^{-n}\big(a_n\cos n\theta+b_n\sin n\theta\big). \]
+\step{3 — השוואה ב־$r=1$} $a_0=-1$, $a_2=1$, כל השאר $0$.
+\begin{answerbox}
+\[ \boxed{u=-1+\frac{\cos2\theta}{r^2}=-1+\frac{x^2-y^2}{(x^2+y^2)^2}} \]
+\end{answerbox}
+\selfcheck $r=1$: $-1+\cos2\theta$ \ok{}. $r\to\infty$: $u\to-1$, חסום \ok{}. המעבר לקרטזי: $\frac{\cos2\theta}{r^2}=\frac{r^2\cos2\theta}{r^4}=\frac{x^2-y^2}{(x^2+y^2)^2}$ \ok{}. \warn בחוץ החזקה היא $r^{-2}$; מי שכותב $r^2\cos2\theta$ מקבל פתרון שמתבדר באינסוף.
+\end{rexample}
+
+\textbf{מבחנים נוספים מאותו סוג (מתכון 2):}
+\begin{center}\small
+\begin{tabular}{|c|p{56mm}|p{80mm}|}\hline
+\thead{מבחן} & \thead{מה שונה} & \thead{תשובה סופית}\\\hline
+\en{2014B-Q1} & טבעת $1<r<2$, $u=0$ ב־$r=1$, $u=y^3$ ב־$r=2$: $8\sin^3\theta=6\sin\theta-2\sin3\theta$; צירופים שמתאפסים ב־$r=1$: $r^n-r^{-n}$ & $u=4\big(r-\frac1r\big)\sin\theta-\frac{16}{63}\big(r^3-\frac1{r^3}\big)\sin3\theta$\\\hline
+\en{2018A-Q4} & גזרת טבעת, אבל הקשתות מאופסות והנתון על קרן & \eref{3.1}\\\hline
+\en{2011B-Q2}, \en{2012A-Q4} & מחוץ לעיגול עם מקור $\frac{\alpha}{r^3}$ (פואסון) & \eref{5.3} והטבלה של מתכון 5\\\hline
+\en{2019A-Q1} & טבעת עם מקור רדיאלי $\frac1r$ (מפונקציונל) & הטבלה של מתכון 5\\\hline
+\end{tabular}
+\end{center}
+
+% ------------------------------------------------------------------
+\recipe{3}{לפלס בגזרה/טבעת עם שפות רדיוס הומוגניות ב־$\ln(r/R_1)$ או שפות זווית לא־אפסיות}
+% ------------------------------------------------------------------
+\begin{rtrigger}
+$\lap u=0$ בגזרה או בגזרת טבעת, אבל \textbf{הקרניים אינן הומוגניות}. שלוש תבניות:
+
+\textbf{(א)} על הקרניים \textbf{קבועים}: $u(r,0)=u_1$, $u(r,\alpha)=u_2$ (לפחות אחד שונה מאפס) $\Rightarrow$ מחסרים $g(\theta)=a\theta+b$.
+
+\textbf{(ב)} על קרן \textbf{חזקה של $r$}: $u(r,\alpha)=V_0\big(\frac rR\big)^p$ $\Rightarrow$ מחסרים פונקציה הרמונית $r^p\sin p\theta$ (ובתהודה: $z^p\ln z$).
+
+\textbf{(ג)} \textbf{שתי הקשתות מאופסות}, $u(R_1,\theta)=u(R_2,\theta)=0$, והנתון על קרן — לרוב מהצורה $\sin\!\big(\frac{n\pi\ln(r/R_1)}{\ln(R_2/R_1)}\big)$ $\Rightarrow$ הכיוון העצמי הוא $r$, קבוע ההפרדה מחליף סימן.
+
+אם הקרניים מאופסות והנתון על הקשתות $\Rightarrow$ \rref{1}/\rref{2}. אם יש גם מקור $\Rightarrow$ \rref{4}.
+\end{rtrigger}
+
+\begin{ringredients}
+\begin{itemize}
+\item \textbf{פונקציה של $\theta$ בלבד:} $\lap g(\theta)=\frac1{r^2}g''(\theta)$. לכן $g=a\theta+b$ \textbf{הרמונית}. לנתוני דיריכלה קבועים:
+\[ g(\theta)=u_1+\frac{u_2-u_1}{\alpha}\,\theta\qquad\big(g(0)=u_1,\ g(\alpha)=u_2\big). \]
+\item \textbf{פונקציות הרמוניות ״חזקה״:} $r^p\sin p\theta$ ו־$r^p\cos p\theta$ הרמוניות לכל $p$ (גם לא שלם). לנתון $u(r,0)=0$, $u(r,\alpha)=V_0\big(\frac rR\big)^p$:
+\[ w=\frac{V_0}{\sin p\alpha}\Big(\frac rR\Big)^{p}\sin p\theta\qquad(\sin p\alpha\ne0). \]
+\item \textbf{תהודה זוויתית ($\sin p\alpha=0$) — ״$z^p\ln z$״:} החלק הממשי והמדומה של $z^p\ln z$ ($z=re^{i\theta}$) הרמוניים:
+\[ W_1=r^p\big(\ln r\,\sin p\theta+\theta\cos p\theta\big),\qquad W_2=r^p\big(\ln r\,\cos p\theta-\theta\sin p\theta\big). \]
+$W_1$ מתאפס ב־$\theta=0$, ועל $\theta=\alpha$ (כש־$\sin p\alpha=0$) שווה $\alpha\cos(p\alpha)\,r^p=\pm\alpha r^p$ — בדיוק חזקה נקייה.
+\item \textbf{הבעיה העצמית הרדיאלית} (תבנית ג). עם קבוע הפרדה $-\mu^2$: $\ r^2R''+rR'+\mu^2R=0$. ההצבה $s=\ln\frac{r}{R_1}$ נותנת $r\frac{\dd}{\dd r}=\frac{\dd}{\dd s}$, ולכן $R_{ss}+\mu^2R=0$:
+\end{itemize}
+\begin{keyformula}
+\[ R(r)=A\cos\!\Big(\mu\ln\frac r{R_1}\Big)+B\sin\!\Big(\mu\ln\frac r{R_1}\Big),\qquad \Theta''-\mu^2\Theta=0\ \Rightarrow\ \Theta=C\cosh\mu\theta+D\sinh\mu\theta . \]
+קשתות \en{D--D} ($u(R_1)=u(R_2)=0$), עם $L=\ln\frac{R_2}{R_1}$:
+\[ R_n(r)=\sin\!\Big(\mu_n\ln\frac r{R_1}\Big),\qquad \mu_n=\frac{n\pi}{L},\quad n\ge1,\qquad \int_{R_1}^{R_2}R_nR_m\,\frac{\dd r}{r}=\frac L2\,\delta_{nm}\quad(\mheb{משקל}\tfrac1r). \]
+נתון $u(r,0)=0$, $u(r,\alpha)=F(r)$:
+\[ u=\sum_{n\ge1}D_n\,\frac{\sinh\mu_n\theta}{\sinh\mu_n\alpha}\,\sin\!\Big(\mu_n\ln\frac r{R_1}\Big),\qquad D_n=\frac2L\int_{R_1}^{R_2}F(r)\,\sin\!\Big(\mu_n\ln\frac r{R_1}\Big)\frac{\dd r}{r} . \]
+\end{keyformula}
+\begin{itemize}
+\item \textbf{בחירת הצורה ב־$\theta$} (\tref{forms}): נתון על $\theta=\alpha$ ואפס ב־$\theta=0$ $\Rightarrow\sinh\mu\theta$; נתון על $\theta=0$ ואפס ב־$\theta=\alpha$ $\Rightarrow\sinh\mu(\alpha-\theta)$; $u_\theta=0$ ב־$\theta=0$ $\Rightarrow\cosh\mu\theta$. נתונים על שתי הקרניים $\Rightarrow$ סכום של שתי בעיות.
+\item \textbf{קשתות אחרות:} $u_r=0$ בשתי הקשתות $\Rightarrow\cos(\mu_n s)$, $\mu_n=\frac{n\pi}L$, $n\ge0$ (מוד $0$: $\Theta=A+B\theta$). דיריכלה ב־$R_1$ ונוימן ב־$R_2$ $\Rightarrow\sin\!\big(\frac{(n+\frac12)\pi s}{L}\big)$.
+\item \textbf{תבנית מוכנה} (תבנית א + קשת מאופסת): גזרה, $u(r,0)=0$, $u(r,\alpha)=u_0$, $u(R,\theta)=0$:
+\[ u=\frac{u_0}{\alpha}\theta+\sum_{n\ge1}\frac{2u_0(-1)^n}{n\pi}\Big(\frac rR\Big)^{n\pi/\alpha}\sin\frac{n\pi\theta}{\alpha}\qquad\Big(\mheb{כי}\int_0^\alpha\theta\sin\frac{n\pi\theta}\alpha\dd\theta=-\frac{\alpha^2(-1)^n}{n\pi}\Big). \]
+\end{itemize}
+\end{ringredients}
+
+\begin{ralgo}
+\textbf{מסלול I — קרניים עם ערכים לא־אפסיים (תבניות א, ב): ״מחסרים פונקציה הרמונית פשוטה״.}
+\begin{enumerate}
+\item \textbf{בונים $w$ הרמונית שמקיימת את תנאי הקרניים.} קבועים $\Rightarrow w=g(\theta)=a\theta+b$: מציבים $g(0)=u_1\Rightarrow b=u_1$; $g(\alpha)=u_2\Rightarrow a=\frac{u_2-u_1}{\alpha}$. (אם על קרן נתון $u_\theta=q$ קבוע: $a=q$.) חזקה $V_0(\frac rR)^p$ $\Rightarrow w=\frac{V_0}{\sin p\alpha}(\frac rR)^p\sin p\theta$.
+\why מחפשים את הפונקציה הפשוטה ביותר ש״משקפת״ את הנתון: נתון שלא תלוי ב־$r$ $\Rightarrow$ פונקציה של $\theta$ בלבד, ואז $\lap g=\frac{g''}{r^2}=0$ מכריח קו ישר ב־$\theta$. נתון $\propto r^p$ $\Rightarrow$ הפונקציה ההרמונית עם אותה חזקה.
+\assaf כותבים במפורש ״$\lap w=0$״ (בדיקה בשורה אחת) — אחרת אסור לחסר אותה.
+\item \textbf{בתהודה} ($\sin p\alpha=0$, למשל $p=1$, $\alpha=\pi$): הפונקציה $r^p\sin p\theta$ מתאפסת בעצמה על $\theta=\alpha$ ואינה יכולה לשאת את הנתון. לוקחים $w=B\,r^p\big(\ln\frac rR\,\sin p\theta+\theta\cos p\theta\big)$ ודורשים $B\,\alpha\cos(p\alpha)\,r^p=V_0\frac{r^p}{R^p}$. \warn אסור לנחש $r^p\theta\cos p\theta$ לבדו — הוא \textbf{אינו} הרמוני: $\lap(r^p\theta\cos p\theta)=-2p\,r^{p-2}\sin p\theta$.
+\item \textbf{מגדירים $v=u-w$.} אז $\lap v=0$, הקרניים של $v$ הומוגניות, והנתון על הקשת \textbf{מתעדכן}: $v(R,\theta)=u(R,\theta)-w(R,\theta)$.
+\item \textbf{פותרים את $v$} לפי \rref{1} (גזרה) או \rref{2} (גזרת טבעת). \tip אם הנתון על הקשת שווה בדיוק ל־$w(R,\theta)$ — אז $v\equiv0$ והפתרון הוא $u=w$ (כך בחלק ההומוגני של \en{2025B-Q1} וב־\en{2019A-Q4}).
+\item \textbf{מחזירים:} $u=w+v$. בודקים את כל השפות.
+\end{enumerate}
+\medskip
+\textbf{מסלול II — שתי הקשתות מאופסות, נתון על קרן (תבנית ג): ״הופכים את סימן הקבוע״.}
+\begin{enumerate}
+\item \textbf{הפרדה} $u=R(r)\Theta(\theta)$: $\ \frac{r^2R''+rR'}{R}=-\frac{\Theta''}{\Theta}=\mheb{קבוע}$ (כל אגף תלוי במשתנה אחר).
+\item \textbf{סימן הקבוע.} \assaf התנאים ההומוגניים הם ב־$r$ ($R(R_1)=R(R_2)=0$), לכן הבעיה העצמית היא ב־$r$:
+\begin{itemize}
+\item קבוע $=+\nu^2>0$: $R=Ar^{\nu}+Br^{-\nu}$. $R(R_1)=0\Rightarrow B=-AR_1^{2\nu}$; אז $R(R_2)=A\big(R_2^{\nu}-R_1^{2\nu}R_2^{-\nu}\big)=0$, והסוגריים שונים מאפס כי $R_2\ne R_1$ $\Rightarrow A=0$. נפסל (חזקות מונוטוניות לא מתאפסות פעמיים).
+\item קבוע $=0$: $R=A+B\ln r$; שתי משוואות $A+B\ln R_1=0=A+B\ln R_2\Rightarrow B\ln\frac{R_2}{R_1}=0\Rightarrow A=B=0$. נפסל.
+\item קבוע $=-\mu^2<0$: $r^2R''+rR'+\mu^2R=0$ — פתרונות מתנדנדים ב־$\ln r$. זה הסימן הנכון.
+\end{itemize}
+\item \textbf{פותרים את הרדיאלית.} מגדירים $s=\ln\frac r{R_1}\in[0,L]$, $L=\ln\frac{R_2}{R_1}$. כלל השרשרת: $\frac{\dd}{\dd r}=\frac1r\frac{\dd}{\dd s}$, לכן $rR'=R_s$ ו־$r(rR')'=R_{ss}$, והמשוואה היא $R_{ss}+\mu^2R=0$ עם $R(s=0)=R(s=L)=0$ — מיתר \en{D--D} רגיל: $R_n=\sin\frac{n\pi s}{L}$, $\mu_n=\frac{n\pi}{L}$. (דרך שקולה: $R=r^p\Rightarrow p^2=-\mu^2$, $p=\pm i\mu$, ו־$r^{\pm i\mu}=e^{\pm i\mu\ln r}$.)
+\item \textbf{הכיוון הזוויתי.} $\Theta''-\mu_n^2\Theta=0\Rightarrow C_n\cosh\mu_n\theta+D_n\sinh\mu_n\theta$. הקרן המאופסת קובעת: $u(r,0)=0\Rightarrow C_n=0$. \why $\sinh\mu\theta$ מתאפס אוטומטית ב־$\theta=0$.
+\item \textbf{מטילים על הקרן הלא־הומוגנית} $\theta=\alpha$: $\sum_nD_n\sinh(\mu_n\alpha)\sin(\mu_n\ln\frac{r}{R_1})=F(r)$. \textbf{מוד יחיד:} אם $F$ הוא כבר $\sin\!\big(\frac{m\pi\ln(r/R_1)}{L}\big)$ — זה המוד $n=m$, משווים מקדם. אחרת: אינטגרל עם \textbf{משקל $\frac1r$} (הנוסחה בחומרי הגלם; בפועל מחליפים משתנה $s=\ln\frac r{R_1}$, $\dd s=\frac{\dd r}r$, ומקבלים אינטגרל פורייה רגיל על $[0,L]$).
+\item \textbf{בדיקה:} $r=R_1$ ($\ln1=0$), $r=R_2$ ($\sin n\pi=0$), $\theta=0$, $\theta=\alpha$.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{סימן שגוי במסלול II:} מי שממשיך עם $+\nu^2$ מתוך הרגל מקבל $r^{\pm\nu}$ ב־$r$ ו־$\sin,\cos$ ב־$\theta$, ולא מצליח לאפס את שתי הקשתות. הסימן להפוך: \hl{קשתות מאופסות + נתון על קרן}.
+\item \warn \textbf{משקל האורתוגונליות} של $\sin(\mu_n\ln\frac r{R_1})$ הוא $\frac1r$ (כי $\dd s=\frac{\dd r}{r}$). אינטגרל בלי המשקל — שגוי.
+\item \warn \textbf{לשכוח לעדכן את הקשת} אחרי החיסור: $v(R,\theta)=u(R,\theta)-w(R,\theta)$, לא $u(R,\theta)$.
+\item \warn \textbf{אחרי החיסור הנתון משנה אופי:} $w=V_0\frac rR\sin\theta$ נותן על הקשת $-V_0\sin\theta$, אבל ברבע עיגול \en{D--D} הפונקציות העצמיות הן $\sin2n\theta$ — ו־$\sin\theta$ \textbf{אינו} אחת מהן. צריך אינטגרל (\eref{3.3}).
+\item \warn \textbf{נתונים לא־אפסיים גם על הקשתות וגם על הקרניים, ולא קבועים:} מפצלים $u=u^{(1)}+u^{(2)}$ — $u^{(1)}$ עם קרניים מאופסות (\rref{2}) ו־$u^{(2)}$ עם קשתות מאופסות (מסלול II).
+\item \tip \textbf{כל הנתונים לא תלויים ב־$r$} (רבע מישור, טריז אינסופי): מנסים $u=u(\theta)$ בלבד $\Rightarrow u=a\theta+b$ — תשובה בשתי שורות (\eref{3.2}). חזרה לקרטזי: $\theta=\arctan\frac yx$.
+\item \tip \textbf{בגזרה שמגיעה לראשית עם קשת מאופסת ונתון על קרן} אין בעיה עצמית רדיאלית בדידה ($\ln r\to-\infty$); שם תמיד הולכים במסלול I.
+\item \textbf{ממדים:} בתוך $\ln$ חייב להופיע יחס חסר ממד, $\ln\frac r{R_1}$ או $\ln\frac rR$ (ההבדל הוא רק תוספת של פתרון הומוגני).
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2018 מועד א׳, שאלה 4 — \en{2018A-Q4}: גזרת טבעת עם קשתות מאופסות (בעיה עצמית רדיאלית)}
+\question מצאו פונקציה הרמונית $u(r,\theta)$ בחלק הגזרה $R_1\le r\le R_2$, $0\le\theta\le\alpha$, המקיימת
+\[ u(r,0)=u(R_1,\theta)=u(R_2,\theta)=0,\qquad u(r,\alpha)=3\sin\!\left(\frac{2\pi\ln(r/R_1)}{\ln(R_2/R_1)}\right). \]
+\solution
+\step{0 — זיהוי} שתי הקשתות מאופסות והנתון על הקרן $\theta=\alpha$ $\Rightarrow$ מסלול II: הכיוון העצמי הוא $r$.
+\step{1 — הפרדה וסימן} $u=R(r)\Theta(\theta)$:
+\[ \frac{r^2R''+rR'}{R}=-\frac{\Theta''}{\Theta}=-\mu^2\ \Longrightarrow\ r^2R''+rR'+\mu^2R=0,\qquad\Theta''-\mu^2\Theta=0 . \]
+הנימוק לסימן: עם קבוע חיובי $R=Ar^\nu+Br^{-\nu}$, ועם קבוע אפס $R=A+B\ln r$ — בשני המקרים הדרישה $R(R_1)=R(R_2)=0$ עם $R_1\ne R_2$ נותנת רק $A=B=0$ (ראו צעד 2 באלגוריתם). לכן הקבוע שלילי.
+\step{2 — רדיאלי} $s=\ln\frac r{R_1}$, $L=\ln\frac{R_2}{R_1}$. $rR'=R_s$, $r(rR')'=R_{ss}$ $\Rightarrow R_{ss}+\mu^2R=0$, $R(s{=}0)=R(s{=}L)=0$:
+\[ R=A\cos\mu s+B\sin\mu s,\quad A=0,\quad\sin\mu L=0\ \Longrightarrow\ \mu_n=\frac{n\pi}{\ln(R_2/R_1)},\quad R_n(r)=\sin\!\left(\frac{n\pi\ln(r/R_1)}{\ln(R_2/R_1)}\right),\ n\ge1 . \]
+\step{3 — זוויתי} $\Theta_n=C_n\cosh\mu_n\theta+D_n\sinh\mu_n\theta$; $u(r,0)=0\Rightarrow C_n=0$. הפתרון הכללי:
+\[ u(r,\theta)=\sum_{n=1}^\infty D_n\sinh\!\left(\frac{n\pi\theta}{\ln(R_2/R_1)}\right)\sin\!\left(\frac{n\pi\ln(r/R_1)}{\ln(R_2/R_1)}\right). \]
+\step{4 — מוד יחיד} הנתון על $\theta=\alpha$ הוא בדיוק $3R_2(r)$ (המוד $n=2$). השוואת מקדמים: $D_2\sinh\frac{2\pi\alpha}{\ln(R_2/R_1)}=3$, וכל שאר $D_n=0$.
+\begin{answerbox}
+\[ \boxed{u(r,\theta)=3\,\frac{\sinh\!\Big(\dfrac{2\pi\theta}{\ln(R_2/R_1)}\Big)}{\sinh\!\Big(\dfrac{2\pi\alpha}{\ln(R_2/R_1)}\Big)}\,\sin\!\left(\frac{2\pi\ln(r/R_1)}{\ln(R_2/R_1)}\right)} \]
+\end{answerbox}
+\selfcheck $r=R_1$: $\ln1=0\Rightarrow\sin0=0$ \ok{}. $r=R_2$: $\sin2\pi=0$ \ok{}. $\theta=0$: $\sinh0=0$ \ok{}. $\theta=\alpha$: יחס ה־$\sinh$ שווה $1$ $\Rightarrow$ הנתון \ok{}. המשוואה: $r(ru_r)_r=-\mu_2^2u$ ו־$u_{\theta\theta}=+\mu_2^2u$, סכומם אפס \ok{}.
+
+\textbf{ואם הנתון היה כללי}, $u(r,\alpha)=F(r)$? אז $D_n\sinh\mu_n\alpha=\frac2L\int_{R_1}^{R_2}F(r)\sin(\mu_n\ln\frac r{R_1})\frac{\dd r}r=\frac2L\int_0^LF(R_1e^s)\sin\frac{n\pi s}{L}\dd s$. למשל $F=V_0$ קבוע: $\frac2L\cdot V_0\cdot\frac{L(1-(-1)^n)}{n\pi}=\frac{2V_0(1-(-1)^n)}{n\pi}$ — רק $n$ אי־זוגי.
+\end{rexample}
+
+\begin{rexample}{מבחן 2019 מועד א׳, שאלה 4 — \en{2019A-Q4}: רבע מישור עם קבועים על הקרניים}
+\question מצאו פונקציה הרמונית (חסומה) $u(x,y)$ ברבע המישור $x>0$, $y>0$ עם $u(x,0)=1$, $u(0,y)=0$.
+\solution
+\step{1 — זיהוי} רבע המישור הוא הטריז $0<\theta<\frac\pi2$, $0<r<\infty$. הקרן $y=0$ היא $\theta=0$ (שם $u=1$) והקרן $x=0$ היא $\theta=\frac\pi2$ (שם $u=0$). הנתונים קבועים על הקרניים ואינם תלויים ב־$r$ $\Rightarrow$ תבנית א: מנסים $u=g(\theta)$.
+\step{2} $\lap g=\frac{g''}{r^2}=0\Rightarrow g=a\theta+b$. $\ g(0)=b=1$; $\ g(\frac\pi2)=a\frac\pi2+1=0\Rightarrow a=-\frac2\pi$.
+\step{3 — אין שארית} אין קשת עם נתון נוסף, ו־$v=u-g$ הרמונית, אפס על שתי הקרניים וחסומה $\Rightarrow v\equiv0$. (בלי דרישת החסימות אפשר להוסיף $r^{2n}\sin2n\theta$ — הפתרון אינו יחיד; החסום הוא יחיד.)
+\begin{answerbox}
+\[ \boxed{u=1-\frac{2\theta}{\pi}=1-\frac2\pi\arctan\frac yx=\frac2\pi\arctan\frac xy} \]
+\end{answerbox}
+\selfcheck $y=0$ ($\theta=0$): $u=1$ \ok{}. $x=0$ ($\theta=\frac\pi2$): $u=0$ \ok{}. עקרון המקסימום: $0\le u\le1$ \ok{}. על האלכסון $y=x$: $u=\frac12$ — הממוצע של שני הערכים, כמצופה מסימטריה \ok{}.
+\end{rexample}
+
+\begin{rexample}{תרגיל אימון (מהמדריך המאוחד; לא ממבחן) — רבע עיגול עם $u=V_0\frac rR$ על קרן}
+\question $\lap u=0$ ברבע העיגול $0\le r\le R$, $0\le\theta\le\frac\pi2$, עם $u(r,0)=0$, $u(r,\frac\pi2)=V_0\frac rR$, $u(R,\theta)=0$.
+\solution
+\step{1 — $w$ הרמונית לקרניים} הנתון על הקרן $\propto r^1$ $\Rightarrow p=1$, $\alpha=\frac\pi2$, $\sin p\alpha=1\ne0$ (אין תהודה):
+\[ w=\frac{V_0}{\sin\frac\pi2}\,\frac rR\sin\theta=\frac{V_0}{R}\,r\sin\theta=\frac{V_0y}{R} . \]
+הרמונית (לינארית ב־$y$); $w(r,0)=0$ \ok{}, $w(r,\frac\pi2)=V_0\frac rR$ \ok{}.
+\step{2 — הבעיה ל־$v=u-w$} $\lap v=0$, $v(r,0)=v(r,\frac\pi2)=0$, $v(R,\theta)=0-w(R,\theta)=-V_0\sin\theta$. זה מתכון 1 עם \en{D--D}, $\alpha=\frac\pi2$: $v=\sum_{n\ge1}a_nr^{2n}\sin2n\theta$.
+\step{3 — מקדמים} $\sin\theta$ אינו פונקציה עצמית ($\nu_n=2n$) $\Rightarrow$ אינטגרל, עם $\frac2\alpha=\frac4\pi$. משתמשים ב־$\sin A\sin B=\frac12[\cos(A-B)-\cos(A+B)]$:
+\[ \int_0^{\pi/2}\sin\theta\sin2n\theta\dd\theta=\frac12\left[\frac{\sin\frac{(2n-1)\pi}2}{2n-1}-\frac{\sin\frac{(2n+1)\pi}2}{2n+1}\right]=\frac{(-1)^{n+1}}2\left[\frac1{2n-1}+\frac1{2n+1}\right]=\frac{2n(-1)^{n+1}}{4n^2-1}, \]
+כי $\sin\frac{(2n-1)\pi}2=(-1)^{n+1}$ ו־$\sin\frac{(2n+1)\pi}2=(-1)^n$. לכן
+$\ a_nR^{2n}=\frac4\pi\cdot(-V_0)\cdot\frac{2n(-1)^{n+1}}{4n^2-1}=\frac{8V_0\,n(-1)^n}{\pi(4n^2-1)}$.
+\begin{answerbox}
+\[ \boxed{u(r,\theta)=\frac{V_0\,r}{R}\sin\theta+\frac{8V_0}{\pi}\sum_{n=1}^\infty\frac{n(-1)^n}{4n^2-1}\Big(\frac rR\Big)^{2n}\sin2n\theta} \]
+\end{answerbox}
+\selfcheck $\theta=0$: הכול אפס \ok{}. $\theta=\frac\pi2$: $\sin n\pi=0$, נשאר $V_0\frac rR$ \ok{}. $r=R$: הטור הוא הפיתוח של $-V_0\sin\theta$ ומבטל את האיבר הראשון (בדיקה מספרית ב־$\theta=0.7$: הסכום $\approx0$) \ok{}.
+\end{rexample}
+
+\begin{rexample}{תרגיל אימון (לא ממבחן) — תהודה זוויתית על קרן: חצי עיגול עם $u=V_0\frac rR$ על $\theta=\pi$}
+\question $\lap u=0$ בחצי העיגול $0\le r\le R$, $0\le\theta\le\pi$, עם $u(r,0)=0$, $u(r,\pi)=V_0\frac rR$, $u(R,\theta)=0$.
+\solution
+\step{1 — זיהוי התהודה} $p=1$, $\alpha=\pi$: $\sin p\alpha=\sin\pi=0$. הפונקציה $r\sin\theta$ מתאפסת על $\theta=\pi$ ולא יכולה לשאת את הנתון $\Rightarrow$ עוברים ל־$\mathrm{Im}(z\ln z)$:
+\[ w=B\,r\Big(\ln\frac rR\,\sin\theta+\theta\cos\theta\Big). \]
+\step{2 — קביעת $B$} ב־$\theta=0$: $w=0$ \ok{}. ב־$\theta=\pi$: $w=B\,r\,(0+\pi\cdot(-1))=-\pi Br=V_0\frac rR\Rightarrow B=-\frac{V_0}{\pi R}$.
+\step{3 — הבעיה ל־$v=u-w$} קרניים מאופסות, ו־$v(R,\theta)=-w(R,\theta)=\frac{V_0}{\pi}\theta\cos\theta$ (כי $\ln\frac RR=0$). מתכון 1, $\alpha=\pi$, \en{D--D}: $v=\sum_{n\ge1}b_n\big(\frac rR\big)^n\sin n\theta$, $\ b_n=\frac2\pi\int_0^\pi\frac{V_0}\pi\theta\cos\theta\sin n\theta\dd\theta$.
+\step{4 — האינטגרלים} $\cos\theta\sin n\theta=\frac12[\sin(n+1)\theta+\sin(n-1)\theta]$ ו־$\int_0^\pi\theta\sin k\theta\dd\theta=-\frac{\pi(-1)^k}{k}$ ($k\ge1$):
+\[ n=1:\ \int_0^\pi\theta\cdot\tfrac12\sin2\theta\dd\theta=-\frac\pi4;\qquad n\ge2:\ \frac12\left[-\frac{\pi(-1)^{n+1}}{n+1}-\frac{\pi(-1)^{n-1}}{n-1}\right]=\frac{\pi(-1)^n\,n}{n^2-1} . \]
+לכן $b_1=-\frac{V_0}{2\pi}$ ו־$b_n=\frac{2V_0(-1)^nn}{\pi(n^2-1)}$ עבור $n\ge2$.
+\begin{answerbox}
+\[ \boxed{u=-\frac{V_0\,r}{\pi R}\Big(\ln\frac rR\,\sin\theta+\theta\cos\theta\Big)-\frac{V_0\,r}{2\pi R}\sin\theta+\frac{2V_0}{\pi}\sum_{n=2}^\infty\frac{(-1)^n\,n}{n^2-1}\Big(\frac rR\Big)^{n}\sin n\theta} \]
+\end{answerbox}
+\selfcheck $\theta=0$: אפס \ok{}. $\theta=\pi$: $-\frac{V_0r}{\pi R}\cdot\pi\cdot(-1)=V_0\frac rR$ \ok{}. $r\to0$: $r\ln r\to0$, חסום \ok{}. הרמוניות של $w$: $\lap\big(r\ln r\sin\theta\big)=\frac{2\sin\theta}{r}$ ו־$\lap\big(r\theta\cos\theta\big)=-\frac{2\sin\theta}{r}$ — מתבטלים \ok{}. בדיקה מספרית ($R=V_0=1$): $u(0.999,1)\approx0$ \ok{}.
+\end{rexample}
+
+\textbf{מבחנים נוספים מאותו סוג (מתכון 3):}
+\begin{center}\small
+\begin{tabular}{|c|p{56mm}|p{80mm}|}\hline
+\thead{מבחן} & \thead{מה שונה} & \thead{תשובה סופית}\\\hline
+\en{2025B-Q1} & קבוע $u_0$ על הקרן $\theta=\pi$ \emph{וגם} מקור; $g=\frac{u_0}{\pi}\theta$ לפי מסלול I & \eref{4.1}\\\hline
+\end{tabular}
+\end{center}
+(אלה כל שאלות המבחן מסוג זה בשנים 2007–2025; התבניות ב׳ ו״תהודה״ הופיעו עד כה רק במדריך המאוחד ובתרגולים.)
+
+% ------------------------------------------------------------------
+\recipe{4}{פואסון קוטבית עם מקור תלוי־זווית ושפה זוויתית לא־אפסית}
+% ------------------------------------------------------------------
+\begin{rtrigger}
+$\lap u=c\,r^p\sin m\theta$ (או $\cos m\theta$; לעיתים $p=0$, כמו $\frac{\sin\theta}{R^2}$) בגזרה $0\le r\le R$, $0\le\theta\le\alpha$, ולרוב \textbf{גם} ערך קבוע לא־אפסי על קרן ($u(r,\pi)=u_0$). סימן היכר של אסף: ההדרכה ״חפשו פתרון פרטי מהצורה $u_p=f(r)\sin\theta+g(\theta)$״.
+
+אם התחום הוא דיסק מלא והמקור קרטזי ($-Axy$) או רדיאלי ($1$, $r$, $\frac\alpha{r^3}$) $\Rightarrow$ \rref{5} (אותה טכניקה, בלי $g$). אם אין מקור $\Rightarrow$ \rref{3}. מקור במלבן $\Rightarrow$ \rref{8}.
+\end{rtrigger}
+
+\begin{ringredients}
+\begin{itemize}
+\item \textbf{פירוק לשלושה חלקים:} $\ u=\underbrace{g(\theta)}_{\mheb{קרניים}}+\underbrace{f(r)\sin m\theta}_{\mheb{מקור}}+\underbrace{u_H(r,\theta)}_{\mheb{לפלס, מתכון 1}}$ .
+\item $g(\theta)=u_1+\frac{u_2-u_1}{\alpha}\theta$ — הרמונית ($\lap g=\frac{g''}{r^2}=0$), סוגרת את הקרניים (\rref{3}).
+\item \textbf{לפלסיאן של מוד זוויתי:} $\ \lap\big(f(r)\sin m\theta\big)=\Big(f''+\frac{f'}{r}-\frac{m^2}{r^2}f\Big)\sin m\theta$ (אותו דבר עם $\cos m\theta$). לכן למקור $c\,r^p\sin m\theta$:
+\[ r^2f''+rf'-m^2f=c\,r^{p+2}\qquad\mheb{(אוילר לא הומוגנית,}\ \text{\tref{euler}}). \]
+\end{itemize}
+\begin{keyformula}
+\textbf{הפתרון הפרטי — ״חזקה נותנת חזקה״.} מציבים $f=\beta r^{p+2}$: $\ \beta\big[(p+2)^2-m^2\big]=c$.
+\begin{center}\small
+\begin{tabular}{|c|c|}\hline
+\thead{מצב} & \thead{$f(r)$ למקור $c\,r^p\sin m\theta$ / $c\,r^p\cos m\theta$}\\\hline
+רגיל: $(p+2)^2\ne m^2$ & $\dfrac{c\,r^{p+2}}{(p+2)^2-m^2}$\\\hline
+תהודה $p+2=m$ ($m>0$) & $\dfrac{c\,r^{m}\ln r}{2m}$\\\hline
+תהודה $p+2=-m$ ($m>0$) & $-\dfrac{c\,r^{-m}\ln r}{2m}$\\\hline
+$m=0$ ו־$p=-2$ (מקור $\frac{c}{r^2}$) & $\dfrac c2\ln^2r$\\\hline
+\end{tabular}
+\end{center}
+שכיחים: $\ \lap(r^2\sin\theta)=3\sin\theta$,\quad $\lap(r^4\sin2\theta)=12r^2\sin2\theta$,\quad $\lap(r^2\ln r\cos2\theta)=4\cos2\theta$,\quad $\lap(r\ln r\sin\theta)=\frac{2\sin\theta}{r}$.
+\end{keyformula}
+\begin{itemize}
+\item \textbf{החלק ההומוגני} (גזרה, קרניים \en{D--D}): $u_H=\sum_{n\ge1}a_nr^{n\pi/\alpha}\sin\frac{n\pi\theta}{\alpha}$, עם הנתון המעודכן
+\[ u_H(R,\theta)=u(R,\theta)-g(\theta)-f(R)\sin m\theta . \]
+\end{itemize}
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{כותבים את התוכנית:} $u=g(\theta)+u_{p}(r,\theta)+u_H(r,\theta)$, כאשר $g$ מטפלת בקרניים, $u_p=f(r)\sin m\theta$ במקור, ו־$u_H$ הרמונית עם קרניים מאופסות.
+\item \textbf{$g(\theta)$ — סילוק הקרניים.} דורשים $\lap g=\frac{g''}{r^2}=0\Rightarrow g=a\theta+b$; מציבים $g(0)=u_1$, $g(\alpha)=u_2$. \why הנתון על הקרניים לא תלוי ב־$r$, ולכן מחפשים פונקציה של $\theta$ בלבד; היא חייבת להיות הרמונית כדי שלא תוסיף מקור.
+\item \textbf{$u_p$ — סילוק המקור.} מנחשים $u_p=f(r)\sin m\theta$ עם \textbf{אותה} פונקציה זוויתית של המקור. \why הלפלסיאן לא משנה את $\sin m\theta$ (הוא רק מכפיל ב־$-\frac{m^2}{r^2}$), ולכן הזווית מצטמצמת ונשארת מד״ר ב־$r$ בלבד. מציבים, מכפילים ב־$r^2$: $\ r^2f''+rf'-m^2f=c\,r^{p+2}$.
+\item \textbf{ניחוש ל־$f$.} אגף ימין חזקה $r^{p+2}$, והאופרטור של אוילר שומר חזקות $\Rightarrow f=\beta r^{p+2}$, $\beta=\frac{c}{(p+2)^2-m^2}$.
+\textbf{בדיקת תהודה:} הפתרונות ההומוגניים של המד״ר הם $r^{\pm m}$. אם $p+2=\pm m$ הניחוש עצמו פתרון הומוגני (המכנה מתאפס) $\Rightarrow$ כופלים ב־$\ln r$: $f=\beta r^{p+2}\ln r$ (הטבלה). \assaf כותבים: ״$p+2=2\ne\pm1=\pm m$, אין תהודה״ (או: ״יש תהודה, לכן $\ln r$״).
+את הפתרונות ההומוגניים $r^{\pm m}$ \textbf{לא} מוסיפים ל־$f$ — הם כבר כלולים ב־$u_H$.
+\item \textbf{בודקים ש־$u_p$ לא מקלקל את הקרניים:} $\sin m\theta$ מתאפס ב־$\theta=0$ וב־$\theta=\alpha$ כאשר $m\alpha$ כפולה שלמה של $\pi$. אם כן — $g+u_p$ מקיים את תנאי הקרניים ואת משוואת פואסון. (אם לא — ראו מלכודות.)
+\item \textbf{הבעיה ל־$u_H=u-g-u_p$:} $\lap u_H=0$, קרניים מאופסות, ו\textbf{הקשת מעודכנת}: $u_H(R,\theta)=u(R,\theta)-g(\theta)-f(R)\sin m\theta$. פותרים לפי \rref{1}. \textbf{מוד יחיד:} לרוב $u(R,\theta)$ שווה ל־$g(\theta)$ (כך אסף בונה את השאלה), ונשאר רק $-f(R)\sin m\theta$ — מוד אחד, השוואת מקדם.
+\item \textbf{מרכיבים ובודקים:} $u=g+u_p+u_H$. בדיקה: לפלסיאן של החלק עם המקור; שתי הקרניים; הקשת.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{״הנתון על הקשת שווה ל־$g$, אז $u_H=0$״ — טעות!} ב־\en{2025B-Q1} אכן $u(R,\theta)=\frac{\theta}{\pi}u_0=g(\theta)$, אבל צריך לחסר גם את $u_p(R,\theta)=\frac13\sin\theta$: נשאר $u_H(R,\theta)=-\frac{\sin\theta}3\ne0$.
+\item \warn \textbf{תהודה $p+2=\pm m$:} המכנה $(p+2)^2-m^2$ מתאפס. לדוגמה $\lap u=\frac{4\cos2\theta}{R^2}$: $p=0$, $m=2$, $p+2=m$ $\Rightarrow f=\frac{c\,r^2\ln r}{4}$ (\eref{4.3}); או $\lap u=\frac{\sin\theta}{Rr}$: $p=-1$, $m=1$ (\eref{4.2}).
+\item \warn \textbf{$\ln r$ בראשית:} $r^m\ln r\to0$ ב־$r\to0$ ($m>0$) — חוקי בתוך דיסק/גזרה. לעומת זאת $r^{-m}\ln r$ ו־$\ln^2r$ מתבדרים — מופיעים רק בתחום שאינו מכיל את הראשית. כותבים $\ln\frac rR$ כדי לשמור על ממדים (ההפרש $r^m\ln R$ הוא פתרון הומוגני).
+\item \warn \textbf{המקור הוא $\cos m\theta$ והקרניים דיריכלה} (או כל מקרה שבו הפונקציה הזוויתית של המקור אינה מתאפסת על הקרניים): $f(r)\cos m\theta$ משאיר על הקרן $\theta=0$ את $f(r)\ne0$. הפתרון הכללי: מפתחים את המקור בפונקציות העצמיות של הגזרה, $S(r,\theta)=\sum_nS_n(r)\Theta_n(\theta)$, ומחפשים $u=\sum_nf_n(r)\Theta_n(\theta)$ עם $r^2f_n''+rf_n'-\nu_n^2f_n=r^2S_n(r)$. בדיסק מלא אין בעיה — שם $\cos m\theta$ הוא פונקציה עצמית.
+\item \warn הקבוע $c$ כולל את כל מה שאינו $r$ או $\theta$: ב־$\frac{\sin\theta}{R^2}$, $c=\frac1{R^2}$, $p=0$.
+\item \tip \textbf{אם יש הדרכה $u_p=f(r)\sin\theta+g(\theta)$} — הולכים בדיוק לפיה, ומציינים ש״$u_p$ מקיים את המשוואה ואת תנאי הקרניים; נותר לתקן את הקשת בפתרון הרמוני״.
+\item \tip \textbf{בדיקה מהירה של $u_p$:} $\lap(r^k\sin m\theta)=(k^2-m^2)\,r^{k-2}\sin m\theta$ — לזכור את הנוסחה הזו לבדה מספיק לכל המתכון.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2025 מועד ב׳, שאלה 1 (אסף) — \en{2025B-Q1}: פואסון בחצי עיגול עם הדרכה}
+\question פתרו את משוואת פואסון $\lap u=\dfrac{\sin\theta}{R^2}$ בתוך גזרה מעגלית בזווית $180^\circ$ (חצי עיגול) ברדיוס $R$, עם
+\[ u(r,0)=0,\qquad u(r,180^\circ)=u_0,\qquad u(R,\theta)=\frac{\theta}{\pi}u_0\qquad(u_0\ne0). \]
+הדרכה: חפשו פתרון פרטי מהצורה $u_p=f(r)\sin\theta+g(\theta)$ של משוואת פואסון שמקיים את תנאי השפה (על הקרניים).
+\solution
+\step{0 — זיהוי} מקור $\propto\sin\theta$ ($c=\frac1{R^2}$, $p=0$, $m=1$) + קבוע לא־אפסי על הקרן $\theta=\pi$ $\Rightarrow$ מתכון 4: $u=g(\theta)+f(r)\sin\theta+u_H$.
+\step{1 — $g(\theta)$} דורשים ש־$g$ לא תתרום למקור: $\lap g=\frac{g''}{r^2}=0\Rightarrow g=a\theta+b$. $\ g(0)=b=0$; $\ g(\pi)=a\pi=u_0\Rightarrow a=\frac{u_0}\pi$:
+\[ g(\theta)=\frac{u_0}{\pi}\,\theta . \]
+\step{2 — $f(r)$} מציבים $f(r)\sin\theta$ בלפלסיאן:
+\[ \lap\big(f\sin\theta\big)=\Big(f''+\frac{f'}r-\frac{f}{r^2}\Big)\sin\theta=\frac{\sin\theta}{R^2}\ \Longrightarrow\ r^2f''+rf'-f=\frac{r^2}{R^2} . \]
+אוילר לא הומוגנית עם אגף ימין $r^2$. תהודה? $p+2=2$, $m=1$: $2\ne\pm1$ — אין. מנחשים $f=\beta r^2$:
+\[ \beta\big(2\cdot1+2-1\big)r^2=3\beta r^2=\frac{r^2}{R^2}\ \Longrightarrow\ \beta=\frac1{3R^2},\qquad f(r)=\frac{r^2}{3R^2} . \]
+(הפתרונות ההומוגניים $r$, $r^{-1}$ לא נחוצים ב־$u_p$: $r\sin\theta$ יופיע ב־$u_H$, ו־$r^{-1}$ פסול בראשית.)
+\step{3 — בדיקת $u_p$}
+\[ u_p=\frac{u_0}{\pi}\theta+\frac{r^2}{3R^2}\sin\theta . \]
+על הקרניים $\sin0=\sin\pi=0$, לכן $u_p(r,0)=0$ \ok{} ו־$u_p(r,\pi)=u_0$ \ok{}; והמשוואה: $\lap u_p=0+\frac{4-1}{3R^2}\sin\theta=\frac{\sin\theta}{R^2}$ \ok{}.
+\step{4 — הבעיה ל־$u_H=u-u_p$} $\lap u_H=0$; $u_H(r,0)=u_H(r,\pi)=0$; ועל הקשת
+\[ u_H(R,\theta)=\frac{\theta}{\pi}u_0-\Big(\frac{u_0}\pi\theta+\frac{R^2}{3R^2}\sin\theta\Big)=-\frac{\sin\theta}{3} . \]
+\step{5 — פתרון $u_H$ (מתכון 1)} גזרה $\alpha=\pi$, \en{D--D}: $\Theta_n=\sin n\theta$, $\nu_n=n$; הראשית בתחום $\Rightarrow$ רק $r^n$:
+$\ u_H=\sum_{n\ge1}a_nr^n\sin n\theta$. הנתון $-\frac13\sin\theta$ הוא המוד $n=1$ בלבד: $a_1R=-\frac13\Rightarrow a_1=-\frac1{3R}$; $a_n=0$ לכל $n\ge2$.
+\begin{answerbox}
+\[ \boxed{u(r,\theta)=\frac{u_0}{\pi}\,\theta+\left(\frac{r^2}{3R^2}-\frac{r}{3R}\right)\sin\theta} \]
+\end{answerbox}
+\selfcheck $r=R$: $\frac13-\frac13=0$ $\Rightarrow u=\frac\theta\pi u_0$ \ok{}. $\theta=0$: $0$ \ok{}; $\theta=\pi$: $u_0$ \ok{}. המשוואה: $\lap\big(\frac{r^2}{3R^2}\sin\theta\big)=\frac{\sin\theta}{R^2}$, ו־$r\sin\theta=y$ וגם $\theta$ הרמוניות \ok{}. ממדים: $\frac rR$ חסר ממד; האיבר עם $\sin\theta$ חסר ממד כמו אגף ימין כפול $R^2$ \ok{}. $r=0$: סופי \ok{}.
+\end{rexample}
+
+\begin{rexample}{וריאציה על \en{2025B-Q1} (תרגיל אימון, לא ממבחן) — אותה שאלה עם תהודה: $\lap u=\frac{\sin\theta}{Rr}$}
+\question אותו חצי עיגול ואותם תנאי שפה, אבל $\lap u=\dfrac{\sin\theta}{R\,r}$.
+\solution
+\step{1} $g=\frac{u_0}\pi\theta$ כמו קודם.
+\step{2 — תהודה} $c=\frac1R$, $p=-1$, $m=1$: $p+2=1=m$. הניחוש $\beta r^{p+2}=\beta r$ הוא פתרון \emph{הומוגני} של $r^2f''+rf'-f=\frac rR$ (אגף שמאל נותן $0$) $\Rightarrow$ כופלים ב־$\ln r$: $f=\beta r\ln\frac rR$. חישוב: $f'=\beta\big(\ln\frac rR+1\big)$, $f''=\frac\beta r$, ולכן
+\[ r^2f''+rf'-f=\beta r+\beta r\ln\tfrac rR+\beta r-\beta r\ln\tfrac rR=2\beta r=\frac rR\ \Longrightarrow\ \beta=\frac1{2R} \]
+(תואם לטבלה: $\frac{c\,r^m\ln r}{2m}=\frac{r\ln r}{2R}$).
+\step{3} $u_p=\frac{u_0}\pi\theta+\frac{r}{2R}\ln\frac rR\,\sin\theta$. על הקשת $\ln\frac RR=0$, לכן $u_H(R,\theta)=\frac\theta\pi u_0-\frac{u_0}{\pi}\theta-0=0\Rightarrow u_H\equiv0$.
+\begin{answerbox}
+\[ \boxed{u(r,\theta)=\frac{u_0}{\pi}\,\theta+\frac{r}{2R}\,\ln\frac rR\,\sin\theta} \]
+\end{answerbox}
+\selfcheck $r=R$: $\ln1=0$ \ok{}. קרניים: $\sin0=\sin\pi=0$ \ok{}. $r\to0$: $r\ln r\to0$ \ok{}. \tip הבחירה $\ln\frac rR$ (במקום $\ln r$) חסכה את כל החלק ההומוגני.
+\end{rexample}
+
+\begin{rexample}{תרגיל אימון (מהמדריך המאוחד; לא ממבחן) — תהודה בדיסק מלא: $\lap u=\frac{4\cos2\theta}{R^2}$}
+\question פתרו $\lap u=\dfrac{4\cos2\theta}{R^2}$ בדיסק $r<R$ עם $u(R,\theta)=0$ (וחסימות ב־$r=0$).
+\solution
+\step{1 — המד״ר} $u_p=f(r)\cos2\theta$: $\ r^2f''+rf'-4f=\frac{4r^2}{R^2}$. כאן $p=0$, $m=2$, $p+2=m$ — \textbf{תהודה}: $r^2$ פותר את ההומוגנית.
+\step{2 — ניחוש עם $\ln$} $f=\beta r^2\ln r$: $\ f'=\beta(2r\ln r+r)$, $\ f''=\beta(2\ln r+3)$.
+\[ r^2f''+rf'-4f=\beta r^2\big[(2\ln r+3)+(2\ln r+1)-4\ln r\big]=4\beta r^2=\frac{4r^2}{R^2}\ \Longrightarrow\ \beta=\frac1{R^2} . \]
+\step{3 — הומוגני} $u_H=a_0+\sum r^n(a_n\cos n\theta+b_n\sin n\theta)$. ב־$r=R$: $u_H(R,\theta)=0-\frac{R^2\ln R}{R^2}\cos2\theta=-\ln R\,\cos2\theta$ $\Rightarrow a_2R^2=-\ln R$, $a_2=-\frac{\ln R}{R^2}$; השאר אפס.
+\step{4 — הרכבה} $u=\frac{r^2\ln r}{R^2}\cos2\theta-\frac{r^2\ln R}{R^2}\cos2\theta$.
+\begin{answerbox}
+\[ \boxed{u(r,\theta)=\Big(\frac rR\Big)^{2}\ln\Big(\frac rR\Big)\cos2\theta} \]
+\end{answerbox}
+\selfcheck $r=R$: $\ln1=0$ \ok{}. $r\to0$: $r^2\ln r\to0$ \ok{}. סימן: $\lap u>0$ היכן ש־$\cos2\theta>0$, ושם $u<0$ (כי $\ln\frac rR<0$) — פונקציה קמורה שמתאפסת על השפה שלילית בפנים \ok{}.
+\end{rexample}
+
+\textbf{מבחנים נוספים מאותו סוג (מתכון 4):} \en{2025B-Q1} היא שאלת המבחן היחידה (2007–2025) עם מקור תלוי־זווית בגזרה ועם קרן לא־אפסית. שאלות מקור תלוי־זווית בדיסק מלא (\en{2013A-Q4}, \en{2020A-Q2}) נפתרות באותה טכניקה ונמצאות במתכון 5.
+
+% ------------------------------------------------------------------
+\recipe{5}{פואסון בדיסק מלא עם מקור קרטזי / רדיאלי ($\lap u=-Axy,\ 1,\ r^p$)}
+% ------------------------------------------------------------------
+\begin{rtrigger}
+$\lap u=S$ בתוך דיסק מלא $r<R$ (או מחוץ לעיגול $r>R$, או בטבעת), כאשר המקור נתון \textbf{בקרטזי} ($-Axy$, $x^2-y^2$, $\beta(x^3y+xy^3)$) או שהוא \textbf{רדיאלי} ($1$, $r$, $\frac\alpha{r^3}$, $\frac1r$). אין קרניים — מחזוריות $2\pi$. לפעמים מבקשים את התשובה בחזרה בקרטזי.
+
+אם התחום הוא גזרה עם קרניים לא־אפסיות $\Rightarrow$ \rref{4}. מקור במלבן $\Rightarrow$ \rref{8}. מקור בכדור (תלת־ממד) $\Rightarrow$ \rref{14}. שאלה שמתחילה מפונקציונל $\iint[(\nabla u)^2+\dots]$ — קודם אוילר–לגרנז׳ (\rref{37}), ואז לכאן.
+\end{rtrigger}
+
+\begin{ringredients}
+\begin{itemize}
+\item \textbf{מילון קרטזי $\to$ קוטבי:} $x=r\cos\theta$, $y=r\sin\theta$, $x^2+y^2=r^2$,
+\[ xy=\frac{r^2}2\sin2\theta,\qquad x^2-y^2=r^2\cos2\theta,\qquad x^3y+xy^3=xy\,r^2=\frac{r^4}2\sin2\theta,\qquad x^2=\frac{r^2}{2}(1+\cos2\theta). \]
+\item \textbf{מקור רדיאלי} $S(r)$: $u_p=u_p(r)$, $\ \frac1r\big(ru_p'\big)'=S(r)$ — מכפילים ב־$r$ ומבצעים שני אינטגרלים (\tref{radial}):
+\end{itemize}
+\begin{keyformula}
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+\thead{$S$} & $c\,r^p$ ($p\ne-2$) & $1$ & $r$ & $\dfrac{\alpha}{r^3}$ & $\dfrac{c}{r^2}$\\\hline
+\thead{$u_p$} & $\dfrac{c\,r^{p+2}}{(p+2)^2}$ & $\dfrac{r^2}{4}$ & $\dfrac{r^3}{9}$ & $\dfrac{\alpha}{r}$ & $\dfrac c2\ln^2r$\\\hline
+\end{tabular}
+\end{center}
+ועוד הפתרון ההומוגני הרדיאלי $A+B\ln r$. \quad \textbf{מקור זוויתי} $c\,r^p\sin m\theta$ / $\cos m\theta$: $\ u_p=\dfrac{c\,r^{p+2}}{(p+2)^2-m^2}\sin m\theta$ (תהודה: \rref{4}).
+\end{keyformula}
+\begin{itemize}
+\item \textbf{החלק ההומוגני:} בפנים $\ u_H=a_0+\sum_{n\ge1}r^n(a_n\cos n\theta+b_n\sin n\theta)$; בחוץ $r^{-n}$ במקום $r^n$ (ו־$b_0\ln r$ רק אם נדרש ש־$\nabla u$ חסום ולא $u$ — ראו \rref{2}); בטבעת — הכול.
+\item \textbf{הנתון המעודכן:} $u_H(R,\theta)=u(R,\theta)-u_p(R,\theta)$ (לנוימן: $\partial_ru_H(R)=\partial_ru(R)-\partial_ru_p(R)$).
+\item \textbf{תנאי התאימות לנוימן פנימי} (משפט גאוס): $\lap u=S$ ב־$\Omega$, $\partial_nu=g$ על השפה $\Rightarrow\oint g\dd s=\iint_\Omega S\dd A$. מתקיים $\Rightarrow$ פתרון עד כדי קבוע; לא מתקיים $\Rightarrow$ אין פתרון. בבעיה \emph{חיצונית} אין תנאי כזה.
+\item \textbf{יחידות:} לבעיית דיריכלה לפואסון בתחום חסום יש פתרון יחיד (הפרש שני פתרונות הרמוני עם $0$ על השפה $\Rightarrow0$). לכן כל פונקציה שמקיימת את המשוואה ואת השפה היא \textbf{ה}פתרון — ניחוש מוצלח מותר.
+\end{itemize}
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{ממירים לקוטביות} את המקור ואת נתון השפה (על $r=R$: $x=R\cos\theta$, $y=R\sin\theta$), ומפרקים למודים זוויתיים בעזרת המילון.
+\item \textbf{פתרון פרטי $u_p$} — מספיק פתרון \emph{אחד} כלשהו של $\lap u_p=S$, בלי קשר לשפה:
+\begin{itemize}
+\item \textbf{מקור רדיאלי:} $\frac1r(ru_p')'=S(r)\Rightarrow(ru_p')'=rS\Rightarrow ru_p'=\int rS\dd r+C\Rightarrow u_p=\int\frac1r\big[\dots\big]\dd r$. \why המקור והאופרטור סימטריים לסיבוב, ולכן יש פתרון פרטי שאינו תלוי ב־$\theta$. את קבוע האינטגרציה $C$ (שנותן $C\ln r$) בוחרים $0$ בתוך דיסק (חסימות בראשית); את הקבוע השני משמיטים (הוא ייבלע ב־$a_0$).
+\item \textbf{מקור זוויתי} $c\,r^p\sin m\theta$: מנחשים $u_p=f(r)\sin m\theta$ עם אותה פונקציה זוויתית (\why הלפלסיאן משמר אותה), מקבלים $r^2f''+rf'-m^2f=c\,r^{p+2}$, מציבים $f=\beta r^{p+2}$: $\beta=\frac{c}{(p+2)^2-m^2}$. אם $p+2=\pm m$ — תהודה, כופלים ב־$\ln r$ (\rref{4}).
+\item מקור שהוא סכום — פתרון פרטי לכל איבר בנפרד וסכימה (לינאריות).
+\end{itemize}
+\item \textbf{מגדירים $u_H=u-u_p$:} $\lap u_H=0$, ועל השפה $u_H(R,\theta)=u(R,\theta)-u_p(R,\theta)$. \warn גם אם $u(R,\theta)=0$, הנתון של $u_H$ \textbf{אינו} אפס.
+\item \textbf{הפתרון ההרמוני הכללי} לפי התחום (פנים: $r^n$; חוץ: $r^{-n}$; \assaf לנמק חסימות בראשית / באינסוף), ומשווים מקדמים מול הנתון המעודכן. \textbf{לא לשכוח את $a_0$} — הוא מבטל את החלק הקבוע של $u_p(R)$.
+\item \textbf{מרכיבים:} $u=u_p+u_H$.
+\item \textbf{בדיקה + חזרה לקרטזי} (אם המקור היה קרטזי): $r^2\sin2\theta=2xy$, $r^2\cos2\theta=x^2-y^2$, $r^2=x^2+y^2$, ובודקים ישירות $u_{xx}+u_{yy}=S$ ושהתשובה מקיימת את השפה.
+\end{enumerate}
+\textbf{דרך שקולה למוד יחיד:} כשגם המקור וגם השפה הם אותו מוד $\sin m\theta$, אפשר לכתוב ישר $u=F(r)\sin m\theta$ ולפתור את האוילר הלא־הומוגנית במלואה: $F=C_1r^m+C_2r^{-m}+\beta r^{p+2}$; חסימות $\Rightarrow C_2=0$, והשפה קובעת את $C_1$.
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{לשכוח לעדכן את השפה:} $\lap u=1$ בדיסק היחידה עם $u(1,\theta)=\cos3\theta$: $u_p=\frac{r^2}4$, ולכן $u_H(1,\theta)=\cos3\theta-\frac14$, כלומר $a_0=-\frac14$, $a_3=1$ (\en{2018B-Q2}).
+\item \warn \textbf{החזקה הנכונה של $R$:} במוד $\sin2\theta$ המקדם של $u_H$ הוא $b_2R^2$ (לא $b_2R^4$): $b_2R^2=\frac{A}{24}R^4\Rightarrow b_2=\frac{A}{24}R^2$.
+\item \warn \textbf{סימן המקור:} $\lap u=-Axy$ — המינוס נכנס ל־$c$. מקור שלילי עם שפה אפס $\Rightarrow u$ חיובי היכן ש־$xy>0$.
+\item \warn \textbf{בחוץ:} ״$u$ חסום״ $\Rightarrow$ בלי $\ln r$, והקבוע $a_0$ נקבע מהשפה (\en{2012A-Q4}). ״$\pd ur$ חסום״ (נוימן) $\Rightarrow\ln r$ \textbf{נשאר}, והתשובה עד כדי קבוע (\eref{5.3}).
+\item \warn \textbf{בפנים:} זורקים $\ln r$ ו־$r^{-n}$ גם מהפתרון הפרטי (בוחרים $C=0$).
+\item \tip \textbf{פתרון פרטי פולינומי בקרטזי} גם אפשרי ($\lap(x^3y)=6xy$), אבל אז נתון השפה המעודכן מסובך יותר; הניחוש הקוטבי $f(r)\sin m\theta$ נותן מוד יחיד.
+\item \tip \textbf{בדיקת מאזן:} בדיסק עם מקור רדיאלי, $2\pi R\,u_r(R)=\iint S\dd A$ עבור החלק הרדיאלי. למשל $S=1$: $u_p'=\frac r2$, $2\pi R\cdot\frac R2=\pi R^2$ \ok{}.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2013 מועד א׳, שאלה 4 — \en{2013A-Q4}: מקור קרטזי $-Axy$ בדיסק}
+\question פתרו $\lap u=-Axy$ ($A$ קבוע) בתוך עיגול ברדיוס $R$ שמרכזו בראשית, עם $u(R,\theta)=0$.
+\solution
+\step{1 — קוטביות} $xy=r\cos\theta\cdot r\sin\theta=\frac{r^2}{2}\sin2\theta$, לכן $\lap u=-\frac A2r^2\sin2\theta$: $\ c=-\frac A2$, $p=2$, $m=2$.
+\step{2 — פתרון פרטי} מנחשים $u_p=f(r)\sin2\theta$ (אותה זווית כמו המקור):
+\[ \Big(f''+\frac{f'}r-\frac{4f}{r^2}\Big)\sin2\theta=-\frac A2r^2\sin2\theta\ \Longrightarrow\ r^2f''+rf'-4f=-\frac A2\,r^4 . \]
+תהודה? $p+2=4\ne\pm2$ — אין. מציבים $f=\beta r^4$:
+\[ \beta\big(4\cdot3+4-4\big)r^4=12\beta r^4=-\frac A2r^4\ \Longrightarrow\ \beta=-\frac{A}{24},\qquad u_p=-\frac{A}{24}\,r^4\sin2\theta . \]
+\step{3 — החלק ההומוגני} $u_H=u-u_p$ הרמונית בדיסק מלא; מחזוריות וחסימות בראשית:
+$\ u_H=a_0+\sum_{n\ge1}r^n(a_n\cos n\theta+b_n\sin n\theta)$. הנתון המעודכן:
+\[ u_H(R,\theta)=0-\Big(-\frac{A}{24}R^4\sin2\theta\Big)=\frac{A}{24}R^4\sin2\theta . \]
+מוד יחיד $\sin2\theta$: $\ b_2R^2=\frac{A}{24}R^4\Rightarrow b_2=\frac{A}{24}R^2$; כל שאר המקדמים (כולל $a_0$) אפס.
+\step{4 — הרכבה} $u=\frac{A}{24}R^2r^2\sin2\theta-\frac{A}{24}r^4\sin2\theta$. חזרה לקרטזי: $r^2\sin2\theta=2xy$.
+\begin{answerbox}
+\[ \boxed{u=\frac{A}{24}\,r^2\big(R^2-r^2\big)\sin2\theta=\frac{A}{12}\,xy\,\big(R^2-x^2-y^2\big)} \]
+\end{answerbox}
+\selfcheck על המעגל $x^2+y^2=R^2$: $u=0$ \ok{}. בקרטזי: $u=\frac A{12}(R^2xy-x^3y-xy^3)$, $\ u_{xx}=\frac{A}{12}(-6xy)$, $u_{yy}=\frac A{12}(-6xy)$, סכום $=-Axy$ \ok{}. סימן: $A>0$ ו־$xy>0$ $\Rightarrow u>0$ בפנים \ok{}. ממדים: $[A]=[u]/\mheb{אורך}^4$ \ok{}.
+\end{rexample}
+
+\begin{rexample}{מבחן 2021 מועד ב׳, שאלה 2 — \en{2021B-Q2}: מקור רדיאלי בדיסק היחידה}
+\question פתרו $\lap u=r$ בתוך העיגול $0<r<1$ עם $u(1,\theta)=\sin^2\theta$.
+\solution
+\step{1 — פתרון פרטי רדיאלי} $\frac1r(ru_p')'=r$. מכפילים ב־$r$: $(ru_p')'=r^2$. אינטגרל: $ru_p'=\frac{r^3}{3}+C$. מחלקים ב־$r$: $u_p'=\frac{r^2}3+\frac Cr$. אינטגרל שני: $u_p=\frac{r^3}9+C\ln r\,(+\mheb{קבוע})$. הראשית בתחום $\Rightarrow C=0$:
+\[ u_p=\frac{r^3}{9}\qquad\Big(\mheb{בנוסחה:}\ p=1,\ \frac{r^{p+2}}{(p+2)^2}=\frac{r^3}{9}\Big). \]
+\step{2 — הנתון המעודכן} $u_H(1,\theta)=\sin^2\theta-\frac19=\frac{1-\cos2\theta}{2}-\frac19=\frac7{18}-\frac12\cos2\theta$.
+\step{3 — הומוגני} $u_H=a_0+\sum r^n(a_n\cos n\theta+b_n\sin n\theta)$ (חסום בראשית). ב־$r=1$: $a_0=\frac7{18}$, $a_2=-\frac12$, השאר אפס.
+\begin{answerbox}
+\[ \boxed{u(r,\theta)=\frac{r^3}{9}+\frac{7}{18}-\frac{r^2}{2}\cos2\theta} \]
+\end{answerbox}
+\selfcheck $r=1$: $\frac19+\frac7{18}-\frac12\cos2\theta=\frac12-\frac12\cos2\theta=\sin^2\theta$ \ok{}. $\lap\frac{r^3}9=\frac19\cdot\frac1r(3r^3)'=\frac19\cdot9r=r$ \ok{}; $r^2\cos2\theta=x^2-y^2$ הרמונית \ok{}. $r=0$: $u=\frac7{18}$ סופי \ok{}.
+\end{rexample}
+
+\begin{rexample}{מבחן 2011 מועד ב׳, שאלה 2 (תרגול 13) — \en{2011B-Q2}: פואסון מחוץ לעיגול עם נוימן}
+\question פתרו $\lap u=\dfrac{\alpha}{r^3}$ מחוץ לעיגול ברדיוס $R$, כאשר $\pd ur$ חסום בכל התחום, ו־$\pd ur=\sin^2\theta$ על שפת העיגול.
+\solution
+\step{1 — פתרון פרטי רדיאלי} $\frac1r(ru_p')'=\frac\alpha{r^3}\Rightarrow(ru_p')'=\frac{\alpha}{r^2}\Rightarrow ru_p'=-\frac\alpha r+C\Rightarrow u_p'=-\frac{\alpha}{r^2}+\frac Cr\Rightarrow$
+\[ u_p=\frac\alpha r+C\ln r . \]
+\tip בוחרים את $C$ כך שהפרטי \emph{לא יקלקל את תנאי נוימן}: $u_p'(R)=-\frac{\alpha}{R^2}+\frac CR=0\Rightarrow C=\frac\alpha R$. (מותר: $C\ln r$ הרמוני, והראשית לא בתחום.)
+\step{2 — החלק ההומוגני} $u_H=u-u_p$ הרמונית בחוץ, עם $\partial_ru_H$ חסום. מחזוריות $\Rightarrow n$ שלם. $r^{n}$ עם $n\ge2$ נפסל (נגזרתו $nr^{n-1}$ לא חסומה), ו־$r\cos\theta,\,r\sin\theta$ אינם מופיעים בנתון; $\ln r$ \textbf{מותר}, כי $(\ln r)'=\frac1r$ חסום:
+\[ u_H=A_0+B_0\ln r+\sum_{n\ge1}r^{-n}\big(A_n\cos n\theta+B_n\sin n\theta\big). \]
+\step{3 — תנאי השפה} $\partial_ru_H(R,\theta)=\sin^2\theta-u_p'(R)=\sin^2\theta=\frac12-\frac12\cos2\theta$. גוזרים את הטור:
+\[ \partial_ru_H(R,\theta)=\frac{B_0}{R}-\sum_{n\ge1}nR^{-n-1}\big(A_n\cos n\theta+B_n\sin n\theta\big)=\frac12-\frac12\cos2\theta . \]
+מוד $0$: $\frac{B_0}R=\frac12\Rightarrow B_0=\frac R2$. מוד $\cos2\theta$: $-2R^{-3}A_2=-\frac12\Rightarrow A_2=\frac{R^3}{4}$. השאר אפס; $A_0$ שרירותי.
+\begin{answerbox}
+\[ \boxed{u(r,\theta)=\frac{\alpha}{r}+\left(\frac R2+\frac\alpha R\right)\ln r+\frac{R^3}{4r^2}\cos2\theta+\mathrm{const}} \]
+\end{answerbox}
+\selfcheck $u_r=-\frac\alpha{r^2}+\big(\frac R2+\frac\alpha R\big)\frac1r-\frac{R^3}{2r^3}\cos2\theta$; ב־$r=R$: $-\frac{\alpha}{R^2}+\frac12+\frac\alpha{R^2}-\frac12\cos2\theta=\sin^2\theta$ \ok{}. $u_r\to0$ באינסוף, חסום \ok{}. $\lap\frac\alpha r=\frac\alpha r\cdot\frac1{r^2}=\frac{\alpha}{r^3}$ \ok{} (כי $\frac1r(r\cdot(-\frac{1}{r^2}))'=\frac1{r^3}$). \textbf{הערות למבחן:} נוימן על כל השפה $\Rightarrow$ עד כדי קבוע; בבעיה חיצונית אין תנאי תאימות — $\ln r$ נושא את השטף הכולל לאינסוף. (למבחן זה אין קובץ פתרון רשמי; התשובה נגזרה ואומתה בהצבה.)
+\end{rexample}
+
+\textbf{מבחנים נוספים מאותו סוג (מתכון 5):}
+\begin{center}\small
+\begin{tabular}{|c|p{64mm}|p{84mm}|}\hline
+\thead{מבחן} & \thead{מה שונה} & \thead{תשובה סופית}\\\hline
+\en{2018B-Q2} & $\lap u=1$ בדיסק היחידה, $u(1,\theta)=\cos3\theta$; $u_p=\frac{r^2}4$, נתון מעודכן $\cos3\theta-\frac14$ & $u=\frac{r^2-1}{4}+r^3\cos3\theta$\\\hline
+\en{2012A-Q4} & $\lap u=\frac{A}{r^3}$ \emph{מחוץ} לעיגול, דיריכלה $u(R,\theta)=a\cos2\theta$, $u$ חסום: $u_p=\frac Ar$, בלי $\ln r$; $a_0=-\frac AR$ & $u=\frac Ar-\frac AR+\frac{aR^2}{r^2}\cos2\theta$\\\hline
+\en{2020A-Q2} & אנרגיה $\iint[\frac12|\nabla\phi|^2+\rho\phi]$ $\Rightarrow\lap\phi=\rho=\beta(x^3y+xy^3)=\frac\beta2r^4\sin2\theta$; שפה $\alpha(x^2-y^2)=\alpha R^2\cos2\theta$; $f=\frac{\beta r^6}{64}$ & $\phi=\alpha r^2\cos2\theta+\frac{\beta}{64}\big(r^6-R^4r^2\big)\sin2\theta$ \ $=\alpha(x^2-y^2)+\frac\beta{32}xy\,(r^4-R^4)$\\\hline
+\en{2019A-Q1} & פונקציונל $\iint[(\nabla u)^2+\frac{2u}{r}]$ בטבעת $\Rightarrow\lap u=\frac1r$, $u(R_1)=u(R_2)=0$; רדיאלי: $u=r+C\ln r+D$ (שומרים $\ln r$ — טבעת) & $u=r-R_1+(R_1-R_2)\frac{\ln(r/R_1)}{\ln(R_2/R_1)}$\\\hline
+\end{tabular}
+\end{center}

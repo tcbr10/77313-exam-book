@@ -1,0 +1,623 @@
+% ============================================================
+%  30-C1 : אשכול ג׳ — משוואת הגלים, מתכונים 25–28
+% ============================================================
+\providecommand{\cok}{\ensuremath{\checkmark}}
+\providecommand{\cimp}{\ensuremath{\Leftarrow}}   % "לכן" (חץ בכיוון הקריאה מימין לשמאל)
+\cluster{ג׳}{משוואת הגלים}
+
+% ------------------------------------------------------------
+\recipe{25}{מיתר אינסופי וחצי־אינסופי: נוסחת ד׳אלמבר, השתקפויות, קצה מונע $h(t)$ ובעיית גורסה}
+\begin{rtrigger}
+רואים $u_{tt}=c^2u_{xx}$ (אולי עם מקור $F(x,t)$) על \textbf{כל הישר} $-\infty<x<\infty$, עם שני תנאי קושי $u(x,0)=f(x)$, $u_t(x,0)=g(x)$; או על \textbf{חצי ישר} $x>0$ עם תנאי אחד ב־$x=0$: ״קשור״ ($u=0$), ״טבעת חופשית״ ($u_x=0$), ״הקצה מונע״ ($u(0,t)=h(t)$). לפעמים: ״ציירו את המיתר בזמנים $t_1,t_2$״. בעיית גורסה: נתונים ערכי $u$ על \emph{שתי} הקרקטריסטיקות $x-ct=0$ ו־$x+ct=0$.
+\begin{itemize}
+\item קטע סופי $0<x<L$ עם שני תנאי שפה ← \rref{26} (ומקור תלוי בזמן ← \rref{28}).
+\item משוואה היפרבולית כללית $Au_{xx}+2Bu_{xy}+Cu_{yy}=\dots$ עם נתוני קושי על ישר ← \rref{48} (שם גם הנוסחה הכללית בסגנון ד׳אלמבר).
+\item גלים כדוריים בתלת־ממד $u(r,t)$ ← \rref{31} (ההצבה $u=v/r$ מחזירה לחצי־ישר של מתכון זה). \quad איבר $2hu_t$ ← \rref{27}.
+\end{itemize}
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{קואורדינטות אופייניות.} $\xi=x+ct$, $\eta=x-ct$ \cimp{} $u_{tt}-c^2u_{xx}=-4c^2u_{\xi\eta}$, ולכן ההומוגנית היא $u_{\xi\eta}=0$ והפתרון הכללי
+\[ u(x,t)=F(x+ct)+G(x-ct)\qquad(\mheb{גל שנע שמאלה + גל שנע ימינה, במהירות } c). \]
+\begin{keyformula}
+\textbf{נוסחת ד׳אלמבר} (ישר אינסופי, $f=u(x,0)$, $g=u_t(x,0)$):
+\[ \boxed{u(x,t)=\frac{f(x+ct)+f(x-ct)}{2}+\frac1{2c}\int_{x-ct}^{x+ct}g(s)\dd s} \]
+\textbf{עם מקור} $u_{tt}-c^2u_{xx}=F(x,t)$ (עיקרון דוהמל) מוסיפים את האינטגרל על משולש התלות $\triangle(x,t)$ (קודקוד ב־$(x,t)$, בסיס $[x-ct,x+ct]$ על $t=0$):
+\[ u_F(x,t)=\frac1{2c}\iint_{\triangle(x,t)}F\dd\xi\dd\tau=\frac1{2c}\int_0^t\!\!\int_{x-c(t-\tau)}^{x+c(t-\tau)}F(\xi,\tau)\dd\xi\dd\tau . \]
+\end{keyformula}
+\textbf{המשכות לחצי ישר} $x>0$:
+\begin{center}\small
+\begin{tabular}{|p{0.27\linewidth}|p{0.22\linewidth}|p{0.39\linewidth}|}\hline
+\thead{תנאי ב־$x=0$} & \thead{המשכה} & \thead{נוסחה ל־$x<0$}\\\hline
+קשור $u(0,t)=0$ (דיריכלה) & אי־זוגית & $\tilde f(x)=-f(-x)$, $\tilde g(x)=-g(-x)$\\\hline
+חופשי $u_x(0,t)=0$ (נוימן) & זוגית & $\tilde f(x)=f(-x)$, $\tilde g(x)=g(-x)$\\\hline
+\end{tabular}
+\end{center}
+\hl{קבועים:} ההמשכה האי־זוגית של $6$ היא $6\sgn x$, וההמשכה הזוגית של $x$ היא $|x|$.
+
+\textbf{נוסחאות מוכנות לחצי ישר.} באזור $x\ge ct$ (ההשתקפות עוד לא הגיעה) — ד׳אלמבר רגיל. באזור $0\le x<ct$:
+\[ \begin{aligned}
+&\mheb{קשור:} && u=\frac{f(x+ct)-f(ct-x)}2+\frac1{2c}\int_{ct-x}^{x+ct}g(s)\dd s\\
+&\mheb{חופשי:} && u=\frac{f(x+ct)+f(ct-x)}2+\frac1{2c}\Big[\int_0^{x+ct}g+\int_0^{ct-x}g\Big]\\
+&\mheb{מונע } u(0,t)=h(t): && u=h\Big(t-\frac xc\Big)+\frac{f(x+ct)-f(ct-x)}2+\frac1{2c}\int_{ct-x}^{x+ct}g
+\end{aligned} \]
+\textbf{בעיית גורסה} (נתונים על שתי הקרקטריסטיקות): אם $u(\xi,0)=f(\xi)$ ו־$u(0,\eta)=g(\eta)$ עם $f(0)=g(0)$, אז $u_{\xi\eta}=0$ נותן
+\[ \boxed{u(\xi,\eta)=f(\xi)+g(\eta)-f(0)} . \]
+\textbf{תחום תלות:} $u(x_0,t_0)$ תלוי רק בנתונים שעל $[x_0-ct_0,\,x_0+ct_0]$. הפרעה שמרוכזת ב־$[\alpha,\beta]$ משפיעה רק על $\alpha-ct\le x\le\beta+ct$.
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{מזהים את $c$.} כותבים את המשוואה בצורה $u_{tt}=c^2u_{xx}$. \warn $u_{tt}=4u_{xx}$ נותן $c=2$, לא $4$.
+\item \textbf{מפרקים לפי לינאריות.} $u=u_1+u_2$: $u_1$ פותרת את ההומוגנית עם הנתונים $f,g$ (ד׳אלמבר); $u_2$ פותרת את המשוואה עם המקור ועם נתונים אפס. \why המשוואה לינארית, ולכן סכום הפתרונות הוא פתרון, והנתונים מתחברים.
+\item \textbf{חלק המיקום:} $\frac12[f(x+ct)+f(x-ct)]$ — שני עותקים של $f$ בגובה חצי, אחד זז ימינה ואחד שמאלה.
+\item \textbf{חלק המהירות:} מחשבים $\frac1{2c}\int_{x-ct}^{x+ct}g$. אם $g$ מוגדרת למקוטעין (למשל $1$ על $|x|<a$), האינטגרל הוא $\frac1{2c}\cdot$ (אורך החיתוך של $[x-ct,x+ct]$ עם התומך של $g$), ומבדילים מקרים: הקטע מכיל את כל התומך / חיתוך חלקי / אין חיתוך.
+\item \textbf{מקור.} אם $F$ פשוט (קבוע, פולינום) — מחשבים את האינטגרל על המשולש, או מנחשים $u_p(t)$ כשהמקור לא תלוי ב־$x$. אם $F=\varphi(t)\sin k_0x$ (מוד מרחבי יחיד) — מנחשים $u_2=T(t)\sin k_0x$. \why $\partial_{xx}\sin k_0x=-k_0^2\sin k_0x$, ולכן ה־\en{PDE} הופכת למד״ר $\ddot T+c^2k_0^2T=\varphi(t)$ עם $T(0)=\dot T(0)=0$ (\tref{guess}, \tref{ode}).
+\item \textbf{חצי ישר:} בוחרים המשכה (טבלה). \assaf כותבים: ״פתרון ד׳אלמבר עם נתונים אי־זוגיים הוא אי־זוגי בכל זמן, ולכן מתאפס ב־$x=0$״ (בנוימן: ״זוגי, ולכן $u_x(0,t)=0$״). מפצלים לשני אזורים: $x\ge ct$ — כל הארגומנטים חיוביים; $0\le x<ct$ — $x-ct<0$, ולכן מציבים את ההמשכה ומפצלים את האינטגרל ב־$s=0$.
+\item \textbf{קצה מונע} $u(0,t)=h(t)$: מוסיפים באזור $x<ct$ את הגל $h(t-\frac xc)$ שיוצא מהקצה. \why $h(t-x/c)$ הוא גל ימני ($G(x-ct)$ עם $G(s)=h(-s/c)$), מקיים את המשוואה ונותן ב־$x=0$ בדיוק $h(t)$; לפני $t=x/c$ הוא עוד לא הגיע (סיבתיות), ולכן הוא מוכפל ב־$\Theta(ct-x)$.
+\item \textbf{גורסה:} עוברים ל־$\xi,\eta$, כותבים $u=F(\xi)+G(\eta)$, מציבים $\eta=0$ ו־$\xi=0$ ומקבלים $F,G$ עד קבוע; הקבוע נקבע מ־$u(0,0)=f(0)$.
+\item \textbf{תשובה מפוצלת ובדיקות:} שני ענפים ($x\ge ct$, $0\le x<ct$); רציפות על $x=ct$; תנאי השפה בענף $x<ct$; $t=0$ בענף $x>ct$.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{המשכה של קבוע.} ב־\en{2015B-Q1} $g=2x+6$: ההמשכה האי־זוגית היא $2x+6\sgn x$, כלומר $2x-6$ ל־$x<0$. מי שכתב $2x+6$ קיבל פתרון שלא מתאפס ב־$x=0$.
+\item \textbf{קפיצה בנגזרת} על הקו $x=ct$ מותרת וצפויה כשהנתונים לא תואמים לתנאי השפה ($g(0^+)\ne0$ או $f'(0^+)\ne0$ בקשור). קפיצה ב־$u$ עצמו כמעט תמיד מעידה על טעות חשבון.
+\item \textbf{מהירות התחלתית מזיזה לצמיתות:} עם $g\ne0$ בעל אינטגרל שונה מאפס, המיתר האינסופי נשאר מוסט בגובה $\frac1{2c}\int_{-\infty}^\infty g$ (שימור תנע). עבור $g=\alpha\delta(x)$: $u=\frac{\alpha}{2c}[\Theta(x+ct)-\Theta(x-ct)]$.
+\item \textbf{מקור שאינו תלוי ב־$x$:} לפני אינטגרל כפול, נסו $u_p=T(t)$; למשל $u_{tt}-c^2u_{xx}=-4c^2$ עם נתונים אפס נותן מיד $u=-2c^2t^2$.
+\item \textbf{קצה מונע — תנאי התאמה:} $u$ רציף ב־$x=ct$ רק אם $h(0)=f(0)$; אם לא, יש חזית קפיצה שנעה ימינה — זו תשובה נכונה, לא טעות.
+\item \tip תשובה מוכנה ל״הסבירו״: ״המידע נע במהירות סופית $c$: הנקודה $x$ מרגישה בקצה רק אחרי זמן $x/c$, ולכן עבור $x>ct$ הפתרון זהה לפתרון של הישר האינסופי״.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2015 מועד ב׳, שאלה 1 — \en{2015B-Q1}: מיתר חצי־אינסופי קשור}
+\question מצאו את $u(x,t)$ עבור המיתר החצי־אינסופי $u_{tt}=4u_{xx}$, $x>0$, $t>0$; $u(0,t)=0$; $u(x,0)=4x$, $u_t(x,0)=2x+6$.
+\solution
+\step{1} \textbf{זיהוי.} קצה קשור \cimp{} המשכה אי־זוגית. $c^2=4$ \cimp{} $c=2$.
+\step{2} \textbf{המשכה.} $f(x)=4x$ כבר אי־זוגית: $\tilde f(x)=4x$ לכל $x$. $\ \tilde g(x)=2x+6\sgn x$, כי $2x$ אי־זוגי ואת הקבוע $6$ צריך לכפול ב־$\sgn$: ל־$x<0$, $\tilde g(x)=-g(-x)=-(-2x+6)=2x-6$.
+\step{3} \textbf{אזור $x\ge2t$} (ד׳אלמבר רגיל):
+\[ \begin{aligned}
+\tfrac12\big[4(x+2t)+4(x-2t)\big]&=4x,\\
+\tfrac14\int_{x-2t}^{x+2t}(2s+6)\dd s&=\tfrac14\Big[(x+2t)^2-(x-2t)^2+6\cdot4t\Big]=\tfrac14\big[8xt+24t\big]=2xt+6t .
+\end{aligned} \]
+\step{4} \textbf{אזור $0\le x<2t$} (הנוסחה המוכנה לקצה קשור):
+\[ \begin{aligned}
+\tfrac12\big[f(x+2t)-f(2t-x)\big]&=\tfrac12\big[4(x+2t)-4(2t-x)\big]=4x,\\
+\tfrac14\int_{2t-x}^{x+2t}(2s+6)\dd s&=\tfrac14\Big[(x+2t)^2-(2t-x)^2+6\cdot2x\Big]=\tfrac14\big[8xt+12x\big]=2xt+3x .
+\end{aligned} \]
+(אותו דבר בדרך הארוכה: $\int_{x-2t}^{x+2t}\tilde g=\int_{x-2t}^0(2s-6)\dd s+\int_0^{x+2t}(2s+6)\dd s=8xt+12x$.)
+\begin{answerbox}\[ \boxed{u(x,t)=\begin{cases}4x+2xt+6t, & x\ge2t\\[2pt] 7x+2xt, & 0\le x<2t\end{cases}} \]\end{answerbox}
+\selfcheck $u(0,t)=0$ \cok{}. \ ב־$x=2t$ שני הענפים נותנים $14t+4t^2$ (רציפות) \cok{}. \ $u_{tt}=0=4u_{xx}$ בשני הענפים \cok{}. \ $t=0$ (ענף $x\ge0$): $u=4x$, $u_t=2x+6$ \cok{}. \ $u_x$ קופץ מ־$4+2t$ ל־$7+2t$ על $x=2t$ — צפוי, כי $g(0^+)=6\ne0$.
+\end{rexample}
+
+\begin{rexample}{מבחן 2012 מועד א׳, שאלה 1 — \en{2012A-Q1}: ישר אינסופי עם מקור שהוא מוד יחיד}
+\question פתרו $u_{tt}-c^2u_{xx}=\varepsilon\sin(k_0x)e^{-\gamma t}$, $-\infty<x<\infty$, $\gamma>0$, עם $u(x,0)=\alpha e^{-x^2/l^2}$, $u_t(x,0)=0$.
+\solution
+\step{1} \textbf{פירוק.} $u=u_1+u_2$: $u_1$ פותרת את ההומוגנית עם הנתונים; $u_2$ פותרת את המשוואה עם המקור ועם נתונים אפס. המקור הוא מוד מרחבי יחיד $\sin k_0x$.
+\step{2} \textbf{$u_1$ (ד׳אלמבר, $g=0$):}
+\[ u_1=\frac\alpha2\Big[e^{-(x-ct)^2/l^2}+e^{-(x+ct)^2/l^2}\Big]. \]
+\step{3} \textbf{$u_2$:} מנחשים $u_2=T(t)\sin k_0x$. אז $\partial_{xx}u_2=-k_0^2u_2$, ולכן
+\[ \ddot T+\omega^2T=\varepsilon e^{-\gamma t},\qquad \omega=ck_0,\qquad T(0)=\dot T(0)=0 . \]
+\step{4} \textbf{פתרון פרטי:} $T_p=Ke^{-\gamma t}$ \cimp{} $K(\gamma^2+\omega^2)=\varepsilon$, $K=\frac{\varepsilon}{\gamma^2+\omega^2}$. כללי: $T=Ke^{-\gamma t}+P\cos\omega t+Q\sin\omega t$. מ־$T(0)=0$: $P=-K$. מ־$\dot T(0)=-\gamma K+\omega Q=0$: $Q=\frac{\gamma K}{\omega}$.
+\begin{answerbox}\[ \boxed{u=\frac\alpha2\Big[e^{-\frac{(x-ct)^2}{l^2}}+e^{-\frac{(x+ct)^2}{l^2}}\Big]+\frac{\varepsilon\sin k_0x}{\gamma^2+c^2k_0^2}\Big[e^{-\gamma t}-\cos ck_0t+\frac{\gamma}{ck_0}\sin ck_0t\Big]} \]\end{answerbox}
+\selfcheck המשוואה ושני תנאי ההתחלה מתקיימים (סימפיי) \cok{}. \ $t=0$: הסוגר המרובע $1-1+0=0$ \cok{}. \ $\varepsilon\to0$: נשאר ד׳אלמבר בלבד \cok{}.
+\end{rexample}
+
+\begin{rexample}{תרגיל בסגנון תרגול 9 (לא שאלת מבחן): פולס מלבני — מיקום, ובנפרד מהירות}
+\question מיתר אינסופי. (א) $u(x,0)=1$ ל־$|x|<a$ ו־$0$ אחרת, $u_t(x,0)=0$. (ב) $u(x,0)=0$, $u_t(x,0)=1$ ל־$|x|<a$ ו־$0$ אחרת. מצאו את $u$ ותארו את הצורה בזמנים שונים.
+\solution
+\step{1} \textbf{(א)} $u=\frac12[f(x-ct)+f(x+ct)]$. המחובר $\frac12f(x-ct)$ שווה $\frac12$ כש־$|x-ct|<a$, והמחובר $\frac12f(x+ct)$ שווה $\frac12$ כש־$|x+ct|<a$.
+\begin{itemize}
+\item $t<a/c$ (החצאים חופפים): $u=1$ ב־$|x|<a-ct$; $u=\frac12$ ב־$a-ct<|x|<a+ct$; $u=0$ מחוץ.
+\item $t>a/c$: שני מלבנים נפרדים בגובה $\frac12$, סביב $x=\pm ct$, כל אחד ברוחב $2a$.
+\end{itemize}
+\step{2} \textbf{(ב)} $u=\frac1{2c}\int_{x-ct}^{x+ct}g=\frac1{2c}\cdot\big|[x-ct,x+ct]\cap[-a,a]\big|$. מבדילים מקרים:
+\[ t<\tfrac ac:\ u=\begin{cases}t,&|x|<a-ct\\[2pt]\dfrac{a+ct-|x|}{2c},&a-ct<|x|<a+ct\\[2pt]0,&|x|>a+ct\end{cases}
+\qquad
+t>\tfrac ac:\ u=\begin{cases}\dfrac ac,&|x|<ct-a\\[2pt]\dfrac{a+ct-|x|}{2c},&ct-a<|x|<ct+a\\[2pt]0,&|x|>ct+a\end{cases} \]
+(בשורה הראשונה של $t<a/c$ הקטע $[x-ct,x+ct]$ כולו בתוך $[-a,a]$, אורכו $2ct$; בשורה הראשונה של $t>a/c$ הוא מכסה את כל $[-a,a]$, אורך $2a$.)
+\begin{answerbox}
+(א) שני חצאי מלבן שנפרדים במהירות $c$. \quad (ב) טרפז שמתרחב לשני הכיוונים; הרמה נעצרת בגובה $\frac ac=\frac1{2c}\int g$, והשוליים (ברוחב $2a$) נעים במהירות $c$.
+\end{answerbox}
+\selfcheck ב־$|x|=a-ct$ שני הביטויים נותנים $t$, וב־$|x|=ct-a$ שניהם נותנים $\frac ac$: $u$ רציף \cok{}. \ $u_t(x,0)$: ב־$|x|<a$ הענף הוא $t$, ונגזרתו $1$ \cok{}.
+\end{rexample}
+
+\begin{rexample}{תרגול 8: מקור קבוע $u_{tt}-c^2u_{xx}=-4c^2$ — שלוש דרכים}
+\question פתרו $u_{tt}-c^2u_{xx}=-4c^2$ על הישר עם $u(x,0)=0$, $u_t(x,0)=0$.
+\solution
+\step{1} \textbf{דרך המשולש.} $f=g=0$, ולכן נשאר רק המקור. שטח $\triangle(x,t)$ הוא $\frac12\cdot2ct\cdot t=ct^2$, ולכן $u=\frac1{2c}\cdot(-4c^2)\cdot ct^2=-2c^2t^2$.
+\step{2} \textbf{דרך הצורה הקנונית (כמו בתרגול).} עם $\xi=x+ct$, $\eta=x-ct$: $-4c^2u_{\xi\eta}=-4c^2$, כלומר $u_{\xi\eta}=1$, ולכן $u=\xi\eta+F(\xi)+G(\eta)=x^2-c^2t^2+F(x+ct)+G(x-ct)$. ב־$t=0$: $x^2+F(x)+G(x)=0$. $\ u_t=-2c^2t+cF'(x+ct)-cG'(x-ct)$, וב־$t=0$: $F'=G'$, כלומר $F=G+k$. לכן $G(x)=-\frac{x^2}2-\frac k2$, $F(x)=-\frac{x^2}{2}+\frac k2$, ו־
+\[ u=x^2-c^2t^2-\frac{(x+ct)^2+(x-ct)^2}{2}=x^2-c^2t^2-(x^2+c^2t^2)=-2c^2t^2 . \]
+\step{3} \textbf{דרך הניחוש.} המקור לא תלוי ב־$x$ \cimp{} $u=T(t)$: $\ddot T=-4c^2$, $T(0)=\dot T(0)=0$ \cimp{} $T=-2c^2t^2$.
+\begin{answerbox}\[ \boxed{u(x,t)=-2c^2t^2} \]\end{answerbox}
+\selfcheck $u_{tt}=-4c^2$, $u_{xx}=0$ \cok{}; $u(x,0)=u_t(x,0)=0$ \cok{}. (בתרגול התשובה נשארה לא מפושטת.)
+\end{rexample}
+
+\begin{rexample}{וריאציות על \en{2015B-Q1} (נבנו לספר, לא ממבחן): קצה חופשי וקצה מונע}
+\question (א) $u_{tt}=4u_{xx}$, $x>0$, $u_x(0,t)=0$, $u(x,0)=4x$, $u_t(x,0)=2x+6$. \ (ב) $u_{tt}=c^2u_{xx}$, $x>0$, $u(0,t)=\sin\omega t$, $u(x,0)=u_t(x,0)=0$.
+\solution
+\step{1} \textbf{(א) המשכה זוגית:} $\tilde f=4|x|$, $\tilde g=2|x|+6$. ל־$x\ge2t$ התשובה זהה ל\eref{25.1}: $4x+2xt+6t$. ל־$0\le x<2t$ (הנוסחה המוכנה לקצה חופשי):
+\[ \begin{aligned}
+\tfrac12\big[4(x+2t)+4(2t-x)\big]&=8t,\\
+\tfrac14\Big[\int_0^{x+2t}(2s+6)\dd s+\int_0^{2t-x}(2s+6)\dd s\Big]&=\tfrac14\Big[(x+2t)^2+(2t-x)^2+6\cdot4t\Big]=\tfrac{x^2}2+2t^2+6t .
+\end{aligned} \]
+\step{2} \textbf{(ב) קצה מונע:} $f=g=0$ \cimp{} ב־$x>ct$, $u=0$ (האות עוד לא הגיע). ב־$x<ct$ לפי הנוסחה $u=h(t-x/c)$.
+\begin{answerbox}
+(א) \quad $\boxed{u=\begin{cases}4x+2xt+6t,&x\ge2t\\[2pt] \frac{x^2}{2}+2t^2+14t,&0\le x<2t\end{cases}}$
+\qquad\qquad
+(ב) \quad $\boxed{u=\sin\Big(\omega\big(t-\tfrac xc\big)\Big)\,\Theta(ct-x)}$
+\end{answerbox}
+\selfcheck (א) $u_x(0,t)=0$ \cok{}; ב־$x=2t$ שני הענפים נותנים $4t^2+14t$ \cok{}; $u_{tt}=4=4u_{xx}$ \cok{}. \ (ב) $u(0,t)=\sin\omega t$ \cok{}; רציף ב־$x=ct$ כי $h(0)=0=f(0)$ \cok{}. זה גל שיוצא מהקצה, וחזיתו ב־$x=ct$.
+\end{rexample}
+
+\begin{notebox}
+\textbf{מבחנים נוספים מאותו סוג.}
+\begin{center}\small
+\begin{tabular}{|c|p{0.40\linewidth}|p{0.38\linewidth}|}\hline
+\thead{מבחן} & \thead{מה מיוחד} & \thead{איפה / תשובה}\\\hline
+\en{2016B-Q4} & גלים כדוריים $u(r,0)=\varphi(r)$; $ru$ הוא מיתר חצי־אינסופי קשור & \rref{31}\\\hline
+\en{2015A-Q3} & היפרבולית כללית + נתוני קושי על $y=0$ & \rref{48}: $u=(x+2y)(2x+y)^2+3x+4y$\\\hline
+\en{2013B-Q2} & ישר אינסופי עם ריסון וגל מאלץ נע & \rref{27}\\\hline
+\end{tabular}
+\end{center}
+\end{notebox}
+
+% ------------------------------------------------------------
+\recipe{26}{מיתר סופי הומוגני, או מאולץ במקור קבוע / שפות קבועות (פירוק סטטי)}
+\begin{rtrigger}
+רואים $u_{tt}-c^2u_{xx}=S(x)$ (מקור שאינו תלוי בזמן, כולל $S=0$, קבוע, $\frac1{1+x}$, $\delta(x-x_0)$) על קטע סופי $[0,L]$ (או $|x|<L$), שני תנאי שפה קבועים בזמן (הומוגניים, או כמו $u(1,t)=\ln\frac12$, $u_x(0,t)=1$), ושני תנאי קושי $u(x,0)$, $u_t(x,0)$. זה הסוג הנפוץ ביותר אצל אסף (\en{2025A}, \en{2025B}, \en{2024B}, \en{2023A}).
+\begin{itemize}
+\item מקור שתלוי בזמן ($e^{-t/\tau}$, $\sin\Omega t$) ← \rref{28}. \quad איבר ריסון $2\alpha u_t$ ← \rref{27}.
+\item ממברנה $u(x,y,t)$ ← \rref{29}; תוף ← \rref{30}. \quad $u_t$ במקום $u_{tt}$ (חום) ← \rref{15}.
+\item $u_{xx}-u_{yy}=f(x)$ עם ״תנאי קושי״ על $y=0$: זה מיתר שבו $y$ משחק תפקיד זמן — מתכון זה (\eref{26.4}).
+\end{itemize}
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{פונקציות עצמיות} של $X''+\lambda X=0$, $\lambda=k^2$ (הטבלה המלאה ב\tref{sl}):
+\begin{center}\small
+\begin{tabular}{|p{0.25\linewidth}|c|c|c|c|}\hline
+\thead{תנאי שפה} & \thead{$X_n(x)$} & \thead{$k_n$} & \thead{$n$} & \thead{$\int_0^LX_n^2\dd x$}\\\hline
+$u(0)=u(L)=0$ (קשור–קשור) & $\sin k_nx$ & $\frac{n\pi}{L}$ & $1,2,\dots$ & $\frac L2$\\\hline
+$u(0)=0$, $u_x(L)=0$ (קשור–חופשי) & $\sin k_nx$ & $\frac{(n+\frac12)\pi}{L}$ & $0,1,\dots$ & $\frac L2$\\\hline
+$u_x(0)=0$, $u(L)=0$ (חופשי–קשור) & $\cos k_nx$ & $\frac{(n+\frac12)\pi}{L}$ & $0,1,\dots$ & $\frac L2$\\\hline
+$u_x(0)=u_x(L)=0$ (חופשי–חופשי) & $\cos k_nx$ & $\frac{n\pi}{L}$ & $0,1,\dots$ & $\frac L2$; ל־$n=0$: $L$\\\hline
+$u(\pm L)=0$ (קטע סימטרי) & $\sin\frac{n\pi(x+L)}{2L}$ & $\frac{n\pi}{2L}$ & $1,2,\dots$ & $L$\\\hline
+\end{tabular}
+\end{center}
+(״טבעת שמחליקה על מוט בלי חיכוך״ = קצה חופשי = $u_x=0$.)
+\begin{keyformula}
+\textbf{פירוק סטטי:} $u(x,t)=w(x)+v(x,t)$, \quad $\boxed{c^2w''(x)=-S(x)}$ עם תנאי השפה \emph{המקוריים}.\\
+\textbf{הבעיה ל־$v$:} $v_{tt}=c^2v_{xx}$, אותו סוג תנאי שפה אבל אפס, ו־
+\[ \boxed{v(x,0)=u(x,0)-w(x),\qquad v_t(x,0)=u_t(x,0)} \]
+\textbf{הפתרון:}
+\[ v=\sum_n\big[a_n\cos\omega_nt+b_n\sin\omega_nt\big]X_n(x),\qquad \omega_n=ck_n, \]
+\[ a_n=\frac{\int_0^Lv(x,0)X_n\dd x}{\int_0^LX_n^2\dd x},\qquad \boxed{b_n\,\omega_n=\frac{\int_0^Lv_t(x,0)X_n\dd x}{\int_0^LX_n^2\dd x}} . \]
+\textbf{מוד האפס (חופשי–חופשי, $\lambda_0=0$):} $\ddot T_0=0$ \cimp{} $\boxed{T_0=a_0+b_0t}$, $\ a_0=\frac1L\int_0^Lv(x,0)\dd x$, $\ b_0=\frac1L\int_0^Lv_t(x,0)\dd x$.
+\end{keyformula}
+\textbf{אינטגרלים שחוזרים} (בנק מלא: \tref{integrals}; טבלת טורים: \tref{fourier}):
+\[ \int_0^L x\sin\frac{n\pi x}{L}\dd x=\frac{L^2(-1)^{n+1}}{n\pi},\qquad \int_0^Lx(L-x)\sin\frac{n\pi x}{L}\dd x=\frac{2L^3\big(1-(-1)^n\big)}{(n\pi)^3}, \]
+\[ k_n=\tfrac{(n+\frac12)\pi}{L}:\quad \int_0^L\cos k_nx\dd x=\frac{(-1)^n}{k_n},\qquad \int_0^Lx\sin k_nx\dd x=\frac{(-1)^n}{k_n^2},\qquad \cos k_nL=0,\ \sin k_nL=(-1)^n . \]
+\[ \int\ln(1+x)\dd x=(1+x)\ln(1+x)-x,\qquad 1=\sum_{n\ \mathrm{odd}}\frac{4}{n\pi}\sin\frac{n\pi x}{L}\ \ (0<x<L). \]
+\textbf{מקור $\delta(x-x_0)$:} $w$ הוא ״אוהל״ לינארי למקוטעין, רציף, עם קפיצה $w'(x_0^+)-w'(x_0^-)=-\frac1{c^2}$ (\rref{38}).
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{מזהים $c$ וסוג תנאי השפה} (קשור/חופשי בכל קצה) ומסמנים את השורה בטבלה.
+\item \textbf{מצב סטטי $w(x)$.} מאפסים את $u_{tt}$ ופותרים $c^2w''=-S$: אינטגרציה פעמיים, $w=(\dots)+C_1x+C_2$, ואת $C_1,C_2$ קובעים משני תנאי השפה המקוריים. \why $w$ היא ״המקום שאליו המיתר רוצה להגיע״: היא בולעת את המקור ואת תנאי השפה שאינם אפס, ואז ל־$v$ נשארת משוואה הומוגנית עם שפה הומוגנית — רק בזה הפרדת משתנים עובדת. אם $S=0$: $w=C_1x+C_2$ לינארית. \assaf מציבים בכתב: $w$ מקיימת את המד״ר ואת \emph{שני} תנאי השפה.\\
+\warn \textbf{חופשי–חופשי עם מקור שממוצעו לא אפס:} $w$ לא קיימת (מ־$w'(0)=w'(L)=0$ יוצא $\int_0^LS=0$). המיתר כולו מואץ: פורסים לפי \rref{28}, ובמוד $n=0$ מקבלים $\ddot T_0=\bar S$, כלומר $T_0=\frac12\bar St^2+a_0+b_0t$.
+\item \textbf{מעדכנים את שני תנאי ההתחלה.} $v(x,0)=u(x,0)-w(x)$ ו־$v_t(x,0)=u_t(x,0)-\underbrace{w_t}_{=0}$. \hl{מחסרים את $w$ מ־$u(x,0)$ ומחשבים את $v(x,0)$ עד הסוף.} אצל אסף הנתונים בנויים כך שהביטוי מתפשט: אפס (\en{2025B}, \en{2023B}), קבוע (\en{2025A}), מוד יחיד (\en{2019B-Q2}). \warn גם אם $u(x,0)=0$, אחרי ההזזה $v(x,0)=-w\ne0$.
+\item \textbf{הפרדת משתנים.} $v=X(x)T(t)$ \cimp{} $\frac{\ddot T}{c^2T}=\frac{X''}{X}=-\lambda$. \assaf ״אגף שמאל תלוי רק ב־$t$ ואגף ימין רק ב־$x$; $x,t$ בלתי תלויים, ולכן שני האגפים שווים לאותו קבוע״.
+\item \textbf{סימן הקבוע.} $X''+\lambda X=0$ עם תנאי השפה ההומוגניים:
+\begin{itemize}
+\item $\lambda=-\mu^2<0$: $X=A\cosh\mu x+B\sinh\mu x$ (צורה שמתאימה לתנאי ב־$x=0$, \tref{forms}). בקשור ב־$0$: $A=0$, ואז $\sinh\mu L\ne0$ ($\cosh\mu L\ne0$ בקצה חופשי) \cimp{} $B=0$. בחופשי ב־$0$: $B=0$, ואז $A\cosh\mu L=0$ או $A\mu\sinh\mu L=0$ \cimp{} $A=0$. נפסל תמיד.
+\item $\lambda=0$: $X=Ax+B$. כל קצה קשור מאפס משהו; נשאר $A=B=0$, \hl{חוץ מחופשי–חופשי}, שם $X=B$ שורד: זה מוד האפס.
+\item $\lambda=k^2>0$: $X=A\cos kx+B\sin kx$; התנאים בוחרים את השורה בטבלה.
+\end{itemize}
+\item \textbf{החלק הזמני.} $\ddot T+\omega_n^2T=0$, $\omega_n=ck_n$ \cimp{} $T_n=a_n\cos\omega_nt+b_n\sin\omega_nt$. במוד האפס $\ddot T_0=0$ \cimp{} $T_0=a_0+b_0t$ (תנועה קשיחה של כל המיתר).
+\item \textbf{קיצור דרך — מוד יחיד (לפני כל אינטגרל).} אם $v(x,0)$ או $v_t(x,0)$ הוא בעצמו $X_m$, או צירוף סופי של $X_m$ (אחרי $\cos^2\theta=\frac12+\frac12\cos2\theta$ וכדומה), משווים מקדמים: הפריסה יחידה, ורק המודים האלה שורדים. \hl{מזהים את האינדקס לפי $k_n$:} ב־$k_n=\frac{(n+\frac12)\pi}{L}$, $\cos\frac{5\pi x}{2L}=\cos\frac{(2+\frac12)\pi x}{L}$ הוא $n=2$ (לא $5$); $\cos\frac{7x}{2}$ על $[0,\pi]$ הוא $n+\frac12=\frac72$, כלומר $n=3$. \quad $v_t(x,0)=0$ \cimp{} כל $b_n=0$; $v(x,0)=0$ \cimp{} כל $a_n=0$.
+\item \textbf{מקדמים.} $a_n$ מנוסחת ההטלה; $b_n$ — \hl{מחלקים ב־$\omega_n=ck_n$}, כי $\partial_t\sin\omega_nt=\omega_n\cos\omega_nt$. אינטגרלים: מהבנק, או בחלקים (\tref{di}) עם $\cos k_nL=0$, $\sin k_nL=(-1)^n$ ברבע־גל.
+\item \textbf{מחזירים את $w$:} $u=w+v$. \warn שכחת $w$ = הטעות הנפוצה ביותר.
+\item \textbf{בדיקות:} כל איבר מקיים את תנאי השפה ההומוגניים, $w$ את המקוריים; $t=0$: $w+\sum a_nX_n=u(x,0)$; $b_n$ ביחידות [מהירות]/[תדירות] = [אורך].
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{$b_n$ מחולק ב־$\omega_n$ — כולל ה־$c$.} ב־\en{2017B-Q3}: $b_2=\frac{1}{\omega_2}=\frac{2L}{5\pi c}$, לא $1$.
+\item \warn \textbf{קבוע אינו פונקציה עצמית} כשיש קצה קשור (אין מוד אפס): ב־\en{2025A-Q3} $v(x,0)=AL^2$ דורש פריסה מלאה בטור $\cos k_nx$. רק בחופשי–חופשי קבוע הוא מוד ($n=0$).
+\item \warn \textbf{חופשי–חופשי: לא לשכוח $b_0t$.} אם הממוצע של $u_t(x,0)$ הוא $V\ne0$, מופיע איבר $Vt$ — המיתר כולו זז. הנרמול של מוד האפס הוא $L$, לא $\frac L2$, ובלי חלוקה ב־$\omega$.
+\item \textbf{מיתר מרוט ומוכה (קשור–קשור).} מרוט: משולש בגובה $h$ ב־$x=a$, $u_t=0$ \cimp{} $a_n=\frac{2hL^2\sin(n\pi a/L)}{n^2\pi^2a(L-a)}$. מוכה: $u_t(x,0)=I\delta(x-a)$ \cimp{} $b_n\omega_n=\frac{2I}{L}\sin\frac{n\pi a}{L}$; מודים עם צומת ב־$x=a$ לא מתעוררים (מכה באמצע — רק מודים אי־זוגיים).
+\item \textbf{שתי דרכים שקולות:} פריסת המקור ישירות (\rref{28} עם $S_n$ קבוע) נותנת, לנתונים אפס, $T_n=\frac{S_n}{\omega_n^2}(1-\cos\omega_nt)$; האיבר $\sum\frac{S_n}{\omega_n^2}X_n$ הוא בדיוק הפריסה של $w$. בדיקה טובה.
+\item \textbf{גלים עומדים ודלמבר:} $\sin kx\cos ckt=\frac12[\sin k(x+ct)+\sin k(x-ct)]$. בקשור–קשור התנועה מחזורית במחזור $\frac{2L}{c}$.
+\item \tip \textbf{״המיתר בזמנים ארוכים״ בלי ריסון:} אין דעיכה; $u$ מתנדנד סביב $w$ לנצח. (עם ריסון $u\to w$, \rref{27}.)
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2025 מועד א׳, שאלה 3 (אסף) — \en{2025A-Q3}}
+\question פתרו $u_{tt}-u_{xx}=A$ על $x\in[0,L]$, $A\ne0$ קבוע, עם תנאי השפה $u(L,t)=0$, $u_x(0,t)=1$ ותנאי הקושי $u(x,0)=\frac A2(3L^2-x^2)+x-L$, $u_t(x,0)=0$.
+\solution
+\step{1} \textbf{זיהוי.} מקור קבוע ותנאי שפה אי־הומוגני ($u_x(0)=1$) \cimp{} פירוק סטטי. $c=1$.
+\step{2} \textbf{$w$.} $w''=-A$ \cimp{} $w'=-Ax+C_1$, $w=-\frac A2x^2+C_1x+C_2$. מ־$w'(0)=1$: $C_1=1$. מ־$w(L)=-\frac A2L^2+L+C_2=0$: $C_2=\frac A2L^2-L$.
+\[ w(x)=\frac A2(L^2-x^2)+x-L . \]
+בדיקה: $w''=-A$ \cok{}, $w'(0)=1$ \cok{}, $w(L)=0$ \cok{}.
+\step{3} \textbf{תנאי ההתחלה של $v=u-w$:} $v_{tt}=v_{xx}$, $v_x(0,t)=0$, $v(L,t)=0$, ו־
+\[ v(x,0)=\tfrac A2(3L^2-x^2)+x-L-\Big[\tfrac A2(L^2-x^2)+x-L\Big]=\tfrac A2\cdot2L^2=AL^2,\qquad v_t(x,0)=0 . \]
+ה־$3L^2$ בנתון נבחר כך שההפרש יהיה קבוע.
+\step{4} \textbf{הפרדה.} חופשי ב־$0$, קשור ב־$L$: $\lambda<0$ ו־$\lambda=0$ נפסלים (ב־$\lambda=0$: $X=Ax+B$, $X'(0)=A=0$, $X(L)=B=0$). נשאר $X_n=\cos k_nx$, $k_n=\frac{(n+\frac12)\pi}{L}$, $n\ge0$, ו־$\omega_n=k_n$. מ־$v_t(x,0)=0$: כל $b_n=0$.
+\step{5} \textbf{פריסת הקבוע.} $AL^2$ \emph{אינו} מוד (אין מוד אפס כי יש קצה קשור), ולכן:
+\[ a_n=\frac{2}{L}\int_0^LAL^2\cos k_nx\dd x=2AL\cdot\frac{\sin k_nL}{k_n}=\frac{2AL(-1)^n}{k_n}=\frac{2AL^2(-1)^n}{\pi(n+\frac12)} . \]
+\begin{answerbox}\[ \boxed{u=\frac A2(L^2-x^2)+x-L+\frac{2AL^2}{\pi}\sum_{n=0}^\infty\frac{(-1)^n}{n+\frac12}\cos\Big[\big(n+\tfrac12\big)\frac{\pi t}{L}\Big]\cos\Big[\big(n+\tfrac12\big)\frac{\pi x}{L}\Big]} \]\end{answerbox}
+\selfcheck $x=L$: כל $\cos k_nL=0$ ו־$w(L)=0$ \cok{}. \ $x=0$: $\partial_x\cos=0$ ו־$w'(0)=1$ \cok{}. \ $t=0$: $\frac{2L^2}{\pi}\sum\frac{(-1)^n}{n+\frac12}\cos k_nx=L^2$ (נבדק נומרית) \cimp{} $u(x,0)=w+AL^2$ \cok{}. \ $u_t(x,0)=0$ \cok{}.
+\end{rexample}
+
+\begin{rexample}{מבחן 2025 מועד ב׳, שאלה 4 (אסף) — \en{2025B-Q4}}
+\question פתרו $u_{tt}-u_{xx}=\frac{1}{x+1}$ בקטע $x\in[0,1]$, עם $u(0,t)=0$, $u(1,t)=\ln\frac12$, ותנאי הקושי $u(x,0)=-(1+x)\ln(1+x)+x\ln2$, $u_t(x,0)=\sin\pi x$.
+\solution
+\step{1} \textbf{זיהוי.} מקור $S=\frac1{1+x}$ שאינו תלוי בזמן + שפה קבועה שאינה אפס \cimp{} פירוק סטטי, $c=1$.
+\step{2} \textbf{$w$.} $w''=-\frac1{1+x}$. אינטגרציה ראשונה: $w'=-\ln(1+x)+C_1$. שנייה (עם $\int\ln(1+x)\dd x=(1+x)\ln(1+x)-x$): $w=-\big[(1+x)\ln(1+x)-x\big]+C_1x+C_2$. מ־$w(0)=0$: $C_2=0$. מ־$w(1)=-(2\ln2-1)+C_1=\ln\frac12=-\ln2$: $C_1=\ln2-1$. לכן
+\[ w(x)=x-(1+x)\ln(1+x)+(\ln2-1)x=x\ln2-(1+x)\ln(1+x). \]
+\step{3} \textbf{$v=u-w$:} $v(x,0)=u(x,0)-w=0$ \emph{בדיוק} (תנאי ההתחלה הוא המצב הסטטי); $v_t(x,0)=\sin\pi x$; $v(0,t)=v(1,t)=0$.
+\step{4} \textbf{מוד יחיד.} קשור–קשור: $X_n=\sin n\pi x$, $\omega_n=n\pi$ ($\lambda\le0$ נפסלים). $v(x,0)=0$ \cimp{} $a_n=0$. $v_t(x,0)=\sum b_n\omega_n\sin n\pi x=\sin\pi x$ \cimp{} $b_1\cdot\pi=1$, $b_1=\frac1\pi$, ושאר ה־$b_n$ אפס.
+\begin{answerbox}\[ \boxed{u(x,t)=x\ln2-(1+x)\ln(1+x)+\frac1\pi\sin\pi t\,\sin\pi x} \]\end{answerbox}
+\selfcheck באיבר $\frac1\pi\sin\pi t\sin\pi x$: $u_{tt}=u_{xx}=-\pi\sin\pi t\sin\pi x$, ולכן הוא תורם $0$; מ־$w$: $-w''=\frac1{1+x}$ \cok{} (סימפיי). \ $u(0,t)=0$, $u(1,t)=\ln2-2\ln2=-\ln2$ \cok{}. \ $t=0$: $u=w$, $u_t=\sin\pi x$ \cok{}.
+\end{rexample}
+
+\begin{rexample}{מבחן 2024 מועד ב׳, שאלה 3 (אסף) — \en{2024B-Q3}}
+\question פתרו $u_{tt}-u_{xx}=2$ על $0\le x\le\pi$, עם $u_x(0,t)=0$, $u(\pi,t)=1$, $u(x,0)=1$, $u_t(x,0)=\cos\frac{7x}2$.
+\solution
+\step{1} \textbf{$w$.} $w''=-2$ \cimp{} $w=-x^2+C_1x+C_2$. מ־$w'(0)=C_1=0$; מ־$w(\pi)=-\pi^2+C_2=1$: $C_2=1+\pi^2$. לכן $w=1+\pi^2-x^2$.
+\step{2} \textbf{$v=u-w$:} $v(x,0)=1-w=x^2-\pi^2$ (לא אפס! צריך פריסה), $v_t(x,0)=\cos\frac{7x}{2}$, $v_x(0,t)=0$, $v(\pi,t)=0$.
+\step{3} \textbf{מודים.} חופשי–קשור על $[0,\pi]$: $X_n=\cos k_nx$, $k_n=n+\frac12$, $\omega_n=k_n$, $n\ge0$.
+\step{4} \textbf{$a_n$ (בחלקים).}
+\[ \begin{aligned}
+a_n&=\frac2\pi\int_0^\pi(x^2-\pi^2)\cos k_nx\dd x
+=\frac2\pi\Big\{\underbrace{\Big[(x^2-\pi^2)\frac{\sin k_nx}{k_n}\Big]_0^\pi}_{=0}-\frac{2}{k_n}\int_0^\pi x\sin k_nx\dd x\Big\}\\
+&=\frac2\pi\cdot\Big(-\frac2{k_n}\Big)\cdot\frac{(-1)^n}{k_n^2}=-\frac{4(-1)^n}{\pi k_n^3}=-\frac{32(-1)^n}{\pi(2n+1)^3}.
+\end{aligned} \]
+(הגבול מתאפס: ב־$x=\pi$ הגורם $x^2-\pi^2=0$, וב־$x=0$ $\sin0=0$. $\int_0^\pi x\sin k_nx\dd x=\big[-\frac{x\cos k_nx}{k_n}\big]_0^\pi+\frac{1}{k_n}\int_0^\pi\cos k_nx\dd x=0+\frac{\sin k_n\pi}{k_n^2}=\frac{(-1)^n}{k_n^2}$.)
+\step{5} \textbf{$b_n$ — מוד יחיד.} $\cos\frac{7x}2$: $k_n=\frac72$ \cimp{} $n=3$. $b_3\,\omega_3=1$ \cimp{} $b_3=\frac27$; שאר ה־$b_n$ אפס.
+\begin{answerbox}\[ \boxed{\begin{aligned}u&=1+\pi^2-x^2-\frac{32}{\pi}\sum_{n=0}^\infty\frac{(-1)^n}{(2n+1)^3}\cos\frac{(2n+1)t}{2}\cos\frac{(2n+1)x}{2}\\&\quad+\frac27\sin\frac{7t}{2}\cos\frac{7x}{2}\end{aligned}} \]\end{answerbox}
+\selfcheck $x=\pi$: כל $\cos\frac{(2n+1)\pi}{2}=0$, ונשאר $w(\pi)=1$ \cok{}. \ $u_x(0,t)=0$ \cok{}. \ $t=0$: הטור הוא טור ה־$\cos k_nx$ של $x^2-\pi^2$, ולכן $u=w+x^2-\pi^2=1$ \cok{} (נבדק נומרית). \ $u_t(x,0)=\frac27\cdot\frac72\cos\frac{7x}2$ \cok{}.
+\end{rexample}
+
+\begin{rexample}{מבחן 2023 מועד א׳, שאלה 3 סעיף ג׳ (אסף) — \en{2023A-Q3}: ״משוואת גלים״ שבה $y$ הוא הזמן}
+\question מהפונקציונל $I[u]=\iint\big[\frac12u_x^2-\frac12u_y^2+f(x)u\big]\dd x\dd y$ מתקבלת $u_{xx}-u_{yy}=f(x)$ (הגזירה וסעיפים א׳–ב׳ ב\rref{36} וב\rref{48}). עבור $f=f_0$ קבוע, פתרו ב־$0<x<1$, $0\le y<\infty$ עם $u(0,y)=u(1,y)=0$ ותנאי הקושי $u(x,0)=0$, $u_y(x,0)=0$.
+\solution
+\step{1} \textbf{זיהוי.} $u_{yy}=u_{xx}-f_0$ היא משוואת גלים עם $c=1$, $y$ בתפקיד הזמן, ומקור קבוע $S=-f_0$. ״תנאי קושי״ על $y=0$ = תנאי התחלה.
+\step{2} \textbf{$w(x)$.} $w''=-S=f_0$, $w(0)=w(1)=0$: $w=\frac{f_0}2x^2+C_1x$, ומ־$w(1)=0$: $C_1=-\frac{f_0}{2}$. לכן $w=\frac{f_0}2x(x-1)$.
+\step{3} \textbf{$v=u-w$:} $v_{yy}=v_{xx}$, $v(0,y)=v(1,y)=0$, $v(x,0)=0-w=\frac{f_0}2x(1-x)$, $v_y(x,0)=0$.
+\step{4} \textbf{הפרדה.} $v=X(x)Y(y)$ \cimp{} $\frac{Y''}{Y}=\frac{X''}{X}=-\lambda$ (כל אגף תלוי במשתנה אחר). קשור–קשור על $[0,1]$: $X_n=\sin n\pi x$, ו־$Y_n=a_n\cos n\pi y+b_n\sin n\pi y$. מ־$v_y(x,0)=0$: $b_n=0$.
+\step{5} \textbf{$a_n$.} עם $L=1$ בבנק: $\int_0^1x(1-x)\sin n\pi x\dd x=\frac{2(1-(-1)^n)}{(n\pi)^3}$ (בחלקים פעמיים: $\big[-x(1-x)\frac{\cos n\pi x}{n\pi}\big]_0^1=0$, אחר כך $\frac{1}{n\pi}\int_0^1(1-2x)\cos n\pi x\dd x=\frac{1}{n\pi}\cdot\frac{2}{n\pi}\int_0^1\sin n\pi x\dd x=\frac{2(1-(-1)^n)}{(n\pi)^3}$). לכן
+\[ a_n=\frac{2}{1}\cdot\frac{f_0}{2}\cdot\frac{2(1-(-1)^n)}{(n\pi)^3}=\frac{2f_0(1-(-1)^n)}{(n\pi)^3}=\begin{cases}\dfrac{4f_0}{n^3\pi^3},&n\ \mathrm{odd}\\[4pt]0,&n\ \mathrm{even}\end{cases} \]
+\begin{answerbox}\[ \boxed{u(x,y)=\frac{f_0}{2}x(x-1)+\frac{4f_0}{\pi^3}\sum_{k=0}^\infty\frac{\sin\big((2k+1)\pi x\big)\cos\big((2k+1)\pi y\big)}{(2k+1)^3}} \]\end{answerbox}
+\selfcheck $x=0,1$: $w=0$ וכל $\sin=0$ \cok{}. \ $y=0$: $\frac{4}{\pi^3}\sum\frac{\sin((2k+1)\pi x)}{(2k+1)^3}=\frac12x(1-x)$ מבטל את $w$ \cok{}; ב־$x=\frac12$: $\frac{4}{\pi^3}\cdot\frac{\pi^3}{32}=\frac18=\frac12\cdot\frac14$ \cok{}. \ $u_{xx}-u_{yy}=f_0+0$ \cok{}.
+\end{rexample}
+
+\begin{rexample}{מבחן 2017 מועד ב׳, שאלה 3 — \en{2017B-Q3}: תנאי התחלה שהם מודים}
+\question פתרו על $0<x<L$: $u_{tt}-c^2u_{xx}=0$, $u_x(0,t)=u(L,t)=0$, $u(x,0)=\cos\frac{3\pi x}{2L}$, $u_t(x,0)=\cos\frac{5\pi x}{2L}$.
+\solution
+\step{1} \textbf{מודים.} חופשי–קשור ($\lambda\le0$ נפסלים כמו ב\eref{26.1}): $X_n=\cos k_nx$, $k_n=\frac{(2n+1)\pi}{2L}$, $n\ge0$, $\omega_n=ck_n$. אין צורך ב־$w$.
+\step{2} \textbf{זיהוי אינדקסים.} $\frac{3\pi}{2L}=\frac{(2n+1)\pi}{2L}$ \cimp{} $n=1$; \ $\frac{5\pi}{2L}$ \cimp{} $n=2$.
+\step{3} \textbf{השוואת מקדמים (בלי אינטגרלים).} $u(x,0)=\sum a_nX_n=X_1$ \cimp{} $a_1=1$, שאר ה־$a_n=0$. \ $u_t(x,0)=\sum b_n\omega_nX_n=X_2$ \cimp{} $b_2\omega_2=1$, $b_2=\frac{1}{\omega_2}=\frac{2L}{5\pi c}$.
+\begin{answerbox}\[ \boxed{u=\cos\frac{3\pi ct}{2L}\cos\frac{3\pi x}{2L}+\frac{2L}{5\pi c}\sin\frac{5\pi ct}{2L}\cos\frac{5\pi x}{2L}} \]\end{answerbox}
+\selfcheck $u_x(0,t)=0$, $u(L,t)=0$ ($\cos\frac{3\pi}2=\cos\frac{5\pi}2=0$) \cok{}. \ $u_t(x,0)=\frac{2L}{5\pi c}\cdot\frac{5\pi c}{2L}\cos\frac{5\pi x}{2L}$ \cok{}. \ ממדים: $\frac Lc$ זמן \cimp{} $\frac{L}{c}\cdot$[מהירות] = אורך \cok{}.\\
+\warn בשורה האחרונה של קובץ הפתרון מודפס $\cos\frac{5\pi x}{L}$ — שגיאת הקלדה; הנכון $\cos\frac{5\pi x}{2L}$.
+\end{rexample}
+
+\begin{rexample}{מבחן 2011 מועד ב׳, שאלה 1 — \en{2011B-Q1}: קשור–חופשי, פריסה מלאה}
+\question פתרו $u_{tt}-c^2u_{xx}=0$ למיתר קשור ב־$x=0$ וחופשי ב־$x=L$, עם צורה התחלתית $u(x,0)=\frac{Ax}{L}$ ומהירות התחלתית אפס.
+\solution
+\step{1} \textbf{מודים.} $u(0)=0$, $u_x(L)=0$ \cimp{} $X_n=\sin\mu_nx$, $\mu_n=\frac{(2n+1)\pi}{2L}$, $n\ge0$ (שלילי ואפס נפסלים: $X=Ax+B$ עם $X(0)=0$, $X'(L)=0$ נותן $0$).
+\step{2} $u_t(x,0)=0$ \cimp{} כל $b_n=0$.
+\step{3} \textbf{$a_n$:}
+\[ a_n=\frac2L\int_0^L\frac{Ax}{L}\sin\mu_nx\dd x=\frac{2A}{L^2}\Big\{\Big[-\frac{x\cos\mu_nx}{\mu_n}\Big]_0^L+\frac{1}{\mu_n}\int_0^L\cos\mu_nx\dd x\Big\}=\frac{2A}{L^2}\cdot\frac{\sin\mu_nL}{\mu_n^2}=\frac{2A(-1)^n}{L^2\mu_n^2}=\frac{8A(-1)^n}{\pi^2(2n+1)^2} \]
+(הגבול אפס כי $\cos\mu_nL=0$; $\sin\mu_nL=(-1)^n$.)
+\begin{answerbox}\[ \boxed{u=\frac{8A}{\pi^2}\sum_{n=0}^\infty\frac{(-1)^n}{(2n+1)^2}\sin\frac{(2n+1)\pi x}{2L}\cos\frac{(2n+1)\pi ct}{2L}} \]\end{answerbox}
+\selfcheck $a_0=\frac{8A}{\pi^2}>0$, כמו $f>0$ \cok{}. \ $x=L$, $t=0$: $\frac{8A}{\pi^2}\sum\frac{1}{(2n+1)^2}=\frac{8A}{\pi^2}\cdot\frac{\pi^2}8=A$ \cok{}.\\
+\warn בקובץ הפתרון האינדקס מוזז ($(2n-1)$, $n\ge1$), ושם הסימן צריך להיות $(-1)^{n+1}$.
+\end{rexample}
+
+\begin{rexample}{תרגול 9: קשור–חופשי, מהירות התחלתית $x$}
+\question $u_{tt}-u_{xx}=0$ על $[0,\pi]$; $u(0,t)=u_x(\pi,t)=0$; $u(x,0)=0$, $u_t(x,0)=x$.
+\solution
+\step{1} קשור–חופשי: $X_n=\sin(n+\frac12)x$, $k_n=n+\frac12$, $n\ge0$; $c=1$ \cimp{} $\omega_n=n+\frac12$.
+\[ u=\sum_{n\ge0}\Big[A_n\cos\big(n+\tfrac12\big)t+B_n\sin\big(n+\tfrac12\big)t\Big]\sin\big(n+\tfrac12\big)x . \]
+\step{2} $u(x,0)=0$ \cimp{} $A_n=0$. \ $u_t(x,0)=x=\sum(n+\frac12)B_n\sin(n+\frac12)x$. כופלים ב־$\sin(m+\frac12)x$ ומבצעים אינטגרציה (הנורמה $\frac\pi2$):
+\[ \begin{aligned}
+\tfrac\pi2\big(m+\tfrac12\big)B_m&=\int_0^\pi x\sin\big(m+\tfrac12\big)x\dd x
+=\Big[-\frac{x\cos(m+\frac12)x}{m+\frac12}\Big]_0^\pi+\int_0^\pi\frac{\cos(m+\frac12)x}{m+\frac12}\dd x\\
+&=0+\frac{\sin(m+\frac12)\pi}{(m+\frac12)^2}=\frac{(-1)^m}{(m+\frac12)^2}
+\end{aligned} \]
+(השתמשנו ב־$\cos(m+\frac12)\pi=0$ וב־$\sin(m+\frac12)\pi=(-1)^m$.) לכן $B_m=\frac{2}{\pi}\cdot\frac{(-1)^m}{(m+\frac12)^3}$.
+\begin{answerbox}\[ \boxed{u(x,t)=\frac2\pi\sum_{n=0}^\infty\frac{(-1)^n}{(n+\frac12)^3}\sin\big((n+\tfrac12)x\big)\sin\big((n+\tfrac12)t\big)} \]\end{answerbox}
+\selfcheck $u(0,t)=0$, $u_x(\pi,t)\propto\cos(n+\frac12)\pi=0$ \cok{}; $u(x,0)=0$ \cok{}. \ $u_t(\pi,0)=\frac2\pi\sum_{n\ge0}\frac{1}{(n+\frac12)^2}=\frac2\pi\cdot\frac{\pi^2}{2}=\pi$ — בדיוק $x=\pi$ \cok{}.
+\end{rexample}
+
+\begin{rexample}{תרגול 9: חופשי–חופשי עם מוד אפס}
+\question $u_{tt}-u_{xx}=0$ על $[0,L]$; $u_x(0,t)=u_x(L,t)=0$; $u(x,0)=\cos^2\frac{\pi x}{L}$, $u_t(x,0)=2\cos\frac{2\pi x}{L}$.
+\solution
+\step{1} \textbf{מודים.} חופשי–חופשי: $\lambda=0$ שורד ($X=1$), ולכן $X_n=\cos\frac{n\pi x}{L}$, $n\ge0$; $T_0=A_0+B_0t$, $T_n=A_n\cos\frac{n\pi t}{L}+B_n\sin\frac{n\pi t}L$.
+\step{2} \textbf{מוד יחיד אחרי זהות.} $u(x,0)=\cos^2\frac{\pi x}{L}=\frac12+\frac12\cos\frac{2\pi x}{L}$ \cimp{} $A_0=A_2=\frac12$, ושאר ה־$A_n$ אפס.
+\step{3} $u_t(x,0)=B_0+\sum\frac{n\pi}{L}B_n\cos\frac{n\pi x}L=2\cos\frac{2\pi x}L$ \cimp{} $B_0=0$, $\frac{2\pi}{L}B_2=2$, $B_2=\frac L\pi$.
+\begin{answerbox}\[ \boxed{u=\frac12+\Big[\frac12\cos\frac{2\pi t}L+\frac L\pi\sin\frac{2\pi t}L\Big]\cos\frac{2\pi x}L} \]\end{answerbox}
+\selfcheck $u_x\propto\sin\frac{2\pi x}{L}=0$ ב־$x=0,L$ \cok{}; $t=0$: $\frac12+\frac12\cos\frac{2\pi x}{L}=\cos^2\frac{\pi x}{L}$ \cok{}. כאן $B_0=0$ כי הממוצע של $u_t(x,0)$ אפס; אילו היה $V\ne0$, היה מופיע $Vt$.
+\end{rexample}
+
+\begin{notebox}
+\textbf{מבחנים נוספים מאותו סוג.}
+\begin{center}\small
+\begin{tabular}{|c|p{0.30\linewidth}|p{0.50\linewidth}|}\hline
+\thead{מבחן} & \thead{מה מיוחד} & \thead{תשובה}\\\hline
+\en{2022B-Q2} & $u_{tt}=c^2u_{xx}+2b$, קשור–קשור, נתונים אפס; $w=\frac{b}{c^2}x(L-x)$, $v(x,0)=-w$ & $u=\frac{bx(L-x)}{c^2}-\frac{8bL^2}{\pi^3c^2}\sum_{k\ge0}\frac{\sin\frac{(2k+1)\pi x}{L}\cos\frac{(2k+1)\pi ct}{L}}{(2k+1)^3}$\\\hline
+\en{2007A-Q1} & $u_{tt}-c^2u_{xx}=kx$, קשור–קשור, נתונים אפס; $w=\frac{k}{6c^2}(L^2x-x^3)$ & $u=\sum_{n\ge1}b_n\big(1-\cos\frac{n\pi ct}{L}\big)\sin\frac{n\pi x}{L}$, $b_n=\frac{2kL^3(-1)^{n+1}}{c^2\pi^3n^3}$\\\hline
+\en{2018B-Q4} & $u_{tt}=u_{xx}+ax(L-x)$, קשור–קשור, נתונים אפס; $w=\frac a{12}(x^4-2Lx^3+L^3x)$ & $u=\sum_{n\ \mathrm{odd}}\frac{8aL^4}{\pi^5n^5}\big(1-\cos\frac{n\pi t}{L}\big)\sin\frac{n\pi x}{L}$\\\hline
+\en{2019B-Q2} & בלי מקור, $u(0)=0$, $u(L)=B$ \cimp{} $w=\frac{Bx}L$; נשארים שני מודים & $u=\frac{Bx}{L}+\alpha\sin\frac{4\pi x}{L}\cos\frac{4\pi ct}{L}+\frac{\beta L}{5\pi c}\sin\frac{5\pi x}{L}\sin\frac{5\pi ct}{L}$\\\hline
+\en{2009A-Q3} & קשור–חופשי, $u(x,0)=\sin\frac{5\pi x}{2L}$ ($n=2$), $u_t=\sin\frac{\pi x}{2L}$ ($n=0$) & $u=\sin\frac{5\pi x}{2L}\cos\frac{5\pi ct}{2L}+\frac{2L}{\pi c}\sin\frac{\pi x}{2L}\sin\frac{\pi ct}{2L}$\\\hline
+\en{2016A-Q3} & מקור $\delta(x-\frac\pi2)$ & \rref{28}\\\hline
+\en{2023B-Q3} & אותו פירוק סטטי + ריסון & \rref{27}\\\hline
+\en{2024A-Q3} & אותו פירוק בממברנה ריבועית & \rref{29}\\\hline
+\end{tabular}
+\end{center}
+\end{notebox}
+
+% ------------------------------------------------------------
+\recipe{27}{מיתר מרוסן ומאולץ: $u_{tt}+2\alpha u_t-c^2u_{xx}=S(x)$, או אילוץ פאזורי $\cos\omega t$}
+\begin{rtrigger}
+מופיע איבר $2\alpha u_t$ (או $2hu_t$): ״חיכוך״, ״ריסון״, ״תווך עם חיכוך״. ושני מסלולים: (א) מקור קבוע בזמן $S(x)$ + תנאי התחלה (לרוב עם הנחה כמו $\alpha<\frac{\pi c}{L}$); (ב) אילוץ הרמוני $F(x)\cos\omega t$ ו״מצא את התנודות בזמנים ארוכים״ — ואז תנאי ההתחלה לא נחוצים.
+\begin{itemize}
+\item בלי ריסון: מקור קבוע ← \rref{26}; מקור תלוי זמן / תהודה ← \rref{28}.
+\item $u_{tt}=c^2u_{xx}+\gamma u_x$ או $u_{tt}=c^2u_{xx}-\kappa u$ (קליין–גורדון): וריאנט של מתכון זה (\eref{27.4}).
+\end{itemize}
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{מד״ר המוד} (אחרי $u=w+\sum T_nX_n$, עם $X_n,k_n$ מהטבלה ב\rref{26}):
+\[ \boxed{\ddot T_n+2\alpha\dot T_n+\omega_n^2T_n=F_n(t)},\qquad \omega_n=ck_n,\qquad s^2+2\alpha s+\omega_n^2=0\ \Rightarrow\ s=-\alpha\pm\sqrt{\alpha^2-\omega_n^2}. \]
+\begin{keyformula}
+\textbf{שלושת המשטרים} (לכל מוד בנפרד; $a_n=T_n(0)$, ואת $b_n$ מוצאים מ־$\dot T_n(0)$ כולל הנגזרת של $e^{-\alpha t}$):
+\begin{center}\small
+\begin{tabular}{|p{0.22\linewidth}|c|c|c|}\hline
+\thead{משטר} & \thead{תנאי} & \thead{$T_n$ הומוגני} & \thead{$b_n$}\\\hline
+תת־מרוסן & $\omega_n>\alpha$ & $e^{-\alpha t}(a_n\cos\Omega_nt+b_n\sin\Omega_nt)$ & $\frac{\dot T_n(0)+\alpha a_n}{\Omega_n}$\\[3pt]\hline
+קריטי & $\omega_n=\alpha$ & $e^{-\alpha t}(a_n+b_nt)$ & $\dot T_n(0)+\alpha a_n$\\\hline
+ריסון יתר & $\omega_n<\alpha$ & $e^{-\alpha t}(a_n\cosh\beta_nt+b_n\sinh\beta_nt)$ & $\frac{\dot T_n(0)+\alpha a_n}{\beta_n}$\\[3pt]\hline
+מוד אפס (חופשי–חופשי) & $\omega_0=0$ & $a_0+b_0e^{-2\alpha t}$ & $b_0=-\frac{\dot T_0(0)}{2\alpha}$\\[3pt]\hline
+\end{tabular}
+\end{center}
+כאן $\Omega_n=\sqrt{\omega_n^2-\alpha^2}$, $\beta_n=\sqrt{\alpha^2-\omega_n^2}$, ובמוד האפס $a_0=T_0(0)-b_0$.\\
+\textbf{שיטת הפאזורים} ($F_n=\varepsilon\cos\omega t$, זמנים ארוכים): מחליפים $\cos\omega t\to e^{i\omega t}$, מנחשים $T=Be^{i\omega t}$:
+\[ (\omega_n^2-\omega^2+2i\alpha\omega)B=\varepsilon\ \Rightarrow\ B=\frac{\varepsilon\big[(\omega_n^2-\omega^2)-2i\alpha\omega\big]}{(\omega_n^2-\omega^2)^2+4\alpha^2\omega^2}, \]
+\[ T_{ss}=\mathrm{Re}\big[Be^{i\omega t}\big]=\frac{\varepsilon\big[(\omega_n^2-\omega^2)\cos\omega t+2\alpha\omega\sin\omega t\big]}{(\omega_n^2-\omega^2)^2+4\alpha^2\omega^2},\qquad |B|=\frac{\varepsilon}{\sqrt{(\omega_n^2-\omega^2)^2+4\alpha^2\omega^2}} . \]
+(לאילוץ $\sin\omega t$ לוקחים $\mathrm{Im}$.)
+\end{keyformula}
+\textbf{המשמעות של $\alpha<\frac{\pi c}{L}$} (קשור–קשור): $\omega_1=\frac{\pi c}{L}$ היא התדירות הנמוכה ביותר, ולכן $\alpha<\omega_1\le\omega_n$ — \emph{כל} המודים תת־מרוסנים. בקשור–חופשי התנאי המקביל הוא $\alpha<\frac{\pi c}{2L}$.
+
+\textbf{וריאנטים.} (1) $u=e^{-\alpha t}\phi$ הופך $u_{tt}+2\alpha u_t=c^2u_{xx}$ ל־$\phi_{tt}=c^2\phi_{xx}+\alpha^2\phi$. (2) קליין–גורדון $u_{tt}=c^2u_{xx}-\kappa u$: אותה הפרדה עם $\omega_n^2=c^2k_n^2+\kappa$. (3) $u_{tt}=c^2u_{xx}+\gamma u_x$: $u=e^{-\gamma x/2c^2}\phi$ נותן $\phi_{tt}=c^2\phi_{xx}-\frac{\gamma^2}{4c^2}\phi$.
+\end{ringredients}
+
+\begin{ralgo}
+\textbf{מסלול א׳ — מקור קבוע בזמן $S(x)$ ותנאי התחלה.}
+\begin{enumerate}
+\item \textbf{מצב סטטי.} $-c^2w''=S$ עם תנאי השפה המקוריים — \emph{בדיוק} כמו ב\rref{26}. \why $w_t=0$, ולכן האיבר $2\alpha w_t$ נעלם ו־$w$ לא מרגישה בריסון.
+\item \textbf{מעדכנים את שני תנאי ההתחלה:} $v(x,0)=u(x,0)-w$, $v_t(x,0)=u_t(x,0)$.
+\item \textbf{הפרדה.} $v=X(x)T(t)$ \cimp{} $\frac{\ddot T+2\alpha\dot T}{c^2T}=\frac{X''}{X}=-\lambda$. \assaf ״שמאל תלוי רק ב־$t$, ימין רק ב־$x$ \cimp{} קבוע״. $X_n$ וסימן $\lambda$ — כמו ב\rref{26} (הריסון לא נוגע במרחב).
+\item \textbf{משטר לכל מוד.} משווים $\alpha$ ל־$\omega_n$. אם נתונה הנחה כמו $\alpha<\frac{\pi c}{L}$, כותבים: ״$\alpha<\omega_1\le\omega_n$ לכל $n$, ולכן כל המודים תת־מרוסנים״. בלי הנחה — מודים נמוכים עם $\omega_n<\alpha$ מקבלים $\cosh/\sinh$.
+\item \textbf{תנאי התחלה.} $a_n$ מ־$v(x,0)$ (נוסחת ההטלה). $\dot T_n(0)=-\alpha a_n+\Omega_nb_n$ \cimp{} $\boxed{b_n=\frac{\dot T_n(0)+\alpha a_n}{\Omega_n}}$. \warn גם עם מהירות אפס $b_n=\frac{\alpha a_n}{\Omega_n}\ne0$! (מוד יחיד ← השוואת מקדמים, כמו ב\rref{26}.)
+\item \textbf{מחזירים $w$.} בזמנים ארוכים $u\to w$.
+\end{enumerate}
+\textbf{מסלול ב׳ — אילוץ $F(x)\cos\omega t$, ״בזמנים ארוכים״ (פאזורים, צעד אחר צעד).}
+\begin{enumerate}
+\item \textbf{מנמקים שתנאי ההתחלה לא חשובים.} \assaf ״כל פתרון הומוגני מוכפל ב־$e^{-\alpha t}$ ודועך; בזמנים $t\gg1/\alpha$ נשאר רק הפתרון הפרטי המחזורי״.
+\item \textbf{מפרקים את $F(x)$ למודים.} לרוב $F$ הוא כבר מוד יחיד ($\sin x$, $\sin\frac{\pi x}L$) — אז רק $T_m$ מאולץ.
+\item \textbf{עוברים לפאזור:} $\cos\omega t=\mathrm{Re}\,e^{i\omega t}$. פותרים $\ddot T+2\alpha\dot T+\omega_m^2T=\varepsilon e^{i\omega t}$ עם הניחוש $T=Be^{i\omega t}$. \why הגזירה הופכת לכפל: $\partial_t\to i\omega$, $\partial_{tt}\to-\omega^2$, והמד״ר הופכת למשוואה אלגברית אחת.
+\item \textbf{פותרים ל־$B$:} $(\omega_m^2-\omega^2+2i\alpha\omega)B=\varepsilon$. מכפילים מונה ומכנה בצמוד $(\omega_m^2-\omega^2)-2i\alpha\omega$.
+\item \textbf{לוקחים חלק ממשי:} $\mathrm{Re}\big[(p-iq)(\cos\omega t+i\sin\omega t)\big]=p\cos\omega t+q\sin\omega t$. מקבלים את $T_{ss}$ מה־(ב).
+\item \textbf{אם המקור לא מוד יחיד} (למשל $F_0\cos\omega t$ אחיד): מנחשים $u=U(x)e^{i\omega t}$ ישירות ב־\en{PDE}: $c^2U''+(\omega^2-2i\alpha\omega)U=-F_0$ עם תנאי השפה, ופותרים מד״ר (\eref{27.3}).
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{החלוקה היא ב־$\Omega_n=\sqrt{\omega_n^2-\alpha^2}$, לא ב־$\omega_n$}, והארגומנט של $\sin$ הוא $\Omega_nt$. בקובץ הפתרון של \en{2023B-Q3} חסר השורש בארגומנט — אל תעתיקו.
+\item \warn \textbf{איבר $-\alpha a_n$ ב־$\dot T_n(0)$:} אם $v(x,0)\ne0$, הנגזרת של $e^{-\alpha t}\cos\Omega_nt$ ב־$t=0$ תורמת $-\alpha a_n$.
+\item \textbf{התהודה ״מוחלקת״:} עם $\alpha>0$ אין התבדרות כש־$\omega=\omega_n$; האמפליטודה מקסימלית בערך שם, $|B|=\frac{\varepsilon}{2\alpha\omega_n}$. רק ב־$\alpha=0$ מקבלים $t\sin\omega t$ (\rref{28}).
+\item \textbf{סימן בפאזור:} עם $e^{i\omega t}$ המכנה הוא $\omega_n^2-\omega^2+2i\alpha\omega$; עם $e^{-i\omega t}$ הוא $\omega_n^2-\omega^2-2i\alpha\omega$. שתי הדרכים נותנות אותה תשובה ממשית — רק לא לערבב.
+\item \textbf{חופשי–חופשי:} מוד האפס עם ריסון הוא $a_0+b_0e^{-2\alpha t}$ (לא $a_0+b_0t$): המיתר נעצר במקום חדש.
+\item \tip תשובה מוכנה ל״מה יקרה בזמנים ארוכים״: ״כל המודים דועכים כ־$e^{-\alpha t}$, ולכן $u\to w(x)$ (או לתגובה המחזורית המאולצת)״.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2023 מועד ב׳, שאלה 3 (אסף) — \en{2023B-Q3}}
+\question מיתר שתנודותיו מתוארות על ידי $u_{tt}+2\alpha u_t-c^2u_{xx}=x$ בקטע $[0,L]$, מוחזק בקצוות $u(0,t)=u(L,t)=0$, $\alpha,c>0$. תנאי התחלה: $u(x,0)=\frac{x}{6c^2}(L^2-x^2)$, $u_t(x,0)=v_0\big(\sin\frac{2\pi x}{L}+\sin\frac{4\pi x}{L}\big)$. (א) מצאו את הפתרון הפרטי (הבלתי תלוי בזמן). (ב) הניחו $\alpha<\frac{c\pi}{L}$ ופתרו עם תנאי ההתחלה.
+\solution
+\step{1} \textbf{(א)} $-c^2w''=x$ \cimp{} $w''=-\frac{x}{c^2}$, $w'=-\frac{x^2}{2c^2}+C_1$, $w=-\frac{x^3}{6c^2}+C_1x+C_2$. מ־$w(0)=0$: $C_2=0$. מ־$w(L)=-\frac{L^3}{6c^2}+C_1L=0$: $C_1=\frac{L^2}{6c^2}$.
+\[ w(x)=\frac{x(L^2-x^2)}{6c^2}. \]
+\step{2} \textbf{(ב) $v=u-w$:} $v_{tt}+2\alpha v_t-c^2v_{xx}=0$, $v(0)=v(L)=0$; $v(x,0)=u(x,0)-w=0$ (נבנה כך בכוונה), $v_t(x,0)=v_0\big(\sin\frac{2\pi x}L+\sin\frac{4\pi x}L\big)$.
+\step{3} \textbf{הפרדה ומשטר.} $X_n=\sin\frac{n\pi x}{L}$, $\omega_n=\frac{n\pi c}{L}$, $\ddot T_n+2\alpha\dot T_n+\omega_n^2T_n=0$. מכיוון ש־$\alpha<\frac{\pi c}{L}=\omega_1\le\omega_n$, כל המודים תת־מרוסנים:
+\[ T_n=e^{-\alpha t}\big(a_n\cos\Omega_nt+b_n\sin\Omega_nt\big),\qquad \Omega_n=\sqrt{\Big(\frac{n\pi c}{L}\Big)^2-\alpha^2}. \]
+\step{4} \textbf{תנאי התחלה.} $v(x,0)=0$ \cimp{} $a_n=0$. אז $\dot T_n(0)=-\alpha\cdot0+\Omega_nb_n=\Omega_nb_n$. המהירות היא צירוף של המודים $n=2,4$ בלבד: $\Omega_2b_2=v_0$, $\Omega_4b_4=v_0$.
+\begin{answerbox}\[ \boxed{u=\frac{x(L^2-x^2)}{6c^2}+v_0e^{-\alpha t}\Big[\frac{\sin\Omega_2t}{\Omega_2}\sin\frac{2\pi x}{L}+\frac{\sin\Omega_4t}{\Omega_4}\sin\frac{4\pi x}{L}\Big],\quad \Omega_n=\sqrt{\Big(\frac{n\pi c}{L}\Big)^2-\alpha^2}} \]\end{answerbox}
+\selfcheck ה־\en{PDE}, תנאי השפה ושני תנאי ההתחלה מתקיימים (סימפיי) \cok{}. \ $t\to\infty$: $u\to w$ \cok{}. \ $\alpha\to0$: $\Omega_n\to\omega_n$, התשובה של \rref{26} \cok{}. \ ממדים: מהמשוואה $[u]/[t]^2=[x]$, ו־$\frac{x^3}{c^2}$ אכן ביחידות אורך$\cdot$זמן$^2$ \cok{}.\\
+\warn \textbf{שגיאה בפתרון הרשמי:} בקובץ הפתרון חסר השורש בתוך הארגומנט של הסינוס בתשובה הסופית. הנכון: $\sin\Omega_nt$ עם $\Omega_n=\sqrt{\omega_n^2-\alpha^2}$ (ואותו $\Omega_n$ במכנה).
+\end{rexample}
+
+\begin{rexample}{מבחן 2017 מועד א׳, שאלה 3 — \en{2017A-Q3}: תגובה מאולצת בזמנים ארוכים (שתי דרכים)}
+\question $u_{tt}+2hu_t-c^2u_{xx}=\varepsilon\sin x\cos\omega t$, $0<x<\pi$, $h>0$, מיתר קשור ב־$x=0,\pi$. מצאו את התנודות המאולצות בזמנים ארוכים.
+\solution
+\step{1} \textbf{זיהוי.} ריסון + ״זמנים ארוכים״ \cimp{} החלקים ההומוגניים דועכים כ־$e^{-ht}$, ואין צורך בתנאי התחלה (הם גם לא נתונים). המקור הוא מוד $n=1$: $X_1=\sin x$, $\omega_1=c$. כל המודים $n\ne1$ הומוגניים ודועכים.
+\step{2} \textbf{המד״ר:} $\ddot T_1+2h\dot T_1+c^2T_1=\varepsilon\cos\omega t$.
+\step{3} \textbf{דרך א׳ (ממשית).} $T=P\cos\omega t+Q\sin\omega t$. מציבים ומשווים: מקדמי $\cos$: $(c^2-\omega^2)P+2h\omega Q=\varepsilon$; מקדמי $\sin$: $(c^2-\omega^2)Q-2h\omega P=0$. מהשנייה $Q=\frac{2h\omega}{c^2-\omega^2}P$; מציבים בראשונה:
+\[ P=\frac{\varepsilon(c^2-\omega^2)}{D},\qquad Q=\frac{2h\omega\,\varepsilon}{D},\qquad D=(c^2-\omega^2)^2+4h^2\omega^2 . \]
+\step{4} \textbf{דרך ב׳ (פאזור).} $\cos\omega t\to e^{i\omega t}$, $T=Be^{i\omega t}$: $(-\omega^2+2ih\omega+c^2)B=\varepsilon$, ולכן
+\[ B=\frac{\varepsilon}{(c^2-\omega^2)+2ih\omega}=\frac{\varepsilon\big[(c^2-\omega^2)-2ih\omega\big]}{D},\qquad
+\mathrm{Re}\big[Be^{i\omega t}\big]=\frac{\varepsilon\big[(c^2-\omega^2)\cos\omega t+2h\omega\sin\omega t\big]}{D}, \]
+זהה לדרך א׳ (אומת בסימפיי).
+\begin{answerbox}\[ \boxed{u(x,t)\simeq\frac{\varepsilon\big[(c^2-\omega^2)\cos\omega t+2h\omega\sin\omega t\big]}{(c^2-\omega^2)^2+4h^2\omega^2}\,\sin x} \]\end{answerbox}
+\selfcheck $u(0)=u(\pi)=0$ \cok{}. \ $h\to0$, $\omega\ne c$: $\frac{\varepsilon\cos\omega t}{c^2-\omega^2}\sin x$ — הפתרון הפרטי של \rref{28} \cok{}. \ $\omega=c$: $u=\frac{\varepsilon}{2hc}\sin ct\,\sin x$ — סופי, התהודה מוחלקת \cok{}. \ אמפליטודה: $\frac{\varepsilon}{\sqrt D}$.
+\end{rexample}
+
+\begin{rexample}{המדריך המאוחד (המחשה, לא ממבחן): אילוץ אחיד $F_0\cos\omega t$ בלי ריסון — פאזור במרחב}
+\question $u_{tt}-c^2u_{xx}=F_0\cos\omega t$ על $[0,L]$, $u(0,t)=u(L,t)=0$. מצאו את הפתרון המחזורי (המצב המתמיד) $u_{ss}=U(x)\cos\omega t$ ומתי הוא קיים.
+\solution
+\step{1} \textbf{הניחוש.} המקור אינו מוד יחיד (קבוע ב־$x$), אבל כולו מתנדנד ב־$\cos\omega t$. מנחשים $u=U(x)\cos\omega t$ (בלי ריסון אין הפרש פאזה, ולכן $\cos$ ממשי מספיק). מציבים: $-\omega^2U-c^2U''=F_0$, כלומר
+\[ U''+\frac{\omega^2}{c^2}U=-\frac{F_0}{c^2},\qquad U(0)=U(L)=0 . \]
+\step{2} \textbf{פתרון המד״ר.} פרטי: קבוע $U_p=-\frac{F_0}{\omega^2}$. הומוגני: בוחרים צורה סימטרית סביב אמצע הקטע (\tref{forms}) — $A\cos\frac{\omega}{c}(x-\frac L2)$; האיבר $\sin\frac\omega c(x-\frac L2)$ אי־זוגי סביב $\frac L2$ ולא יכול לתקן תנאים סימטריים, ולכן מקדמו אפס. מ־$U(0)=0$: $A\cos\frac{\omega L}{2c}=\frac{F_0}{\omega^2}$.
+\begin{answerbox}\[ \boxed{u_{ss}(x,t)=\frac{F_0}{\omega^2}\Bigg(\frac{\cos\big(\frac{\omega}{c}(x-\frac L2)\big)}{\cos\frac{\omega L}{2c}}-1\Bigg)\cos\omega t},\qquad \omega\ne\frac{(2k+1)\pi c}{L} \]\end{answerbox}
+\step{3} \textbf{תהודה.} המכנה מתאפס כש־$\frac{\omega L}{2c}=\frac{(2k+1)\pi}{2}$, כלומר $\omega=\frac{(2k+1)\pi c}{L}=\omega_{2k+1}$ — רק במודים האי־זוגיים. \why המקור האחיד מוטל רק על המודים האי־זוגיים ($\int_0^L\sin\frac{n\pi x}{L}\dd x=0$ ל־$n$ זוגי), ולכן $\omega=\omega_{2k}$ לא גורם לתהודה.
+\selfcheck $U(0)=U(L)=\frac{F_0}{\omega^2}(1-1)=0$ \cok{}; ההצבה ב־\en{PDE} מתאפסת (סימפיי) \cok{}; $\omega\to0$ (פיתוח $\cos z\approx1-\frac{z^2}2$): $U\to\frac{F_0}{2c^2}\big(\frac{L^2}4-(x-\frac L2)^2\big)=\frac{F_0}{2c^2}x(L-x)$ — המצב הסטטי של מקור קבוע (\rref{26}) \cok{}.
+\end{rexample}
+
+\begin{rexample}{מבחן 2020 מועד ב׳, שאלה 4 — \en{2020B-Q4} (לפי קובץ הפתרון): $\psi_{tt}=c^2\psi_{xx}+\gamma\psi_x$}
+\question $\psi_{tt}=\mathcal L\psi$ עם $\mathcal L=c^2\partial_{xx}+\gamma\partial_x$ ו־$\psi(0,t)=\psi(L,t)=0$. (א) מצאו את הפונקציות העצמיות של $\mathcal L$ (שימו לב שהאופרטור אינו צמוד לעצמו). (ב) פתרו עבור $\psi(x,0)=e^{-\gamma x/2c^2}\sin\frac{3\pi x}{L}$, $\psi_t(x,0)=0$.
+\solution
+\step{1} \textbf{(א) צמידות עצמית עם משקל.} כפל ב־$w(x)=e^{\gamma x/c^2}$: $w\mathcal Lf=(c^2wf')'$ (צורת שטורם–ליוביל, \rref{24}). בעיית הערכים העצמיים $c^2f''+\gamma f'=\lambda f$: $f=e^{kx}$ \cimp{} $c^2k^2+\gamma k-\lambda=0$. רק שורשים מרוכבים מאפשרים $f(0)=f(L)=0$, ולכן
+\[ f_n=e^{-\gamma x/2c^2}\sin\frac{n\pi x}{L},\qquad \lambda_n=-\Big(\frac{\gamma^2}{4c^2}+\frac{n^2\pi^2c^2}{L^2}\Big), \]
+אורתוגונליות עם המשקל $w$. (שקול להצבה $\psi=e^{-\gamma x/2c^2}\phi$, שנותנת קליין–גורדון עבור $\phi$.)
+\step{2} \textbf{(ב)} $\psi=\sum a_n(t)f_n$, $\ddot a_n=\lambda_na_n$ \cimp{} $a_n=\alpha_n\sin\sqrt{-\lambda_n}\,t+\beta_n\cos\sqrt{-\lambda_n}\,t$. מהירות אפס \cimp{} $\alpha_n=0$; $\psi(x,0)=f_3$ \cimp{} $\beta_3=1$, השאר אפס.
+\begin{answerbox}\[ \boxed{\psi=\cos\Big(\sqrt{\big(\tfrac{\gamma}{2c}\big)^2+\big(\tfrac{3\pi c}{L}\big)^2}\;t\Big)\,e^{-\gamma x/2c^2}\sin\frac{3\pi x}{L}} \]\end{answerbox}
+\selfcheck $\psi(0)=\psi(L)=0$ \cok{}; $\gamma\to0$: מיתר רגיל עם $\omega_3=\frac{3\pi c}{L}$ \cok{}; התדירות גבוהה מזו של המיתר — כמו בקליין–גורדון עם $\kappa=\frac{\gamma^2}{4c^2}>0$ \cok{}.
+\end{rexample}
+
+\begin{notebox}
+\textbf{מבחנים נוספים מאותו סוג.}
+\begin{center}\small
+\begin{tabular}{|p{0.1\linewidth}|p{0.34\linewidth}|p{0.44\linewidth}|}\hline
+\thead{מבחן} & \thead{מה מיוחד} & \thead{תשובה}\\\hline
+\en{2013B-Q2} & ישר אינסופי, $u_{tt}+2hu_t-c^2u_{xx}=\varepsilon\sin(kx-\omega t)$, זמנים ארוכים; פאזור $\mathrm{Im}[Be^{i(kx-\omega t)}]$, $(c^2k^2-\omega^2-2ih\omega)B=\varepsilon$ & $u=\varepsilon\frac{(c^2k^2-\omega^2)\sin(kx-\omega t)+2h\omega\cos(kx-\omega t)}{(c^2k^2-\omega^2)^2+4h^2\omega^2}$\\\hline
+תרגול 9 (דוגמה ממבחן) & $u_{tt}+2\alpha u_t-c^2u_{xx}=0$, קשור–קשור, $u(x,0)=A\sin\frac{3\pi x}{L}$, $u_t=0$, $\alpha<\frac{c\pi}L$; מהירות אפס אבל $b_3=\frac{\alpha a_3}{\Omega_3}$ & $u=Ae^{-\alpha t}\big(\cos\Omega_3t+\frac{\alpha}{\Omega_3}\sin\Omega_3t\big)\sin\frac{3\pi x}L$\\\hline
+\end{tabular}
+\end{center}
+\end{notebox}
+
+% ------------------------------------------------------------
+\recipe{28}{מיתר סופי עם מקור תלוי־זמן (אקספוננט/דלתא) ותהודה הרמונית ($\omega=\omega_n$)}
+\begin{rtrigger}
+רואים $u_{tt}(+2hu_t)-c^2u_{xx}=S(x,t)$ על קטע סופי, כשהמקור \textbf{תלוי בזמן}: $Ae^{-t/\tau}\sin\frac{\pi x}{L}$, $\varepsilon e^{-t/\tau}\delta(x)$, $f_0\sin2t$, $\varepsilon\sin x\cos\omega t$. תמיד לבדוק אם תדר האילוץ $\omega$ מתלכד עם תדר עצמי $\omega_n$ (תהודה!).
+\begin{itemize}
+\item מקור שאינו תלוי בזמן ← \rref{26} (פירוק סטטי). \quad עם ריסון ו״זמנים ארוכים״ ← \rref{27}.
+\item ישר אינסופי עם מקור $\varphi(t)\sin k_0x$ ← \rref{25} (\eref{25.2}). \quad מד״ר רגילה עם תנאי שפה ושאלת ״$\omega$ אינו שלם״ ← \rref{40}.
+\end{itemize}
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{הטלה על המודים:} $u=\sum_nT_n(t)X_n(x)$ ($X_n$ לפי תנאי השפה, הטבלה ב\rref{26}),
+\[ \ddot T_n+\omega_n^2T_n=S_n(t),\qquad S_n(t)=\frac{\int_0^LS(x,t)X_n\dd x}{\int_0^LX_n^2\dd x},\qquad T_n(0)=\frac{\int u(x,0)X_n}{\int X_n^2},\ \ \dot T_n(0)=\frac{\int u_t(x,0)X_n}{\int X_n^2} . \]
+מקור $\delta(x-x_0)$: $S_n=\frac{X_n(x_0)}{\int X_n^2}$. מקור שלא תלוי ב־$x$ (קשור–קשור): $1=\sum_{n\ \mathrm{odd}}\frac{4}{n\pi}\sin\frac{n\pi x}L$.
+\begin{keyformula}
+\textbf{טבלת פתרונות פרטיים} ל־$\ddot T+\omega_n^2T=F(t)$ (\tref{guess}):
+\begin{center}\small
+\begin{tabular}{|c|c|}\hline
+\thead{$F(t)$} & \thead{$T_p(t)$}\\\hline
+$Ce^{-t/\tau}$ & $\dfrac{C}{\omega_n^2+1/\tau^2}\,e^{-t/\tau}$ \ (פלוס!)\\\hline
+$C\cos\Omega t$ או $C\sin\Omega t$, $\Omega\ne\omega_n$ & $\dfrac{C}{\omega_n^2-\Omega^2}\cos\Omega t$ \ (או $\sin\Omega t$) \ (מינוס!)\\\hline
+\textbf{תהודה} $C\cos\omega_nt$ & $+\dfrac{Ct}{2\omega_n}\sin\omega_nt$\\\hline
+\textbf{תהודה} $C\sin\omega_nt$ & $-\dfrac{Ct}{2\omega_n}\cos\omega_nt$\\\hline
+\end{tabular}
+\end{center}
+\textbf{נוסחת דוהמל} (כל מקור, \tref{ode}):
+\[ \boxed{T_n(t)=T_n(0)\cos\omega_nt+\frac{\dot T_n(0)}{\omega_n}\sin\omega_nt+\frac1{\omega_n}\int_0^t\sin\omega_n(t-\tau)\,S_n(\tau)\dd\tau} \]
+\end{keyformula}
+\textbf{קטע סימטרי} $|x|<L$ עם $u(\pm L)=0$: $X_n=\sin\frac{n\pi(x+L)}{2L}$, $\omega_n=\frac{n\pi c}{2L}$; עבור $n=2k+1$: $X_n=(-1)^k\cos\frac{(2k+1)\pi x}{2L}$, ועבור $n=2k$: $X_n=(-1)^k\sin\frac{k\pi x}{L}$.
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{מודים} $X_n$, $\omega_n=ck_n$ לפי תנאי השפה (אם השפה אינה הומוגנית — קודם הזזה לפי \rref{26}).
+\item \textbf{מטילים את המקור:} מחשבים $S_n(t)$. \hl{אם $S=\varphi(t)X_m(x)$ (מוד יחיד) — רק $S_m=\varphi$ שונה מאפס}; כל שאר המודים פותרים משוואה הומוגנית עם תנאי ההתחלה שלהם (לרוב אפס \cimp{} $T_n\equiv0$).
+\item \textbf{מד״ר לכל מוד} $\ddot T_n+\omega_n^2T_n=S_n(t)$ עם $T_n(0)$, $\dot T_n(0)$ מהטלת תנאי ההתחלה. \why הצבת הטור במשוואה והשוואת מקדמי $X_n$ (הם בלתי תלויים לינארית); $X_n''=-k_n^2X_n$ הופך את $-c^2u_{xx}$ ל־$\omega_n^2T_n$.
+\item \textbf{פתרון פרטי} מהטבלה. \why הניחוש מחקה את המקור: $\frac{\dd^2}{\dd t^2}$ משאיר $e^{-t/\tau}$ ו־$\cos\Omega t$ באותה צורה (עד קבוע), ולכן הצבה נותנת משוואה אלגברית לקבוע. \hl{תהודה:} אם $S_n\propto\cos\omega_nt$ או $\sin\omega_nt$ \emph{ו־$S_n\ne0$}, הניחוש הרגיל הוא פתרון הומוגני ונותן $0=C$; כופלים ב־$t$ ומקבלים $t\sin\omega_nt$ או $t\cos\omega_nt$ (אמפליטודה שגדלה לינארית).
+\item \textbf{פתרון כללי של המוד:} $T_n=T_p+P\cos\omega_nt+Q\sin\omega_nt$; $P$ מ־$T_n(0)$, ו־$Q$ מ־$\dot T_n(0)$ \emph{כולל} $\dot T_p(0)$. \warn גם עם נתונים אפס $Q\ne0$: הוא מבטל את $\dot T_p(0)$. או ישר בדוהמל.
+\item \textbf{דרך מקבילה (תרגול 13, ״דרך ב׳״):} מנחשים $u_p(x,t)$ לכל ה־\en{PDE} בצורת המקור (למשל $De^{-t/\tau}\sin\frac{\pi x}{L}$), ופותרים את $u-u_p$ ההומוגנית עם \hl{שני} תנאי ההתחלה המעודכנים: $u(x,0)-u_p(x,0)$ \emph{וגם} $u_t(x,0)-\partial_tu_p(x,0)$ (כאן $\partial_tu_p(x,0)=-\frac D\tau\sin\frac{\pi x}{L}\ne0$).
+\item \textbf{מרכיבים} $u=\sum T_nX_n$ (ועוד $w$ אם הוזז). בודקים $T_n(0)$, $\dot T_n(0)$, ושאין מכנה שמתאפס.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\begin{itemize}
+\item \warn \textbf{לפני שמכריזים על תהודה — לבדוק ש־$S_n\ne0$.} ב־\en{2014B-Q3} תדר הכוח $2=\omega_2$, אבל $S_2=\frac{2f_0}{\pi}\int_0^\pi\sin2x\dd x=0$, ולכן אין תהודה.
+\item \warn \textbf{סימן המכנה:} $e^{-t/\tau}$ נותן $\omega_n^2+\frac1{\tau^2}$ (פלוס), $\cos\Omega t$ נותן $\omega_n^2-\Omega^2$ (מינוס). מכנה שמתאפס = תהודה.
+\item \textbf{מקור $\delta(x)$ על $[-L,L]$:} המודים הם $\sin\frac{n\pi(x+L)}{2L}$, \emph{לא} $\sin\frac{n\pi x}{2L}$ (שגיאה בשיטה השנייה של קובץ הפתרון של \en{2018A-Q3}, תוקנה בקובץ התיקון הרשמי). $\delta(x)$ מוטל רק על המודים האי־זוגיים.
+\item \textbf{תהודה בלי ריסון היא תשובה סופית:} $u\propto t\sin\omega_nt$ גדל ללא גבול; עם ריסון הגדילה נעצרת (\rref{27}). \tip ״הסבירו״: ״הכוח דוחף את המוד בדיוק בתדר שלו, ובכל מחזור מוסיף אנרגיה באותה פאזה״.
+\item \textbf{מקור $S(x)$ קבוע בזמן} אפשר לפתור גם כאן ($T_n=\frac{S_n}{\omega_n^2}(1-\cos\omega_nt)$), אבל הפירוק הסטטי של \rref{26} נותן תשובה סגורה יותר.
+\end{itemize}
+\end{rtraps}
+
+\begin{rexample}{מבחן 2021 מועד א׳, שאלה 4 — \en{2021A-Q4}: קטע סימטרי, מקור שהוא מוד יחיד}
+\question פתרו $u_{tt}-c^2u_{xx}=\varepsilon e^{-t/\tau}\cos\frac{\pi x}{2L}$, $\tau>0$, $|x|<L$, עם $u(-L,t)=u(L,t)=0$ ו־$u(x,0)=u_t(x,0)=0$.
+\solution
+\step{1} \textbf{מודים.} על $[-L,L]$ עם דיריכלה: $X_n=\sin\frac{n\pi(x+L)}{2L}$, $k_n=\frac{n\pi}{2L}$. עבור $n=1$: $\sin\big(\frac{\pi x}{2L}+\frac\pi2\big)=\cos\frac{\pi x}{2L}$. כלומר המקור הוא בדיוק מוד $n=1$, עם $\omega_1=\frac{\pi c}{2L}$.
+\step{2} \textbf{רק מוד אחד.} המודים $n\ne1$ מקיימים משוואה הומוגנית עם נתונים אפס \cimp{} הם אפס. נשאר $u=T(t)\cos\frac{\pi x}{2L}$ עם
+\[ \ddot T+\omega_1^2T=\varepsilon e^{-t/\tau},\qquad T(0)=\dot T(0)=0 . \]
+\step{3} \textbf{פרטי + הומוגני.} $T_p=Ke^{-t/\tau}$: $K\big(\frac1{\tau^2}+\omega_1^2\big)=\varepsilon$. כללי: $T=Ke^{-t/\tau}+P\cos\omega_1t+Q\sin\omega_1t$. מ־$T(0)=0$: $P=-K$. מ־$\dot T(0)=-\frac K\tau+\omega_1Q=0$: $Q=\frac{K}{\omega_1\tau}=\frac{2LK}{\pi c\tau}$.
+\step{4} \textbf{בדיקה בדוהמל:} $T=\frac{\varepsilon}{\omega_1}\int_0^t\sin\omega_1(t-s)\,e^{-s/\tau}\dd s$ נותן אותה תוצאה.
+\begin{answerbox}\[ \boxed{u=\frac{\varepsilon}{\frac1{\tau^2}+\big(\frac{\pi c}{2L}\big)^2}\Big[e^{-t/\tau}-\cos\frac{\pi ct}{2L}+\frac{2L}{\pi c\tau}\sin\frac{\pi ct}{2L}\Big]\cos\frac{\pi x}{2L}} \]\end{answerbox}
+\selfcheck $x=\pm L$: $\cos\frac{\pm\pi}2=0$ \cok{}. \ $t=0$: $1-1+0=0$ \cok{}; $\dot T(0)=-\frac1\tau+\frac{2L}{\pi c\tau}\cdot\frac{\pi c}{2L}=0$ \cok{}. \ $\tau\to0$ (מקור נעלם): $K\to0$ \cok{}.
+\end{rexample}
+
+\begin{rexample}{מבחן 2010 מועד א׳, שאלה 1 — \en{2010A-Q1} (וגם תרגול 13 דוגמה 1)}
+\question על מיתר באורך $L$ פועל כוח חיצוני דועך: $u_{tt}-c^2u_{xx}=Ae^{-t/\tau}\sin\frac{\pi x}{L}$, $\tau>0$. המיתר קשור בשני קצותיו, $u(x,0)=u_t(x,0)=0$. מצאו את $u(x,t)$ ל־$t>0$.
+\solution
+\step{1} \textbf{מודים.} קשור–קשור: $X_n=\sin\frac{n\pi x}{L}$, $\omega_n=\frac{n\pi c}{L}$. המקור הוא מוד $n=1$ בלבד; שאר המודים: משוואה הומוגנית עם נתונים אפס \cimp{} $T_n\equiv0$.
+\step{2} \textbf{״דרך ב׳״ — פתרון פרטי לכל ה־\en{PDE}.} $u_p=De^{-t/\tau}\sin\frac{\pi x}L$ (מקיים את תנאי השפה). מציבים: $\frac{D}{\tau^2}+c^2\frac{\pi^2}{L^2}D=A$, ולכן
+\[ D=\frac{A}{\frac1{\tau^2}+\frac{\pi^2c^2}{L^2}}=\frac{A\tau^2L^2}{L^2+\pi^2c^2\tau^2} . \]
+\step{3} \textbf{עדכון שני תנאי ההתחלה.} $u_h=u-u_p$ פותרת את ההומוגנית עם
+\[ u_h(x,0)=0-D\sin\frac{\pi x}{L},\qquad \partial_tu_h(x,0)=0-\partial_tu_p(x,0)=+\frac D\tau\sin\frac{\pi x}{L} . \]
+\step{4} \textbf{מוד יחיד.} $u_h=\big(P\cos\omega_1t+Q\sin\omega_1t\big)\sin\frac{\pi x}{L}$: $P=-D$, $Q\omega_1=\frac D\tau$ \cimp{} $Q=\frac{D}{\omega_1\tau}=\frac{DL}{\pi c\tau}$.
+\begin{answerbox}\[ \boxed{u(x,t)=\frac{A\tau^2L^2}{L^2+\pi^2c^2\tau^2}\Big(e^{-t/\tau}-\cos\frac{\pi ct}{L}+\frac{L}{\pi c\tau}\sin\frac{\pi ct}{L}\Big)\sin\frac{\pi x}{L}} \]\end{answerbox}
+\selfcheck ה־\en{PDE} ושני תנאי ההתחלה מתקיימים (סימפיי) \cok{}. \ ממדים: $[A]=$ אורך/זמן$^2$, $[D]=[A]\tau^2=$ אורך \cok{}. \ אין תהודה: $e^{-t/\tau}$ אינו מתנודד.
+\end{rexample}
+
+\begin{rexample}{מבחן 2014 מועד ב׳, שאלה 3 — \en{2014B-Q3}: כוח שלא תלוי ב־$x$, ״כמעט תהודה״}
+\question פתרו $u_{tt}-u_{xx}=f_0\sin2t$ על $0<x<\pi$, עם $u(0,t)=u(\pi,t)=0$ ו־$u(x,0)=u_t(x,0)=0$.
+\solution
+\step{1} \textbf{מודים.} $X_n=\sin nx$, $\omega_n=n$.
+\step{2} \textbf{הטלת המקור.} $f_0\sin2t\cdot1$, ו־$1=\sum S_n\sin nx$ עם
+\[ S_n=\frac2\pi\int_0^\pi\sin nx\dd x=\frac{2(1-(-1)^n)}{\pi n}=\begin{cases}\frac{4}{\pi n},&n\ \mathrm{odd}\\0,&n\ \mathrm{even}\end{cases} \]
+\step{3} \textbf{מד״ר.} ל־$n$ זוגי $T_n\equiv0$. ל־$n$ אי־זוגי: $\ddot T_n+n^2T_n=\frac{4f_0}{\pi n}\sin2t$, $T_n(0)=\dot T_n(0)=0$.
+\step{4} \textbf{תהודה?} תדר הכוח $2=\omega_2$, אבל $S_2=0$ \cimp{} אין תהודה. פתרון פרטי: $C_n\sin2t$ עם $C_n(n^2-4)=\frac{4f_0}{\pi n}$. מוסיפים $Q_n\sin nt$ (אין $\cos nt$, כי $T_n(0)=0$). $\dot T_n(0)=2C_n+nQ_n=0$ \cimp{} $Q_n=-\frac{2C_n}n$.
+\begin{answerbox}\[ \boxed{u=\sum_{n\ \mathrm{odd}}\frac{4f_0}{\pi n(n^2-4)}\Big(\sin2t-\frac2n\sin nt\Big)\sin nx} \]\end{answerbox}
+\step{5} \textbf{ואילו המקור היה $f_0\sin2t\,\sin2x$} (המדריך המאוחד, לא במבחן): רק $n=2$, $\ddot T_2+4T_2=f_0\sin2t$ — תהודה. מהטבלה $T_p=-\frac{f_0t}{4}\cos2t$; $T_2=T_p+Q\sin2t$, ו־$\dot T_2(0)=-\frac{f_0}{4}+2Q=0$ \cimp{} $Q=\frac{f_0}{8}$: $\ T_2=-\frac{f_0t}{4}\cos2t+\frac{f_0}{8}\sin2t$ (אומת בסימפיי).
+\selfcheck כל איבר מתאפס ב־$x=0,\pi$ \cok{}; $T_n(0)=0$, $\dot T_n(0)=2C_n-2C_n=0$ \cok{}. \ דרך חלופית: $u=f_0\sin(2t)\,W(x)+v$ עם $W''+4W=-1$, $W(0)=W(\pi)=0$, ואז $v$ חופשי.
+\end{rexample}
+
+\begin{rexample}{המחשה (לא ממבחן): תהודה מלאה $\omega=\omega_1$}
+\question $u_{tt}-u_{xx}=\sin x\,\sin t$ על $[0,\pi]$, קשור–קשור, $u(x,0)=u_t(x,0)=0$.
+\solution
+\step{1} רק מוד $n=1$, עם $\omega_1=1$ — שווה בדיוק לתדר הכוח, ו־$S_1=1\ne0$: תהודה. $\ddot T+T=\sin t$.
+\step{2} הניחוש הרגיל $P\sin t$ נותן $-P+P=1$ — סתירה. כופלים ב־$t$: $T_p=-\frac12t\cos t$ (בדיקה: $\ddot T_p=\sin t+\frac12t\cos t$, ו־$\ddot T_p+T_p=\sin t$ \cok{}).
+\step{3} $T=-\frac12t\cos t+P\cos t+Q\sin t$. $T(0)=0$ \cimp{} $P=0$. $\dot T(0)=-\frac12+Q=0$ \cimp{} $Q=\frac12$.
+\begin{answerbox}\[ \boxed{u=\tfrac12\big(\sin t-t\cos t\big)\sin x} \]\end{answerbox}
+\selfcheck $u(x,0)=0$, $u_t(x,0)=\frac12(\cos0-\cos0+0)=0$ \cok{}. האמפליטודה גדלה כמו $\frac t2$; עם ריסון הגדילה נעצרת (\rref{27}).
+\end{rexample}
+
+\begin{rexample}{מבחן 2018 מועד א׳, שאלה 3 — \en{2018A-Q3}: פתרון פרטי עם $\delta(x)$}
+\question מצאו פתרון פרטי של $u_{tt}-c^2u_{xx}=\varepsilon e^{-t/\tau}\delta(x)$, $\tau>0$, שמקיים $u(-L,t)=u(L,t)=0$.
+\solution
+\step{1} \textbf{ניחוש בצורת המקור:} $u_p=e^{-t/\tau}X(x)$. מציבים:
+\[ X''-\frac{X}{c^2\tau^2}=-\frac{\varepsilon}{c^2}\delta(x),\qquad X(\pm L)=0 \]
+— פונקציית גרין של מד״ר (\rref{38}).
+\step{2} \textbf{פתרון.} מחוץ ל־$x=0$: $\sinh,\cosh$ של $\frac{x}{c\tau}$. המקור והתנאים סימטריים \cimp{} $X$ זוגית; הצורה שמתאפסת אוטומטית ב־$x=\pm L$ היא $X=A\sinh\frac{L-|x|}{c\tau}$ (רציפה ב־$0$, \tref{forms}). קפיצת הנגזרת:
+\[ X'(0^+)-X'(0^-)=-\frac{2A}{c\tau}\cosh\frac{L}{c\tau}=-\frac{\varepsilon}{c^2}\ \Rightarrow\ A=\frac{\varepsilon\tau}{2c\cosh(L/c\tau)} . \]
+\begin{answerbox}\[ \boxed{u_p=\frac{\varepsilon\tau}{2c\cosh(L/c\tau)}\,\sinh\Big(\frac{L-|x|}{c\tau}\Big)\,e^{-t/\tau}} \]\end{answerbox}
+\step{3} \textbf{דרך שנייה (טור).} $X_n=\sin\frac{n\pi(x+L)}{2L}$, $\omega_n=\frac{n\pi c}{2L}$, $\int_{-L}^LX_n^2=L$. $S_n=\frac{\varepsilon e^{-t/\tau}}{L}\sin\frac{n\pi}{2}$ — אפס ל־$n$ זוגי. לפי הטבלה $T_{n,p}=\frac{S_n}{\omega_n^2+1/\tau^2}$:
+\[ u_p=\sum_n\frac{\varepsilon\tau^2\sin(n\pi/2)}{L\big[1+(n\pi c\tau/2L)^2\big]}\,e^{-t/\tau}\sin\frac{n\pi(x+L)}{2L}
+=\frac{\varepsilon e^{-t/\tau}}{L}\sum_{k\ge0}\frac{\cos\frac{(2k+1)\pi x}{2L}}{\frac1{\tau^2}+\big(\frac{(2k+1)\pi c}{2L}\big)^2} \]
+(עם $n=2k+1$: $\sin\frac{n\pi}2\cdot\sin\frac{n\pi(x+L)}{2L}=(-1)^k\cdot(-1)^k\cos\frac{(2k+1)\pi x}{2L}$).
+\selfcheck $X(\pm L)=\sinh0=0$ \cok{}; קפיצה ב־$X'$ נכונה \cok{}; שני הייצוגים שווים (פריסת ה־$\sinh$ בטור $\cos\frac{(2k+1)\pi x}{2L}$) \cok{}.\\
+\warn בקובץ הפתרון, בשיטה השנייה, הפונקציות העצמיות נכתבו $\sin\frac{n\pi x}{2L}$ — שגוי; תוקן בקובץ התיקון הרשמי.
+\end{rexample}
+
+\begin{notebox}
+\textbf{מבחנים נוספים מאותו סוג.}
+\begin{center}\small
+\begin{tabular}{|c|p{0.36\linewidth}|p{0.44\linewidth}|}\hline
+\thead{מבחן} & \thead{מה מיוחד} & \thead{תשובה}\\\hline
+\en{2016A-Q3} & $u_{tt}-u_{xx}=\delta(x-\frac\pi2)$ על $[0,\pi]$, קשור–קשור, נתונים אפס. מקור קבוע בזמן: $S_n=\frac2\pi\sin\frac{n\pi}2$, $T_n=\frac{S_n}{n^2}(1-\cos nt)$ (או $w$ = אוהל $\frac x2$ / $\frac{\pi-x}2$ ו\rref{26}) & $u=\sum_{k\ge0}\frac{2(-1)^k}{\pi(2k+1)^2}\big(1-\cos(2k+1)t\big)\sin(2k+1)x$\\\hline
+\en{2012A-Q1} & ישר אינסופי, מקור $\varepsilon\sin k_0x\,e^{-\gamma t}$ & \eref{25.2}\\\hline
+\en{2017A-Q3} & מקור $\varepsilon\sin x\cos\omega t$ עם ריסון & \eref{27.2}\\\hline
+\end{tabular}
+\end{center}
+\end{notebox}

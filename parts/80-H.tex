@@ -1,0 +1,594 @@
+% ============================================================
+%  אשכול ח׳ — מתכונים 52–54: טורי חזקות, פרובניוס, המרות בסל
+% ============================================================
+\providecommand{\Ai}{\operatorname{Ai}}
+\providecommand{\Bi}{\operatorname{Bi}}
+\providecommand{\ok}{\ensuremath{\checkmark}}
+
+\cluster{ח׳}{טורי חזקות, פרובניוס והמרות בסל}
+
+האשכול עוסק במד״ר לינארית מסדר שני עם \textbf{מקדמים שתלויים ב־$x$}, שאי אפשר לפתור בניחוש $e^{rx}$. שלושת המתכונים הם שלוש תשובות לאותה שאלה — ״איך נראה הפתרון ליד הנקודה $x_0$״ — וההבדל ביניהם הוא רק מה קורה למקדם של $y''$ בנקודה.
+
+\begin{center}\small
+\begin{tabular}{|p{0.36\linewidth}|p{0.33\linewidth}|p{0.22\linewidth}|}\hline
+\thead{מה רואים} & \thead{מה עושים} & \thead{לאן}\\\hline
+מקדם $y''$ \textbf{לא} מתאפס ב־$x_0$ (למשל $y''-2xy'+\lambda y=0$ סביב $0$) & טור חזקות רגיל $\sum a_nx^n$ & \rref{52}\\\hline
+מקדם $y''$ מתאפס ב־$x_0$ ($xy''$, $x^2y''$, $(1-x^2)y''$ ליד $\pm1$) ומבקשים טור / התנהגות ליד הנקודה & פרובניוס $x^r\sum a_nx^n$ & \rref{53}\\\hline
+אותו דבר, אבל מבקשים ״פתרון כללי״ / ״בטאו בעזרת בסל״, או חלק רדיאלי עם $k^2r^2$ & השוואה לתבנית $y=x^aZ_\nu(bx^c)$ & \rref{54}\\\hline
+$ax^2y''+bxy'+cy=0$ עם $a,b,c$ \textbf{קבועים} (אוילר טהורה) & $y=x^\alpha$, בלי טור בכלל & ארגז הכלים, \tref{euler}\\\hline
+\end{tabular}
+\end{center}
+
+% ============================================================
+\recipe{52}{פתרון מד״ר בטור חזקות סביב נקודה רגולרית (הרמיט, לז׳נדר, רדיוס התכנסות, קטיעה $\Leftarrow$ ערכים עצמיים)}
+% ============================================================
+\begin{rtrigger}
+״פתרו בעזרת טור חזקות״, ״מצאו יחס רקורסיה״, ״מצאו את רדיוס ההתכנסות״, או ״עבור אילו ערכי $\lambda$ יש פתרון פולינומי / חסום / סופי בקצוות״ (הרמיט $y''-2xy'+\lambda y=0$, לז׳נדר $(1-x^2)y''-2xy'+\lambda y=0$). המקדמים פולינומים ב־$x$, ו־$x_0$ \textbf{אינה} מאפסת את המקדם של $y''$.
+
+אם מקדם $y''$ מתאפס ב־$x_0$ (למשל $xy''+\dots$ סביב $0$) $\Leftarrow$ \rref{53}. אם אחרי מציאת הפולינומים מבקשים גם צורה צמודה לעצמה, משקל ואורתוגונליות — הפרטים המלאים של שטורם–ליוביל ב\rref{24}; מה שצריך כאן מועתק למטה.
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{1. סיווג הנקודה.} מחלקים במקדם של $y''$ ומקבלים את הצורה הנורמלית $y''+p(x)y'+q(x)y=0$.
+\begin{itemize}
+\item $x_0$ \textbf{רגולרית}: $p,q$ לא מתפוצצות ב־$x_0$ (אין חלוקה באפס). אז יש שני פתרונות בלתי תלויים $\sum a_n(x-x_0)^n$, ורדיוס ההתכנסות $R$ הוא \textbf{לפחות} המרחק מ־$x_0$ לנקודה הקרובה ביותר שבה $p$ או $q$ מתפוצצות (גם נקודה מרוכבת נחשבת). לז׳נדר: $1-x^2=0$ ב־$x=\pm1$ $\Rightarrow$ $R=1$. הרמיט: אין נקודות כאלה $\Rightarrow$ $R=\infty$.
+\item $x_0$ \textbf{סינגולרית רגולרית}: $p$ או $q$ מתפוצצות, אבל $(x-x_0)p$ ו־$(x-x_0)^2q$ סופיות $\Rightarrow$ \rref{53}.
+\end{itemize}
+
+\textbf{2. הטור ונגזרותיו} (סביב $x_0\ne0$ מציבים קודם $t=x-x_0$ ועובדים עם $t$):
+\begin{keyformula}
+\[ y=\sum_{n=0}^{\infty}a_nx^n,\qquad y'=\sum_{n=1}^{\infty}na_nx^{n-1},\qquad y''=\sum_{n=2}^{\infty}n(n-1)a_nx^{n-2} \]
+\end{keyformula}
+
+\textbf{3. הזזת אינדקס — לאט.} המטרה: שבכל הסכומים תופיע אותה חזקה $x^n$, כדי שאפשר יהיה לאסוף מקדמים. כותבים את האיברים הראשונים ורואים שזה אותו סכום עם שם אחר לאינדקס:
+\[ \sum_{n=2}^{\infty}n(n-1)a_nx^{n-2}=\underbrace{2\cdot1\,a_2}_{n=2}+\underbrace{3\cdot2\,a_3x}_{n=3}+\underbrace{4\cdot3\,a_4x^2}_{n=4}+\dots=\sum_{n=0}^{\infty}(n+2)(n+1)a_{n+2}x^{n} \]
+(בסכום הימני: $n=0$ נותן $2\cdot1\,a_2$, $n=1$ נותן $3\cdot2\,a_3x$ — אותם איברים בדיוק.) הכלל המכני:
+\begin{keyformula}
+\[ \sum_{n=k}^{\infty}c_n\,x^{n-k}=\sum_{n=0}^{\infty}c_{n+k}\,x^{n}\qquad\qquad \sum_{n=0}^{\infty}c_n\,x^{n+k}=\sum_{n=k}^{\infty}c_{n-k}\,x^{n} \]
+\end{keyformula}
+במילים: \hl{מעלים את האינדקס בתוך הסכום ב־$k$ $\Leftrightarrow$ מורידים את הגבול התחתון ב־$k$}, ולהפך. כפל ב־$x^m$ רק מעלה את החזקה: $x\cdot y'=\sum na_nx^{n}$, $x^2y''=\sum n(n-1)a_nx^n$ — כאן אין צורך בהזזה, ואפשר להתחיל את הסכום מ־$n=0$ כי האיברים שנוספו שווים אפס ($n=0$ או $n(n-1)=0$).
+
+\textbf{4. יחידות טור החזקות.} אם $\sum_{n=0}^\infty c_nx^n=0$ לכל $x$ בסביבת $0$, אז \textbf{כל} $c_n=0$. זה מה שהופך משוואה דיפרנציאלית ליחס רקורסיה.
+
+\textbf{5. איך קוראים יחס רקורסיה $a_{n+2}=F(n)\,a_n$.} זו ״שרשרת״: מציבים $n=0,1,2,\dots$ בזה אחר זה.
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|c|}\hline
+\thead{$n=0$} & \thead{$n=1$} & \thead{$n=2$} & \thead{$n=3$} & \thead{מסקנה}\\\hline
+$a_2=F(0)a_0$ & $a_3=F(1)a_1$ & $a_4=F(2)a_2$ & $a_5=F(3)a_3$ & שתי שרשראות נפרדות\\\hline
+\end{tabular}
+\end{center}
+$a_0$ קובע את כל הזוגיים ($a_{2m}=a_0\prod_{j=0}^{m-1}F(2j)$), $a_1$ את כל האי־זוגיים. $a_0,a_1$ חופשיים — אלה שני קבועי האינטגרציה ($a_0=y(0)$, $a_1=y'(0)$).
+
+\textbf{6. רדיוס התכנסות — מבחן המנה (ד׳אלמבר).} הטור $\sum a_nx^n$ מתכנס אם היחס בין איברים עוקבים קטן מ־1 בגבול:
+\begin{keyformula}
+\[ \frac1R=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|;\qquad \mheb{רקורסיה בקפיצות של 2:}\quad |x|^2\lim_{n\to\infty}\left|\frac{a_{n+2}}{a_n}\right|<1\ \Rightarrow\ R^2=\lim_{n\to\infty}\left|\frac{a_n}{a_{n+2}}\right| \]
+\end{keyformula}
+אם $F(n)\to0$ אז $R=\infty$; אם $F(n)\to1$ אז $R=1$. \textbf{בקצוות $x=\pm R$ המבחן לא מכריע} — בודקים בנפרד: אם $a_{n+2}\approx\frac{n}{n+2}a_n$ אז $a_n\approx\frac Cn$ והטור מתבדר שם כמו הטור ההרמוני $\sum\frac1n$.
+
+\textbf{7. טורים לזיהוי} (טבלה מלאה: \tref{series}):
+$e^{x}=\sum\frac{x^n}{n!}$,\quad $e^{x^2}=\sum\frac{x^{2m}}{m!}$,\quad $\cos kx=\sum\frac{(-1)^m(kx)^{2m}}{(2m)!}$,\quad $\sin kx=\sum\frac{(-1)^m(kx)^{2m+1}}{(2m+1)!}$,\quad $\frac{1}{1-x}=\sum x^n$,\quad $\ln\frac{1+x}{1-x}=2\sum\frac{x^{2m+1}}{2m+1}$.
+
+\textbf{8. צורה צמודה לעצמה (לסעיף ״משקל ואורתוגונליות״).} עבור $p_0y''+p_1y'+\lambda y=0$: אם $p_0'\ne p_1$ האופרטור אינו צמוד לעצמו; כופלים ב־$\mu=\frac{1}{p_0}\exp\!\int\frac{p_1}{p_0}\dd x$ ומקבלים את צורת ההרצאה $(py')'+\lambda wy=0$ עם $p=\mu p_0$, $w=\mu$ (\rref{24}).
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{סיווג.} כותבים $p,q$ ומוודאים ש־$x_0$ רגולרית; רושמים מראש את $R$ הצפוי (מרחק לסינגולריות הקרובה). \why זה גם בדיקה לסוף וגם משפט שאפשר לכתוב כנימוק: \assaf ״$x=0$ נקודה רגולרית ולכן קיים פתרון $y=\sum a_nx^n$ שמתכנס לפחות עד הסינגולריות הקרובה״.
+\item \textbf{הצבה, סכום־סכום.} מציבים את שלושת הטורים מחומר גלם 2. כל איבר במשוואה הופך לסכום נפרד; כפל במקדם $x^m$ מעלה את החזקה ב־$m$. \textbf{לא מאחדים עדיין.}
+\item \textbf{הזזת אינדקסים} כך שבכל סכום החזקה היא $x^n$ (חומר גלם 3). אחרי ההזזה בודקים את הגבול התחתון של כל סכום: אם סכום אחד מתחיל ב־$n=0$ ואחר ב־$n=1$, \hl{מוציאים את האיבר $n=0$ החוצה וכותבים אותו בנפרד} — רק אז מאחדים תחת $\sum$ אחד.
+\item \textbf{מקדם של כל חזקה $=0$.} \why יחידות טור החזקות (חומר גלם 4). האיברים ה״בודדים״ נותנים תנאים כמו $a_2=0$; הסוגריים הכלליים נותנים את \hl{יחס הרקורסיה} — מבודדים את המקדם עם האינדקס הגבוה: $a_{n+2}=F(n)a_n$.
+\item \textbf{שני הפתרונות.} $a_0,a_1$ חופשיים. $y_1$: $a_0=1,a_1=0$; $y_2$: $a_0=0,a_1=1$. מחשבים 3–4 מקדמים ראשונים בכל שרשרת, ואם אפשר — נוסחה סגורה למקדם הכללי וזיהוי טור מוכר (חומר גלם 7).
+\item \textbf{רדיוס התכנסות} מהרקורסיה (חומר גלם 6). משווים למה שצפינו בצעד 1.
+\item \textbf{קטיעה $\Rightarrow$ ערכים עצמיים} (רק אם נשאל על פתרון פולינומי/חסום). מראים קודם \textbf{למה טור אינסופי פסול}: בלז׳נדר הוא מתבדר ב־$x=\pm1$; בהרמיט הוא גדל כמו $e^{x^2}$. אחר כך דורשים שהמונה של $F(n)$ יתאפס ב־$n=N$: זה קובע את $\lambda=\lambda_N$. אז $a_{N+2}=0$ ולכן גם $a_{N+4}=a_{N+6}=\dots=0$ $\Rightarrow$ פולינום ממעלה $N$. \hl{את השרשרת מהזוגיות השנייה מאפסים ביד}: $a_1=0$ אם $N$ זוגי, $a_0=0$ אם $N$ אי־זוגי. \why $\lambda$ אחד יכול לקטוע רק שרשרת אחת; השנייה נשארת אינסופית ופסולה. \assaf לכתוב במפורש את שני המשפטים: ״המונה מתאפס ב־$n=N$ ולכן הטור נקטע״ ו״את הטור מהזוגיות השנייה מאפסים בבחירת $a_1=0$ (או $a_0=0$)״.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\warn \textbf{גבולות תחתונים שונים.} אי אפשר לאחד $\sum_{n=0}$ עם $\sum_{n=1}$ בלי להוציא קודם את איבר $n=0$. שכחה כאן מעלימה תנאי כמו $a_2=0$ (ראו \eref{52.3}).
+
+\warn \textbf{קטיעה אינה אוטומטית.} בהרמיט $R=\infty$ ובכל זאת צריך לקטוע — הסיבה היא גידול באינסוף ולא התכנסות. בלז׳נדר הסיבה היא התבדרות בקצוות $x=\pm1$. מי שכותב ״הטור מתכנס ולכן הכל בסדר״ מפסיד את הסעיף.
+
+\warn \textbf{רק שרשרת אחת נקטעת.} עבור $\lambda=\lambda_N$ הפתרון הכללי הוא עדיין פולינום $+$ טור אינסופי. הפולינום הוא הפתרון הקביל \textbf{היחיד}; הטור האינסופי הוא בדיוק ״הפתרון השני״ שזורקים (בלז׳נדר: $Q_\ell$).
+
+\warn \textbf{רקורסיה בקפיצה שאינה 2.} אם המשוואה מערבבת $x^n$ עם $x^{n+3}$ (איירי) מקבלים שלוש שרשראות; אם מופיעים שלושה מקדמים יחד ($a_{n+2},a_{n+1},a_n$) אין נוסחה סגורה פשוטה — מחשבים מקדמים ראשונים ועוצרים.
+
+\tip \textbf{נרמול.} הפולינום נקבע עד כדי קבוע. לז׳נדר: מנרמלים $P_\ell(1)=1$. הרמיט: המקדם המוביל של $H_N$ הוא $2^N$. במבחן מספיק לכתוב ״עד כדי קבוע כפלי״ אלא אם נדרש אחרת.
+
+\tip \textbf{בדיקה בדקה.} מציבים את הפולינום שהתקבל במשוואה — הוא חייב לקיים אותה \textbf{בדיוק}. לטור אינסופי: מציבים את שני–שלושת האיברים הראשונים ורואים שהחזקות הנמוכות מתבטלות.
+
+\tip \textbf{תשובה מוכנה ל״מדוע הערכים העצמיים בדידים?״} ״עבור $\lambda$ כללי שני הפתרונות הם טורים אינסופיים שאינם מקיימים את דרישת החסימות; רק כאשר $\lambda$ מאפס את המונה ברקורסיה הטור נקטע לפולינום, וזה קורה רק עבור סדרה בדידה של ערכים.״
+\end{rtraps}
+
+\begin{rexample}{מבחן 2020 מועד א׳, שאלה 4 (מאירסון) — משוואת הרמיט — \en{2020A-Q4}}
+\question נתון $L[f]=f''-2xf'$ ובעיית הערכים העצמיים $L[f]=-2\alpha f$ על $(-\infty,\infty)$. (1) האם $L$ צמוד לעצמו? אם לא — הביאו לצורה צמודה לעצמה ומצאו את פונקציית המשקל. (2) פתרו בטור חזקות ומצאו את יחס הרקורסיה. (3) מצאו את הפתרונות הפולינומיים עבור $\alpha=0,1,2$. (4) הראו שהם אורתוגונליים ביחס למשקל מסעיף (1).
+\solution המשוואה היא $f''-2xf'+2\alpha f=0$. נסמן $\lambda=2\alpha$.
+
+\step{1 — צורה צמודה לעצמה (סעיף 1)} $p_0=1$, $p_1=-2x$. התנאי לצמידות עצמית הוא $p_0'=p_1$; כאן $p_0'=0\ne-2x$ $\Rightarrow$ \textbf{לא צמוד לעצמו}. כופלים בגורם
+\[ \mu(x)=\frac{1}{p_0}\exp\!\int\frac{p_1}{p_0}\dd x=\exp\!\int(-2x)\dd x=e^{-x^2}. \]
+בדיקה: $\big(e^{-x^2}f'\big)'=e^{-x^2}f''-2xe^{-x^2}f'=e^{-x^2}L[f]$. לכן המשוואה שקולה ל־
+\[ \big(e^{-x^2}f'\big)'+2\alpha\,e^{-x^2}f=0 . \]
+זו צורת ההרצאה $(pf')'+qf+\lambda wf=0$ עם $p=e^{-x^2}$, $q=0$, $\lambda=2\alpha$ ו\textbf{משקל} $w(x)=e^{-x^2}$.
+
+\step{2 — הצבת הטור (סעיף 2)} $x=0$ רגולרית (מקדם $f''$ הוא $1$), ואין סינגולריות כלל — נצפה ל־$R=\infty$. מציבים $f=\sum_{n\ge0}a_nx^n$:
+\[ \underbrace{\sum_{n=2}^{\infty}n(n-1)a_nx^{n-2}}_{f''}\;-\;\underbrace{2\sum_{n=1}^{\infty}na_nx^{n}}_{2xf'}\;+\;\underbrace{\lambda\sum_{n=0}^{\infty}a_nx^{n}}_{\lambda f}=0. \]
+(בסכום האמצעי: $x\cdot x^{n-1}=x^n$.)
+
+\step{3 — הזזת אינדקס} רק הסכום הראשון דורש הזזה: $\sum_{n=2}^\infty n(n-1)a_nx^{n-2}=\sum_{n=0}^\infty(n+2)(n+1)a_{n+2}x^n$. הסכום השני יכול להתחיל מ־$n=0$ (האיבר $n=0$ שווה $0$). עכשיו לכל הסכומים אותו גבול תחתון ואותה חזקה:
+\[ \sum_{n=0}^{\infty}\Big[(n+2)(n+1)a_{n+2}-2na_n+\lambda a_n\Big]x^n=0. \]
+
+\step{4 — יחס הרקורסיה} מיחידות טור החזקות כל סוגריים מתאפסים:
+\[ (n+2)(n+1)a_{n+2}=(2n-\lambda)a_n\quad\Rightarrow\quad \boxed{a_{n+2}=\frac{2n-\lambda}{(n+2)(n+1)}\,a_n=\frac{2(n-\alpha)}{(n+2)(n+1)}\,a_n},\qquad n\ge0. \]
+
+\step{5 — שתי השרשראות} זוגית (מ־$a_0$): $n=0$: $a_2=\frac{-2\alpha}{2}a_0=-\alpha a_0$;\quad $n=2$: $a_4=\frac{2(2-\alpha)}{12}a_2=-\frac{\alpha(2-\alpha)}{6}a_0$.\\
+אי־זוגית (מ־$a_1$): $n=1$: $a_3=\frac{2(1-\alpha)}{6}a_1=\frac{1-\alpha}{3}a_1$;\quad $n=3$: $a_5=\frac{2(3-\alpha)}{20}a_3=\frac{(1-\alpha)(3-\alpha)}{30}a_1$.
+\[ f(x)=a_0\Big[1-\alpha x^2-\tfrac{\alpha(2-\alpha)}{6}x^4-\dots\Big]+a_1\Big[x+\tfrac{1-\alpha}{3}x^3+\tfrac{(1-\alpha)(3-\alpha)}{30}x^5+\dots\Big]. \]
+
+\step{6 — רדיוס התכנסות, ולמה בכל זאת קוטעים} $\left|\frac{a_{n+2}}{a_n}\right|=\frac{|2n-\lambda|}{(n+2)(n+1)}\to0$ $\Rightarrow$ $R=\infty$: הטור מתכנס לכל $x$. אבל עבור $n$ גדול $a_{n+2}\approx\frac{2}{n}a_n$, וזה בדיוק היחס בין מקדמי $e^{x^2}=\sum_m\frac{x^{2m}}{m!}$: שם $\frac{1/(m+1)!}{1/m!}=\frac{1}{m+1}=\frac{2}{n+2}\approx\frac2n$ (עם $n=2m$). לכן טור \textbf{אינסופי} גדל באינסוף כמו $e^{x^2}$, ואז $w f^2=e^{-x^2}e^{2x^2}=e^{x^2}$ אינו אינטגרבילי — פונקציה כזו אינה שייכת למרחב עם המשקל $w$ (ואיברי השפה בהוכחת האורתוגונליות לא מתאפסים). הפתרונות הקבילים הם רק \textbf{פולינומים}.
+
+\step{7 — קטיעה (סעיף 3)} המונה $2(n-\alpha)$ מתאפס ב־$n=\alpha$. לכן עבור $\alpha=N$ שלם אי־שלילי: $a_{N+2}=0$, וכל ההמשך באותה זוגיות מתאפס. את השרשרת השנייה מאפסים ביד.
+\begin{itemize}
+\item $\alpha=0$: $a_2=-0\cdot a_0=0$ $\Rightarrow$ השרשרת הזוגית היא רק $a_0$. האי־זוגית אינסופית $\Rightarrow$ בוחרים $a_1=0$. $f_0=1$.
+\item $\alpha=1$: $a_3=\frac{1-1}{3}a_1=0$ $\Rightarrow$ האי־זוגית היא רק $a_1x$. בוחרים $a_0=0$. $f_1=x$.
+\item $\alpha=2$: $a_2=-2a_0$, $a_4=\frac{2(2-2)}{12}a_2=0$. בוחרים $a_1=0$. $f_2=1-2x^2$.
+\end{itemize}
+
+\step{8 — אורתוגונליות (סעיף 4)} המכפלה הפנימית: $\langle f_i,f_j\rangle=\int_{-\infty}^{\infty}f_if_j\,e^{-x^2}\dd x$. משתמשים ב־$\int_{-\infty}^\infty e^{-x^2}\dd x=\sqrt\pi$ וב־$\int_{-\infty}^\infty x^2e^{-x^2}\dd x=\frac{\sqrt\pi}{2}$ (אינטגרציה בחלקים: $\int x\cdot xe^{-x^2}\dd x=\big[-\tfrac x2e^{-x^2}\big]_{-\infty}^{\infty}+\tfrac12\int e^{-x^2}\dd x$).
+\[ \begin{aligned}
+\langle f_0,f_1\rangle&=\int_{-\infty}^{\infty}x\,e^{-x^2}\dd x=0 &&(\mheb{אינטגרנד אי־זוגי על תחום סימטרי}),\\
+\langle f_1,f_2\rangle&=\int_{-\infty}^{\infty}x(1-2x^2)e^{-x^2}\dd x=0 &&(\mheb{אי־זוגי}),\\
+\langle f_0,f_2\rangle&=\int_{-\infty}^{\infty}(1-2x^2)e^{-x^2}\dd x=\sqrt\pi-2\cdot\frac{\sqrt\pi}{2}=0 .
+\end{aligned} \]
+\assaf הנימוק הכללי (שווה לכתוב שורה): מהצורה הצמודה, עבור $\alpha_m\ne\alpha_n$,
+$2(\alpha_m-\alpha_n)\int e^{-x^2}f_mf_n\dd x=\big[e^{-x^2}(f_mf_n'-f_m'f_n)\big]_{-\infty}^{\infty}=0$, כי $e^{-x^2}$ כפול פולינום שואף לאפס ב־$\pm\infty$.
+\begin{answerbox}
+\[ \boxed{\;w=e^{-x^2},\qquad a_{n+2}=\frac{2(n-\alpha)}{(n+2)(n+1)}a_n,\qquad f_0=1,\quad f_1=x,\quad f_2=1-2x^2\;} \]
+\end{answerbox}
+באופן כללי $\alpha=N=0,1,2,\dots$ ו־$f_N\propto H_N(x)$ (פולינומי הרמיט: $H_0=1$, $H_1=2x$, $H_2=4x^2-2=-2f_2$).
+\selfcheck הצבת $f_2$: $f_2''=-4$, $-2xf_2'=-2x(-4x)=8x^2$, סכום $=-4+8x^2=-4(1-2x^2)=-2\alpha f_2$ עם $\alpha=2$ \ok{}. $f_1=x$: $0-2x=-2\cdot1\cdot x$ \ok{}. האורתוגונליות נבדקה גם ב־\en{sympy}.
+\end{rexample}
+
+\begin{rexample}{תרגול 3 — משוואת לז׳נדר: למה $\lambda=\ell(\ell+1)$}
+\question מצאו את הערכים של $\lambda$ שעבורם למשוואה $(1-x^2)y''-2xy'+\lambda y=0$ יש פתרון סופי על כל הקטע הסגור $[-1,1]$, ואת הפתרונות.
+\solution
+\step{1 — סיווג} $p=\frac{-2x}{1-x^2}$, $q=\frac{\lambda}{1-x^2}$: סופיות ב־$x=0$ $\Rightarrow$ רגולרית; מתפוצצות ב־$x=\pm1$ $\Rightarrow$ נצפה ל־$R=1$. הדרישה ״סופי ב־$x=\pm1$״ משמשת כתנאי השפה של הבעיה.
+
+\step{2 — הצבה} ארבעה סכומים ($(1-x^2)y''=y''-x^2y''$):
+\[ \underbrace{\sum_{n=2}^{\infty}n(n-1)a_nx^{n-2}}_{y''}-\underbrace{\sum_{n=2}^{\infty}n(n-1)a_nx^{n}}_{x^2y''}-\underbrace{2\sum_{n=1}^{\infty}na_nx^{n}}_{2xy'}+\underbrace{\lambda\sum_{n=0}^{\infty}a_nx^{n}}_{\lambda y}=0. \]
+
+\step{3 — הזזה ואיחוד} בסכום הראשון $n\to n+2$. הסכומים השני והשלישי יכולים להתחיל מ־$n=0$ (האיברים שנוספו הם אפס). אוספים: $-n(n-1)-2n+\lambda=-n(n+1)+\lambda$, ולכן
+\[ \sum_{n=0}^{\infty}\Big[(n+2)(n+1)a_{n+2}-\big(n(n+1)-\lambda\big)a_n\Big]x^n=0\ \Rightarrow\ \boxed{a_{n+2}=\frac{n(n+1)-\lambda}{(n+2)(n+1)}\,a_n} \]
+
+\step{4 — רדיוס} $\frac{a_{n+2}}{a_n}\to1$ $\Rightarrow$ $R^2=1$, $R=1$ — כצפוי. בתוך $(-1,1)$ שני הטורים מתכנסים לכל $\lambda$.
+
+\step{5 — הקצוות} עבור $n\gg\lambda$: $a_{n+2}\approx\frac{n(n+1)}{(n+2)(n+1)}a_n=\frac{n}{n+2}a_n$. פותחים (מכפלה טלסקופית):
+\[ a_{n+2}\approx\frac{n}{n+2}\cdot\frac{n-2}{n}\cdot\frac{n-4}{n-2}\cdots=\frac{C}{n+2}\quad\Rightarrow\quad a_n\approx\frac Cn . \]
+ב־$x=1$ הטור הוא $\sum a_n\approx\sum\frac Cn$ — \textbf{מתבדר} (הרמוני). ב־$x=-1$ הטור הזוגי זהה והאי־זוגי רק מחליף סימן — מתבדר גם כן. לכן טור אינסופי אינו סופי בקצוות.
+
+\step{6 — קטיעה} המונה $n(n+1)-\lambda$ מתאפס ב־$n=\ell$ אם ורק אם $\lambda=\ell(\ell+1)$. אז $a_{\ell+2}=0$, והשרשרת בזוגיות של $\ell$ נקטעת לפולינום ממעלה $\ell$. את השרשרת השנייה מאפסים: $a_1=0$ אם $\ell$ זוגי, $a_0=0$ אם $\ell$ אי־זוגי. מנרמלים $P_\ell(1)=1$:
+\begin{center}\small
+\begin{tabular}{|c|c|l|l|l|}\hline
+\thead{$\ell$} & \thead{$\lambda$} & \thead{חישוב מהרקורסיה} & \thead{פתרון} & \thead{$P_\ell(x)$}\\\hline
+$0$ & $0$ & $a_2=\frac{0-0}{2}a_0=0$ & $a_0$ & $1$\\\hline
+$1$ & $2$ & $a_3=\frac{2-2}{6}a_1=0$ & $a_1x$ & $x$\\\hline
+$2$ & $6$ & $a_2=\frac{0-6}{2}a_0=-3a_0$,\ $a_4=\frac{6-6}{12}a_2=0$ & $a_0(1-3x^2)$ & $\frac12(3x^2-1)$\\\hline
+$3$ & $12$ & $a_3=\frac{2-12}{6}a_1=-\frac53a_1$,\ $a_5=\frac{12-12}{20}a_3=0$ & $a_1(x-\frac53x^3)$ & $\frac12(5x^3-3x)$\\\hline
+\end{tabular}
+\end{center}
+(נרמול $\ell=2$: $a_0(1-3)=1\Rightarrow a_0=-\frac12$. נרמול $\ell=3$: $a_1(1-\frac53)=1\Rightarrow a_1=-\frac32$.)
+\begin{answerbox}
+\[ \boxed{\lambda=\ell(\ell+1),\quad \ell=0,1,2,\dots,\qquad y=P_\ell(x)\ \ (\mheb{פולינום לז׳נדר ממעלה}\ell)} \]
+\end{answerbox}
+\selfcheck $\lambda=0$ נפתר גם ישירות: $\big((1-x^2)y'\big)'=0\Rightarrow(1-x^2)y'=C_1\Rightarrow y=C_1\tanh^{-1}x+C_2$, ו־$\tanh^{-1}x=\frac12\ln\frac{1+x}{1-x}$ מתבדר ב־$\pm1$ $\Rightarrow$ $C_1=0$, $y=$ קבוע $=P_0$ \ok{} (הפתרון שנזרק הוא $Q_0$ — ראו \eref{53.4}). הצבת $1-3x^2$ עם $\lambda=6$: $(1-x^2)(-6)-2x(-6x)+6(1-3x^2)=-6+6x^2+12x^2+6-18x^2=0$ \ok{}. המשך: טבלת לז׳נדר המלאה ב־\tref{legendre}; השימוש בכדור ב\rref{12}.
+\end{rexample}
+
+\begin{rexample}{דוגמת תרגול (לא ממבחן) — משוואת איירי $y''-xy=0$ בטור חזקות: רקורסיה בקפיצות של 3}
+\question מצאו את יחס הרקורסיה, את רדיוס ההתכנסות ואת האיברים הראשונים של שני הפתרונות של $y''-xy=0$ סביב $x=0$.
+\solution
+\step{1} $p=0$, $q=-x$: אין סינגולריות $\Rightarrow$ $x=0$ רגולרית, נצפה ל־$R=\infty$.
+
+\step{2 — הצבה} $xy=\sum_{n\ge0}a_nx^{n+1}$, ולכן
+\[ \sum_{n=2}^{\infty}n(n-1)a_nx^{n-2}-\sum_{n=0}^{\infty}a_nx^{n+1}=0. \]
+
+\step{3 — הזזות} בראשון $n\to n+2$: $\sum_{n=0}^\infty(n+2)(n+1)a_{n+2}x^n$. בשני $n\to n-1$: $\sum_{n=1}^\infty a_{n-1}x^n$ (כתיבה מפורשת: $a_0x+a_1x^2+a_2x^3+\dots$ — אכן מתחיל ב־$x^1$). \textbf{הגבולות שונים}: הראשון מתחיל ב־$n=0$, השני ב־$n=1$. מוציאים את $n=0$:
+\[ \underbrace{2a_2}_{n=0}+\sum_{n=1}^{\infty}\Big[(n+2)(n+1)a_{n+2}-a_{n-1}\Big]x^n=0. \]
+
+\step{4} מקדם $x^0$: $\boxed{a_2=0}$. מקדם $x^n$, $n\ge1$: $\boxed{a_{n+2}=\dfrac{a_{n-1}}{(n+2)(n+1)}}$ — המקדם קשור למקדם שנמצא \textbf{שלושה} מקומות לפניו.
+
+\step{5 — שלוש שרשראות} $a_0\to a_3\to a_6$: $a_3=\frac{a_0}{3\cdot2}=\frac{a_0}{6}$, $a_6=\frac{a_3}{6\cdot5}=\frac{a_0}{180}$. \quad $a_1\to a_4\to a_7$: $a_4=\frac{a_1}{4\cdot3}=\frac{a_1}{12}$, $a_7=\frac{a_4}{7\cdot6}=\frac{a_1}{504}$. \quad $a_2\to a_5\to a_8$: כולם $0$ כי $a_2=0$.
+
+\step{6 — רדיוס} קפיצות של 3: $|x|^3\left|\frac{a_{n+3}}{a_n}\right|=\frac{|x|^3}{(n+3)(n+2)}\to0$ לכל $x$ $\Rightarrow$ $R=\infty$ \ok{}.
+\begin{answerbox}
+\[ \boxed{y=a_0\Big(1+\frac{x^3}{6}+\frac{x^6}{180}+\dots\Big)+a_1\Big(x+\frac{x^4}{12}+\frac{x^7}{504}+\dots\Big)} \]
+\end{answerbox}
+\selfcheck $y_1=1+\frac{x^3}{6}$: $y_1''=x$, $xy_1=x+\frac{x^4}{6}$ — החזקה $x^1$ מתבטלת \ok{} (השארית $x^4$ מתבטלת עם האיבר הבא). בדיקה נומרית (\en{mpmath}): פונקציית איירי $\Ai(x)$ היא הצירוף $a_0=\Ai(0)=0.35503$, $a_1=\Ai'(0)=-0.25882$; ב־$x=0.7$ ארבעת האיברים הראשונים של כל טור נותנים $0.189162$ מול $\Ai(0.7)=0.189162$ \ok{}. הצורה הסגורה בעזרת בסל: \eref{54.2}.
+\end{rexample}
+
+\textbf{מבחנים ותרגילים נוספים מאותו סוג.} בבחינות 2007–2025 שבידינו טור חזקות הופיע כשאלה עצמאית פעם אחת בלבד (\en{2020A-Q4}, \eref{52.1}). השאר — מהתרגול:
+\begin{center}\small
+\begin{tabular}{|p{0.17\linewidth}|p{0.24\linewidth}|p{0.25\linewidth}|p{0.24\linewidth}|}\hline
+\thead{מקור} & \thead{משוואה} & \thead{רקורסיה} & \thead{תשובה}\\\hline
+תרגול 3 & $y'=2xy$ & $a_1=0$,\ $a_{n+1}=\frac{2}{n+1}a_{n-1}$ & $a_{2k}=\frac{a_0}{k!}$ $\Rightarrow$ $y=a_0e^{x^2}$, $R=\infty$\\\hline
+תרגול 3 & $y''+k^2y=0$ & $a_{n+2}=-\frac{k^2}{(n+2)(n+1)}a_n$ & $y=a_0\cos kx+\frac{a_1}{k}\sin kx$, $R=\infty$\\\hline
+תרגול עצמי (צ׳בישב) & $(1-x^2)y''-xy'+\lambda y=0$ & $a_{n+2}=\frac{n^2-\lambda}{(n+2)(n+1)}a_n$ & $R=1$; קטיעה: $\lambda=N^2$ (למשל $N=2$: $1-2x^2$)\\\hline
+\end{tabular}
+\end{center}
+
+% ============================================================
+\recipe{53}{שיטת פרובניוס סביב נקודה סינגולרית רגולרית ($r_1,r_2$, שלושת המקרים, פתרון $\ln x$, גזירת $J_0,Y_0$)}
+% ============================================================
+\begin{rtrigger}
+מקדם $y''$ \textbf{מתאפס} בנקודת הפיתוח ($x^2y''$, $xy''$, $4xy''$, $(1-x^2)y''$ ליד $x=\pm1$), ומבקשים ״פתרון בטור סביב $x=0$״, ״התנהגות ליד $x=0$״, או ״הצדיקו מדוע זורקים את הפתרון שמתבדר בראשית״ ($Y_\nu$, $K_\nu$, $Q_\ell$, $\ln r$).
+
+אם המשוואה היא אוילר טהורה ($ax^2y''+bxy'+cy=0$, קבועים) — אין צורך בטור: $y=x^\alpha$ (\tref{euler}). אם רוצים רק את הפתרון הכללי בשמות של פונקציות בסל ולא את הטור עצמו $\Leftarrow$ \rref{54}. אם מקדם $y''$ אינו מתאפס $\Leftarrow$ \rref{52}.
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{1. סיווג והמשוואה האינדיציאלית.} כותבים $y''+p(x)y'+q(x)y=0$ ומגדירים $\tilde p(x)=x\,p(x)$, $\tilde q(x)=x^2q(x)$. אם $\tilde p,\tilde q$ סופיות (אנליטיות) ב־$x=0$ — הנקודה \textbf{סינגולרית רגולרית}, ומנחשים
+\begin{keyformula}
+\[ y=x^{r}\sum_{n=0}^{\infty}a_nx^n=\sum_{n=0}^{\infty}a_nx^{n+r},\quad a_0\ne0;\qquad \boxed{r(r-1)+\tilde p(0)\,r+\tilde q(0)=0}\quad\Rightarrow\ r_1\ge r_2 . \]
+\end{keyformula}
+\why ליד $x=0$ המשוואה ״נראית כמו״ משוואת אוילר $x^2y''+\tilde p(0)xy'+\tilde q(0)y=0$, שפתרונה $x^r$; הטור מתקן את ההבדל. (אם $\tilde p$ או $\tilde q$ מתפוצצות — סינגולרית לא רגולרית, לא בחומר.)
+
+\textbf{2. הנגזרות — כל הסכומים מתחילים מ־$n=0$:}
+\[ y'=\sum_{n=0}^{\infty}(n+r)a_nx^{n+r-1},\qquad y''=\sum_{n=0}^{\infty}(n+r)(n+r-1)a_nx^{n+r-2}. \]
+
+\textbf{3. שלושת המקרים לפתרון השני} ($y_1=x^{r_1}\sum a_nx^n$ עם השורש \textbf{הגדול} קיים תמיד):
+\begin{center}\small
+\begin{tabular}{|p{0.19\linewidth}|p{0.50\linewidth}|p{0.22\linewidth}|}\hline
+\thead{מקרה} & \thead{הפתרון השני $y_2$} & \thead{דוגמה}\\\hline
+$r_1-r_2\notin\mathbb Z$ & $x^{r_2}\sum_{n\ge0}b_nx^n$ — אותה רקורסיה עם $r=r_2$. \textbf{אין} $\ln$. & $4xy''+2y'+y=0$ (\eref{53.1})\\\hline
+$r_1=r_2$ (שורש כפול) & $y_1\ln x+x^{r_1}\sum_{n\ge1}b_nx^n$ — \textbf{תמיד} $\ln$. & בסל מסדר $0$ (\eref{53.2})\\\hline
+$r_1-r_2=N\in\mathbb N$ & $C\,y_1\ln x+x^{r_2}\sum_{n\ge0}b_nx^n$. מנסים קודם $r_2$ בלי $\ln$ ובודקים את צעד $n=N$ ברקורסיה: $0\cdot b_N=0$ $\Rightarrow$ אין $\ln$ ($C=0$); $0\cdot b_N=(\ne0)$ $\Rightarrow$ סתירה, חייבים $\ln$. & בסל $\nu=\frac12$ (אין $\ln$), $\nu=1$ (יש $\ln$) (\eref{53.3})\\\hline
+\end{tabular}
+\end{center}
+
+\textbf{4. הורדת סדר — הדרך הבטוחה לפתרון השני.} אם $y_1$ ידוע ו־$y''+py'+qy=0$:
+\begin{keyformula}
+\[ y_2(x)=y_1(x)\int\frac{e^{-\int p\dd x}}{y_1^2(x)}\dd x\qquad\big(W=y_1y_2'-y_1'y_2=e^{-\int p\dd x}\big). \]
+\end{keyformula}
+מפתחים את האינטגרנד לטור; איבר $\frac1x$ באינטגרנד $\Rightarrow$ $\ln x$ בפתרון.
+
+\textbf{5. גמא — לכתיבת מקדמים} ($\Gamma(z+1)=z\Gamma(z)$, $\Gamma(n+1)=n!$, $\Gamma(\frac12)=\sqrt\pi$, $\Gamma(\frac32)=\frac{\sqrt\pi}{2}$, $\Gamma(\frac52)=\frac{3\sqrt\pi}{4}$):
+\[ (\nu+1)(\nu+2)\cdots(\nu+m)=\frac{\Gamma(\nu+m+1)}{\Gamma(\nu+1)},\qquad \Gamma\big(n+\tfrac12\big)=\frac{(2n)!}{4^n\,n!}\sqrt\pi,\qquad \frac{1}{\Gamma(-k)}=0\ \ (k=0,1,2,\dots) \]
+\[ 2\cdot4\cdots(2m)=2^m\,m!,\qquad 1\cdot3\cdots(2m-1)=\frac{(2m)!}{2^m\,m!}. \]
+\tip איך משתמשים: ברקורסיה $a_m=\frac{-a_{m-1}}{4m(m+\nu)}$ פותחים טלסקופית ומקבלים במכנה $4^m\,m!\,\prod_{j=1}^m(j+\nu)$; את המכפלה מחליפים ב־$\frac{\Gamma(m+\nu+1)}{\Gamma(\nu+1)}$. כך טור שעבור $\nu$ שלם נכתב עם $(m+\nu)!$ נכתב לכל $\nu$.
+
+\textbf{6. מי מתבדר ב־$0$ ולמה (לנימוק ״זורקים״):}
+\begin{center}\small
+\begin{tabular}{|p{0.27\linewidth}|p{0.17\linewidth}|p{0.47\linewidth}|}\hline
+\thead{משוואה (ליד הנקודה)} & \thead{שורשים} & \thead{הפתרון השני והתנהגותו}\\\hline
+בסל $x^2y''+xy'+(x^2-\nu^2)y=0$ & $r=\pm\nu$ & $\nu=0$: $Y_0\sim\frac2\pi\ln x$;\ \ $\nu>0$: $Y_\nu\sim x^{-\nu}$ — מתבדר ב־$x=0$\\\hline
+בסל מותאמת (סימן הפוך ל־$x^2$) & $r=\pm\nu$ & $K_0\sim-\ln x$, $K_\nu\sim x^{-\nu}$ — מתבדר ב־$x=0$\\\hline
+לז׳נדר ליד $x=1$ ($t=1-x$) & $r=0,0$ & $Q_\ell\sim\ln(1-x)$ — מתבדר ב־$x=\pm1$\\\hline
+רדיאלי בכדור $r^2R''+2rR'-\ell(\ell+1)R=0$ & $\ell,\ -(\ell+1)$ & $r^{-(\ell+1)}$ — מתבדר ב־$r=0$\\\hline
+רדיאלי במישור, $n=0$: $rR''+R'=0$ & $0,0$ & $\ln r$ — מתבדר ב־$r=0$ וב־$r\to\infty$\\\hline
+\end{tabular}
+\end{center}
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{סיווג.} מחלקים במקדם של $y''$, כותבים $p,q$, ומחשבים $\tilde p(0)=\lim_{x\to0}xp$, $\tilde q(0)=\lim_{x\to0}x^2q$. שניהם סופיים $\Rightarrow$ סינגולרית רגולרית. \assaf ״$x=0$ סינגולרית רגולרית ולכן קיים לפחות פתרון אחד מהצורה $x^r\sum a_nx^n$״.
+\item \textbf{המשוואה האינדיציאלית} $r(r-1)+\tilde p(0)r+\tilde q(0)=0$ $\Rightarrow$ $r_1\ge r_2$. מחשבים את ההפרש $r_1-r_2$ ומסמנים לאיזה מקרה בטבלה הוא שייך. \why אותה משוואה מתקבלת מהמקדם של החזקה הנמוכה ביותר $x^{r}$ (או $x^{r-1}$) אחרי ההצבה — זו בדיקה עצמית חינם.
+\item \textbf{רקורסיה עם $r$ כפרמטר.} מציבים $y=\sum_{n\ge0}a_nx^{n+r}$ (חומר גלם 2), מזיזים אינדקסים כך שבכל הסכומים החזקה $x^{n+r}$ (אותם כללים כמו ב\rref{52}), ומשווים מקדמים: איבר $n=0$ $\Rightarrow$ המשוואה האינדיציאלית; $n\ge1$ $\Rightarrow$ $a_n$ כפונקציה של $a_{n-1}$ (או $a_{n-2}$). \textbf{משאירים את $r$ כללי} — כך אותה רקורסיה משרתת את שני השורשים.
+\item \textbf{פתרון ראשון} עם $r=r_1$: פותחים את הרקורסיה טלסקופית, מזהים טור מוכר או כותבים עם $\Gamma$ (חומר גלם 5).
+\item \textbf{פתרון שני לפי המקרה.} (א) הפרש לא שלם: חוזרים על צעד 4 עם $r=r_2$. (ב) שורש כפול: מציבים $y_2=y_1\ln x+\sum_{n\ge1}b_nx^{n+r_1}$. \why $L[y_1\ln x]=\ln x\cdot L[y_1]+(\mheb{איברים בלי}\ln)$ ו־$L[y_1]=0$, לכן נשארת משוואה ל־$b_n$ שבה $y_1$ משמש ״מקור״ (\eref{53.2}). או: הורדת סדר (חומר גלם 4). (ג) הפרש שלם $N$: מציבים $r=r_2$ ברקורסיה ובודקים את צעד $n=N$ (טבלה, מקרה שלישי).
+\item \textbf{פתרון כללי ובחירה.} $y=Ay_1+By_2$. אם התחום כולל את $x=0$ ונדרש פתרון סופי שם: כל פתרון עם $\ln x$ או עם $x^{r}$, $\operatorname{Re}r<0$, נזרק $\Rightarrow$ $B=0$. \assaf ״$y_2$ מתבדר ב־$x\to0$ (כמו $\ln x$ / כמו $x^{-\nu}$) ואילו הפתרון הפיזיקלי חייב להיות סופי בראשית, לכן $B=0$״. אם $x=0$ \textbf{אינו} בתחום (טבעת, קליפה, תחום חיצוני) — \textbf{אסור} לזרוק.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\warn \textbf{הסכומים של $y',y''$ מתחילים מ־$n=0$}, לא מ־$1,2$ כמו בטור רגיל. האיבר $a_0x^r$ לא נעלם בגזירה אלא אם $r=0$; קיצוץ האיבר הזה מעלים את המשוואה האינדיציאלית.
+
+\warn \textbf{הפרש שלם — כולל הפרש $0$.} חובה לבדוק את $r_1-r_2$. הפרש שלם לא אומר אוטומטית $\ln$ (בסל חצי־שלם: הפרש $2\nu$ שלם, ואין $\ln$), אבל שורש כפול אומר תמיד $\ln$.
+
+\warn \textbf{מתחילים תמיד מהשורש הגדול $r_1$} — הוא עובד בכל מקרה. עם $r_2$ הרקורסיה עלולה לדרוש חלוקה באפס.
+
+\warn \textbf{$J_{-n}$ אינו פתרון שני כש־$n$ שלם:} $J_{-n}=(-1)^nJ_n$. הפתרון השני הוא $Y_n$ (עם $\ln$). רק עבור $\nu$ לא שלם $J_{-\nu}$ בלתי תלוי.
+
+\warn \textbf{לא זורקים בלי סיבה.} הנימוק ״מתבדר בראשית״ תקף רק אם הראשית בתחום. בטבעת $a<r<b$ שומרים את $Y_\nu$ ואת $\ln r$; בתחום חיצוני $r>a$ עם משוואה מותאמת שומרים דווקא את $K_\nu$ (דועך) וזורקים את $I_\nu$ (גדל) — ראו \rref{54}.
+
+\tip \textbf{בדיקת התנהגות מהירה:} ליד $0$ הפתרונות הם $x^{r_1}$ ו־$x^{r_2}$ (או $x^{r_1}\ln x$). מציבים $y\approx x^r$ ומשאירים רק את האיברים הדומיננטיים — חייבת להתקבל המשוואה האינדיציאלית.
+
+\tip \textbf{כשמזהים טור מוכר} ($\cos\sqrt x$, $\frac{\sin x}{x}$) — בודקים בהצבה ישירה; זו בדיקה של כל האלגברה בבת אחת.
+\end{rtraps}
+
+\begin{rexample}{דוגמת תרגול — $4xy''+2y'+y=0$: שורשים בהפרש לא שלם}
+\question מצאו שני פתרונות בלתי תלויים בטור סביב $x=0$.
+\solution
+\step{1 — סיווג} מחלקים ב־$4x$: $y''+\frac{1}{2x}y'+\frac{1}{4x}y=0$. $\tilde p=x\cdot\frac{1}{2x}=\frac12$, $\tilde q=x^2\cdot\frac{1}{4x}=\frac x4$ — שתיהן סופיות ב־$0$ $\Rightarrow$ סינגולרית רגולרית. $\tilde p(0)=\frac12$, $\tilde q(0)=0$.
+
+\step{2 — אינדיציאלית} $r(r-1)+\frac12r=r\big(r-\frac12\big)=0$ $\Rightarrow$ $r_1=\frac12$, $r_2=0$. ההפרש $\frac12\notin\mathbb Z$ $\Rightarrow$ שני טורי פרובניוס רגילים, בלי $\ln$.
+
+\step{3 — רקורסיה} מציבים $y=\sum_{n\ge0}a_nx^{n+r}$ במשוואה המקורית:
+\[ 4x\,y''=\sum_{n\ge0}4(n+r)(n+r-1)a_nx^{n+r-1},\qquad 2y'=\sum_{n\ge0}2(n+r)a_nx^{n+r-1},\qquad y=\sum_{n\ge0}a_nx^{n+r}. \]
+שני הראשונים באותה חזקה; מאחדים: $4(n+r)(n+r-1)+2(n+r)=2(n+r)(2n+2r-1)$. בשלישי מזיזים $n\to n-1$: $\sum_{n\ge1}a_{n-1}x^{n+r-1}$. סה״כ:
+\[ \underbrace{2r(2r-1)a_0\,x^{r-1}}_{n=0}+\sum_{n\ge1}\Big[2(n+r)(2n+2r-1)a_n+a_{n-1}\Big]x^{n+r-1}=0. \]
+איבר $n=0$: $2r(2r-1)=0$ — זו המשוואה האינדיציאלית \ok{}. עבור $n\ge1$:
+\[ a_n=-\frac{a_{n-1}}{2(n+r)(2n+2r-1)}. \]
+
+\step{4 — $r=0$} $a_n=-\frac{a_{n-1}}{2n(2n-1)}$. פותחים: $a_1=-\frac{a_0}{2\cdot1}$, $a_2=-\frac{a_1}{4\cdot3}=\frac{a_0}{4\cdot3\cdot2\cdot1}$, ובאופן כללי המכנה צובר $(2n)(2n-1)\cdots2\cdot1=(2n)!$:
+\[ a_n=\frac{(-1)^n}{(2n)!}a_0\ \Rightarrow\ y=\sum_{n\ge0}\frac{(-1)^nx^n}{(2n)!}=\sum_{n\ge0}\frac{(-1)^n(\sqrt x)^{2n}}{(2n)!}=\cos\sqrt x. \]
+
+\step{5 — $r=\frac12$} $2(n+\frac12)(2n+1-1)=(2n+1)(2n)$, לכן $a_n=-\frac{a_{n-1}}{(2n+1)(2n)}$ $\Rightarrow$ $a_n=\frac{(-1)^n}{(2n+1)!}a_0$:
+\[ y=x^{1/2}\sum_{n\ge0}\frac{(-1)^nx^n}{(2n+1)!}=\sum_{n\ge0}\frac{(-1)^n(\sqrt x)^{2n+1}}{(2n+1)!}=\sin\sqrt x. \]
+\begin{answerbox}
+\[ \boxed{y=A\cos\sqrt x+B\sin\sqrt x} \]
+\end{answerbox}
+\selfcheck רדיוס: $\frac{a_n}{a_{n-1}}\to0$ $\Rightarrow$ $R=\infty$. הצבה ישירה עם $s=\sqrt x$: $y'=-\frac{\sin s}{2s}$, $y''=-\frac{\cos s}{4s^2}+\frac{\sin s}{4s^3}$, ואז $4s^2y''+2y'+y=-\cos s+\frac{\sin s}{s}-\frac{\sin s}{s}+\cos s=0$ \ok{}. ההתנהגות ליד $0$: $\cos\sqrt x\to1=x^0$, $\sin\sqrt x\approx x^{1/2}$ — בדיוק $r_2,r_1$ \ok{}. (אותה משוואה נפתרת מיד בהחלפת משתנה $x=s^2$, שנותנת $y_{ss}+y=0$.)
+\end{rexample}
+
+\begin{rexample}{דוגמת תרגול — בסל מסדר 0: שורש כפול, הפתרון עם $\ln x$, וגזירת $J_0$, $Y_0$}
+\question עבור $x^2y''+xy'+x^2y=0$ מצאו את $y_1$ ואת האיברים הראשונים של $y_2$. איזה פתרון נשאר בבעיה שכוללת את $x=0$?
+\solution נסמן $L[y]=x^2y''+xy'+x^2y$.
+
+\step{1–2} $p=\frac1x$, $q=1$ $\Rightarrow$ $\tilde p=1$, $\tilde q=x^2$, $\tilde p(0)=1$, $\tilde q(0)=0$. אינדיציאלית: $r(r-1)+r=r^2=0$ $\Rightarrow$ $r_1=r_2=0$ — \textbf{שורש כפול}: פתרון אחד רגיל, והשני בהכרח עם $\ln x$.
+
+\step{3 — רקורסיה} עם $y=\sum_{n\ge0}a_nx^{n+r}$: $x^2y''+xy'=\sum\big[(n+r)(n+r-1)+(n+r)\big]a_nx^{n+r}=\sum(n+r)^2a_nx^{n+r}$, ו־$x^2y=\sum_{n\ge0}a_nx^{n+r+2}=\sum_{n\ge2}a_{n-2}x^{n+r}$. לכן
+\[ \underbrace{r^2a_0x^r}_{n=0}+\underbrace{(1+r)^2a_1x^{1+r}}_{n=1}+\sum_{n\ge2}\Big[(n+r)^2a_n+a_{n-2}\Big]x^{n+r}=0. \]
+עם $r=0$: $a_1=0$ (ולכן כל האי־זוגיים), ו־$n^2a_n=-a_{n-2}$.
+
+\step{4 — $y_1$} $n=2m$: $a_{2m}=-\frac{a_{2m-2}}{4m^2}$ $\Rightarrow$ $a_{2m}=\frac{(-1)^m}{4^m(m!)^2}a_0$. עם $a_0=1$:
+\[ y_1=J_0(x)=\sum_{m=0}^{\infty}\frac{(-1)^m}{(m!)^2}\Big(\frac x2\Big)^{2m}=1-\frac{x^2}{4}+\frac{x^4}{64}-\frac{x^6}{2304}+\dots \]
+
+\step{5 — $y_2$ עם $\ln$} מציבים $y_2=J_0\ln x+\sum_{n\ge1}b_nx^n$. גוזרים את החלק הראשון:
+\[ (J_0\ln x)'=J_0'\ln x+\frac{J_0}{x},\qquad (J_0\ln x)''=J_0''\ln x+\frac{2J_0'}{x}-\frac{J_0}{x^2}. \]
+\[ L[J_0\ln x]=\ln x\cdot\underbrace{L[J_0]}_{=0}+x^2\Big(\frac{2J_0'}{x}-\frac{J_0}{x^2}\Big)+x\cdot\frac{J_0}{x}=2xJ_0'-J_0+J_0=2xJ_0'. \]
+הדרישה $L[y_2]=0$ הופכת ל־$L\big[\sum b_nx^n\big]=-2xJ_0'$. צד ימין: $J_0'=-\frac x2+\frac{x^3}{16}-\frac{x^5}{384}+\dots$, ולכן $-2xJ_0'=x^2-\frac{x^4}{8}+\frac{x^6}{192}-\dots$. צד שמאל (כמו בצעד 3 עם $r=0$): $\sum_{n\ge1}n^2b_nx^n+\sum_{n\ge3}b_{n-2}x^n$. משווים חזקה־חזקה:
+\begin{center}\small
+\begin{tabular}{|c|l|l|}\hline
+\thead{חזקה} & \thead{משוואה} & \thead{תוצאה}\\\hline
+$x^1$ & $1\cdot b_1=0$ & $b_1=0$\\\hline
+$x^2$ & $4b_2=1$ & $b_2=\frac14$\\\hline
+$x^3$ & $9b_3+b_1=0$ & $b_3=0$\\\hline
+$x^4$ & $16b_4+b_2=-\frac18$ & $b_4=\frac{1}{16}\big(-\frac18-\frac14\big)=-\frac{3}{128}$\\\hline
+$x^6$ & $36b_6+b_4=\frac{1}{192}$ & $b_6=\frac{1}{36}\big(\frac{1}{192}+\frac{3}{128}\big)=\frac{11}{13824}$\\\hline
+\end{tabular}
+\end{center}
+\begin{answerbox}
+\[ \boxed{y_2=J_0(x)\ln x+\frac{x^2}{4}-\frac{3x^4}{128}+\frac{11x^6}{13824}-\dots},\qquad Y_0(x)=\frac2\pi\Big[\Big(\ln\frac x2+\gamma\Big)J_0(x)+\frac{x^2}{4}-\frac{3x^4}{128}+\dots\Big] \]
+\end{answerbox}
+($\gamma\approx0.5772$ קבוע אוילר. $Y_0$ הוא צירוף לינארי מסוים של $y_2$ ושל $J_0$: $Y_0=\frac2\pi\big[y_2+(\gamma-\ln2)J_0\big]$.)
+
+\step{6 — אותו דבר בהורדת סדר} $p=\frac1x$ $\Rightarrow$ $e^{-\int p\dd x}=\frac1x$. $J_0^2=1-\frac{x^2}{2}+\dots$ $\Rightarrow$ $\frac{1}{J_0^2}=1+\frac{x^2}{2}+\frac{5x^4}{32}+\dots$:
+\[ y_2=J_0\int\frac{\dd x}{xJ_0^2}=J_0\int\Big(\frac1x+\frac x2+\frac{5x^3}{32}+\dots\Big)\dd x=J_0\Big(\ln x+\frac{x^2}{4}+\frac{5x^4}{128}+\dots\Big). \]
+פתיחה: $\big(1-\frac{x^2}{4}\big)\big(\frac{x^2}{4}+\frac{5x^4}{128}\big)=\frac{x^2}{4}+\big(\frac{5}{128}-\frac{1}{16}\big)x^4=\frac{x^2}{4}-\frac{3x^4}{128}$ \ok{} — אותה תשובה. האיבר $\frac1x$ באינטגרנד הוא המקור של $\ln x$.
+
+\step{7 — מה זורקים} $y_2\approx\ln x\to-\infty$ כאשר $x\to0$. \assaf בכל בעיה שהתחום שלה כולל את הציר $r=0$ (דיסק, גליל מלא, תוף) הפתרון חייב להיות סופי שם, ולכן המקדם של $Y_0$ הוא אפס ונשאר רק $J_0$. בטבעת $a<r<b$ שומרים את שניהם.
+\selfcheck בדיקה נומרית (\en{mpmath}) ב־$x=0.5$: הנוסחה ל־$Y_0$ עם שלושת האיברים $\frac{x^2}{4}-\frac{3x^4}{128}+\frac{11x^6}{13824}$ נותנת $-0.4445187$ מול $Y_0(0.5)=-0.4445187$ \ok{}. $J_0$: מקדם $x^2$ במשוואה: $x^2y''\to-\frac12x^2$, $xy'\to-\frac12x^2$, $x^2y\to x^2$; סכום $0$ \ok{}.
+\end{rexample}
+
+\begin{rexample}{תרגול 3 / תרגול 10 — משוואת בסל מסדר $\nu$: גזירת $J_\nu$, ומתי הפתרון השני מכיל $\ln$}
+\question פתרו את $x^2y''+xy'+(x^2-\nu^2)y=0$, $\nu\ge0$, בשיטת פרובניוס. מהו הפתרון השני עבור $\nu$ לא שלם, חצי־שלם ושלם?
+\solution
+\step{1–2} $\tilde p=1$, $\tilde q=x^2-\nu^2$ $\Rightarrow$ $r(r-1)+r-\nu^2=r^2-\nu^2=0$ $\Rightarrow$ $r_1=\nu$, $r_2=-\nu$, הפרש $2\nu$.
+
+\step{3 — רקורסיה ($r$ כללי)} כמו ב\eref{53.2}, רק עם $-\nu^2y$ נוסף:
+\[ \big(r^2-\nu^2\big)a_0x^r+\big[(1+r)^2-\nu^2\big]a_1x^{1+r}+\sum_{n\ge2}\Big\{\big[(n+r)^2-\nu^2\big]a_n+a_{n-2}\Big\}x^{n+r}=0. \]
+\[ n=1:\ \big[(1+r)^2-\nu^2\big]a_1=0;\qquad n\ge2:\ a_n=-\frac{a_{n-2}}{(n+r)^2-\nu^2}. \]
+
+\step{4 — $r=\nu$} $(1+\nu)^2-\nu^2=1+2\nu\ne0$ $\Rightarrow$ $a_1=0$ וכל האי־זוגיים מתאפסים. $(n+\nu)^2-\nu^2=n(n+2\nu)$; עם $n=2m$: $2m(2m+2\nu)=4m(m+\nu)$, ולכן $a_{2m}=-\frac{a_{2m-2}}{4m(m+\nu)}$. פותחים טלסקופית ומשתמשים בגמא (חומר גלם 5):
+\[ a_{2m}=\frac{(-1)^m\,a_0}{4^m\,m!\,(\nu+1)(\nu+2)\cdots(\nu+m)}=\frac{(-1)^m\,a_0\,\Gamma(\nu+1)}{4^m\,m!\,\Gamma(m+\nu+1)}. \]
+הבחירה המקובלת $a_0=\frac{1}{2^\nu\Gamma(\nu+1)}$ נותנת
+\begin{answerbox}
+\[ \boxed{J_\nu(x)=\sum_{m=0}^{\infty}\frac{(-1)^m}{m!\,\Gamma(m+\nu+1)}\Big(\frac x2\Big)^{2m+\nu}}\qquad\Big(J_1=\frac x2-\frac{x^3}{16}+\frac{x^5}{384}-\dots,\quad J_2=\frac{x^2}{8}-\frac{x^4}{96}+\dots\Big) \]
+\end{answerbox}
+
+\step{5 — הפתרון השני, $r=-\nu$} כאן $(n-\nu)^2-\nu^2=n(n-2\nu)$, והרקורסיה היא $n(n-2\nu)\,b_n=-b_{n-2}$. הצעד המסוכן הוא $n=2\nu$ (אם הוא שלם).
+\begin{itemize}
+\item \textbf{$2\nu$ לא שלם:} אין צעד בעייתי; מקבלים $J_{-\nu}$ (אותה נוסחה עם $-\nu$), בלתי תלויה ב־$J_\nu$ כי $J_{-\nu}\sim x^{-\nu}$. $y=AJ_\nu+BJ_{-\nu}$.
+\item \textbf{$\nu$ חצי־שלם} (למשל $\nu=\frac12$, הפרש $1$): הצעד הבעייתי $n=2\nu$ \textbf{אי־זוגי}. עבור $\nu=\frac12$, $n=1$: $1\cdot(1-1)\,b_1=0$, כלומר $0\cdot b_1=0$ — אין סתירה ($b_1$ חופשי ורק מוסיף כפולה של $y_1$). לכן \textbf{אין $\ln$}, ו־$J_{-\nu}$ כשר.
+\item \textbf{$\nu=N$ שלם $\ge1$} (למשל $\nu=1$, הפרש $2$): בצעד $n=2$: $2\cdot(2-2)\,b_2=-b_0$, כלומר $0\cdot b_2=-b_0\ne0$ — \textbf{סתירה} $\Rightarrow$ חייבים $\ln$. ואכן $\frac{1}{\Gamma(m-N+1)}=0$ עבור $m<N$ גורם ל־$J_{-N}=(-1)^NJ_N$ — תלויה. הפתרון השני הוא $Y_N$, שמוגדר כגבול $\nu\to N$ של $Y_\nu=\dfrac{J_\nu\cos\nu\pi-J_{-\nu}}{\sin\nu\pi}$ ומכיל $J_N\ln x$ וגם $x^{-N}$.
+\end{itemize}
+\textbf{מסקנה שתקפה תמיד:} $y=AJ_\nu(x)+BY_\nu(x)$; \ $Y_\nu$ מתבדר ב־$x=0$ $\Rightarrow$ $B=0$ אם $x=0$ בתחום.
+
+\step{6 — $J_{1/2}$ בצורה סגורה (שימוש בגמא)} $\Gamma\big(m+\frac32\big)=\Gamma\big((m+1)+\frac12\big)=\frac{(2m+2)!}{4^{m+1}(m+1)!}\sqrt\pi$, ולכן $m!\,\Gamma(m+\frac32)=\frac{(2m+2)!\,\sqrt\pi}{4^{m+1}(m+1)}=\frac{(2m+1)!\,\sqrt\pi}{2^{2m+1}}$ (כי $(2m+2)!=(2m+2)(2m+1)!$ ו־$\frac{2m+2}{4(m+1)}=\frac12$). מציבים:
+\[ J_{1/2}(x)=\sum_{m\ge0}\frac{(-1)^m\,2^{2m+1}}{(2m+1)!\,\sqrt\pi}\cdot\frac{x^{2m+1/2}}{2^{2m+1/2}}=\sqrt{\frac{2}{\pi x}}\sum_{m\ge0}\frac{(-1)^mx^{2m+1}}{(2m+1)!}=\sqrt{\frac{2}{\pi x}}\,\sin x, \]
+ובאותו אופן $J_{-1/2}(x)=\sqrt{\frac{2}{\pi x}}\cos x$.
+\selfcheck נומרית (\en{mpmath}): $J_{1/2}(1.3)=0.674289=\sqrt{\tfrac{2}{1.3\pi}}\sin1.3$ \ok{}, $J_{-1/2}(1.3)=0.187193$ \ok{}. ליד $0$: $J_\nu\approx\frac{1}{\Gamma(\nu+1)}\big(\frac x2\big)^\nu$ — עבור $\nu=1$: $\frac x2$ \ok{}. טבלת בסל המלאה (אפסים, רקורסיות, אורתוגונליות): \tref{bessel}.
+\end{rexample}
+
+\begin{rexample}{דוגמת תרגול — לז׳נדר ליד $x=1$: מאיפה בא $Q_\ell$ ולמה זורקים אותו}
+\question הראו בעזרת המשוואה האינדיציאלית שלמשוואת לז׳נדר $(1-x^2)y''-2xy'+\lambda y=0$ יש, לכל $\lambda$, רק פתרון אחד (עד כדי קבוע) שסופי ב־$x=1$.
+\solution
+\step{1 — הזזת הנקודה לראשית} $t=1-x$. אז $\frac{\dd}{\dd x}=-\frac{\dd}{\dd t}$, $\frac{\dd^2}{\dd x^2}=\frac{\dd^2}{\dd t^2}$, $1-x^2=(1-x)(1+x)=t(2-t)$, $-2xy_x=-2(1-t)(-y_t)=2(1-t)y_t$:
+\[ t(2-t)\,y_{tt}+2(1-t)\,y_t+\lambda y=0. \]
+\step{2 — סיווג} $p=\frac{2(1-t)}{t(2-t)}$, $q=\frac{\lambda}{t(2-t)}$ $\Rightarrow$ $\tilde p(0)=\lim_{t\to0}tp=\frac{2}{2}=1$, $\tilde q(0)=\lim_{t\to0}t^2q=0$ — סינגולרית רגולרית.
+
+\step{3 — אינדיציאלית} $r(r-1)+1\cdot r+0=r^2=0$ $\Rightarrow$ $r_1=r_2=0$, \textbf{שורש כפול} — בלי תלות ב־$\lambda$.
+
+\step{4 — מסקנה} לפי המקרה השני בטבלה: $y_1=\sum a_nt^n$ (סופי ב־$t=0$, כלומר ב־$x=1$), ו־$y_2=y_1\ln t+\dots=y_1\ln(1-x)+\dots$, שמתבדר ב־$x\to1$. אותו טיעון ב־$x=-1$ (עם $t=1+x$).
+\begin{answerbox}
+\[ \boxed{\mheb{ליד}x=1:\quad y_1\ \mheb{סופי},\qquad y_2\sim\ln(1-x)\to-\infty\quad\Rightarrow\quad\mheb{זורקים את}y_2} \]
+\end{answerbox}
+עבור $\lambda=\ell(\ell+1)$ הפתרון שסופי בשני הקצוות גם יחד הוא $P_\ell$, והשני הוא $Q_\ell$: $Q_0=\frac12\ln\frac{1+x}{1-x}$, $Q_1=\frac x2\ln\frac{1+x}{1-x}-1$. \assaf בכדור מלא (הציר $\theta=0,\pi$, כלומר $x=\cos\theta=\pm1$, נמצא בתחום): ״$Q_\ell$ מתבדר לוגריתמית על הציר ולכן מקדמו אפס״ (\rref{12}).
+\selfcheck $Q_1$ נבדק ב־\en{sympy}: $(1-x^2)Q_1''-2xQ_1'+2Q_1=0$ \ok{}. $Q_0$ הוא בדיוק $\tanh^{-1}x$ מהבדיקה של \eref{52.2} \ok{}.
+\end{rexample}
+
+\textbf{מבחנים נוספים מאותו סוג.} בבחינות 2007–2025 שבידינו פרובניוס \textbf{לא הופיע כשאלה עצמאית}. השימוש שלו במבחן הוא משפט הנימוק ״זורקים את הפתרון שמתבדר״, שמופיע בתוך שאלות אחרות:
+\begin{center}\small
+\begin{tabular}{|p{0.34\linewidth}|p{0.28\linewidth}|p{0.29\linewidth}|}\hline
+\thead{היכן} & \thead{מה זורקים ולמה} & \thead{המתכון עם הפתרון המלא}\\\hline
+לפלס בכדור מלא / בחוץ & $r^{-(\ell+1)}$ בפנים, $r^\ell$ בחוץ; $Q_\ell$ על הציר & \rref{12}\\\hline
+לפלס בגליל, חום בדיסק, תוף מעגלי & $Y_n$ (ו־$K_n$) על הציר $r=0$ & \rrefs{10}, \rrefs{23}, \rrefs{30}\\\hline
+לפלס/פואסון בדיסק מלא & $\ln r$ ו־$r^{-n}$ & \rrefs{1}, \rrefs{5}\\\hline
+חום/גלים בכדור ($w=rR$) & $\frac{\cos kr}{r}$ & \rrefs{23}, \rrefs{31}\\\hline
+\end{tabular}
+\end{center}
+
+% ============================================================
+\recipe{54}{נוסחת ההתמרה הכללית למשוואות בסל ואיירי (רגילות, מותאמות $I_\nu,K_\nu$, כדוריות $j_\ell$)}
+% ============================================================
+\begin{rtrigger}
+מד״ר לינארית מסדר שני שמקדמיה \textbf{חזקות של $x$}, שאינה אוילר טהורה: מקדם $y$ מכיל חזקה ״עודפת״ אחת. דוגמאות: $y''\pm xy=0$ (איירי), $xy''+y'+y=0$, $y''+\frac1xy'+\big(k^2-\frac{\nu^2}{x^2}\big)y=0$, חלק רדיאלי של הפרדת משתנים עם $k^2r^2$: $r^2R''+rR'+(k^2r^2-n^2)R=0$ (דיסק/גליל), $r^2R''+2rR'+k^2r^2R=0$ (כדור), או אותו דבר עם \textbf{מינוס} לפני $k^2r^2$ (בסל מותאמות).
+
+אם אין איבר $k^2r^2$ בכלל ($k=0$) — זו אוילר: $r^{\pm\nu}$ (\tref{euler}), לא בסל. אם מבקשים את הטור עצמו ולא את שם הפונקציה $\Leftarrow$ \rref{53}.
+\end{rtrigger}
+
+\begin{ringredients}
+\textbf{1. נוסחת ההתמרה} ($Z_\nu$ = פתרון כללי של משוואת בסל מסדר $\nu$):
+\begin{keyformula}
+\[ x^2y''+(1-2a)\,xy'+\Big[b^2c^2x^{2c}+a^2-\nu^2c^2\Big]y=0\quad\Longrightarrow\quad y=x^{a}\Big[A\,J_\nu\big(bx^{c}\big)+B\,Y_\nu\big(bx^{c}\big)\Big] \]
+\[ x^2y''+(1-2a)\,xy'+\Big[-b^2c^2x^{2c}+a^2-\nu^2c^2\Big]y=0\quad\Longrightarrow\quad y=x^{a}\Big[A\,I_\nu\big(bx^{c}\big)+B\,K_\nu\big(bx^{c}\big)\Big] \]
+\end{keyformula}
+קריאת הפרמטרים, בסדר הזה: \hl{מקדם $xy'$ $=1-2a$} $\to a$;\quad \hl{החזקה של $x$ באיבר המשתנה $=2c$} $\to c$;\quad \hl{המקדם שלו $=\pm b^2c^2$} $\to b$ (והסימן קובע $J,Y$ או $I,K$);\quad \hl{האיבר הקבוע $=a^2-\nu^2c^2$} $\to\nu$. לוקחים $b,c,\nu\ge0$.
+
+\begin{notebox}
+\textbf{מאיפה הכלל (ארבע שורות, למי שרוצה להשתכנע).} נסמן $D=x\frac{\dd}{\dd x}$; אז $x^2y''+xy'=D^2y$, והמשוואה היא $D^2y-2aDy+[\dots]y=0$. מציבים $y=x^aw$: $D(x^aw)=x^a(D+a)w$, ולכן $D^2y-2aDy=x^a\big[(D+a)^2-2a(D+a)\big]w=x^a\big(D^2-a^2\big)w$. ה־$a^2$ מתבטל עם ה־$a^2$ שבסוגריים ונשאר $D^2w+\big(b^2c^2x^{2c}-\nu^2c^2\big)w=0$. עכשיו $t=bx^c$: $D=x\frac{\dd}{\dd x}=c\,t\frac{\dd}{\dd t}$, כלומר $D^2=c^2\big(t\frac{\dd}{\dd t}\big)^2$, ו־$b^2c^2x^{2c}=c^2t^2$. מחלקים ב־$c^2$: $\big(t\frac{\dd}{\dd t}\big)^2w+(t^2-\nu^2)w=0$, כלומר $t^2w_{tt}+tw_t+(t^2-\nu^2)w=0$ — בסל מסדר $\nu$ במשתנה $t$ $\blacksquare$
+\end{notebox}
+
+\textbf{2. ארבע הפונקציות — מי סופי איפה} (הטבלה המלאה: \tref{bessel}, אסימפטוטיקה: \tref{asym}):
+\begin{center}\small
+\begin{tabular}{|c|p{0.27\linewidth}|p{0.25\linewidth}|p{0.30\linewidth}|}\hline
+\thead{פונקציה} & \thead{$x\to0$} & \thead{$x\to\infty$} & \thead{מתי שומרים}\\\hline
+$J_\nu$ & $\frac{1}{\Gamma(\nu+1)}\big(\frac x2\big)^\nu$\ \ ($J_0\to1$) & $\sqrt{\frac{2}{\pi x}}\cos\big(x-\frac{\nu\pi}{2}-\frac\pi4\big)$ & תמיד (סופית ב־$0$)\\\hline
+$Y_\nu$ & $Y_0\approx\frac2\pi\ln\frac x2$;\ \ $Y_\nu\approx-\frac{\Gamma(\nu)}{\pi}\big(\frac2x\big)^\nu$ & $\sqrt{\frac{2}{\pi x}}\sin\big(x-\frac{\nu\pi}{2}-\frac\pi4\big)$ & רק אם $x=0$ \textbf{לא} בתחום (טבעת)\\\hline
+$I_\nu$ & $\frac{1}{\Gamma(\nu+1)}\big(\frac x2\big)^\nu$ & $\frac{e^{x}}{\sqrt{2\pi x}}$ — גדל & תחום פנימי (סופית ב־$0$)\\\hline
+$K_\nu$ & $K_0\approx-\ln\frac x2$;\ \ $K_\nu\approx\frac{\Gamma(\nu)}{2}\big(\frac2x\big)^\nu$ & $\sqrt{\frac{\pi}{2x}}\,e^{-x}$ — דועך & תחום חיצוני עד $\infty$\\\hline
+\end{tabular}
+\end{center}
+סיכום במשפט: \hl{״סופי ב־$0$?״ — $J,I$ כן; $Y,K$ לא. ״חסום ב־$\infty$?״ — $J,Y,K$ כן; $I$ לא.}
+
+\textbf{3. $\nu$ שלם או לא.} $\nu$ לא שלם: אפשר לכתוב $AJ_\nu+BJ_{-\nu}$ במקום $J_\nu,Y_\nu$ (שניהם בסיס כשר). $\nu=n$ שלם: $J_{-n}=(-1)^nJ_n$ תלויה — \textbf{חובה} $Y_n$. הכתיבה $AJ_\nu+BY_\nu$ נכונה תמיד.
+
+\textbf{4. חצי־שלם $\Rightarrow$ פונקציות אלמנטריות:}
+\[ J_{1/2}(x)=\sqrt{\tfrac{2}{\pi x}}\sin x,\quad J_{-1/2}(x)=\sqrt{\tfrac{2}{\pi x}}\cos x,\quad I_{1/2}(x)=\sqrt{\tfrac{2}{\pi x}}\sinh x,\quad K_{1/2}(x)=\sqrt{\tfrac{\pi}{2x}}\,e^{-x}. \]
+
+\textbf{5. בסל כדוריות:}
+\begin{keyformula}
+\[ x^2y''+2xy'+\big[x^2-\ell(\ell+1)\big]y=0\ \Rightarrow\ y=A\,j_\ell(x)+B\,y_\ell(x),\qquad j_\ell(x)=\sqrt{\frac{\pi}{2x}}\,J_{\ell+\frac12}(x) \]
+\[ j_0=\frac{\sin x}{x},\qquad y_0=-\frac{\cos x}{x},\qquad j_1=\frac{\sin x}{x^2}-\frac{\cos x}{x};\qquad j_\ell(x)\approx\frac{x^\ell}{(2\ell+1)!!}\ \ (x\to0). \]
+\end{keyformula}
+
+\textbf{6. המקרים שכדאי לזהות בלי חישוב:}
+\begin{center}\small
+\begin{tabular}{|p{0.40\linewidth}|p{0.50\linewidth}|}\hline
+\thead{משוואה} & \thead{פתרון כללי}\\\hline
+$x^2y''+xy'+(k^2x^2-\nu^2)y=0$ & $AJ_\nu(kx)+BY_\nu(kx)$\\\hline
+$x^2y''+xy'-(k^2x^2+\nu^2)y=0$ & $AI_\nu(kx)+BK_\nu(kx)$\\\hline
+$r^2R''+2rR'+\big(k^2r^2-\ell(\ell+1)\big)R=0$ & $Aj_\ell(kr)+By_\ell(kr)$;\ \ $\ell=0$: $\dfrac{A\sin kr+B\cos kr}{r}$\\\hline
+$r^2R''+2rR'-k^2r^2R=0$ & $\dfrac{A\sinh kr+B\,e^{-kr}}{r}$\\\hline
+$y''+xy=0$\ \ ($x>0$) & $\sqrt x\,\big[AJ_{1/3}\big(\tfrac23x^{3/2}\big)+BJ_{-1/3}\big(\tfrac23x^{3/2}\big)\big]$\\\hline
+$y''-xy=0$\ \ ($x>0$) & $\sqrt x\,\big[AI_{1/3}\big(\tfrac23x^{3/2}\big)+BK_{1/3}\big(\tfrac23x^{3/2}\big)\big]=\alpha\Ai(x)+\beta\Bi(x)$\\\hline
+\end{tabular}
+\end{center}
+\end{ringredients}
+
+\begin{ralgo}
+\begin{enumerate}
+\item \textbf{מביאים את מקדם $y''$ ל־$x^2$ בדיוק:} כופלים או מחלקים את כל המשוואה (ב־$x$, ב־$x^2$, במקדם מספרי). \why התבנית מנורמלת כך; בלי זה ארבע ההשוואות יוצאות שגויות.
+\item \textbf{בודקים שהמבנה מתאים:} מקדם $y'$ הוא \textbf{מספר} כפול $x$; מקדם $y$ הוא (מספר)$\cdot x^{\text{חזקה}}$ ועוד מספר. אם יש שתי חזקות שונות של $x$ במקדם $y$ (מלבד הקבוע), או שמקדם $y'$ אינו קבוע$\cdot x$ — התבנית לא חלה; עוברים ל\rref{53} (או מחפשים הצבה אחרת).
+\item \textbf{ארבע השוואות, בסדר קבוע:}
+\[ 1-2a=(\mheb{מקדם}xy'),\qquad 2c=(\mheb{החזקה}),\qquad b^2c^2=|\mheb{מקדם}x^{2c}|,\qquad a^2-\nu^2c^2=(\mheb{הקבוע}). \]
+\why הסדר חשוב: $b$ דורש את $c$, ו־$\nu$ דורש את $a$ ואת $c$.
+\item \textbf{כותבים את הפתרון} $y=x^a\big[AJ_\nu(bx^c)+BY_\nu(bx^c)\big]$. סימן מינוס לפני $b^2c^2x^{2c}$ $\Rightarrow$ $I_\nu,K_\nu$. אם $\nu$ חצי־שלם — מפשטים לסינוסים/אקספוננטים (חומר גלם 4); אם $\nu$ לא שלם אפשר $J_{\pm\nu}$.
+\item \textbf{בוחרים פתרון לפי התחום} (חומר גלם 2). התחום כולל את $x=0$ $\Rightarrow$ זורקים $Y_\nu$ / $K_\nu$. התחום מגיע ל־$\infty$ ונדרשת דעיכה $\Rightarrow$ זורקים $I_\nu$. טבעת/קליפה $\Rightarrow$ שומרים את שניהם. \assaf לכתוב את ההתנהגות: ״$Y_\nu(kr)\to-\infty$ כאשר $r\to0$, והפתרון חייב להיות סופי בראשית, לכן $B=0$״; ״$I_\nu(\mu r)\sim e^{\mu r}$ מתבדר באינסוף, לכן $A=0$״. \warn בודקים את ההתנהגות של \textbf{המכפלה} $x^aZ_\nu(bx^c)$, לא של $Z_\nu$ לבד (ראו \eref{54.1}ד׳).
+\item \textbf{תנאי שפה $\Rightarrow$ ערכים עצמיים} (אם זו בעיית ערכים עצמיים): $R(a)=0$ $\Rightarrow$ $J_\nu(ka)=0$ $\Rightarrow$ $k_m=\alpha_{\nu m}/a$ ($\alpha_{\nu m}$ האפס ה־$m$ של $J_\nu$); $R'(a)=0$ $\Rightarrow$ אפסי $J_\nu'$. בכדור עם $\ell=0$: $\sin ka=0$ $\Rightarrow$ $k_n=\frac{n\pi}{a}$. ההמשך (אורתוגונליות עם משקל $r$ או $r^2$, מקדמים) ב\rref{23} וב\rref{30}.
+\end{enumerate}
+\end{ralgo}
+
+\begin{rtraps}
+\warn \textbf{הארגומנט הוא $bx^c$, לא $bx$.} ב־$xy''+y'+y=0$ התשובה היא $J_0(2\sqrt x)$ ולא $J_0(x)$.
+
+\warn \textbf{$k=0$ אינו בסל.} $r^2R''+rR'-m^2R=0$ היא אוילר: $r^{\pm m}$ ($m=0$: $1,\ln r$). בהפרדת משתנים זה המוד של הערך העצמי אפס — מטפלים בו בנפרד.
+
+\warn \textbf{סימן לפני $k^2r^2$.} פלוס $\Rightarrow$ $J,Y$ (מתנדנדות, יש אפסים, יש ערכים עצמיים). מינוס $\Rightarrow$ $I,K$ (מונוטוניות, \textbf{אין} להן אפסים חיוביים — אין ערכים עצמיים מהכיוון הזה). מופיע ב־$\lap u=0$ בגליל כשה־$z$ מחזורי ($\sin\frac{n\pi z}{H}$) וב־$\lap u-\mu^2u=0$.
+
+\warn \textbf{$\nu$ לא שלם:} $J_{-\nu}$ כשר ולעיתים נוח יותר מ־$Y_\nu$ (איירי: $J_{\pm1/3}$). \textbf{$\nu$ שלם:} $J_{-n}=(-1)^nJ_n$ — חובה $Y_n$.
+
+\warn \textbf{אם יוצא $\nu^2<0$} (הקבוע גדול מ־$a^2$) — סדר מדומה; לא בחומר. בודקים שוב את הסימנים לפני שמתייאשים.
+
+\warn \textbf{איירי עם $x<0$.} הנוסחאות בחומר גלם 6 הן ל־$x>0$. ב־$y''-xy=0$ עבור $x<0$ מציבים $x=-s$ ומקבלים $y_{ss}+sy=0$ — הצד המתנדנד. $\Ai$ דועכת ב־$x\to+\infty$ ומתנדנדת ב־$x\to-\infty$.
+
+\tip \textbf{טריק הכדור:} במקום הנוסחה, $w=rR$ הופך את $r^2R''+2rR'+k^2r^2R=0$ ל־$w''+k^2w=0$ (כי $r^2R''+2rR'=r\,w''$). זה המסלול המועדף במבחן לבעיות חום/גלים בכדור (\rref{23}, \rref{31}); הנוסחה נותנת אותה תשובה ($j_0$).
+
+\tip \textbf{משקל האורתוגונליות} נקרא מהצורה הצמודה: $(rR')'-\frac{n^2}{r}R+k^2rR=0$ $\Rightarrow$ משקל $r$ (דיסק); $(r^2R')'+k^2r^2R=0$ $\Rightarrow$ משקל $r^2$ (כדור).
+
+\tip \textbf{בדיקה מהירה של התשובה:} מפתחים את הפתרון לשני איברים ליד $0$ ומציבים במשוואה המקורית (דוגמה ב\eref{54.1}א׳).
+\end{rtraps}
+
+\begin{rexample}{ארבע המרות (דוגמאות תרגול; (ג) בצורה שמופיעה בגליל/תחום חיצוני)}
+\question פתרו: (א) $xy''+y'+y=0$;\quad (ב) $xy''-y'+4x^3y=0$;\quad (ג) $r^2R''+rR'-(\mu^2r^2+4)R=0$ ב־$r>r_0$ עם $R\to0$ כאשר $r\to\infty$;\quad (ד) $x^2y''+3xy'+(x^4-3)y=0$ עם $y$ סופי ב־$x=0$.
+\solution
+\step{א} כופלים ב־$x$: $x^2y''+xy'+x\,y=0$. משווים לתבנית:
+\[ 1-2a=1\Rightarrow a=0;\qquad 2c=1\Rightarrow c=\tfrac12;\qquad b^2c^2=1\Rightarrow b^2=4,\ b=2;\qquad a^2-\nu^2c^2=0\Rightarrow\nu=0. \]
+\[ \boxed{y=A\,J_0(2\sqrt x)+B\,Y_0(2\sqrt x)} \]
+בדיקה: $J_0(t)=1-\frac{t^2}{4}+\frac{t^4}{64}$ עם $t=2\sqrt x$ נותן $y=1-x+\frac{x^2}{4}-\dots$; אז $y'=-1+\frac x2$, $y''=\frac12$, ו־$xy''+y'+y=\frac x2+\big(-1+\frac x2\big)+(1-x)+O(x^2)=0$ \ok{}.
+
+\step{ב} כופלים ב־$x$: $x^2y''-xy'+4x^4y=0$.
+\[ 1-2a=-1\Rightarrow a=1;\qquad 2c=4\Rightarrow c=2;\qquad b^2c^2=4\Rightarrow b=1;\qquad a^2-\nu^2c^2=1-4\nu^2=0\Rightarrow\nu=\tfrac12. \]
+$y=x\big[AJ_{1/2}(x^2)+BJ_{-1/2}(x^2)\big]$. חצי־שלם $\Rightarrow$ מפשטים: $xJ_{1/2}(x^2)=x\sqrt{\frac{2}{\pi x^2}}\sin x^2=\sqrt{\frac2\pi}\sin x^2$, ולכן
+\[ \boxed{y=A'\sin(x^2)+B'\cos(x^2)} \]
+בדיקה ישירה: $y=\sin x^2$, $y'=2x\cos x^2$, $y''=2\cos x^2-4x^2\sin x^2$; $xy''-y'+4x^3y=2x\cos x^2-4x^3\sin x^2-2x\cos x^2+4x^3\sin x^2=0$ \ok{}.
+
+\step{ג} מקדם $R''$ כבר $r^2$. $1-2a=1\Rightarrow a=0$; $2c=2\Rightarrow c=1$; המקדם של $r^2$ הוא $-\mu^2$: \textbf{מינוס} $\Rightarrow$ בסל מותאמות, $b=\mu$; הקבוע: $a^2-\nu^2c^2=-4\Rightarrow\nu=2$. לכן $R=AI_2(\mu r)+BK_2(\mu r)$. בחירה: $I_2(\mu r)\sim\frac{e^{\mu r}}{\sqrt{2\pi\mu r}}\to\infty$ — סותר $R\to0$ $\Rightarrow$ $A=0$. את $K_2$ (שמתבדר ב־$r=0$) מותר לשמור כי $r=0$ אינו בתחום.
+\[ \boxed{R(r)=B\,K_2(\mu r)} \]
+
+\step{ד} $1-2a=3\Rightarrow a=-1$; $2c=4\Rightarrow c=2$; $b^2c^2=1\Rightarrow b=\frac12$; $a^2-\nu^2c^2=1-4\nu^2=-3\Rightarrow\nu=1$ (שלם $\Rightarrow$ $Y_1$, לא $J_{-1}$):
+\[ y=\frac1x\Big[A\,J_1\big(\tfrac{x^2}{2}\big)+B\,Y_1\big(\tfrac{x^2}{2}\big)\Big]. \]
+סופיות ב־$0$ — בודקים את \textbf{המכפלה}: $J_1(t)\approx\frac t2$ $\Rightarrow$ $\frac1xJ_1\big(\frac{x^2}{2}\big)\approx\frac{x}{4}\to0$ \ok{} סופי. $Y_1(t)\approx-\frac{2}{\pi t}$ $\Rightarrow$ $\frac1xY_1\big(\frac{x^2}{2}\big)\approx-\frac{4}{\pi x^3}$ — מתבדר $\Rightarrow$ $B=0$.
+\[ \boxed{y=\frac{A}{x}\,J_1\Big(\frac{x^2}{2}\Big)} \]
+\begin{answerbox}
+\[ \boxed{\mheb{(א)}AJ_0(2\sqrt x)+BY_0(2\sqrt x)\quad \mheb{(ב)}A\sin x^2+B\cos x^2\quad \mheb{(ג)}BK_2(\mu r)\quad \mheb{(ד)}\tfrac Ax J_1\big(\tfrac{x^2}{2}\big)} \]
+\end{answerbox}
+\selfcheck ההתנהגות ב־(ד) ליד $0$: $\frac x4$ ו־$x^{-3}$, כלומר חזקות $1$ ו־$-3$; אוילר ״ליד $0$״: $x^2y''+3xy'-3y=0$ $\Rightarrow$ $\alpha(\alpha-1)+3\alpha-3=(\alpha-1)(\alpha+3)=0$ \ok{}. כל ארבעת הפתרונות (כולל $Y_0$, $K_2$, $Y_1$) הוצבו נומרית במשוואות ב־\en{mpmath} (נגזרות נומריות ב־$x=0.37,\ 1.1,\ 2.3$): שארית יחסית קטנה מ־$10^{-28}$ \ok{}.
+\end{rexample}
+
+\begin{rexample}{משוואת איירי בשני הסימנים — $y''+xy=0$ ו־$y''-xy=0$ (דוגמת תרגול)}
+\question כתבו את הפתרון הכללי של (א) $y''+xy=0$ ושל (ב) $y''-xy=0$ עבור $x>0$ בעזרת פונקציות בסל. ב־(ב): איזה פתרון דועך כאשר $x\to\infty$?
+\solution
+\step{1 — הבאה לתבנית} כופלים ב־$x^2$: $x^2y''\pm x^3y=0$. אין איבר $xy'$ ואין קבוע.
+\[ 1-2a=0\Rightarrow a=\tfrac12;\qquad 2c=3\Rightarrow c=\tfrac32;\qquad b^2c^2=b^2\cdot\tfrac94=1\Rightarrow b=\tfrac23;\qquad a^2-\nu^2c^2=\tfrac14-\tfrac94\nu^2=0\Rightarrow\nu=\tfrac13. \]
+נסמן $\zeta=\frac23x^{3/2}$.
+
+\step{2 — (א), סימן פלוס} $J,Y$; $\nu=\frac13$ לא שלם, לכן אפשר $J_{\pm1/3}$:
+\[ \boxed{y=\sqrt x\,\Big[A\,J_{1/3}(\zeta)+B\,J_{-1/3}(\zeta)\Big],\qquad\zeta=\tfrac23x^{3/2}} \]
+שני הפתרונות מתנדנדים: עבור $x$ גדול $y\sim x^{-1/4}\cos\big(\zeta+\mheb{פאזה}\big)$ (כי $\sqrt x\cdot\sqrt{\frac{2}{\pi\zeta}}\propto x^{1/2-3/4}$).
+
+\step{3 — (ב), סימן מינוס} $I,K$:
+\[ \boxed{y=\sqrt x\,\Big[A\,I_{1/3}(\zeta)+B\,K_{1/3}(\zeta)\Big]} \]
+$I_{1/3}(\zeta)\sim e^{\zeta}$ גדל, $K_{1/3}(\zeta)\sim e^{-\zeta}$ דועך. הפתרון הדועך הוא (עד כדי קבוע) פונקציית איירי:
+\[ \Ai(x)=\frac1\pi\sqrt{\frac x3}\,K_{1/3}(\zeta)\ \sim\ \frac{e^{-\frac23x^{3/2}}}{2\sqrt\pi\,x^{1/4}},\qquad \Bi(x)=\sqrt{\frac x3}\,\Big[I_{1/3}(\zeta)+I_{-1/3}(\zeta)\Big]. \]
+דרישת דעיכה באינסוף $\Rightarrow$ $A=0$, $y=C\Ai(x)$.
+
+\step{4 — הקשר בין (א) ל־(ב)} (א) היא (ב) עם $x\to-x$: אם $y(x)$ פותר $y''-xy=0$ אז $u(x)=y(-x)$ פותר $u''+xu=0$. לכן פתרונות (א) הם $\Ai(-x),\Bi(-x)$:
+\[ \Ai(-x)=\frac{\sqrt x}{3}\Big[J_{1/3}(\zeta)+J_{-1/3}(\zeta)\Big],\qquad \Bi(-x)=\sqrt{\frac x3}\,\Big[J_{-1/3}(\zeta)-J_{1/3}(\zeta)\Big]\qquad(x>0). \]
+\begin{answerbox}
+\[ \boxed{y''+xy=0:\ \ \sqrt x\big[AJ_{1/3}(\zeta)+BJ_{-1/3}(\zeta)\big];\qquad y''-xy=0:\ \ \sqrt x\big[AI_{1/3}(\zeta)+BK_{1/3}(\zeta)\big];\qquad\zeta=\tfrac23x^{3/2}} \]
+\end{answerbox}
+\selfcheck הארגומנט $\zeta=\frac23x^{3/2}=\int_0^x\sqrt s\dd s$ — הגיוני: ליד $x$ גדול $y''=\mp xy$ הוא ״אוסצילטור עם תדר מקומי $\sqrt x$״, והפאזה היא האינטגרל שלו. נומרית (\en{mpmath}, $x=1.3$): $\frac1\pi\sqrt{\frac x3}K_{1/3}(\zeta)=0.0934747=\Ai(1.3)$ \ok{}; $\frac{\sqrt x}{3}[J_{1/3}+J_{-1/3}]=0.512272=\Ai(-1.3)$ \ok{}; $\Bi(1.3)=1.552284$ \ok{}. הפתרון של (ב) כטור חזקות: \eref{52.3} — אותה פונקציה בשתי כתיבות.
+\end{rexample}
+
+\begin{rexample}{המשוואה הרדיאלית בכדור $\Rightarrow$ $j_0=\frac{\sin x}{x}$, $j_\ell$ (הבסיס ל־\en{2016A-Q4}, \en{2020B-Q1}, \en{2022A-Q4})}
+\question (א) פתרו $r^2R''+2rR'+k^2r^2R=0$ בכדור $0\le r\le a$ עם $R(0)$ סופי ו־$R(a)=0$. (ב) מהו הפתרון הסופי בראשית של $r^2R''+2rR'+\big[k^2r^2-\ell(\ell+1)\big]R=0$? (ג) מה משתנה אם הסימן של $k^2r^2$ שלילי והתחום הוא $r>a$ עם $R\to0$ באינסוף?
+\solution המשוואה ב־(א) מתקבלת מהפרדת משתנים ב־$u_t=D\lap u$ או $u_{tt}=c^2\lap u$ עם סימטריה כדורית: $\lap R=R''+\frac2rR'=-k^2R$, כפול $r^2$.
+
+\step{א–1: התאמה} $1-2a=2\Rightarrow a=-\frac12$; $2c=2\Rightarrow c=1$; $b^2c^2=k^2\Rightarrow b=k$; $a^2-\nu^2c^2=\frac14-\nu^2=0\Rightarrow\nu=\frac12$.
+\[ R=r^{-1/2}\Big[A\,J_{1/2}(kr)+B\,J_{-1/2}(kr)\Big]=r^{-1/2}\sqrt{\frac{2}{\pi kr}}\,\Big[A\sin kr+B\cos kr\Big]=\frac{A'\sin kr+B'\cos kr}{r}. \]
+\step{א–2: סופיות בראשית} $\frac{\sin kr}{r}\to k$ — סופי. $\frac{\cos kr}{r}\to\infty$ $\Rightarrow$ $B'=0$. \assaf ״$\frac{\cos kr}{r}$ מתבדר ב־$r=0$, שנמצא בתחום, לכן $B'=0$״.
+
+\step{א–3: תנאי השפה} $R(a)=\frac{A'\sin ka}{a}=0$ $\Rightarrow$ $\sin ka=0$ $\Rightarrow$ $k_n=\frac{n\pi}{a}$, $n=1,2,\dots$ ($n=0$ נותן $R\equiv0$).
+\[ \boxed{R_n(r)=\frac{\sin(n\pi r/a)}{r}=\frac{n\pi}{a}\,j_0\Big(\frac{n\pi r}{a}\Big),\qquad k_n=\frac{n\pi}{a}} \]
+\step{א–4: אותו דבר בטריק $w=rR$} $R=\frac wr$: $R'=\frac{w'}{r}-\frac{w}{r^2}$, $R''=\frac{w''}{r}-\frac{2w'}{r^2}+\frac{2w}{r^3}$. אז $r^2R''+2rR'=rw''-2w'+\frac{2w}{r}+2w'-\frac{2w}{r}=rw''$, והמשוואה היא $r(w''+k^2w)=0$ $\Rightarrow$ $w=A\sin kr+B\cos kr$ \ok{}. סופיות $R$ ב־$0$ $\Leftrightarrow$ $w(0)=0$.
+
+\step{ב} רק הקבוע משתנה: $\frac14-\nu^2=-\ell(\ell+1)$ $\Rightarrow$ $\nu^2=\ell^2+\ell+\frac14=\big(\ell+\frac12\big)^2$ $\Rightarrow$ $\nu=\ell+\frac12$. לכן $R=r^{-1/2}\big[AJ_{\ell+1/2}(kr)+BY_{\ell+1/2}(kr)\big]$; החלק הראשון הוא (עד קבוע) $j_\ell(kr)\approx\frac{(kr)^\ell}{(2\ell+1)!!}$ — סופי; השני מתנהג כמו $r^{-(\ell+1)}$ — נזרק.
+\[ \boxed{R(r)=A\,j_\ell(kr),\qquad j_\ell(x)=\sqrt{\tfrac{\pi}{2x}}J_{\ell+\frac12}(x),\qquad j_1(x)=\frac{\sin x}{x^2}-\frac{\cos x}{x}} \]
+\step{ג} $r^2R''+2rR'-k^2r^2R=0$: אותם $a=-\frac12$, $c=1$, $b=k$, $\nu=\frac12$, אבל מינוס $\Rightarrow$ $R=r^{-1/2}\big[AI_{1/2}(kr)+BK_{1/2}(kr)\big]=\frac{A'\sinh kr+B'e^{-kr}}{r}$. דעיכה באינסוף $\Rightarrow$ $A'=0$:
+\[ \boxed{R(r)=B'\,\frac{e^{-kr}}{r}} \]
+\begin{answerbox}
+\[ \boxed{\mheb{(א)}R_n=\frac{\sin(n\pi r/a)}{r},\ k_n=\frac{n\pi}{a}\qquad \mheb{(ב)}R=Aj_\ell(kr)\qquad \mheb{(ג)}R=B'\frac{e^{-kr}}{r}} \]
+\end{answerbox}
+\selfcheck נומרית (\en{mpmath}): $\sqrt{\frac{\pi}{2x}}J_{1/2}(x)$ ב־$x=1.3$ שווה $0.741199=\frac{\sin1.3}{1.3}$ \ok{}; $\sqrt{\frac{\pi}{2x}}J_{3/2}(1.3)=0.364384=\frac{\sin x}{x^2}-\frac{\cos x}{x}$ \ok{}; $j_0,j_1,j_2(kr)$ הוצבו במשוואה (ב) עם $k=1.7$ — שארית $<10^{-29}$ \ok{}; $\frac{\sinh kr}{r}$ במשוואה (ג) \ok{}. בדיקת ידיים ל־(ג): $w=rR=e^{-kr}$ מקיים $w''-k^2w=0$ \ok{}. הפתרונות המלאים של שאלות המבחן (חום בכדור עם תנאי התחלה, מקדמים עם משקל $r^2$): \rref{23}.
+\end{rexample}
+
+\textbf{מבחנים נוספים מאותו סוג.} בסל גלילי (תוף/גליל) לא הופיע כשאלה בבחינות 2007–2025 שבידינו — רק בתרגול 10; הגרסה הכדורית ($w=rR$, $j_0$) הופיעה כמה פעמים. הפתרונות המלאים נמצאים במתכוני המד״ח:
+\begin{center}\small
+\begin{tabular}{|p{0.25\linewidth}|p{0.40\linewidth}|p{0.26\linewidth}|}\hline
+\thead{שאלה} & \thead{המשוואה הרדיאלית ומה נבחר} & \thead{הפתרון המלא}\\\hline
+\en{2016A-Q4}, \en{2022A-Q4} & חום בכדור מלא: $\frac{\sin(n\pi r/a)}{r}$ (\eref{54.3}א׳) & \rref{23}\\\hline
+\en{2020B-Q1} & חום בקליפה $R_{in}<r<R_{out}$: $r=0$ לא בתחום — שומרים גם $\frac{\cos kr}{r}$ & \rref{23}\\\hline
+\en{2019B-Q4} & חצי כדור — שיקוף לכדור מלא, אותו $j_0$ & \rref{23}\\\hline
+תרגול 10 & תוף מעגלי: $r^2R''+rR'+(k^2r^2-n^2)R=0$ $\Rightarrow$ $J_n(kr)$, $k_{nm}=\alpha_{nm}/a$ & \rref{30}\\\hline
+לפלס בגליל & $J_m(k\rho)$ עם $\sinh,\cosh$ ב־$z$, או $I_m\big(\frac{n\pi\rho}{H}\big)$ עם $\sin\frac{n\pi z}{H}$ & \rref{10}\\\hline
+\end{tabular}
+\end{center}

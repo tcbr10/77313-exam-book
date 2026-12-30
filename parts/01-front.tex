@@ -1,0 +1,333 @@
+% ===================== שכבה 1: זיהוי מהיר =====================
+\providecommand{\tnode}[1]{\RL{#1}}
+\providecommand{\tgo}[1]{\hyperref[rec:#1]{\colorbox{accent}{\color{white}\bfseries\scriptsize #1}}\,\RL{\scriptsize\color{muted}עמ׳ \pageref{rec:#1}}}
+\providecommand{\mrow}[2]{\hyperref[rec:#1]{\textbf{#1}} & #2 & \pageref{rec:#1}\\\hline}
+\tikzset{
+  dtree/.style={every node/.style={font=\footnotesize,align=center},
+     edge from parent/.style={draw=accent,-{Latex[length=1.6mm]}},
+     level distance=12mm},
+  tq/.style={draw=accent,fill=accentsoft,rounded corners=2pt,inner sep=2.5pt},
+  ta/.style={draw=algbd,fill=white,rounded corners=2pt,inner sep=2.5pt}}
+\markboth{זיהוי מהיר}{}
+\thispagestyle{plain}
+
+\begin{tcolorbox}[enhanced,colback=accent,colframe=accent,arc=3pt,boxrule=0pt,left=8pt,right=8pt,top=5pt,bottom=5pt,after skip=4pt]
+{\color{white}{\LARGE\bfseries ספר המבחן הסופי — משוואות של פיזיקה מתמטית 77313}\\[2pt]
+{\normalsize 55 מתכונים בפורמט אחיד · מותאם לסגנון פרופ׳ מיכאל אסף (וגם מאירסון) · כל מבחני 2007–2025}}
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced,colback=accentsoft,colframe=accentsoft,arc=2pt,boxrule=0pt,left=6pt,right=6pt,top=3pt,bottom=3pt,after skip=4pt]
+\small\textbf{איך עובדים במבחן (10 שניות למתכון):}
+(1) בטבלה למטה מוצאים את השורה שמתארת את השאלה ← מספר מתכון ועמוד.
+(2) במתכון: \textbf{(א)} מוודאים זיהוי ← \textbf{(ב)} נוסחאות ← \textbf{(ג)} צעדים ← \textbf{(ד)} מלכודות ← \textbf{(ה)} דוגמה דומה.
+(3) נתקעים באינטגרל, זהות או ניחוש? ארגז הכלים (עמ׳~\pageref{tool:conv} והלאה). דף נוסחאות בעמוד אחד: עמ׳~\pageref{front:sheet}.
+\end{tcolorbox}
+
+\subsection*{מפת הזיהוי — מה רואים בשאלה ← לאיזה מתכון קופצים}
+\vspace{-2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.08}
+\begin{minipage}[t]{0.495\linewidth}
+\begin{tabular}{|c|p{0.76\linewidth}|c|}\hline
+\thead{מס׳} & \thead{מה רואים בשאלה} & \thead{עמ׳}\\\hline
+\multicolumn{3}{|c|}{\cellcolor{accentsoft}\textbf{א׳ — לפלס / פואסון} ($\lap u=0$, $\lap u=S$, בלי זמן)}\\\hline
+\mrow{1}{גזרה או עיגול מלא; הקרניים באפס, נתון על הקשת}
+\mrow{2}{טבעת / גזרת טבעת / מחוץ לעיגול}
+\mrow{3}{גזרה עם נתון על הקרניים, או אפס בשתי הקשתות ($\ln r$)}
+\mrow{4}{פואסון קוטבי; ״הדרכה: $f(r)\sin\theta+g(\theta)$״}
+\mrow{5}{פואסון בעיגול מלא: מקור $-Axy$, קבוע, $r^p$}
+\mrow{6}{מלבן / רצועה חצי־אינסופית, נתונים על הצלעות}
+\mrow{7}{מלבן עם נוימן או קבועים; ״מה קורה כש־$a=1$?״}
+\mrow{8}{פואסון במלבן $\lap u=S(x,y)$}
+\mrow{9}{תיבה תלת־ממדית / מנסרה}
+\mrow{10}{גליל סופי (בסל $J_m$, $I_m$)}
+\mrow{11}{חצי מישור / רבע מישור (פורייה, דמויות)}
+\mrow{12}{כדור, מחוץ לכדור, קליפה — תלות ב־$\theta$ בלבד; $r\gg R$}
+\mrow{13}{כדור עם תלות ב־$\varphi$ ($u=x+y$, $xy$): $Y_\ell^m$}
+\mrow{14}{״האם הפתרון יחיד?״; נוימן בכל השפה (תאימות)}
+\multicolumn{3}{|c|}{\cellcolor{accentsoft}\textbf{ב׳ — חום / דיפוזיה} ($u_t$ — נגזרת זמן ראשונה)}\\\hline
+\mrow{15}{קטע סופי, הכול הומוגני (\en{D/N}/מעורב)}
+\mrow{16}{מקור קבוע בזמן או ת״ש קבועים $\neq0$: מצב עמיד}
+\mrow{17}{מבודד (נוימן בכל השפה) + מקור $q$: אין מצב עמיד, $qt$}
+\mrow{18}{מקור $S(x,t)$ או ת״ש תלויי זמן (דוהמל)}
+\mrow{19}{$u_t=Du_{xx}+\alpha u$ על $[-L,L]$; ״$L<\pi/2$״, $t\gg1$}
+\mrow{20}{$u_t=Du_{xx}-\alpha u$ (בליעה/דעיכה)}
+\mrow{21}{מקור $e^{-\Gamma t}$, $\cos(kx-\omega t)$; סחיפה $vu_x$}
+\mrow{22}{ישר אינסופי / חצי ישר (גאוסיאן, \en{erf})}
+\mrow{23}{חום במלבן, בעיגול או בכדור}
+\mrow{24}{״מצאו ע״ע ופ״ע״, צורה צמודה לעצמה, רובין}
+\multicolumn{3}{|c|}{\cellcolor{accentsoft}\textbf{ג׳ — גלים} ($u_{tt}$ — נגזרת זמן שנייה)}\\\hline
+\mrow{25}{מיתר אינסופי / חצי־אינסופי (דלמבר)}
+\mrow{26}{מיתר סופי; כוח קבוע או ת״ש קבועים (הזזה סטטית)}
+\mrow{27}{מיתר מרוסן $2\alpha u_t$; אילוץ $\cos\omega t$ (פאזורים)}
+\mrow{28}{מקור תלוי זמן על מיתר סופי; תהודה}
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.495\linewidth}
+\begin{tabular}{|c|p{0.76\linewidth}|c|}\hline
+\thead{מס׳} & \thead{מה רואים בשאלה} & \thead{עמ׳}\\\hline
+\mrow{29}{ממברנה מלבנית $u(x,y,t)$}
+\mrow{30}{תוף עגול / גליל (בסל $J_n$)}
+\mrow{31}{גלים כדוריים בתלת־ממד ($w=ru$)}
+\mrow{55}{אנרגיית המיתר $E(t)$, שימור / דעיכה}
+\multicolumn{3}{|c|}{\cellcolor{accentsoft}\textbf{ד׳ — וריאציות} (פונקציונל $I[y]=\int F$)}\\\hline
+\mrow{32}{אקסטרמל של $\int F(x,y,y')\dd x$; איבר משונה $y^2y'$}
+\mrow{33}{עם אילוץ $\int G\dd x=\mathrm{const}$}
+\mrow{34}{קצה חופשי / תנאי אחד בלבד / כמה פונקציות}
+\mrow{35}{$y''$ בתוך הפונקציונל}
+\mrow{36}{אינטגרל כפול על $u(x,y)$ ← מד״ח + סיווג + פתרון}
+\mrow{37}{הערכת ערך עצמי, מנת ריילי, פונקציית ניסיון}
+\multicolumn{3}{|c|}{\cellcolor{accentsoft}\textbf{ה׳ — פונקציות גרין}}\\\hline
+\mrow{38}{גרין בקטע סופי משני פתרונות (״השיטה השנייה״)}
+\mrow{39}{גרין לאופרטור אוילר / תחום אינסופי}
+\mrow{40}{גרין בטור פ״ע (״השיטה הראשונה״); מתי אין פתרון}
+\mrow{41}{גרין למד״ח, שיטת הדמויות}
+\multicolumn{3}{|c|}{\cellcolor{accentsoft}\textbf{ו׳ — משוואות אינטגרליות} (הנעלם בתוך אינטגרל)}\\\hline
+\mrow{42}{$f=g+\lambda\int_a^bKf$; ״טור נוימן״, $\lambda\ll1$}
+\mrow{43}{$f=\lambda\int_a^bKf$ בלי איבר חופשי: ערכים עצמיים}
+\mrow{44}{גבול עליון $x$ (וולטרה), גרעין $(x/y)^n$}
+\mrow{45}{$\int_{-\infty}^{\infty}K(x-y)f(y)\dd y$ (פורייה)}
+\mrow{46}{$\int_0^xK(x-t)f(t)\dd t$, משוואת אבל (לפלס)}
+\multicolumn{3}{|c|}{\cellcolor{accentsoft}\textbf{ז׳ — קואורדינטות, סיווג, סדר ראשון, דלתא}}\\\hline
+\mrow{47}{קואורדינטות עקומות: $h_i$, לפלסיאן}
+\mrow{48}{״סווגו״ / ״הביאו לצורה קנונית״ / ״פתרון כללי״}
+\mrow{49}{מד״ח מסדר ראשון ליניארית $au_x+bu_y+cu=f$}
+\mrow{50}{סדר ראשון קוואזי־ליניארית $u_t+uu_x=0$, זמן שבירה}
+\mrow{51}{$\delta(g(x))$, נגזרת של פונקציה עם קפיצה}
+\multicolumn{3}{|c|}{\cellcolor{accentsoft}\textbf{ח׳ — טורים ופונקציות מיוחדות}}\\\hline
+\mrow{52}{״פתרו בטור חזקות״ (הרמיט, לז׳נדר)}
+\mrow{53}{פרובניוס: $x^2y''$, $xy''$ — נקודה סינגולרית}
+\mrow{54}{משוואה שמתמירה לבסל / איירי}
+\end{tabular}
+\end{minipage}}
+
+\clearpage
+% ---------------------------------------------------------------
+\subsection*{עצי החלטה}
+\vspace{-3pt}
+\textbf{חום} $u_t=Du_{xx}+\dots$ \quad (אם יש איבר $\pm\alpha u$ או $vu_x$ — קודם מתכונים \rrefs{19}–\rrefs{21})
+\begin{center}
+\begin{tikzpicture}[dtree,grow'=down,
+  level 1/.style={sibling distance=45mm},level 2/.style={sibling distance=30mm}]
+\node[tq]{\tnode{מה התחום?}}
+  child{node[ta,text width=28mm]{\tnode{ישר / חצי ישר}\\ \tgo{22}}}
+  child{node[tq,text width=30mm]{\tnode{קטע סופי: מה לא הומוגני?}}
+     child{node[ta,text width=25mm]{\tnode{כלום}\\ \tgo{15}}}
+     child{node[tq,text width=27mm]{\tnode{מקור / ת״ש קבועים בזמן}}
+        child{node[ta,text width=27mm]{\tnode{יש קצה דיריכלה}\\ \tgo{16}}}
+        child{node[ta,text width=27mm]{\tnode{נוימן בכל השפה}\\ \tgo{17}}}}
+     child{node[ta,text width=25mm]{\tnode{תלוי בזמן}\\ \tgo{18}}}}
+  child{node[ta,text width=28mm]{\tnode{מלבן / עיגול / כדור}\\ \tgo{23}}};
+\end{tikzpicture}
+\end{center}
+
+\textbf{גלים} $u_{tt}=c^2u_{xx}+\dots$
+\begin{center}
+\begin{tikzpicture}[dtree,grow'=down,
+  level 1/.style={sibling distance=36mm},level 2/.style={sibling distance=31mm}]
+\node[tq]{\tnode{יש איבר ריסון $2\alpha u_t$?}}
+  child{node[ta,text width=22mm]{\tnode{כן}\\ \tgo{27}}}
+  child{node[tq,text width=24mm]{\tnode{לא: מה התחום?}}
+     child{node[ta,text width=26mm]{\tnode{אינסופי / חצי}\\ \tgo{25}}}
+     child{node[tq,text width=27mm]{\tnode{מיתר סופי}}
+        child{node[ta,text width=28mm]{\tnode{הומוגני, או כוח/ת״ש קבועים}\\ \tgo{26}}}
+        child{node[ta,text width=28mm]{\tnode{מקור תלוי זמן, תהודה}\\ \tgo{28}}}}
+     child{node[ta,text width=30mm]{\tnode{ממברנה} \tgo{29}\\ \tnode{תוף} \tgo{30}\\ \tnode{כדורי} \tgo{31}}}}
+  child{node[ta,text width=22mm]{\tnode{אנרגיה $E(t)$}\\ \tgo{55}}};
+\end{tikzpicture}
+\end{center}
+
+\textbf{לפלס / פואסון} (שאלה 1 אצל אסף — תמיד). כדור: \goto{12}, עם $\varphi$: \goto{13}. יחידות / תאימות: \goto{14}
+\begin{center}
+\begin{tikzpicture}[dtree,grow'=down,
+  level 1/.style={sibling distance=84mm},level 2/.style={sibling distance=20.5mm}]
+\node[tq]{\tnode{מה הגאומטריה?}}
+  child{node[tq,text width=26mm]{\tnode{קוטבי ($r,\theta$)}}
+     child{node[ta,text width=17.5mm]{\tnode{גזרה/עיגול}\\ \tgo{1}}}
+     child{node[ta,text width=17.5mm]{\tnode{טבעת/חוץ}\\ \tgo{2}}}
+     child{node[ta,text width=17.5mm]{\tnode{נתון על קרניים}\\ \tgo{3}}}
+     child{node[ta,text width=17.5mm]{\tnode{יש מקור}\\ \tgo{4}\\ \tgo{5}}}}
+  child{node[tq,text width=26mm]{\tnode{קרטזי / גליל}}
+     child{node[ta,text width=17.5mm]{\tnode{מלבן/רצועה}\\ \tgo{6}\\ \tgo{7}}}
+     child{node[ta,text width=17.5mm]{\tnode{מלבן + מקור}\\ \tgo{8}}}
+     child{node[ta,text width=17.5mm]{\tnode{חצי מישור}\\ \tgo{11}}}
+     child{node[ta,text width=17.5mm]{\tnode{תיבה} \tgo{9}\\ \tnode{גליל} \tgo{10}}}};
+\end{tikzpicture}
+\end{center}
+
+\textbf{וריאציות} $I[y]=\int F$ (ימין) \quad ו\textbf{משוואות אינטגרליות} (שמאל)
+\begin{center}
+\begin{tikzpicture}[dtree,grow'=down]
+\begin{scope}[xshift=46mm,level 1/.style={sibling distance=29mm},level 2/.style={sibling distance=29mm}]
+\node[tq]{\tnode{וריאציות: מה מיוחד?}}
+  child{node[ta,text width=25mm]{\tnode{שני קצוות נתונים}\\ \tgo{32}}
+     child{node[ta,text width=25mm]{\tnode{קצה חופשי / $y,z$}\\ \tgo{34}}}
+     child{node[ta,text width=25mm]{\tnode{$y''$ בפנים}\\ \tgo{35}}}}
+  child{node[ta,text width=25mm]{\tnode{אילוץ $\int G=c$}\\ \tgo{33}}
+     child[missing]{}
+     child{node[ta,text width=25mm]{\tnode{ריילי / ע״ע}\\ \tgo{37}}}}
+  child{node[ta,text width=25mm]{\tnode{$\iint$ על $u(x,y)$}\\ \tgo{36}}};
+\end{scope}
+\begin{scope}[xshift=-48mm,level 1/.style={sibling distance=42mm},level 2/.style={sibling distance=21mm}]
+\node[tq]{\tnode{אינטגרלית: גבולות?}}
+  child{node[tq,text width=24mm]{\tnode{קבועים $a,b$}}
+     child{node[ta,text width=18.5mm]{\tnode{יש $g$ / נוימן}\\ \tgo{42}}}
+     child{node[ta,text width=18.5mm]{\tnode{אין $g$: ע״ע}\\ \tgo{43}}}}
+  child{node[tq,text width=24mm]{\tnode{עליון $x$ / אינסוף}}
+     child{node[ta,text width=18.5mm]{\tnode{$(x/y)^n$}\\ \tgo{44}}}
+     child{node[ta,text width=18.5mm]{\tnode{$K(x-t)$}\\ \tgo{45}\\ \tgo{46}}}};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+% ---------------------------------------------------------------
+\subsection*{טבלת אותות בזק — ״אם רואים X, חושבים Y״}
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.30\linewidth}|>{\raggedright\arraybackslash}p{0.50\linewidth}|>{\raggedright\arraybackslash}p{0.12\linewidth}|}\hline
+\thead{מה רואים בשאלה} & \thead{מה זה אומר / מה עושים} & \thead{מתכון}\\\hline\endhead
+דיריכלה בקצה אחד ונוימן בשני & ״רבע גל״: $\sin\frac{(n+\frac12)\pi x}{L}$ (\en{D--N}) או $\cos\frac{(n+\frac12)\pi x}{L}$ (\en{N--D}), $n\ge0$. לזהות אינדקס: $\sin\frac{5\pi x}{2L}\Rightarrow n=2$ & \rrefs{15}, \rrefs{26}\\\hline
+נוימן בשני הקצוות & יש מוד $n=0$ ($X_0=1$). בחום: הממוצע נשמר. בגלים: $a_0+b_0t$. עם מקור: כנראה אין מצב עמיד & \rrefs{15}, \rrefs{17}\\\hline
+הנתון הוא בדיוק $\sin\frac{n\pi x}{L}$ (או סכום של שניים) & ״מוד יחיד״: לא מחשבים אינטגרלים, משווים מקדמים. נשאר איבר אחד או שניים בטור & כל מתכון\\\hline
+$u(x,0)$ ״מסובך״ (פרבולה עם קבועים, $\ln$) & כמעט תמיד שווה למצב העמיד $w(x)$ או $w+\mathrm{const}$. מחשבים קודם את $w$ ומחסרים & \rrefs{16}, \rrefs{26}\\\hline
+״האם קיים פתרון סטציונרי?״ & בודקים מאזן: מקור כולל + שטפים בשפה $=0$? נוימן בכל השפה ו־$q\neq0$ ← אין, מופיע $qt$ & \rrefs{17}\\\hline
+״$\omega$ אינו מספר שלם״ & הנחה ששוללת תהודה: המכנה $\omega^2-n^2$ לא מתאפס & \rrefs{38}, \rrefs{40}\\\hline
+״$\alpha<\pi c/L$״ & כל המודים בריסון תת־קריטי: $e^{-\alpha t}(\cos\beta_nt,\sin\beta_nt)$ & \rrefs{27}\\\hline
+״$L<\pi/2$״, ״מה קורה ב־$t\gg1$״ & בודקים סימן קצב הגידול של כל מוד; שורד המוד האיטי/הצומח ביותר & \rrefs{19}\\\hline
+״הדרכה: חפשו $u_p=f(r)\sin\theta+g(\theta)$״ & מציבים במשוואה ובת״ש; מד״ר נפרדת ל־$f$ ול־$g$ & \rrefs{4}\\\hline
+״חפשו פתרון מהצורה $y=x^\alpha$״ & משוואת אוילר: $a\alpha(\alpha-1)+b\alpha+c=0$ & \rrefs{39}\\\hline
+זווית גזרה $\alpha$ ($60^\circ,90^\circ,180^\circ$) & $\sin\frac{n\pi\theta}{\alpha}$ וחזקות $r^{\pm n\pi/\alpha}$; ב־$90^\circ$: $\sin2n\theta$, $r^{\pm2n}$ & \rrefs{1}, \rrefs{2}\\\hline
+״האיבר המוביל ב־$r\gg R$״, ״משמעות פיזיקלית״ & ה־$\ell$ הקטן ביותר שמקדמו $\neq0$: מונופול ($\ell=0$), דיפול ($1$), קוודרופול ($2$) & \rrefs{12}\\\hline
+״מה הפתרון עבור $a=1$?״ במלבן & סופרפוזיציה + יחידות: $u\equiv\mathrm{const}$ מקיים הכול & \rrefs{7}\\\hline
+איבר $y^2y'$ או $yy'$ בפונקציונל & נגזרת שלמה: לא תורם למשוואת אוילר–לגראנז׳ & \rrefs{32}\\\hline
+״מינימום״ עם אילוץ ריבועי & משפחת פ״ע; בודקים עם זהות הערך $I[y_n]=\Lambda_nc$ מי מינימום ומי מקסימום & \rrefs{33}\\\hline
+״פתרו בשתי שיטות״ / ״הראו שמתלכד״ & גרין: טור מול רונסקיאן. אינטגרלית: נוימן מול טיילור של המדויק & \rrefs{40}, \rrefs{42}\\\hline
+גבול עליון $x$ באינטגרל & וולטרה: גוזרים ומקבלים מד״ר; $(x/y)^n\Rightarrow x^ne^x$ & \rrefs{44}\\\hline
+נשארו $u_\xi,u_\eta$ אחרי צורה קנונית & $u=e^{\lambda\xi+\mu\eta}v$ ← הלמהולץ מותאמת (יוקאווה) / קליין–גורדון & \rrefs{48}\\\hline
+פנים של עיגול/כדור & זורקים $r^{-n}$, $\ln r$, $r^{-\ell-1}$, $Y_\nu$, $K_\nu$ (מתפוצצים ב־$0$) & \rrefs{1}, \rrefs{12}\\\hline
+חוץ של עיגול/כדור, ״סופי באינסוף״ & זורקים $r^{n}$ ו־$r^\ell$; בעיגול נשאר קבוע (ו־$\ln r$ רק אם מותר) & \rrefs{2}, \rrefs{12}\\\hline
+\end{longtable}}
+
+\begin{tcolorbox}[enhanced,colback=accentsoft,colframe=accent,boxrule=0.5pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt]
+\small\textbf{פרופיל המבחן של אסף (6 מבחנים, 2023–2025):}
+לפלס/פואסון בתחום חסום — \textbf{6/6} (תמיד שאלה 1) · דיפוזיה עם מקור/ת״ש לא הומוגניים — \textbf{6/6} · וריאציות — \textbf{6/6} · מיתר/ממברנה עם כוח — \textbf{5/6} · גרין למד״ר — \textbf{5/6} · משוואה אינטגרלית — \textbf{4/6} · צורה קנונית — \textbf{3/6}.
+בכל טופס כתוב: ״להקפיד על ממדים ויחידות״. \textbf{חובה לכתוב נימוקים:} למה קבוע הפרדה, למה סימן הקבוע, שהמערכת העצמית שלמה ואורתוגונלית, ובדיקת ת״ש ו־$t=0$ בסוף.
+\end{tcolorbox}
+
+\textbf{מד״ר וגרין:} ״מצאו פונקציית גרין״ בקטע סופי ← \goto{38} · אופרטור עם $x^2y''$ או תחום אינסופי ← \goto{39} · ״בפריסה לפונקציות עצמיות״ / ״לאילו ערכים אין פתרון?״ ← \goto{40} · גרין למד״ח ← \goto{41} · ״בטור חזקות״ ← \goto{52}, \goto{53} · נראה כמו בסל ← \goto{54}.
+
+\textbf{מד״ח בלי ״לפתור עד הסוף״:} ״סווגו / צורה קנונית / פתרון כללי״ ← \goto{48} · רק נגזרות ראשונות ← \goto{49}, \goto{50}.
+
+\clearpage
+% ---------------------------------------------------------------
+\phantomsection\label{front:sheet}
+\providecommand{\shbox}[2]{\begin{tcolorbox}[enhanced,colback=algbg,colframe=algbd,boxrule=0.3pt,arc=1.5pt,left=3pt,right=3pt,top=1.5pt,bottom=1.5pt,before skip=2.5pt,after skip=2.5pt]{\bfseries\color{accent}#1}\par\vspace{1pt}#2\end{tcolorbox}}
+\providecommand{\fl}[1]{\par\noindent$#1$}
+\subsection*{דף נוסחאות מקוצר — עמוד אחד לשליפה מיידית}
+\vspace{-3pt}
+{\footnotesize\setlength{\parskip}{1.2pt}\renewcommand{\arraystretch}{1.12}\relpenalty=10000 \binoppenalty=10000
+\begin{minipage}[t]{0.495\linewidth}
+\shbox{בעיות עצמיות $X''+\lambda X=0$ על $[0,L]$}{%
+\begin{tabular}{|c|c|c|c|}\hline
+ת״ש & $X_n$ & $\sqrt{\lambda_n}$ & $n$\\\hline
+\en{D--D} & $\sin\frac{n\pi x}{L}$ & $\frac{n\pi}{L}$ & $\ge1$\\\hline
+\en{N--N} & $\cos\frac{n\pi x}{L}$ & $\frac{n\pi}{L}$ & $\ge0$\\\hline
+\en{D--N} & $\sin\frac{(n+\frac12)\pi x}{L}$ & $\frac{(n+\frac12)\pi}{L}$ & $\ge0$\\\hline
+\en{N--D} & $\cos\frac{(n+\frac12)\pi x}{L}$ & $\frac{(n+\frac12)\pi}{L}$ & $\ge0$\\\hline
+\end{tabular}
+\fl{\int_0^LX_n^2\dd x=\tfrac L2\ \ (n=0\ \mathrm{of\ N\text{--}N}:\ L),\qquad c_n=\frac{\int fX_nw\dd x}{\int X_n^2w\dd x}}}
+\shbox{אינטגרלים ($k_n=n\pi/L$)}{%
+\fl{\int_0^L\sin k_nx\dd x=\tfrac{L(1-(-1)^n)}{n\pi},\quad \int_0^Lx\sin k_nx\dd x=\tfrac{(-1)^{n+1}L^2}{n\pi}}
+\fl{\int_0^Lx\cos k_nx\dd x=\tfrac{L^2((-1)^n-1)}{(n\pi)^2}}
+\fl{\int_0^Lx(L-x)\sin k_nx\dd x=\tfrac{2L^3(1-(-1)^n)}{(n\pi)^3}}
+\fl{\int_0^L\sin\tfrac{(n+\frac12)\pi x}{L}\dd x=\tfrac{L}{(n+\frac12)\pi},\quad \int_0^L\cos\tfrac{(n+\frac12)\pi x}{L}\dd x=\tfrac{(-1)^nL}{(n+\frac12)\pi}}
+\fl{\int_{-\infty}^{\infty}e^{-ax^2}\dd x=\sqrt{\pi/a},\quad \sum_{n\ge1}\tfrac1{n^2}=\tfrac{\pi^2}{6},\quad \sum_{n\ \mathrm{odd}}\tfrac1{n^2}=\tfrac{\pi^2}{8}}}
+\shbox{זהויות}{%
+\fl{\sin^2x=\tfrac{1-\cos2x}{2},\quad \cos^2x=\tfrac{1+\cos2x}{2},\quad \sin x\cos x=\tfrac12\sin2x}
+\fl{\sin^3x=\tfrac{3\sin x-\sin3x}{4},\quad \cos^3x=\tfrac{3\cos x+\cos3x}{4}}
+\fl{\sin a\cos b=\tfrac12[\sin(a+b)+\sin(a-b)]}
+\fl{\sin a\sin b=\tfrac12[\cos(a-b)-\cos(a+b)]}
+\fl{\cos a\cos b=\tfrac12[\cos(a-b)+\cos(a+b)]}}
+\shbox{מד״ר}{%
+מקדמים קבועים — נסו $e^{rx}$; שורש כפול: $xe^{rx}$; מרוכב $p\pm iq$:
+\fl{e^{px}\cos qx,\quad e^{px}\sin qx}
+\par אוילר:
+\fl{ax^2y''+bxy'+cy=0:\quad y=x^\alpha,\quad a\alpha(\alpha-1)+b\alpha+c=0}
+\par שורש כפול: $x^\alpha\ln x$; מרוכב $p\pm iq$:
+\fl{x^p\cos(q\ln x),\quad x^p\sin(q\ln x)}
+\par וריאציית פרמטרים ל־$y''+Py'+Qy=f$:
+\fl{y_p=-y_1\int\tfrac{y_2f}{W}\dd x+y_2\int\tfrac{y_1f}{W}\dd x,\quad W=y_1y_2'-y_1'y_2}
+\par דוהמל (תנאי התחלה אפס):
+\fl{T''+\omega^2T=f\ \Rightarrow\ T=\tfrac1\omega\int_0^t\sin\omega(t-\tau)f(\tau)\dd\tau}
+\fl{T'+\mu T=f\ \Rightarrow\ T=T(0)e^{-\mu t}+\int_0^te^{-\mu(t-\tau)}f(\tau)\dd\tau}}
+\shbox{לפלסיאן ומצב עמיד רדיאלי}{%
+\fl{\mathrm{polar:}\ \ \lap u=u_{rr}+\tfrac1ru_r+\tfrac1{r^2}u_{\theta\theta}\quad(+u_{zz}\ \mathrm{cyl.})}
+\fl{\mathrm{sph.:}\ \ \lap u=\tfrac1{r^2}(r^2u_r)_r+\tfrac{(\sin\theta\,u_\theta)_\theta}{r^2\sin\theta}+\tfrac{u_{\varphi\varphi}}{r^2\sin^2\theta}}
+\par פתרון $\lap w=-q$ (ישר · מישור · מרחב):
+\fl{A+Bx-\tfrac q2x^2,\qquad A+B\ln r-\tfrac q4r^2,\qquad A+\tfrac Br-\tfrac q6r^2}}
+\shbox{לפלס — פתרונות כלליים}{%
+מלבן:
+\fl{u=\sum\sin\tfrac{n\pi x}{a}\big[A_n\sinh\tfrac{n\pi y}{a}+B_n\sinh\tfrac{n\pi(b-y)}{a}\big]}
+\par קוטבי:
+\fl{u=A_0+B_0\ln r+\sum_{n\ge1}(A_nr^n+B_nr^{-n})(C_n\cos n\theta+D_n\sin n\theta)}
+\par גזרה $0<\theta<\alpha$ עם \en{D--D} על הקרניים:
+\fl{u=\sum(A_nr^{\nu_n}+B_nr^{-\nu_n})\sin\nu_n\theta,\quad \nu_n=\tfrac{n\pi}{\alpha}}
+\par כדור (בפנים $B_\ell=0$, בחוץ $A_\ell=0$):
+\fl{u=\sum(A_\ell r^\ell+B_\ell r^{-\ell-1})P_\ell(\cos\theta)}
+\fl{P_0=1,\ \ P_1=x,\ \ P_2=\tfrac{3x^2-1}{2},\ \ P_3=\tfrac{5x^3-3x}{2}}
+\fl{\int_{-1}^1P_\ell P_m\dd x=\tfrac{2\delta_{\ell m}}{2\ell+1},\quad c_\ell=\tfrac{2\ell+1}{2}\int_{-1}^1fP_\ell\dd x}
+\fl{\int_a^bP_\ell\dd x=\tfrac{P_{\ell+1}-P_{\ell-1}}{2\ell+1}\Big|_a^b}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.495\linewidth}
+\shbox{חום $u_t=Du_{xx}$}{%
+\fl{u=w(x)+\sum c_ne^{-D\lambda_nt}X_n(x)}
+\par $c_n$ מפריסת $u(x,0)-w(x)$. נוימן בכל השפה ו־$Q_{\mathrm{net}}\neq0$: אין מצב עמיד,
+\fl{u=\tfrac{Q_{\mathrm{net}}}{L}\,t+\dots}
+\par ישר אינסופי:
+\fl{u=\int_{-\infty}^{\infty}\tfrac{e^{-(x-\xi)^2/4Dt}}{\sqrt{4\pi Dt}}f(\xi)\dd\xi}
+\par חצי ישר: דיריכלה ← המשכה אי־זוגית; נוימן ← זוגית.
+\fl{u_t=Du_{xx}+\gamma u\ \Rightarrow\ u=e^{\gamma t}v,\quad v_t=Dv_{xx}}}
+\shbox{גלים $u_{tt}=c^2u_{xx}$}{%
+\fl{u=\tfrac{f(x-ct)+f(x+ct)}{2}+\tfrac{1}{2c}\int_{x-ct}^{x+ct}g(s)\dd s}
+\fl{u=w+\sum(a_n\cos\omega_nt+b_n\sin\omega_nt)X_n,\quad \omega_n=c\sqrt{\lambda_n}}
+\par $a_n$ מ־$u(x,0)-w$; \textbf{$b_n\omega_n$} מ־$u_t(x,0)$; ב־\en{N--N} מוד אפס $a_0+b_0t$.
+\par מרוסן:
+\fl{T''+2\alpha T'+\omega_n^2T=0\ \Rightarrow\ T=e^{-\alpha t}(a\cos\beta_nt+b\sin\beta_nt)}
+\fl{\beta_n=\sqrt{\omega_n^2-\alpha^2}}
+\par תהודה:
+\fl{T''+\omega^2T=F\cos\omega t\ \Rightarrow\ T_p=\tfrac{F}{2\omega}\,t\sin\omega t}
+\fl{E=\tfrac12\int_0^L(\rho u_t^2+Tu_x^2)\dd x}}
+\shbox{גרין למד״ר $a_2y''+a_1y'+a_0y=f$}{%
+\fl{G(x,\xi)=\frac{y_1(x_<)\,y_2(x_>)}{a_2(\xi)W(\xi)},\quad W=y_1y_2'-y_1'y_2}
+\fl{y(x)=\int G(x,\xi)f(\xi)\dd\xi}
+\par $y_1$ מקיים את ת״ש השמאלי, $y_2$ את הימני. $G$ רציפה; קפיצת $\partial_xG$ ב־$x=\xi$ היא $1/a_2(\xi)$.
+\par בטור ($X_n''=-\lambda_nX_n$):
+\fl{y''+ky=f\ \Rightarrow\ G=\sum\frac{X_n(x)X_n(\xi)}{\|X_n\|^2(k-\lambda_n)}}}
+\shbox{וריאציות}{%
+\fl{F_y-\tfrac{d}{dx}F_{y'}=0}
+\par בלי $x$: $F-y'F_{y'}=C$. \ בלי $y$: $F_{y'}=C$. \ קצה חופשי: $F_{y'}=0$.
+\par אילוץ $\int G\dd x=\ell$: $F\to F+\lambda G$. \ עם $y''$: מוסיפים $+\frac{d^2}{dx^2}F_{y''}$.
+\fl{u(x,y):\quad F_u-\partial_xF_{u_x}-\partial_yF_{u_y}=0}
+\par ריילי לצורה $(py')'+qy+\lambda wy=0$:
+\fl{\lambda=\frac{\int(py'^2-qy^2)\dd x}{\int wy^2\dd x}}}
+\shbox{משוואות אינטגרליות}{%
+גרעין מנוון $K=\sum a_i(x)b_i(y)$:
+\fl{f=g+\lambda\sum c_ia_i,\quad c_i=\int b_if,\quad (I-\lambda A)c=\beta}
+\fl{A_{ij}=\int b_ia_j,\quad \beta_i=\int b_ig,\quad \det(I-\lambda A)=0\ \Rightarrow\ \lambda_k}
+\par נוימן:
+\fl{f=g+\lambda\int Kg+\lambda^2\int K_2g+\dots,\quad K_2=\int K(x,s)K(s,y)\dd s}
+\par וולטרה (לייבניץ):
+\fl{\tfrac{d}{dx}\int_0^xK(x,y)f(y)\dd y=K(x,x)f(x)+\int_0^x\partial_xK\,f\dd y}
+\par אבל:
+\fl{\int_0^x\tfrac{f(t)\dd t}{\sqrt{x-t}}=g(x)\ \Rightarrow\ f(x)=\tfrac1\pi\tfrac{d}{dx}\int_0^x\tfrac{g(t)\dd t}{\sqrt{x-t}}}}
+\shbox{סיווג ומד״ח מסדר ראשון}{%
+\fl{Au_{xx}+2Bu_{xy}+Cu_{yy}:\quad \Delta=B^2-AC}
+\par $\Delta>0$ היפרבולית, $\Delta=0$ פרבולית, $\Delta<0$ אליפטית.
+\fl{m_\pm=\tfrac{B\pm\sqrt\Delta}{A},\quad \xi=y-m_+x,\ \ \eta=y-m_-x,\quad u=F(\xi)+G(\eta)}
+\par אליפטית: $\xi=y-\frac BAx$, $\eta=\frac{\sqrt{-\Delta}}{A}x$. סילוק סדר ראשון: $u=e^{\lambda\xi+\mu\eta}v$.
+\fl{au_x+bu_y=0:\quad \tfrac{dy}{dx}=\tfrac ba\ \Rightarrow\ \phi(x,y)=C,\quad u=F(\phi)}}
+\shbox{פורייה (סימטרית) ובסל}{%
+\fl{F(k)=\tfrac{1}{\sqrt{2\pi}}\int f(x)e^{ikx}\dd x,\quad f'\to-ikF,\quad \mathcal F[f*g]=\sqrt{2\pi}\,FG}
+\fl{\int_0^arJ_\nu(\tfrac{\alpha_mr}{a})J_\nu(\tfrac{\alpha_nr}{a})\dd r=\tfrac{a^2}{2}J_{\nu+1}^2(\alpha_n)\delta_{mn},\quad J_0'=-J_1}
+\par אפסי $J_0$: $2.405,\ 5.520,\ 8.654$. \ אפסי $J_1$: $3.832,\ 7.016$.}
+\end{minipage}}
+\clearpage
